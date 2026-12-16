@@ -1,0 +1,236 @@
+\section{The price after both residual charges}\label{sec:price67}
+Use \(F,\mathfrak r\) of Section~\ref{sec:matrix67} with the
+restricted trial \(T_b\). Set
+\[
+ H(b)=J_I(T_b)-345\int_I F^2\,dG-31.25\mathfrak r^2 .
+\]
+We show \(H(0)>.16692231009554064768247581\) and a derivative
+in \(b^2\) exceeding \(1.08458\cdot10^{-7}\) throughout the
+range. The ratio and integration arguments are given here so that
+the numerical proof only requires the polynomial data.
+\subsection{Continuation on the two infinite rays}
+In panel $i$ write $X_i=q_{i-1}+L_i(1+\xi)/2$, $L_i=q_i-q_{i-1}$, and $S_i=T(X_i)=c_i+\delta_i$ for $-1\le\xi\le1$. Suppose these data extend analytically in a complex phase and use the contour joining consecutive $c_i$ with horizontal exterior rays. Real phases give the entire real axis. The likelihood is the sum of integrals of $z_i=(L_i/2)\gamma(X_i)\phi(y-S_i)$. The posterior uses the ratio with numerator obtained by inserting $S_i$. Analytic continuation uses ordinary products, including squares.
+
+At each observation suppose the integrated likelihood on one or two incident panels has modulus at least $\lambda$ times their total absolute weight. If the other panels have absolute weight at most $\epsilon$ times this same weight, then
+\begin{equation}\label{ratio}
+ \left|\sum_i\int z_i\right|\ge
+ \frac{\lambda-\epsilon}{1+\epsilon}\sum_i\int |z_i|.
+\end{equation}
+A common cone of half-angle $\alpha<\pi/2$ gives $\lambda=\cos\alpha$. This fails as a pointwise test on an infinite ray because even a small variation in imaginary action creates unbounded angular variation. Concentration near the outward endpoint gives a uniform substitute.
+
+\begin{lemma}\label{ray}
+Orient the terminal panel outwards, reflecting coordinates on the left. Write $y=c+t$ for $t\ge0$, and remove the common factor $\phi(t)$ from the incident likelihood. The remaining integrand is $h(\xi)e^{t\delta(\xi)}$, where $h=(L/2)\gamma(X)e^{-\delta^2/2}$ in the corresponding coordinates. Suppose $h$ is nonvanishing and lies after rotation within angle $\alpha$ of the positive axis. Assume
+\[
+ (\log |h|)'\ge-A,\quad \Re\delta'\ge m>0,\quad
+ |\Im\delta'|\le D,\quad |\Im\delta|\le r,\quad A\ge0 .
+\]
+For $T_0=A/m$ with $\alpha+T_0r<\pi/2$, one may use
+$\lambda=\cos(\alpha+T_0r)-D/m$ on the full ray.
+\end{lemma}
+\begin{proof}
+Up to $T_0$ the cone bound suffices. Beyond it, rotate further by the negative of $(t-T_0)\Im\delta(1)$. The cosine drops by at most $D(t-T_0)(1-\xi)$ from its lower bound at $T_0$. The weight $w=|h|e^{t\Re\delta}$ satisfies $w'\ge m(t-T_0)w$. Integrating $(1-\xi)w'$ gives $\int w-2w(-1)\le\int w$. The mean drop is therefore at most $D/m$.
+\end{proof}
+
+\subsection{The error in refitting after source quadrature}
+At a real phase let $p$ be the observation density and $\widehat g$ the posterior mean for a positive quadrature rule on the source. The normal equation gives a first order estimate in quadrature accuracy, even where $p$ is very small.
+
+\begin{lemma}\label{fit}
+Write $f_i=(L_i/2)\gamma(X_i)$ on the real panel. Suppose $|S_i-c_i|\le r_i$ there. On the filled Bernstein ellipse of ratio $\eta>1$ in $\xi$ assume $f_i,S_i$ are analytic, $|f_i|\le M_i$, $|S_i-c_i|\le R_i$, and $|S_i|+\|\widehat g\|_\infty\le D_i$. With $q$ Gauss--Legendre nodes per panel,
+\[
+ \norm{g-\widehat g}_{L^2(p)}
+ \le h_q\sum_i M_iD_i \sqrt{2/m_i}\exp((R_i+r_i)^2/2),
+ \quad h_q=\frac{8\eta^{-2q}}{1-\eta^{-1}}.
+\]
+\end{lemma}
+\begin{proof}
+For any analytic Hilbert space valued integrand with norm bounded by one on this ellipse, the integration error is at most $h_q$. Indeed its Chebyshev coefficients have norm at most $2\eta^{-j}$ by the Laurent formula, and the integral and rule each have norm two and agree through degree $2q-1$.
+
+The function $\sqrt p(g-\widehat g)$ is precisely the sum of the panel quadrature errors for the following $L^2(dy)$ valued integrands, since their quadrature sum vanishes by the posterior equation,
+\[
+ \xi\longmapsto f_i(\xi)\big(S_i(\xi)-\widehat g(y)\big)
+                    \frac{\phi(y-S_i(\xi))}{\sqrt{p(y)}}.
+\]
+For real $y$ put $v=y-c_i$. The real density satisfies
+$p(y)\ge m_i\phi(v)e^{-r_i|v|-r_i^2/2}$. At $s=c_i+u+\ii w$ with $u^2+w^2\le R_i^2$,
+\[
+ \int \frac{|\phi(y-s)|^2}{p(y)}\,dy
+ \le \frac{e^{-u^2+w^2+r_i^2/2}}{m_i}
+      \sum_{\pm}e^{(2u\pm r_i)^2/2}
+ \le \frac{2e^{(R_i+r_i)^2}}{m_i}.
+\]
+This Gaussian majorization also gives a common integrable bound for the squared norms pointwise in $y$, so the integrands are analytic in the stated space. Applying the error bound gives the result.
+\end{proof}
+
+
+\subsection{An analytic majorant}
+
+Use the ellipse of ratio \(128\) in \(b/B\). Write \(c_i\) for
+the moving constant coefficient, \(L_i\) for panel length and
+\(\Delta=c_{i+1}-c_i\). The coefficient checks use
+\(t=B(128+1/128)/2,\ v=B(128-1/128)/2\).
+For any real polynomial \(P\) take
+\([P]=\sum_j |P_j|t^j,\ [P]_I=v[P']\)
+as bounds on modulus and absolute imaginary part, respectively,
+and \(2P_0-[P]\) as lower real part for \(P_0>0\).
+Use endpoint maxima for \(X_i\). For the nonconstant action
+part \(\delta_i\) use sums over the coefficient bounds, and
+for its panel derivative use factors \(j^2\), retaining the
+degree-one term for the lower. This gives
+\[
+\begin{array}{c|rrrrrr}
+ &X_i&S_i&L_i&\Delta&\delta_i&\delta_i'\\\hline
+ \text{modulus upper}&49&45&8.6&8.8&.15&.20\\
+ \text{imaginary upper}&.03&.03&.03&.03&.002&.004\\
+ \text{real lower}&-&-&6.5&6.48&-&.08
+\end{array}
+\]
+At either endpoint the angle of the source factor relative to
+\(\gamma\) at that cut is bounded by
+\[
+ \omega_i=\frac{[L_i]_I}{\inf\Re L_i}
+       +\frac{[X_i][L_i]_I+[X_i]_I[L_i]}{25}<.1 .
+\]
+Thus each mass has modulus above .9 times its absolute-weight
+integral. Between centers use \(y=c_i+\theta\Delta\),
+\(0\le\theta\le1\). Rotate by the common source angle at
+the cut and the average of the two center likelihood angles
+\(-\theta^2\Re\Delta\Im\Delta\) and
+\(-(1-\theta)^2\Re\Delta\Im\Delta\). For each incident panel \(j\)
+the remaining angle is at most
+\[
+ \omega_j+\tfrac12[\Delta][\Delta]_I+
+ [\Delta][\delta_j]_I+
+ [\delta_j]([\Delta]_I+[\delta_j]_I)<.3 .
+\]
+On either exterior ray apply Lemma~\ref{ray} with
+\(\alpha=.1+.15(.002),\ A=9,\ m=.08,\ D=.004,\ r=.002\),
+using \(\left|(\log |h|)'\right|
+ \le(8.6\cdot49+.03^2)/50+.15(.2)+.002(.004)\).
+This gives \(\lambda>.88\) on both rays and we may use this
+constant between centers too.
+
+For remote terms compare at the same affine panel coordinate.
+Each step changes the log absolute source factor by at most
+\(\log(8.63/6.5)+(2\cdot49\cdot8.6+.03^2)/50<17.2\).
+A panel \(k\ge1\) steps farther on that side has real action
+distance at least \(d+6.48k-.15\), where \(d\) is the real
+distance to the incident center. The incident distance is at most
+\(d+.15\) and the remote imaginary separation is at most
+\(.062k\). The resulting log ratio including the likelihood is
+bounded above by
+\[
+ 17.2k-\tfrac12[(d+6.48k-.15)^2-(d+.15)^2-(.062k)^2]<-2.7k .
+\]
+There is at most one chain per incident panel.
+In \eqref{ratio} take \(\epsilon=1/(e^{2.7}-1)\).
+The fraction exceeds .7 and the posterior modulus is below 65.
+
+Total absolute source mass is below 11 and
+\(|\phi(y-S_i)|\le e^{.06^2/2}\phi(\Re(y-S_i))\).
+The contour length factor is below 1.01. The absolute observation
+integral of the kernel is below 1.02, or \(1.02(1.06)\)
+with an extra \(|y-S_i|\). Use the frozen force integrand
+\([2(s-g)+(y-s)(s-g)^2]\phi(y-s)\).
+It follows that \(|F|\) and \(|B_j|\) for incident cuts
+are below \(2\cdot10^4\). Since \(\Re d_j>6\),
+\(|\gamma(q_j)/(a d_j)|<1\).
+Thus \(|J_I|<10^6,\ |\int F^2\,dG|<10^{10},\
+|\mathfrak r^2|<10^{11},\ |H|<10^{13}\).
+These analytic continuations use ordinary products. Segment
+and ray parametrizations include the complex differential.
+Uniform Gaussian decay gives holomorphy after integration.
+
+\subsection{Real quadrature at a phase node}
+
+Use 38 Gauss--Legendre nodes per panel. On the panel ellipse
+of ratio 5 the sum of \(5^j\) times absolute action coefficients
+over \(j\ge1\) is below one, by direct arithmetic. This bounds
+the nonconstant part since the Laurent coefficients of the
+Legendre polynomials on the Joukowski circle are nonnegative
+and sum to one at radius one. There
+\(|S_i|<47,\ |X_i|<61,\ |\Im X_i|<11,\ |\gamma(X_i)|<1\).
+The length from a cut to \(X_i\) is below 25. For every frozen
+report bounded by 45 the error profile and its derivative are
+bounded by \(92^2e^{1/2}\) and
+\((184+2\cdot92^2)e^{1/2}\) respectively.
+The mass, price or corrected price, and squared force integrands
+including source factors thus have bounds \(5,7\cdot10^4,4\cdot10^9\),
+respectively.
+
+Put \(h=10\cdot5^{-76}\). Taking infima over reports bounded
+by 45 costs at most \(13(7\cdot10^4)h\) in the fitted price.
+Use Lemma~\ref{fit} with \(m_i\ge6\gamma(49)>10^{-22},\
+ M_i=4.5,\ D_i=92,\ r_i=.15,\ R_i=1\).
+It gives an \(L^2\) report change below \(P=1500\cdot10^{11}(13)h\).
+At real actions the force integrand changes by at most
+\((2+180|y-s|)|g-\widehat g|\phi(y-s)\).
+By Cauchy--Schwarz the force changes by at most \(182P\)
+in source norm. At an incident cut take
+\(W_j=\gamma(q_j)/(a d_j)\). The first unit in an incident
+panel from the cut gives \(W_j/m_i<36\). Thus the change in the
+rank residual norm costs at most \(2160P\) by applying
+Cauchy--Schwarz in each panel and summing the two sides in norm.
+With the new report fixed, source integration changes the
+squared force by at most \(D=13(4\cdot10^9)h\).
+In the rank vector each corrected average times \(\sqrt{W_j}\)
+changes by at most
+\(6\cdot10^{11}(7\cdot10^4+10^4\cdot5)h\) using the bound
+\(10^4\) on that real average and the mass allowance.
+
+For the discrete report integrate at all points of the lattice
+\((k+1/2)/52\) in \([-63,63]\). For \(|\Im y|\le.27\)
+the real phases and the common source quadrature have the same
+remote estimate. Rotate the two incident groups about their
+midpoint, giving half-angle at most \(.27(4.4+.15)\).
+The fraction in \eqref{ratio} exceeds .20, so
+\(|\widehat g|<225,\ |\widehat g'|<61000\) by the posterior
+second moment formula. Use the two observation integrals
+\begin{align*}
+ e_{\widehat g}(s)&=s^2+\int(\widehat g^2-2s\widehat g)\phi(y-s)\,dy,\\
+ e_{\widehat g}'(s)&=2s+2\int\big[(\widehat g-s)\widehat g'-\widehat g\big]
+                         \phi(y-s)\,dy .
+\end{align*}
+The second identity follows by translating the observation before
+differentiating. On the strip the integrands divided by the
+real Gaussian factor are bounded by \(8\cdot10^4,4\cdot10^7\).
+The corresponding errors \(d_J,d_F\) are those constants times
+\[
+   \frac{2}{e^{2\pi(52)(.27)}-1}+\frac{2\phi(17.9)}{17.9}
+\]
+by Fourier periodization and comparison of lattice tails with
+decreasing integrals.
+
+Combine the bounds using
+\[
+ y=182P+2d_F,\qquad
+ z=2160P+2\sqrt{12}\,[6\cdot10^{11}(7\cdot10^4+10^4\cdot5)h+d_J].
+\]
+Both computed energies are below \(10^{-18}\), and
+\(10^{-9}+y+z+\sqrt D<2\cdot10^{-9}\).
+The price and squared residual errors are respectively at most
+\(13(7\cdot10^4)h+2d_J,\ D+4\cdot10^{-9}y,\ 4\cdot10^{-9}z\).
+After both charges the error is below \(10^{-31}\).
+
+\subsection{Closing the continuum}
+
+By coefficient reflection \(H\) is even in \(b\). Hence as a
+function of \(u=2(b/B)^2-1\) it is analytic on the ellipse of
+ratio \(r=128^2\) with the same bound. This follows from the
+even Laurent series. Interpolate at the \(m=12\) Chebyshev
+roots, corresponding to
+\(b_j=B\cos((2j+1)\pi/(4m)),\ 0\le j<m\).
+If \(a_j\) are the computed Chebyshev coefficients in \(u\),
+the true derivative is at least
+\[
+ a_1-\sum_{j=2}^{m-1}j^2|a_j|-
+ \frac{2m^3\delta}{3}-
+ \frac{4\cdot10^{13}m^2 r^{-m}}{1-(1+1/m)^2/r}.
+\]
+Indeed nodal errors of size \(\delta\) cost at most \(2\delta\)
+in each coefficient, and each omitted mode aliases to zero or
+a signed lower mode. Use the derivative norm \(j^2\) and
+the geometric coefficient bound. With the unrounded quadrature
+bound above, multiplication by \(2/B^2\) gives a derivative in
+\(b^2\) above \(1.08458\cdot10^{-7}\).
+Evaluate the intercept separately at zero. The directed lower
+is above \(.16692231009554064768247581466\).

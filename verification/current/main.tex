@@ -1,0 +1,36 @@
+\documentclass[10pt]{article}
+\usepackage{float}
+\floatstyle{ruled}
+\newfloat{algorithm}{htbp}{loa}
+\floatname{algorithm}{Algorithm}
+\floatstyle{plain}
+\input{sections/preamble}
+\usepackage{tikz}
+\renewenvironment{abstract}{\begin{quotation}\noindent\textbf{Abstract.}\enspace}{\end{quotation}}
+\input{sections/title}
+\input{sections/companion-numbers}
+\hypersetup{pdftitle={\papertitle},pdfauthor={\paperauthors}}
+\fancyhead[R]{\small\color{sea}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+\begin{document}
+\markright{Optimal transport and signaling structure}
+\input{sections/introduction}
+\input{sections/populations}
+\input{sections/variations}
+\input{sections/switches}
+\input{sections/comparison}
+\input{sections/reduction}
+\markright{Witsenhausen's counterexample}
+\input{sections/benchmark}
+\markright{References}
+\input{sections/references}
+\appendix
+\markright{Details of the Gaussian comparison}
+\input{sections/sites}
+\input{sections/gaps}
+\input{sections/paths}
+\input{sections/continuation}
+\input{sections/prices}
+\input{sections/gaussian}
+\end{document}

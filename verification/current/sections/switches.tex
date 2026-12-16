@@ -1,0 +1,542 @@
+\section{Nondecreasing sender policies and the stability of switches}\label{sec:contacts}
+
+Matching quantiles minimizes the control cost for a given
+action distribution (Section~\ref{sec:model}). To locate switches
+without prescribing this distribution, we fix the receiver's
+estimator. The sender's best response jumps where two distinct
+actions tie for the minimum cost. We compare the cost of moving
+these switches with the saving from refitting the estimator.
+
+\subsection{Best responses and switch locations}
+\begin{defn}[Best responses, switches and branches]
+Fix an estimator $g$ with finite continuous risk $e=e_g$.
+At state $x$, the stage cost of action $s$ and its minimum are
+\[
+ C(x,s)=a(x-s)^2+e(s)
+ \quad\text{and}\quad H(x)=\min_{s\in\R} C(x,s).
+\]
+A \emph{best response} $S$ chooses a \emph{minimizing action}
+at every state, so $C(x,S(x))=H(x)$. A nondecreasing sender
+policy $S$ has a \emph{switch} at $t$ if its left and right
+limits satisfy $S(t-)<S(t+)$. A \emph{branch} is a maximal
+interval of continuity of $S$ within the state interval under study.
+\end{defn}
+
+Since $C$ is continuous and $C(x,s)\ge a(x-s)^2$, a
+minimizer exists. Every minimizer satisfies $a(x-s)^2\le C(x,0)$,
+so minimizing actions remain bounded on bounded state intervals.
+For $\ell<r$, the difference $C(x,\ell)-C(x,r)$ is affine in $x$ with slope
+$2a(r-\ell)>0$. Once $r$ minimizes at $x$, no smaller action
+can minimize at $x'>x$. Hence every best response is nondecreasing.
+
+Letting $x$ approach $t$ from either side in
+$C(x,S(x))\le C(x,s)$ shows that $S(t-)$ and $S(t+)$
+both minimize at $t$. By the ordering just proved, they
+are the least and greatest minimizers. Thus a switch occurs
+exactly when two or more actions minimize. Equating the costs
+of $\ell=S(t-)$ and $r=S(t+)$ at a switch gives
+\[
+ t=\frac{\ell+r}{2}+\frac{e(r)-e(\ell)}{2a(r-\ell)} .
+\]
+The switch lies at the midpoint precisely when the risks agree.
+If $e(\ell)<e(r)$, the lower risk makes $\ell$ less costly than
+$r$ even just to the right of the midpoint.
+
+The intervals $(S(t-),S(t+))$ at distinct switches are disjoint
+and each contains a rational number. Thus there are at most
+countably many switches, so all best responses to $g$ agree
+almost surely for nonatomic $X$. If $g$ is fitted to a minimizing
+joint law of $(X,V)$, then $C(X,V)=H(X)$ almost surely, since
+otherwise replacing $V$ by $S(X)$ would lower the cost. For
+nonatomic $X$ this gives $V=S(X)$ almost surely. Choosing $S(t+)$
+at each switch makes $S$ right-continuous.
+
+To study $H$ as a function of $x$, write $F(s)=as^2+e(s)$.
+Then $H(x)-ax^2=\min_s\{F(s)-2axs\}$ is concave as an infimum
+of affine functions. It is locally absolutely continuous and,
+wherever differentiable, has derivative $-2aS(x)$, the slope
+of the minimizing line. Integrating gives
+\begin{equation}\label{eq:envelope}
+ H(x')-H(x)=2a\int_x^{x'}(u-S(u))\,du .
+\end{equation}
+For fixed $x$, the line $s\mapsto 2axs+H(x)-ax^2$ lies below
+the graph of $F$ with equality precisely at the minimizing actions.
+At a switch $t$ it meets the graph at $S(t-)$ and $S(t+)$ and
+possibly at an intermediate action. If $X$ has positive density
+on $\R$, we can test whether an open interval of actions has
+positive probability by comparing costs at the state where the
+best actions on either side tie (Figure~\ref{fig:chord}).
+
+\begin{thm}[Chord test for an action interval]\label{thm:chord}
+Fix $b_1<b_2$ and let $C_-(x),C_0(x),C_+(x)$ be the minima of
+$C(x,\cdot)$ on $(-\infty,b_1]$, $[b_1,b_2]$ and $[b_2,\infty)$,
+respectively. There is a unique state $x_c$ at which
+$C_-(x_c)=C_+(x_c)$. Let $\ell\le b_1$ and $r\ge b_2$ attain
+these two minima at $x_c$. Then
+\[
+ \Delta=C_-(x_c)-C_0(x_c)=
+ \max_{b_1\le s\le b_2}
+ \left\{\frac{(r-s)F(\ell)+(s-\ell)F(r)}{r-\ell}-F(s)\right\}.
+\]
+If $X$ has positive density on $\R$, then for any best response
+$S$, $\Pr(b_1<S(X)<b_2)>0$ if and only if $\Delta>0$.
+If $\Delta=0$, an action in $(b_1,b_2)$ can minimize only at
+$x_c$. If $\Delta<0$, no such action ever minimizes.
+\end{thm}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\foreach \i/\b/\desc in {0/0.09/{$\Delta<0$},1/0/{$\Delta=0$},2/-0.09/{$\Delta>0$}}{
+ \begin{scope}[shift={(\i*4.85,0)},x=1.55cm,y=7.3cm]
+ \fill[pale!26] (-0.5,-0.12) rectangle (0.5,0.26);
+ \draw[sea,dashed,thick] (-1.24,0)--(1.24,0);
+ \draw[ink,thick,domain=-1.18:1.18,samples=101,smooth,variable=\z]
+       plot ({\z},{(\z*\z-1)^2*(\z*\z+\b)});
+ \fill[ink] (-1,0) circle (1.5pt) (1,0) circle (1.5pt);
+ \fill[umber] (0,\b) circle (1.9pt);
+ \foreach \t in {-1,0,1}{\node[below,font=\footnotesize] at (\t,-0.12) {$\t$};}
+ \node[above,font=\small] at (0,0.26) {\desc};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{In the left panel no action in the shaded interval
+$(-1/2,1/2)$ ever minimizes. In the middle $s=0$ ties with
+$\pm1$ only at $x_c=0$. On the right the sender chooses an
+interior action for all $x$ near zero. The dashed chord joins
+the points at $s=\pm1$ on the graph of $F(s)-3=(s^2-1)^2(s^2+\theta)$,
+where $\theta=0.09,0,-0.09$ from left to right and
+$e(s)=F(s)-s^2\ge0$ for $a=1$.}
+\label{fig:chord}
+\end{figure}
+
+\begin{proof}
+Each restricted minimum is continuous since subtracting $ax^2$
+gives a finite concave function. The lines $F(s)-2axs$ have
+slopes at least $-2ab_1$ for $s\le b_1$ and at most $-2ab_2$
+for $s\ge b_2$. Taking minima preserves these bounds on the
+slopes of secants. Hence $C_--C_+$ increases by at least
+$2a(b_2-b_1)$ per unit of $x$ and vanishes exactly once. At $x_c$ the chord through
+$(\ell,F(\ell))$ and $(r,F(r))$ has height $2ax_cs+C_-(x_c)-ax_c^2$.
+Subtracting $F(s)$ gives $C_-(x_c)-C(x_c,s)$ as claimed.
+
+If $\Delta>0$, continuity gives $C_0<\min(C_-,C_+)$ on an
+open interval about $x_c$. This interval has positive probability,
+and every minimizer there lies in $(b_1,b_2)$. Conversely, if an
+interior action $s$ minimizes at $x<x_c$, then
+$C(x,\ell)-C(x,s)\ge0$. Since the difference has positive
+slope $2a(s-\ell)$, we have $C(x_c,s)<C_-(x_c)$. For $x>x_c$,
+comparison with $r$ gives $C(x_c,s)<C_+(x_c)$. Either case
+implies $\Delta>0$. At $x_c$ itself an interior minimizer
+requires $\Delta\ge0$, and $\Pr(X=x_c)=0$.
+\end{proof}
+
+\paragraph{Stationarity under Gaussian noise.}
+When $e$ is differentiable, each minimizing action $s$ determines
+its state $x$. Indeed, $\partial_s C(x,s)=0$ gives
+\begin{equation}\label{eq:station}
+ e'(s)=2a(x-s)
+ \quad\text{and}\quad H(x)=e(s)+e'(s)^2/(4a).
+\end{equation}
+Thus $x=s+e'(s)/(2a)$. At an interior point $x$ of a branch,
+if $e$ is $C^2$ near $s=S(x)$ and $2a+e''(s)>0$, the inverse
+function theorem gives $S'(x)=2a/(2a+e''(s))$.
+
+Let $(X,V)$ have finite second moments and write $\mu$ for
+the law of $V$. With Gaussian noise the risk $e_\mu$ of the
+fitted estimator $g_\mu$ extends to an entire function
+(Section~\ref{sec:calculus}). We call the joint law \emph{stationary}
+if $X=\psi_\mu(V)$ almost surely, where
+$\psi_\mu(s)=s+e_\mu'(s)/(2a)$. A sender policy is stationary
+if it induces such a law. By \eqref{eq:station} this holds for
+every best response to its own fitted estimator. Since
+$\int e_\mu'\,d\mu=0$ by \eqref{eq:translation-sensitivity},
+taking expectations gives $\E V=\E X$ under stationarity.
+For a stationary policy $V=S(X)$ and any threshold $t$, set
+$\mu_-(D)=\Pr(V\in D,\,X\le t)$. Splitting the integral at $t$
+gives
+\[
+ 2a\int_{x>t}(S(x)-x)\,dG(x)
+ =-\int_{x>t}e_\mu'(S(x))\,dG(x)
+ =\int e_\mu'(s)\,d\mu_-(s).
+\]
+
+When $X$ has no atoms, the values of a stationary policy on
+any set of positive probability determine it almost surely.
+Indeed, an atom of $V$ at $s$ would give $X$ an atom at
+$\psi_\mu(s)$. The actions on such a set therefore have an
+accumulation point, so the corresponding states determine
+$\psi_\mu$ by the identity theorem. It remains to recover
+the action distribution from $\psi_\mu$.
+
+\begin{prop}[Identification of stationary policies]\label{prop:rigidity}
+Let $P$ and $Q$ be stationary joint laws with nonatomic
+state marginals. If a nonzero positive measure $R$ on state--action
+pairs satisfies $R\le P$ and $R\le Q$, then $P=Q$. In particular,
+two stationary policies for the same nonatomic initial law that
+agree on a set of positive probability agree almost surely.
+If a stationary policy for such a law agrees with a polynomial
+on a set of positive probability, it is affine almost surely.
+\end{prop}
+\begin{proof}
+Let $\mu$ and $\nu$ be the action distributions under $P$ and $Q$.
+For $R$-almost every $(x,s)$ we have
+$x=\psi_\mu(s)=\psi_\nu(s)$. The action marginal
+of $R$ is nonzero and nonatomic, so the identity theorem gives
+$\psi_\mu=\psi_\nu$. Thus $e_\mu'=e_\nu'$ and $e_\mu-e_\nu$
+is constant. Since $\mu$ and $\nu$ have equal mass, adding
+\eqref{eq:ortho} for $P$ with estimator $g_\nu$ and for $Q$
+with estimator $g_\mu$ gives
+\[
+ 0=\int(e_\mu-e_\nu)\,d(\nu-\mu)
+   =\int(p_\mu+p_\nu)(g_\mu-g_\nu)^2\,dy .
+\]
+Positivity of the densities and continuity of the estimators
+give $g_\mu=g_\nu$. By \eqref{eq:score}, $p_\mu$ and $p_\nu$
+have the same logarithmic derivative. Both integrate to one,
+so $p_\mu=p_\nu$. Since $p_\mu=\phi*\mu$ and the Fourier transform
+of $\phi$ never vanishes, we obtain $\mu=\nu$. The relation $X=\psi_\mu(V)$
+then gives $P=Q$. For two policies agreeing on a set
+of positive probability, restrict either joint law to that
+set of states to obtain $R$.
+
+Finally, if $V=q(X)$ with positive probability for a polynomial
+$q$, then $\psi_\mu(q(x))=x$ on a set with an accumulation point.
+The identity extends to all $z\in\mathbb C$, so differentiation
+gives $\psi_\mu'(q(z))q'(z)=1$. Since $q'$ has no complex zero,
+it is a nonzero constant by the fundamental theorem of algebra.
+Thus $q$ is affine and $\psi_\mu=q^{-1}$, so stationarity gives
+$V=q(X)$ almost surely.
+\end{proof}
+
+\subsection{The cost of moving switches}\label{sec:shift}
+
+With two fixed actions $\ell<h$, moving the switch from $b$ to
+$b'>b$ lowers the action by $h-\ell$ on a set of probability
+$G(b')-G(b)$ (Section~\ref{sec:calculus}). When actions vary along
+a branch, we must specify the action at each state.
+For the rest of this section, assume standard Gaussian noise
+and a continuous positive density $\gamma$ for $X$ on $\R$.
+Write $Q=G^{-1}$ and let $S$ be a right-continuous best response
+to its own fitted estimator $g$, with $\E[S(X)^2]<\infty$.
+Rank $u=G(x)$ corresponds to state $Q(u)$ and action $T(u)=S(Q(u))$.
+
+For $f\in C_c^1(0,1)$ with $1+f'>0$, the map $v(u)=u+f(u)$
+is an increasing bijection of $(0,1)$. The new policy
+$S_f$ assigns $T(u)$ to rank $v(u)$, so $S_f(Q(v(u)))=T(u)$.
+A switch at $Q(u)$ moves to $Q(v(u))$, changing the probability
+to its left by $f(u)$. Write $\mu$ and $\mu_f$ for the original
+and new action laws. Since $G(X)$ is uniform on $(0,1)$, for
+every bounded measurable $q$ we have
+\[
+ \int q\,d\mu_f=\int_0^1 q(S_f(Q(r)))\,dr
+ =\int_0^1 q(T(u))\big(1+f'(u)\big)\,du .
+\]
+Thus the change of rank multiplies the weight of $T(u)$ by $v'(u)=1+f'(u)$.
+
+Let $p$ and $p_f$ denote the original and new observation densities
+and set $J_f=J(S_f)$. The Stieltjes measure $dT$ assigns mass
+$T(r)-T(u)$ to $(u,r]$, accounting for both the variation along
+branches and the jumps at switches. With $K_s(y)=(s-g(y))\phi(y-s)$
+from Section~\ref{sec:variations}, define
+\[
+ D_Q(v,u)=\int_u^v (Q(r)-Q(u))\,dr
+ \quad\text{and}\quad
+ U_f(y)=\int_0^1 f'(u)K_{T(u)}(y)\,du .
+\]
+In either direction of motion, $D_Q(v,u)$ is the area between
+the graph of $Q$ and the horizontal line at $Q(u)$ from rank $u$
+to rank $v$. The change in weight $f'(u)\,du$ gives $U_f=U_\lambda$
+in \eqref{eq:signed-change} for $\lambda=\mu_f-\mu$.
+
+\begin{thm}[Transport and refitting]\label{thm:carry}
+For every such change of rank,
+\begin{equation}\label{eq:carry}
+ J_f-J(S)
+ =\underbrace{2a\int_{(0,1)}D_Q(v(u),u)\,dT(u)}_{\text{increase with }g\text{ fixed}}
+ -\underbrace{\int_{\R}\frac{U_f(y)^2}{p_f(y)}\,dy}_{\text{saving from refitting}} .
+\end{equation}
+At a switch of rank $u$, the atom of $dT$ has mass
+$\Delta=T(u)-T(u-)$, so the switch contributes
+$2a\Delta D_Q(v(u),u)$ to the increase in cost with $g$ fixed.
+\end{thm}
+\begin{proof}
+Hold $g$ fixed and write $C(x,s)=ax^2-2axs+F(s)$, where
+$F(s)=as^2+e_g(s)$. Since $T(u)$ minimizes the cost at $Q(u)$,
+\[
+ F(T(u))=H(Q(u))-aQ(u)^2+2aQ(u)T(u).
+\]
+By \eqref{eq:envelope}, the first two terms on the right have
+differential $-2aT(u)\,dQ(u)$. This cancels the corresponding
+term in the product rule for $2aQ(u)T(u)$, leaving
+\begin{equation}\label{eq:chain}
+ d[F(T(u))]=2aQ(u)\,dT(u).
+\end{equation}
+Since $Q$ is continuous, the product rule holds even at jumps
+of $T$, where \eqref{eq:chain} expresses equality of the costs
+of the two limiting actions. The term $a\E[X^2]$ cancels because the state distribution is
+unchanged. Using the new rank $v(u)$ and its weight $v'(u)\,du$
+in the remaining terms gives
+\[
+ J(S_f,g)-J(S,g)
+ =\int_0^1 F(T(u))f'(u)\,du
+ -2a\int_0^1 T(u)\big[Q(v(u))v'(u)-Q(u)\big]\,du .
+\]
+The difference $Q(v(u))v'(u)-Q(u)$ is the derivative of $\int_u^{v(u)}Q(r)\,dr$. Both this integral and $f$
+vanish near the endpoints. Integrating by parts and using
+\eqref{eq:chain}, we obtain
+\[
+ J(S_f,g)-J(S,g)
+ =2a\int_{(0,1)}\left[\int_u^{v(u)}Q(r)\,dr-Q(u)f(u)\right]dT(u).
+\]
+Since $f(u)=v(u)-u$, the integrand is $D_Q(v(u),u)$.
+By \eqref{eq:signed-change} the fitted estimate changes by
+$U_f/p_f$, so \eqref{eq:ortho} gives the saving in \eqref{eq:carry}.
+\end{proof}
+
+The same proof applies to continuous piecewise linear $f$ with
+compact support in $(0,1)$ and $v'>0$ on each piece. Such maps
+let us move the boundaries of a group without changing its
+conditional action distribution. For $n$ consecutive groups
+with boundary ranks $0<u_0<\cdots<u_n<1$, choose displacements
+$f_i$ so that $f_0=f_n=0$ and the new ranks $u_i+f_i$ remain
+strictly ordered. Set $f(u_i)=f_i$, interpolate linearly between
+boundaries and set $f=0$ outside $[u_0,u_n]$.
+In group $i$ of mass
+$m_i=u_i-u_{i-1}$, the slope $v'=1+(f_i-f_{i-1})/m_i$ is
+the ratio of the new mass to the old. The action $T(u)$ keeps
+its relative position in group $i$ since
+\[
+ \frac{v(u)-v(u_{i-1})}{v(u_i)-v(u_{i-1})}
+ =\frac{u-u_{i-1}}{m_i}.
+\]
+For both smooth and piecewise linear $f$, write $w=v'(G(X))$
+under the original policy $V=S(X)$. Conditioning on $Y=y$ gives
+$p_f(y)=p(y)\E[w\mid Y=y]$. Since $g(y)=\E[V\mid Y=y]$, the
+conditional mean of $(V-g(y))(w-1)$ is $\Cov(V,w\mid Y=y)$.
+By the definition of $U_f$ this mean is $U_f(y)/p(y)$, so
+\[
+ \int_{\R}\frac{U_f(y)^2}{p_f(y)}\,dy
+ =\int_{\R}p(y)\frac{\Cov(V,w\mid Y=y)^2}{\E[w\mid Y=y]}\,dy .
+\]
+At each observation we add the contributions from all groups
+before squaring. Changes in different groups can therefore
+reinforce or offset one another.
+
+\subsection{A uniform bound on the saving from refitting}
+
+Now assume $J(S)=J_*$. In \eqref{eq:carry} the saving from
+refitting cannot exceed the cost increase with $g$ fixed. To
+see whether the two terms can cancel to second order, take
+$v(u)=u+\varepsilon f(u)$ with $f\in C_c^1(0,1)$.
+Since $Q'(u)=1/\gamma(Q(u))$ is continuous,
+$2D_Q(u+z,u)=Q'(u)z^2+o(z^2)$ uniformly on compact subintervals
+of $(0,1)$ as $z\to0$. Thus the coefficient of $\varepsilon^2$
+in the cost increase with $g$ fixed is
+\[
+ \|f\|_{\mathcal T}^2=a\int_{(0,1)}Q'(u)f(u)^2\,dT(u),
+ \quad\text{where}\quad
+ \mathcal T=L^2((0,1),aQ'\,dT).
+\]
+A switch at $x_j$ with jump size $\Delta_j$ contributes
+$a\Delta_j f(G(x_j))^2/\gamma(x_j)$ to this coefficient.
+
+Conditioning the weight $w=1+\varepsilon f'(G(X))$ on $Y$ gives
+$|p_{\varepsilon f}/p-1|\le|\varepsilon|\|f'\|_\infty$.
+Since $U_{\varepsilon f}=\varepsilon U_f$, the coefficient of
+$\varepsilon^2$ in the saving is $\|U_f\|_{\mathcal H}^2$, where
+$\mathcal H=L^2(\R,dy/p(y))$. Combining the terms yields
+\begin{equation}\label{eq:quadratic}
+ J_{\varepsilon f}-J(S)
+ =\varepsilon^2\big(\|f\|_{\mathcal T}^2-\|U_f\|_{\mathcal H}^2\big)
+     +o(\varepsilon^2).
+\end{equation}
+Optimality gives $\|U_f\|_{\mathcal H}\le\|f\|_{\mathcal T}$.
+Since $aQ'\,dT$ is locally finite, $C_c^1(0,1)$ is dense in
+$\mathcal T$. The map $f\mapsto U_f$ therefore extends by
+continuity to all of $\mathcal T$, including functions supported
+only at switches. On each compact interval of ranks, a positive
+fraction of the second-order cost remains after refitting.
+
+\begin{thm}[Strict stability under changes of rank]\label{thm:strict}
+Fix a globally minimizing sender $S$ and a compact interval
+$I\subset(0,1)$. There is a constant $0\le\rho_I<1$ such that
+\begin{equation}\label{eq:strict}
+ \|U_f\|_{\mathcal H}^2\le\rho_I\|f\|_{\mathcal T}^2
+\end{equation}
+for all $f\in\mathcal T$ supported in $I$. There are also
+constants $0<\delta_I<1$ and $c_I>0$ such that
+\[
+ J_f-J(S)\ge c_I\|f\|_{\mathcal T}^2
+ \quad\text{if}\quad f\in C_c^1(0,1),\quad
+ \supp f\subset I,\quad\|f'\|_\infty\le\delta_I .
+\]
+The constants may depend on $S$ and $I$.
+\end{thm}
+\begin{proof}
+We first prove that $f\mapsto U_f$ is compact on the subspace
+of functions supported in $I$. Choose $0<\alpha<\beta<1$ with
+$I\subset(\alpha,\beta)$. For $T(\alpha)<s\le T(\beta)$ let $r(s)$
+be the first rank $u\in[\alpha,\beta]$ with $T(u)\ge s$.
+By monotonicity and right continuity, $r(s)\le u$ exactly
+when $s\le T(u)$. For $f\in C_c^1(\alpha,\beta)$, we can subtract
+$K_{T(\alpha)}$ from $K_{T(u)}$ since $\int_\alpha^\beta f'=0$.
+Writing $K'_s=\partial_s K_s$, we reverse the order of
+integration to obtain
+\[
+ U_f=\int_\alpha^\beta f'(u)\int_{T(\alpha)}^{T(u)}K'_s\,ds\,du
+     =-\int_{T(\alpha)}^{T(\beta)} f(r(s))K'_s\,ds .
+\]
+Here $\int_{r(s)}^\beta f'(u)\,du=-f(r(s))$. A jump at
+$u\in I$ contributes $f(u)(K_{T(u-)}-K_{T(u)})$ because
+$r(s)=u$ throughout $(T(u-),T(u)]$.
+
+For $\alpha\le v<w\le\beta$, we have $v<r(s)\le w$ exactly
+when $T(v)<s\le T(w)$. Hence
+$\int_{T(\alpha)}^{T(\beta)}|f(r(s))|^2\,ds
+=\int_{(\alpha,\beta]}|f|^2\,dT
+\le\|f\|_{\mathcal T}^2/(a\min_{[\alpha,\beta]}Q')$.
+As shown after \eqref{eq:atoms-second}, $s\mapsto K_s$ is
+analytic in $\mathcal H$. We can therefore approximate $K'_s$
+uniformly on $[T(\alpha),T(\beta)]$ by step functions. The
+resulting finite-rank operators converge in operator norm by
+Cauchy--Schwarz and the preceding bound. This proves compactness
+on the closure of $C_c^1(\alpha,\beta)$ in $\mathcal T$. Since
+$I\subset(\alpha,\beta)$, this closure contains all functions
+supported in $I$, even if $dT$ has atoms at its endpoints.
+
+If \eqref{eq:strict} failed for every $\rho_I<1$, the restriction
+to $I$ would have norm one. By compactness there would then be
+an $f$ supported in $I$ with $\|f\|_{\mathcal T}=\|U_f\|_{\mathcal H}=1$.
+Choose a nonempty open interval $O\subset(\alpha,\beta)\setminus I$.
+For $h\in C_c^1(O)$, the bound from \eqref{eq:quadratic} and
+the disjoint supports give
+$\|U_f+tU_h\|_{\mathcal H}^2\le\|f+th\|_{\mathcal T}^2
+=1+t^2\|h\|_{\mathcal T}^2$.
+The inequality holds for both signs of $t$ with equality at zero,
+so the linear term on the left vanishes.
+Writing $b(s)=\langle U_f,K_s\rangle_{\mathcal H}$, we obtain
+\[
+ 0=\langle U_f,U_h\rangle_{\mathcal H}=\int_O h'(u)b(T(u))\,du .
+\]
+Thus $b\circ T$ has zero distributional derivative on $O$ and
+is constant almost everywhere there. By \eqref{eq:station},
+each minimizing action determines its state. Distinct ranks in
+$O$ therefore give distinct actions in $[T(\alpha),T(\beta)]$.
+The analytic function $b$ takes the same value on a set with
+an accumulation point, so it is constant on $\R$. Thus
+$\langle U_f,U_h\rangle_{\mathcal H}=\int_0^1 h'(u)b(T(u))\,du=0$
+for every $h\in C_c^1(0,1)$. Taking $h\to f$ in $\mathcal T$
+gives $\|U_f\|_{\mathcal H}=0$, a contradiction.
+
+For finite changes, fix $0<\eta<1$ with $(1-\eta)^2>\rho_I$.
+Since $\min_I Q'>0$, the uniform expansion of $D_Q$ lets us
+choose $0<\delta_I\le\eta$ so that
+$2D_Q(u+z,u)\ge(1-\eta)Q'(u)z^2$ for $u\in I$ and $|z|\le\delta_I$.
+If $\|f'\|_\infty\le\delta_I$, then $\|f\|_\infty\le\delta_I$
+and $p_f\ge(1-\eta)p$. In \eqref{eq:carry} the cost increase
+is at least $(1-\eta)\|f\|_{\mathcal T}^2$ and, by
+\eqref{eq:strict}, the saving is at most
+$\rho_I\|f\|_{\mathcal T}^2/(1-\eta)$. Thus we may take
+$c_I=1-\eta-\rho_I/(1-\eta)>0$.
+\end{proof}
+
+\subsection{Switch displacements after refitting the estimator}
+
+Refitting the estimator after one switch moves can break the
+tie at another. We compare the imposed shifts with those in
+the sender's best response. Choose $m$ distinct switches $x_j$
+of a globally minimizing sender $S$ and let $u_j=G(x_j)$ be
+their ranks. Assume that only $\ell_j=S(x_j-)$ and
+$r_j=S(x_j+)$ minimize at $x_j$.
+This excludes the case in the middle panel of Figure~\ref{fig:chord},
+where a third action ties only at the switch. For the central
+switches in Witsenhausen's example, Theorem~\ref{thm:central-branches}
+rules out such ties by bounding the risk between $\ell_j$ and $r_j$.
+
+For fixed $z\in\R^m$, let $f(u_j)=z_j$ and $f=0$ elsewhere.
+The bound \eqref{eq:strict} applies to $f$ even though the map
+$u\mapsto u+\varepsilon f(u)$ need not be increasing.
+For small $|\varepsilon|$, shift $u_j$ to $u_j+\varepsilon z_j$
+by assigning $\ell_j$ between these ranks if $\varepsilon z_j>0$
+and $r_j$ if $\varepsilon z_j<0$. Keep $S$ elsewhere and fit
+$g_\varepsilon$ to this policy. Set $\Delta K_j=K_{\ell_j}-K_{r_j}$.
+The squared norms in \eqref{eq:quadratic} are then $z^\top\Lambda z$
+and $z^\top\Gamma^{\mathrm{sw}}z$, where $\Lambda$ is diagonal and
+\[
+ \Lambda_{jj}=\frac{a(r_j-\ell_j)}{\gamma(x_j)}
+ \quad\text{and}\quad
+ \Gamma^{\mathrm{sw}}_{ij}=\langle\Delta K_i,\Delta K_j\rangle_{\mathcal H}.
+\]
+\begin{cor}[First-order contraction]\label{cor:switch-response}
+For small $|\varepsilon|$, every best response to $g_\varepsilon$
+jumps across the midpoint $b_i=(\ell_i+r_i)/2$ at a unique
+rank $u_i(\varepsilon)$ near $u_i$. Writing $u=(u_j)_{j=1}^m$ and
+$u(\varepsilon)=(u_j(\varepsilon))_{j=1}^m$, we have
+\[
+ u(\varepsilon)-u=\varepsilon\Lambda^{-1}\Gamma^{\mathrm{sw}}z+o(\varepsilon)
+ \quad\text{and}\quad 0\prec\Gamma^{\mathrm{sw}}\prec\Lambda.
+\]
+Thus $\Lambda^{-1}\Gamma^{\mathrm{sw}}$ has eigenvalues in $(0,1)$
+and is a strict contraction in the norm $\|z\|_\Lambda=(z^\top\Lambda z)^{1/2}$.
+\end{cor}
+\begin{proof}
+By the jump formula in the proof of Theorem~\ref{thm:strict},
+$U_f=\sum_j z_j\Delta K_j$. On the interval of
+length $|\varepsilon z_j|$, the original actions tend to $r_j$
+for a shift to the right and to $\ell_j$ for a shift to the left.
+In either case the interval contributes $\varepsilon z_j\Delta K_j+o(\varepsilon)$
+to $U_\lambda$ in \eqref{eq:signed-change}, where $\lambda$ is
+the change in the action law. The new observation density
+$p_\varepsilon$ tends to $p$, so $(g_\varepsilon-g)/\varepsilon\to U_f/p$
+pointwise. Choose a bounded interval of positive $\mu$-mass
+containing the old and new actions at all reassigned ranks.
+Its mass stays fixed. In $g_\varepsilon-g=U_\lambda/p_\varepsilon$
+the common factor $e^{-y^2/2}$ cancels, so the bounds after
+\eqref{eq:signed-change} give
+$|g_\varepsilon(y)-g(y)|\le c|\varepsilon|(1+|y|)e^{c|y|}$.
+Expanding the square in the risk and applying dominated
+convergence, we obtain uniformly for $s$ in compact sets
+\[
+ e_{g_\varepsilon}(s)-e_g(s)
+ =-2\varepsilon\langle K_s,U_f\rangle_{\mathcal H}+o(\varepsilon).
+\]
+
+Let $D_i(x,\varepsilon)$ be the minimum of $a(x-s)^2+e_{g_\varepsilon}(s)$
+over $s\le b_i$ minus its minimum over $s\ge b_i$.
+As $(x,\varepsilon)\to(x_i,0)$, the quadratic control cost keeps
+the minimizers bounded. Uniform convergence on compact sets
+then forces them to approach $\ell_i$ and $r_i$, the unique
+minimizers on each side at $(x_i,0)$. Since they stay separated,
+$D_i$ is continuous and strictly increasing in $x$ near $x_i$
+by the slope comparison in the proof of Theorem~\ref{thm:chord}.
+On each side, the change in the minimum lies between the changes
+in cost at the old and new minimizers. The control cost at $s$
+changes by $a(x-x_i)(x+x_i-2s)$, so subtraction gives
+\[
+ D_i(x,\varepsilon)=2a(r_i-\ell_i)(x-x_i)
+ -2\varepsilon(\Gamma^{\mathrm{sw}}z)_i+o(|x-x_i|+|\varepsilon|).
+\]
+For large fixed $M$ and small $\varepsilon\ne0$, $D_i$ has
+opposite signs at $x_i\pm M|\varepsilon|$. The left minimizers
+stay near $\ell_i<b_i$ and the right ones near $r_i>b_i$.
+Thus the change of sign at the unique zero $x_i(\varepsilon)$
+forces every best response to jump across $b_i$ there.
+Monotonicity rules out a second crossing. Solving for
+$x_i(\varepsilon)-x_i$ and using $G'(x_i)=\gamma(x_i)$ gives
+the formula for $u_i(\varepsilon)=G(x_i(\varepsilon))$.
+
+For the upper bound, choose $I$ in \eqref{eq:strict} to contain
+all $u_j$. Then
+$z^\top\Gamma^{\mathrm{sw}}z=\|U_f\|_{\mathcal H}^2
+\le\rho_I\|f\|_{\mathcal T}^2=\rho_I z^\top\Lambda z$.
+To prove positive definiteness, set
+$h(y)=\sum_j z_j[\phi(y-\ell_j)-\phi(y-r_j)]$.
+By \eqref{eq:score}, $U_f=p(h/p)'$. If $U_f=0$, then $h$ is
+a multiple of $p$ and $\int h=0$ forces $h=0$. By
+\eqref{eq:station} all $2m$ actions are distinct. Since $h/\phi$
+is a linear combination of exponentials with distinct exponents,
+$z=0$. Thus $\Lambda^{-1/2}\Gamma^{\mathrm{sw}}\Lambda^{-1/2}$ is
+symmetric with eigenvalues in $(0,1)$. The change of variables
+$z\mapsto\Lambda^{1/2}z$ gives the contraction in $\|\cdot\|_\Lambda$.
+\end{proof}

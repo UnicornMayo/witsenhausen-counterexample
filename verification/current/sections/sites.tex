@@ -1,0 +1,78 @@
+\section{Local cost bounds near a site}\label{sec:site-choices}
+Set $c=0.34$ and $\bar C=0.48$. For a risk center $m$ write $p=e(m)$ and
+denote its site by $z$. With $h=x-z$, both types of site use
+\begin{equation}\label{eq:localsite}
+ \underline h_z(x)=ah^2+\min\left\{0.31,\,
+   \min_{0\le t\le T}[W(t,\xi)-2a|h+\tau|t]\right\}.
+\end{equation}
+Here $t=|s-z|$ is the distance of an action $s$ from the site,
+$T$ bounds the distances we need to consider, and $W$ is affine in
+the site risk bound $\xi$. We use $\tau=\tau(z)$ as in
+Section~\ref{sec:accurate-actions}. A minimizing action $s$ within
+$2$ of $z$ implies $H(x)\ge\min\{\bar C,\underline h_z(x)\}$. This lower bound is
+concave in $\xi$. Subtracting $ax^2$ gives concavity in $x$, and
+subtracting $az^2$ instead gives concavity in $z$ wherever $\tau$
+is affine. Indeed, in each case we minimize affine functions,
+including the choice of sign.
+
+\paragraph{Type 2 sites with the full risk.}
+For $0.11<p\le0.34$ take $z=m$, $\xi=p$, $\tau=0$ and $T=1.8$.
+A minimizing action with $H(x)<\bar C$ cannot have $1.8\le t\le2$ since
+$\mathcal B_1(t)>0.82\ge p+\bar C$ by \exteqref{eq:site-binary}. In either direction $E(t)=e(m\pm t)$
+has $E'(0)=0$ and $E''+3E\ge1.031$ by \exteqref{eq:mills-tests}.
+Apply \eqref{eq:risk-comparison} to $\sin(\sqrt3(t-u))$ on
+$0\le u\le t\le1.8<\pi/\sqrt3$ to obtain
+$E(t)-p\ge(1.031/3-p)(1-\cos(\sqrt3\,t))$.
+Thus we can use
+\[
+ W(t,\xi)=p+at^2+(1.031/3-p)(1.5-0.5t)t^2 .
+\]
+Section~\extref{sup:weighted} verifies the polynomial lower
+bound on $1-\cos(\sqrt3\,t)$ over this interval.
+The local bound exceeds $c$ for $|h|\ge3.5$ and $\bar C$ for
+$|h|\ge4$.
+At $p=0.11$ use $1.5-0.5t\ge0.60$ and complete the square.
+At $p=0.34$ use $t\le1.8$, then interpolate in $p$.
+
+\paragraph{Type 1 sites with weighted risk.}
+For $p\le0.11$ take the inward shift parameter $\tau(z)$ equal to $z/8$ projected
+to $[-1.4,1.4]$. Starting at $m$, move toward zero to the first
+point $z$ with $e'(z)=-0.08\tau(z)$. While $e\le0.12$ we have
+$e''\ge1.24-4e\ge0.76$ by \exteqref{eq:mills-tests}. If $e$ reaches $0.12$ first, then
+$|e'|^2\ge2(0.76)(0.12-p)>0.112^2$ there. Thus $z$ is well
+defined and $|m-z|\le2|\tau(z)|/19<0.15$.
+Give more weight to observations far from the site by taking
+\[
+ \rho(y)=(1+e^{5-y^2})^{-1},\qquad
+ \xi=\E[\rho(Z)(g(z+Z)-z)^2]\le0.12 .
+\]
+The same weighted error can be tested against both neighbors.
+
+Suppose $H(x)<\bar C$ and $|s-z|\le2$. Put $u=|s-m|$. The binary
+bound \exteqref{eq:site-binary} excludes $1.50\le u\le2.15$,
+since $0.688-p>\bar C$.
+Apply \eqref{eq:contact-envelope} from $m$ toward $s$, with
+$\alpha=0.31$, $\omega=2$ and $r=0.31-p\ge0.20$. First-order optimality
+gives $H(x)=E(u)+E'(u)^2/(4a)$. The second range would imply
+$r\le0.17$. In the first range with $u\ge0.31$ the lower estimate
+increases in $u,r$ and exceeds $0.48$ at their lower endpoints.
+Hence $u<0.31$ and $t=|s-z|<0.46=T$.
+
+To keep the weighted risk in the local bound, use
+\eqref{eq:pooled-band} with $b=1+(5.7-16t)t^2$. By evenness of
+$\rho$ we can use the same estimate in either direction.
+Section~\extref{sup:weighted} proves that $\Lambda>0$ and
+$\int U^2\phi/\Lambda\,dy\le0.52t$ for $0<t\le0.46$.
+With $s-z=\pm t$, the linear terms in the risk and the control
+cost sum to $-2a(h+\tau)(s-z)$. The remaining control cost is
+$ah^2+at^2$. Dropping the last square in \eqref{eq:pooled-band}
+leaves $b\xi+(1.04-0.52t)t^2$ as a lower bound after subtracting
+$ah^2$ and the linear terms. For the integer calculation we round
+$1.04$ down to $1.039$ and take
+\[
+ W(t,\xi)=\xi+(1.039+5.7\xi)t^2-(0.52+16\xi)t^3 .
+\]
+At $t=0$ the bound follows directly from $e(z)\ge\xi$.
+The coefficient of $\xi$ is positive and $1.039-0.52t>0.799$. Completing the square gives
+$\underline h_z(x)\ge ah^2-0.0016(h+\tau)^2/0.79$. This exceeds $-0.01$
+everywhere, $c$ for $|h|\ge3.5$ and $\bar C$ for $|h|\ge4$.

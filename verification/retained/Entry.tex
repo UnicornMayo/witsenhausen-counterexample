@@ -1,0 +1,1546 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Gaussian prices and contact bounds}}
+\newtheorem{prop}{Proposition}
+\newtheorem{thm}{Theorem}
+\newtheorem*{finitecomp}{Theorem}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\setlength{\parskip}{.28em}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\large\bfseries Entry supplement \hfill Gaussian signaling}\par
+\vspace{2mm}
+{\LARGE\bfseries Gaussian prices and contact bounds}\par
+\medskip
+Each observation has one report. We quantify the resulting
+cost for two signals, then use it to compare sites, locate
+departures from an occupied branch and estimate the prices
+and forces at subsequent switches.
+
+\section{The cost of a common report}
+Let $m,n$ be nonnegative likelihoods including any observation weights.
+On a measurable set $I$, the least weighted squared error of estimating
+either of two vectors $s_1,s_2$ from one common observation is
+\[
+ \inf_g \int_I\!\big(m\|s_1-g\|^2+n\|s_2-g\|^2\big)
+ =\|s_1-s_2\|^2\int_I\frac{mn}{m+n}.
+\]
+This follows by completing the square pointwise. The integrand is
+zero where both likelihoods vanish. That convention applies throughout.
+
+\begin{prop}
+Write $l=\min(m,n)$, $q=l/\max(m,n)$ and set $q=0$ at a common
+zero. Suppose $\int_I l$ is finite and put $M_k=\int_I lq^k$.
+For $N\ge1$, define $h=T_N(3)$ using the Chebyshev polynomial of
+the first kind. Define the coefficients $c_k$ by
+\[
+ P(q)=\sum_{k=0}^{N-1}c_kq^k=\frac{h-T_N(1-2q)}{1+q}.
+\]
+Then, writing $S=\sum_k c_k M_k$, we have
+\[
+ \frac{S}{h+1}\ \le\ \int_I\frac{mn}{m+n}\ \le\ \frac{S}{h-1}.
+\]
+The relative loss of the lower estimate is at most $2/(h+1)$ whenever
+the integral is positive.
+\end{prop}
+\begin{proof}
+The numerator vanishes at $q=-1$. On $0\le q\le1$ the Chebyshev
+term lies in $[-1,1]$. Multiply the resulting two inequalities by
+$l/(1+q)$ and integrate. The relative bound follows by division.
+\end{proof}
+At $N=8$, $h=665857$ gives a relative error below
+$3.004\cdot10^{-6}$. Enclose the signed sum before rounding.
+
+\subsection*{Which comparisons use one report?}
+The same calculation determines all linear restrictions on any
+finite list of risks and their derivatives. This explains why the
+two actions in Section~6 can carry signed coefficients even though
+the underlying squared loss is positive.
+
+Fix distinct real actions \(t_i\) and nonnegative integers \(r_i\).
+Take all measurable reports of at most linear growth. Let \(j(g)\)
+list \(E_g^{(k)}(t_i)\) for \(0\le k\le r_i\), where
+\(E_g(t)=\E[(t-g(t+Z))^2]\), \(Z\sim N(0,1)\).
+For a nonzero linear combination \(\mathcal L\) of these
+evaluations and derivatives put
+\[
+ w(y)=\mathcal L_t\exp(ty-t^2/2),\qquad
+ B(w)=\E\left[w''(Z)-\frac{w'(Z)^2}{w(Z)}\right]\quad(w\ge0).
+\]
+Here primes act in the observation variable. Values at isolated
+zeros are immaterial.
+
+\begin{finitecomp}[Finite comparisons for one Gaussian report]
+The closure of the set of \(j(g)\) is exactly the intersection of
+\(\mathcal L E\ge B(w)\) over \(w\ge0\).
+Each interior point is attained by a bounded report.
+An attained boundary point must come from \(g=w'/w\) for a
+supporting test with \(w>0\). Conversely every such positive
+test attains its bound at this report, unique almost everywhere.
+\end{finitecomp}
+\begin{proof}
+Differentiate under the Gaussian integral. Since differentiation
+in \(y\) multiplies the exponential by \(t\),
+\[
+ \mathcal L E_g=\E[w(Z)g(Z)^2-2w'(Z)g(Z)+w''(Z)].
+\]
+The polynomial multiplying each distinct exponential is a
+linear combination of polynomials of distinct degrees. Comparing
+successive largest exponentials at \(+\infty\) gives \(w\not\equiv0\).
+If \(w<0\) on an interval, arbitrarily large constant reports
+there give infimum \(-\infty\). Otherwise
+\[
+ \mathcal L E_g-B(w)=\E[w(Z)(g(Z)-w'(Z)/w(Z))^2].
+\]
+Real zeros are isolated and even, and \(w'/w\) is bounded on
+both tails by the leading exponential and polynomial there.
+Thus \(w'^2/w\) is integrable and clipping \(w'/w\) gives the
+infimum by dominated convergence. A real zero gives a pole,
+ruling out attainment by a report of at most linear growth.
+
+The attainable set is convex even with bounded reports. To mix
+two such reports, write \(v(y)\) for the vector of differences
+of their Gaussian integrands. To achieve fraction \(\lambda\),
+choose the first report on a set with
+\(\int_A v\,d\Phi=\lambda\int v\,d\Phi\), where \(\Phi\) is
+standard Gaussian measure. Indeed the functions \(0\le h\le1\)
+satisfying this equation with \(h\) in place of \(\ind_A\) form
+a nonempty weak-star compact set in \(L^\infty(\Phi)\). It has
+an extreme point, for example by successively maximizing a countable
+dense family of \(L^1(\Phi)\) tests on the preceding maximizing
+face and taking the intersection. If that point stayed away from
+zero and one on a set of positive measure, split this set into
+more positive pieces than coordinates. A linear dependence among
+their integrals of \(v\) gives a nonzero bounded perturbation
+of either sign, a contradiction.
+
+Separation proves the closure assertion already for bounded
+reports. The set has full dimension since no nonzero functional
+is constant. A simplex about each interior point can have all
+vertices in the attainable set by approximation. A supporting
+hyperplane at a boundary point gives the equality characterization.
+\end{proof}
+
+\paragraph{What can be lost on taking the closure?}
+Suppose there are at least two distinct scalar actions \(t_-<t_+\)
+at the extremes, and write \(e_-,e_+\) for the coordinate vectors
+of the highest derivatives there, of orders \(r_-,r_+\).
+The closure is precisely the attainable set plus the cone
+\[
+ \{c_-(-1)^{r_-}e_-+c_+e_+:\ c_-,c_+\ge0\}.
+\]
+Indeed each test with \(w\ge0\) pairs nonnegatively with these
+directions by considering the leading terms at each infinity.
+
+Conversely take a boundary point approached by \(j(g_n)\)
+and a supporting test \(w\). The square identity yields
+\(g_n\to w'/w\) in \(L^2(w\,d\Phi)\). No real zero is possible.
+Otherwise take an almost everywhere convergent subsequence and
+apply Fatou to the bounded risks at one site, contradicting the
+pole there. Thus \(g_*=w'/w\) is bounded and convergence holds
+in ordinary \(L^2\) on compact intervals.
+Linear terms in \(g_n\) converge in every coordinate. Indeed
+the risks bound \(\int g_n^2\phi(y-t_i)\,dy\), so Cauchy--Schwarz
+controls tails against every polynomial times that density.
+
+The quadratic coefficient for order \(k\) at \(t_i\), relative
+to Lebesgue measure, is a monic degree \(k\) polynomial in \(y\)
+times \(\phi(y-t_i)\). Take the sum \(W\) of the two extreme
+coefficients with the signs in the display. This is positive on
+both tails. Its integrals against \(g_n^2\) on the tails are
+uniformly bounded by convergence of that combination and local
+convergence. Relative to \(W\), all other coefficients vanish at
+both infinities. Each signed extreme coefficient tends in ratio
+to one on its own tail and zero on the other. Cutting at a large
+radius and then taking limits proves that the difference from
+\(j(g_*)\) lies in the stated cone. This distinguishes a limiting
+list of comparisons from an actual report.
+
+\paragraph{Vector actions.}
+The half-space description in the theorem holds for vector actions and standard
+Gaussian vector noise as well. For any finite list of partial
+derivatives including values, use \(e^{t\cdot y-\|t\|^2/2}\)
+and replace \(w'',w'^2\) by \(\Delta w,\|\nabla w\|^2\).
+Clip \(\nabla w/w\) to a ball, setting it to zero on \(\{w=0\}\).
+For \(w\ge0\), Taylor's inequality on the unit ball about \(y\)
+gives \(\|\nabla w\|^2\le 2Mw\), where
+\(M=\|\nabla w(y)\|+\sup_{\|u-y\|\le1}\|\nabla^2 w(u)\|\).
+Indeed step by \(-\nabla w/M\) if \(M>0\).
+This majorant is Gaussian integrable. Splitting and separation
+apply as before.
+
+For instance \(E_g''(t)+(1+z)E_g(t)\) gives
+\(w(y)=((y-t)^2+z)e^{ty-t^2/2}\), the test of Appendix D.
+Section~6 instead combines values and slopes at \(0,t\). A fixed
+report in this result need not be the posterior mean for any
+sender. Additional restrictions can follow from fitting it.
+
+% Uses the notation and theorem of Signs.tex.
+\begin{finitecomp}[Which comparisons are sharp for fitted reports?]
+Return to scalar actions and unit Gaussian noise. For a nonzero test with \(w\ge0\), the infimum over fitted
+Gaussian posterior means equals \(B(w)\) precisely for nonnegative
+combinations of risk values alone. In that case equality requires
+the action law with masses proportional to those coefficients at
+the indicated actions. Every other such test has a strictly
+positive gap, uniform over all action laws.
+\end{finitecomp}
+\begin{proof}
+Write
+\[
+ M_\mu(y)=\int e^{sy-s^2/2}\,d\mu(s),\qquad
+ g_\mu=(\log M_\mu)' .
+\]
+For a nonnegative combination of values, normalization gives
+\(M_\mu\) proportional to \(w\) and realizes the bound.
+
+Conversely, suppose fitted reports \(g_{\mu_n}\) approach the
+bound. Square completion gives local \(L^2\) convergence to
+\(h=w'/w\) wherever \(w>0\). Each report is nondecreasing by
+posterior variance. A zero of \(w\) is impossible, since the
+logarithmic derivative is strictly decreasing next to a pole.
+Integration from zero now gives, locally uniformly,
+\[
+ \frac{M_{\mu_n}(y)}{M_{\mu_n}(0)}
+       \longrightarrow \frac{w(y)}{w(0)} .
+\]
+The left sides are moment generating functions of the probabilities
+\(e^{-s^2/2}d\mu_n(s)/M_{\mu_n}(0)\). Bounds at \(\pm R\)
+give tightness and uniform integrability of \(e^{ys}\) for
+\(|y|<R\). Taking any weak limit shows that \(w/w(0)\) is itself
+a moment generating function with all exponential moments.
+
+In particular \(w(iu)\) is bounded, by analytic continuation.
+Write \(w(y)=\sum_i P_i(y)e^{t_i y-t_i^2/2}\). If the largest
+polynomial degree were \(k>0\), division by \((iu)^k\) would give
+a nonzero trigonometric sum tending to zero. Its mean square
+tends to the sum of the squared moduli of its coefficients,
+a contradiction. The \(P_i\) are therefore constant, and uniqueness
+of characteristic functions makes them nonnegative. Thus all
+derivative coefficients vanish. The same uniqueness argument
+for a report attaining equality determines its action law by
+removing the Gaussian weight.
+\end{proof}
+
+Consequently every fitted report whose action law has positive
+mass outside the tested sites has an interior vector. This applies
+to any finite-cost optimizer with an atomless source and
+unconstrained actions under movement \(a(u-x)^2\), \(a>0\),
+since stationarity at a fixed action determines its source state.
+
+The gap is also uniform on a compact parameter family of these
+tests if no limiting test vanishes or is a nonnegative combination
+of values, and \(w,w'\) are locally uniformly continuous in the
+parameter. Indeed pass to a convergent parameter subsequence
+and repeat the proof on compact subsets where the limiting
+weight is positive.
+
+% Optional uniform version for the competitive laws in the paper.
+% Uses the notation of the finite comparison theorem in Signs.tex.
+\paragraph{A uniform gap at two actions.}
+Restrict both tested actions \(s,t\) to a fixed compact interval
+in the original coordinates. For tests using their risk values and first
+derivatives normalize \(w\ge0\) by \(\E w(Z)=1\). If \(g\) is fitted
+to any sender \(V\) with \(X\sim N(0,25)\) and
+\(.04\E(X-V)^2\le U<.25\), then
+\[
+                  \mathcal L E_g\ \ge\ B(w)+\varepsilon
+\]
+for some \(\varepsilon>0\) depending only on the interval and \(U\). This is an existence statement and contributes no numerical term to the proof of the value.
+This includes tests supported on values alone and allows the
+actions to approach one another.
+
+Indeed no such sender can be supported on two points. Writing
+\(\phi_\sigma\) for the centered Gaussian density of standard deviation
+\(\sigma\), summing over two possible signals and using Jensen gives
+\[
+ 2\ge \E\frac{\phi_{5/2}(X-V)}{\phi_5(X)}
+    \ge 2\exp\!\left(\frac12-\frac{2}{25}\E(X-V)^2\right).
+\]
+The allowed joint laws are weakly compact by tightness and lower
+semicontinuity. Their fitted reports converge pointwise along any
+weakly convergent sequence by the bounded continuous posterior
+integrands and positivity of the denominator.
+
+The weights too are compact after adding the limiting tests when
+\(s=t\). For \(d=t-s\) a basis consists of \(e^{sy}\) times
+\[
+ 1,\quad y,\quad
+ \frac{2(e^{dy}-1-dy)}{d^2},\quad
+ \frac{6[dy(e^{dy}+1)-2(e^{dy}-1)]}{d^3},
+\]
+using \(y^2,y^3\) at zero to include all limits. This basis is continuous locally with
+its derivatives and in Gaussian \(L^1\), by Taylor's formula.
+Linear independence on the compact parameter set bounds the
+coefficients uniformly, since \(\|w\|_{L^1}=1\).
+
+If a sequence had gap tending to zero, take limits of its joint
+laws and normalized weights. Fatou in the square identity on
+\(\{w>0\}\) gives \(w g=w'\) for the limiting fitted report, first
+almost everywhere and then everywhere by continuity.
+For the limiting signal law \(\mu\), \(w\) is proportional to
+\(\int e^{vy-v^2/2}\,d\mu(v)\). As in the fitted
+comparison, restriction to the imaginary axis and uniqueness of
+characteristic functions force at most two support points,
+a contradiction.
+
+\section{Gaussian observations and the ordered comparison}
+Let $\phi$ denote the standard Gaussian density. Take
+$m(x)=a\phi(x)$ and $n(x)=b\phi(x-d)$ on $I=[L,H]$, with
+$a,b,d>0$, $w=a/b$ and $p$ equal to $d/2+(\log w)/d$ clipped
+to $I$. Write $G(u,v)=\int_u^v\phi$. We have
+\[
+\begin{aligned}
+ M_k= b e^{k(k+1)d^2/2}\big[&
+ w^{-k}G(L-(k+1)d,p-(k+1)d)\\
+ &+ w^{k+1}G(p+kd,H+kd)\big].
+\end{aligned}
+\]
+Indeed complete the square in $n(n/m)^k$ to the left of $p$
+and $m(m/n)^k$ to the right. We multiply both bounds of
+Proposition~1 by $d^2$.
+
+\paragraph{The same calculation for derivatives.}
+For the full line take \(a=e^L,b=1\) and put \(x=d/2-L/d\).
+At distance \(v\ge0\) to the left and right of the crossing
+the smaller densities are respectively
+\(\phi(x)e^{-xv-v^2/2}\) and \(\phi(x)e^{-(d-x)v-v^2/2}\).
+The ratio in both halves is \(e^{-dv}\). For \(j=0,1,2\)
+multiply by \(v^j\) and apply Proposition~1 with \(N=8\) before
+combining signs. The monomials use
+\[
+ I_j(t)=\int_0^\infty v^j e^{-tv-v^2/2}\,dv,\qquad
+ I_0=Q(t)/\phi(t),\quad I_1=1-tI_0,\quad I_2=I_0-tI_1 ,
+\]
+with \(Q(t)=G(t,\infty)\) and \(t=x+kd\) or \(d-x+kd\).
+Write \(J_j\) for the sum of the right moment and \((-1)^j\)
+times the left, omitting the common factor \(\phi(x)\).
+For the fitted price \(f\) and \(A=\log f\) we obtain
+\[
+\begin{gathered}
+ f=d^2\phi(x)J_0,\qquad m=L+dJ_1/J_0,\qquad
+ M=L^2+(2dLJ_1+d^2J_2)/J_0,\\
+ A_L=1/2-m/d^2,\qquad A_d=1/d-d/4+M/d^3 .
+\end{gathered}
+\]
+Indeed \(m,M\) are the first two moments of \(L\pm dv\)
+under the normalized overlap. The derivative formulas follow by
+the change of variable in the binary motion lemma of Appendix D.
+The calculations in \texttt{Binary.py} use these formulas.
+
+\paragraph{Application to Supplement I.}
+Use the equal-weight bound (E.1) of the article for each gap
+and Section~3 below for long gaps. In both cases log concavity of
+the exact overlap allows interpolation between lower bounds.
+
+For the ordered path in Sections 2 and 3 and Appendix B, take
+$d=j/20$, $71\le j\le180$. In units of $1/80$ the two signals
+are at $0$ and $4j$. The old midpoint window becomes
+$[2j-400,2j+400]$. Use the two eroded masks with thresholds
+$178,202,218,234,242$ about the respective signals, and successive
+values $.10,.45,.85,.97,.99,1$. Split at the mask jumps only.
+
+\paragraph{A common set of prior ratios.}
+For $F(R)$ the exact price on this window, weight the first
+masked density $m$ by $R$ and denote the second by $n$.
+Reflection about the midpoint interchanges $m,n$, so
+\[
+ H(p)=\frac{F(R)}{1+R}
+ =\frac{d^2}{2}\int\frac{m+n}{p+(m-n)^2/(mn)},\qquad
+ p=p(R)=(1+R)^2/R .
+\]
+For any positive mixture $H$ of $(p+v)^{-1}$ with $v\ge0$,
+choose distinct positive knots $a_i$, set
+$D_\pm(p)=\prod_i(\sqrt p\pm\sqrt{a_i})$, and interpolate
+$D_+^2H$ at the knots by the Lagrange polynomial $P$. Then
+\[
+ (D_+-|D_-|)^2H\le P\le(D_++|D_-|)^2H.
+\]
+Indeed $B=D_+^2+D_-^2$ and $W=D_+D_-$ are polynomials.
+For one kernel the interpolant is
+$[B(p)-W(p)B(-v)/W(-v)]/(p+v)$ by cancellation and the knot
+values. At $\sqrt p=\mathrm i\sqrt v$ both products have
+modulus $\sqrt{|W(-v)|}$, giving the claim by integration.
+
+For \(71\le j<180\) evaluate the masked price only at
+\(R=1,2,4,8,32,512\), using Proposition~1 on each mask band.
+Take the six values of \(p(R)\) as the knots \(a_i\). In the
+interpolant use lower bounds for prices with positive coefficients
+and upper bounds for those with negative coefficients. At
+\(R=2^u(1+v/8)\), \(0\le u<9,\ 0\le v<8\), and at \(512\),
+round the resulting lower bound
+\((1+R)P/(D_++|D_-|)^2\) down in units of \(10^{-9}\).
+
+The exact price is nondecreasing and concave in the weights, being
+an infimum of linear costs with nonnegative coefficients. Thus at each
+of the 73 ratios all earlier lower bounds still apply. Take their
+maximum, use chords between consecutive ratios and keep the last
+bound beyond \(512\). For \(j=180\) keep the charge and omit
+the credit. Keep all deductions of Supplement I except the old midpoint allowance.
+
+\paragraph{Two pieces of a path.}
+For each vertex \(v\) at a nonpositive coordinate compute the least
+cost \(A(v)\) of any prefix ending there and the least cost \(B(v)\)
+of one with a violation. Include the initial span test in this
+recursion. The transition into \(B\) uses \(A\) on a failing edge
+and \(B\) on all other edges. Both costs include the last vertex.
+
+Reflection reverses a path, interchanges its two span tests and
+preserves all prices and flags. Indeed the source masses are even,
+vertex data depend on the absolute coordinate and reflection exchanges
+the two directional costs. The gap credit is symmetric in its two
+weights, and the two directional tests are interchanged.
+A path confined to one closed half-line already fails a span test.
+Take the least \(A\) plus the final tail over those endpoints and
+also include the empty path.
+
+For a path meeting both open half-lines choose an edge from \(u\) at \(i\le0\) to \(v\) at \(j\ge0\).
+Pass to the reflected path if necessary so that \(i+j\ge0\).
+If this edge fails, its least full cost is
+\(A(u)+c(u,v)+A(\bar v)\), where \(\bar v\) is the reflection of
+\(v\) with unchanged label and \(c\) includes only the open gap.
+If it passes, the least failing cost through the edge is
+\[
+ c(u,v)+\min\{B(u)+A(\bar v),\, A(u)+B(\bar v)\}.
+\]
+Every allowed concatenation gives a path. A site at zero may occur
+in either piece, with its cost counted only once. For spacings
+\(d=71,\ldots,180\) there are \(481-d\) prefix gaps and
+\(1+\lfloor d/2\rfloor\) gaps through zero per ordered label pair.
+With 32 labels at each site the sweep thus uses \(47\,196\,160\) short transitions.
+The least failing cost after the deductions is
+\(.166934107857570737>U\), so one draw passes all tests in Appendix E.1
+without the conditional estimates of Supplement I, Section~4.2.
+
+\section{Two algebraic tests for the entry argument}
+\paragraph{Additional price near either end.}
+On a low interval use the increment of Supplement I, Section~2.2,
+at source offsets $1\le h\le4$ from a site with label $n\le20$.
+For type A let $\bar\xi_n$ be the largest incident knot of that
+type. Take the action radius
+\[
+ R_n=
+ \begin{cases}
+ \max\{4.23,\min\{4.80,6.10-28\bar\xi_n\}\},&n\le16,\\
+ 4,&17\le n\le20.
+ \end{cases}
+\]
+We need the projected error at an action of distance $2\le d\le R_n$
+from the site to exceed
+$\min\{.48,\,.34+.15(R_n-d)\}$.
+
+By (E.1) of the article we have the lower bound
+$\min\{.82,1.984-.36d\}$ less the full site error. Subtracting
+$.20$ for type C or $.12$ for type A suffices for $R_n=4$ or
+$4.23$, respectively. For type A it also gives more than $.48$
+through $d=3.80$.
+
+On $[3.80,4.80]$ give the site weight $7$ times its original mask
+and the action weight one. On each mask band in $[-6,10]$ use
+the geometric interpolant of the two lower endpoint prices from
+Proposition~1, valid by log concavity of the exact band price.
+The sum of these exponentials is convex. Its tangent at $4.55$
+has slope below $-.25$ and value above $.667$ at $4.80$
+(\texttt{profiles.py}). Thus the total price exceeds $1.865-.25d$.
+Subtracting $7\bar\xi_n$ leaves
+\[
+ .34+.25(6.10-28\bar\xi_n-d).
+\]
+This proves the claim whenever $R_n>4.23$ and $d\ge3.80$.
+
+\paragraph{Stationary actions.}
+Use the notation and four parameter rows of Supplement I,
+Appendix A.2. Put $v=t^2\in[0,9/4]$, $p_0=\min(p,.31)$,
+$D=1+kv^2$, $E=D-25\alpha>0$. With $z=\lambda-1$ the
+even moment recurrence of Appendix D.1 with $n=12$ gives the required
+lower constants $c_\lambda=1.240,1.149,1.031$ at
+$\lambda=4,7/2,3$. Since $\lambda v\le9<\pi^2$, the sine
+kernel is nonnegative on the integration interval. The stationary
+lower bound is
+$p+(c_\lambda/\lambda-p)(1-\cos\sqrt{\lambda v})$.
+The multiplier is positive. The alternating series from the first
+omitted term gives the lower polynomial
+$T(v)=\sum_{i=1}^4(-1)^{i+1}(\lambda v)^i/(2i)!$
+for $1-\cos\sqrt{\lambda v}$. After clearing the two positive
+denominators it suffices to show
+\[
+ P(v)=DE\{p-p_0+(c_\lambda/\lambda-p)T(v)-.0005v\}
+      -(.48-p_0)kv^2E-\alpha v D\ge0.
+\]
+If $P(0)=0$, divide out one factor $v$ and denote the quotient
+by $P_1$. Otherwise set $P_1=P$. Put
+\[
+ Q(x)=(1+x)^8P_1\big(9x/(4+4x)\big)=\sum_{i=0}^8 b_i x^i .
+\]
+The following test works for any such polynomial. If $b_i\ge0$
+for $i\ge3$, then $R(x)=(Q(x)-b_0)/x$ is convex on the
+nonnegative axis, with its polynomial extension at zero. Its
+tangent $c+dx$ gives $Q(x)\ge b_0+cx+dx^2$ there.
+At every required knot, using the same tangent point $1/20$,
+the exact rational tests give
+\[
+ b_0>0,\quad \min_{3\le i\le8} b_i>.00039,\quad
+ 4db_0-\min(c,0)^2>.00021 .
+\]
+The quadratic is positive, and $b_8>0$ covers $v=9/4$.
+This replaces all bisections on $[0,1.50]$. The original
+knot interpolation and tests from $1.50$ to $2$ remain in force.
+
+\section{A price at a displaced site}\label{sec:site-tilt}
+
+Write $\phi,Q$ for the standard normal density and survival.
+Take any nondecreasing report $f$ of at most linear growth. Let
+$\rho(y)$ take the values $.10,.45,.85,.97,.99,1$ on the bands
+of $|y|$ divided at $2.20,2.50,2.70,2.90,3$. Put
+\[
+ E(d)=\int (f(y)-d)^2\phi(y-d)\,dy,\qquad
+ \xi=\int \rho(y)f(y)^2\phi(y)\,dy .
+\]
+The estimate of Supplement I, Lemma 5, is
+\[
+ E(d)-dE'(0)\ge\xi+d^2
+ \begin{cases}
+ .9795+3\xi-2.3d^2+.0014,&0\le d\le.25,\\
+ 1.072+2\xi-.77d+.0128,&.25\le d\le.36.
+ \end{cases}
+\]
+Both bounds hold at $.25$. For a site $z$ use
+$f(y)=\sigma(g(z+\sigma y)-z)$ in either direction $\sigma=\pm1$.
+The full Gaussian posterior mean $g$ is nondecreasing since its
+derivative is the conditional variance.
+
+\paragraph{An interval comparison.}
+At zero use \(\rho\le1\). For \(d>0\) set \(\delta=3,2\) in the
+two rows, \(D(d,y)=e^{dy-d^2/2},\ X=D-1,\ Y(d,y)=D-dy-(1+\delta d^2)\rho\).
+Expansion gives
+\[
+ E(d)-dE'(0)-(1+\delta d^2)\xi
+ =d^2+\int(Yf^2-2dXf)\phi .
+\]
+Write \([g]\) for integration against \(\phi\) on a specified
+interval. Its loss is \([2Xf/d-Y(f/d)^2]\).
+Suppose \(Y\ge m>0\) and \([X]Y\) is nondecreasing there. Then
+\[
+ \text{loss}\le \frac{[X]^2}{[Y]}+
+ \frac{[(X-[X]/[1])^2]}{m}.
+\]
+Indeed subtract \([X]/[Y]\) from \(f/d\). The remaining linear
+term pairs this increasing difference with \(2(X-Y[X]/[Y])\),
+which has mean zero. Dropping the nonpositive covariance with
+\(-Y[X]/[Y]\) and completing the square proves the bound.
+If \(X/Y\) is nonincreasing the variance term can be omitted,
+by the same argument with weight \(Y\phi\).
+
+Use this outside \([-2.2,2.2]\), writing \(y=\eta t\)
+on \(t\in[a,b]\), \(\eta=\pm1\), with constant mask \(c\).
+Since \(Y_y=dX\) and \(\eta X>0\), the first test applies,
+with the minimum of \(Y\) at \(a\) in this coordinate.
+For upper displacement endpoint \(r\), the minima are bounded
+below by \(1-c\) on the right and \((1-c)/2\) on the left,
+strictly when \(c=1\).
+Indeed \((D(d,\eta a)-1-\eta ad)/d^2\) is the integral of
+\((1-s)D_{dd}(sd,\eta a)\) over \(0\le s\le1\), increasing
+for \(\eta=1\) and decreasing for \(\eta=-1\) by
+\((2.2-r)^2>3\). Use
+\((a^2-1)/2>\delta c\) and \(Y(r,-a)>(1-c)/2\).
+On the tails \(c=1\) the second test applies since
+\(Y^2(X/Y)'=d[D(1-dy-\delta d^2)-1]<0\).
+On each finite outer band compare \(X\) to its midpoint value.
+Bounding its derivative gives total variance cost at most
+\[
+ d^2\sum_{[a,b]}\frac{\phi(a)(b-a)^3}{12(1-c)}
+        (2+e^{2br-r^2})<.005d^2 .
+\]
+
+\paragraph{The fifth-degree tilt.}
+Let \(D_5\) retain powers through \(d^5\) in \(D\).
+The full Gaussian norm satisfies
+\(\|D-D_5\|_2^2=\sum_{j\ge6}d^{2j}/j!\le d^{12}/625\)
+by comparing coefficients in
+\(\E[D(d,y)D(t,y)]=e^{dt}\).
+
+On the central interval use \(\delta=3\) for both bounds.
+Write \(u=d^2,\ C=.9-.8u,\ P=dy\).
+Here \(Y\ge C\) by the tangent to the exponential. Thus
+\[
+ C X^2/Y\le G(D)=C(2PX-P^2Y)+(X-PY)^2 .
+\]
+This quadratic is convex in \(D\), and \(|G'(D)|<16\)
+at the true likelihood since \(|P|<1,\ |X|<1.25,\ Y<1.5\).
+Consequently \([G(D)]\le[G(D_5)]+16d^6/25\).
+The polynomial integral \([G(D_5)]=\sum_{i=1}^6 g_i u^i\)
+has \(g_1<.8162,\ g_2<-.92,\ \sum_{i=3}^6|g_i|(.36)^{2i-6}<.60\)
+by the Gaussian moment recurrence. These bounds give
+\([G(D)]\le .907uC\), so the central loss is at most \(.907u\).
+
+For each outer interval put \(e=[1]^{1/2}d^6/25\).
+In \([X]^2/[Y]\) bound \(\eta[X]\) above and \([Y]\) below by
+substituting \(D_5\) and adding \(e\) or subtracting \(e\),
+respectively. On the tails first cancel the factors \(d,d^2\)
+from these two bounds. Use the degree-20 Bernstein coefficients
+on the full displacement interval. All lower denominator
+coefficients are positive, so convexity bounds each quotient
+by the polynomial of the coefficientwise quotients.
+Subtract their sum and \(.912u\) from \(.0205+2.3u\) or
+\(.77d-.072\). Every coefficient exceeds \(.00150\) or
+\(.0131\), respectively (\texttt{Tilt.py}).
+
+\section{Displacement and radius at the first departure}\label{sec:departure-corners}
+
+Use $X\sim N(0,25)$ with density $\gamma$ and survival $q$,
+a nondecreasing square-integrable sender $S(X)$, independent
+standard normal noise $Z$, and its full posterior mean $g$.
+Write $e(s)=\E(s-g(s+Z))^2$ and $a=.04$. A contact at $x$
+minimizes $e(s)+a(s-x)^2$. Assume almost sure contact. At the
+cut $m+r$ take a contact $s=m+t$ with every earlier action
+at most $s$ and every later one at least $s$, almost surely.
+The contact may have zero mass. Suppose
+\[
+ m_0\le m\le31.86,\qquad e(m)\le p,\qquad
+ hA_h\ge0,\quad |A_h|\le L|h|,\quad A_h=S(m+h)-m
+ \quad(-c\le h\le r)
+\]
+with the sender bounds almost everywhere. These are the
+short-branch inputs at each use of H59 in Supplement H.
+For the table below we rule out the indicated $\ell\le t\le T$
+on $r_0=2.20\le r\le R$. In rows 1--3 we also rule out
+$t\ge6.40$. The last column bounds from below the smallest of
+the four corner values of $G$ defined below.
+\[
+\begin{array}{c|rrrr|cr|r}
+ &m_0&c&p&L&[\ell,T]&R&\min G\\ \hline
+ A &7.50&2.38&.11&.100&[3.16,4.30]&4.00&.0322\\
+ A'&7.50&2.38&.11&.053&[4.30,4.53]&4.00&.0226\\
+ B &10.40&2.38&.13&.110&[3.16,4.59]&4.15&.0589\\
+ B'&10.40&2.38&.13&.053&[4.59,4.75]&4.15&.1002\\
+ C &11.65&2.08&.17&.135&[3.16,4.67]&4.15&.0027\\
+ C'&11.65&2.08&.17&.053&[4.67,4.78]&4.15&.1146\\
+ D &15.20&2.08&.17&.135&[3.16,4.96]&4.40&.0207\\
+ 1 &7.50&2.38&.11&.047&[4.53,6.40]&2.75&.0105\\
+ 2 &10.40&2.08&.17&.040&[4.75,6.40]&2.75&.0025\\
+ 3 &18.05&2.28&.17&.135&[4.96,6.40]&2.85&.0731
+\end{array}
+\]
+
+\paragraph{A signed contact comparison.}
+Use $\tau=.20$ in the lettered rows and $\tau=0$ otherwise.
+For $F(z)=s-g(s-z)$ differentiation on the Gaussian density,
+stationarity and the trial $m$ give
+\begin{equation}\label{eq:departure-upper}
+ J_\tau=e(s)-\tau e'(s)
+ =\int[(1+\tau z)F(z)^2-2\tau F(z)]\phi(z)\,dz
+ \le p+at(2r-t)+2a\tau(t-r).
+\end{equation}
+In the numbered rows the upper bound is negative for $t\ge6.40$.
+On $t\le6.40$ the negative part of the integral costs at most
+$\Delta=.043$ in the lettered rows and zero otherwise.
+Indeed the source mass on $[m-1,m]$ exceeds $10^{-11}$ and
+its signals are within $7.6$ of $s$. By nonnegativity of the
+relative entropy of the posterior with respect to the prior,
+the posterior second moment about $s-z$ is at most
+$-2\log\E\exp(-(S-s+z)^2/2)$. Thus $|F(z)|\le14+2|z|$.
+For $\tau=.20$, complete the square on $z\ge-4$.
+Pairing the two signs on $|z|\le4$ and expanding
+$(1-\tau^2z^2)^{-1}$ through degree four gives the upper
+bound on the negative part
+\[
+\begin{aligned}
+ &\tau^2\left(1+\tau^2+3\tau^4+
+             \frac{15\tau^6}{1-16\tau^2}+Q(4)\right)
+    +2\tau\int_4^\infty(14+2z)\phi(z)\,dz\\
+ &\hspace{24mm}+\int_5^\infty(\tau z-1)(14+2z)^2\phi(z)\,dz
+ <.043 .
+\end{aligned}
+\]
+
+\paragraph{The earlier signals.}
+Write $p_-,g_-$ for the observation density including mass
+and the report of the population $X<m+r$, and $N=q(m+r)$.
+For the whole row set
+\[
+ M=q(m_0-c)-q(m_0+r_0),\qquad
+ \delta=\frac{L}{M}\int_{-c}^0 |h|\gamma(m_0+h)\,dh,
+ \quad V=\frac{L^2}{M}\int_{-c}^R h^2\gamma(m_0+h)\,dh .
+\]
+The ratio $\gamma(m+h)/q(m+r)$ increases in $m$ for $h\le r$
+by increasing hazard and $\gamma(x)/q(x)>x/25$.
+In $p_-/N$ retain $[-c,r]$ and reduce these weights to their
+values at $m_0$, leaving the signals fixed.
+The reduced source mass before division by $q(m_0+r)$ is at
+least $M$. The corresponding mean of $A_h$ is at least $-\delta$
+and its second moment at most $V$. Put $D=t+\delta$.
+For $z\le t$ Jensen's inequality applied to
+$\exp(tz-t^2/2+(t-z)A_h-A_h^2/2)$ gives
+\[
+ \frac{p_-(s-z)}{N\phi(z)}\ge e^{B(r)+Dz-D^2/2},\qquad
+ B(r)=\log\left(\frac{q(m_0-c)}{q(m_0+r)}-1\right)
+              -\tfrac12(V-\delta^2)_+ .
+\]
+Increasing hazard gives $B'(r)\le\lambda$ and hence $B(r)\ge b(r)$,
+where
+\[
+ \lambda=\frac{\gamma(m_0+R)}{q(m_0+R)}
+     \left(1-\frac{q(m_0+r_0)}{q(m_0-c)}\right)^{-1},
+ \qquad b(r)=B(R)-\lambda(R-r)>0 .
+\]
+
+Take $v=.4$ when $\ell=3.16$ and $v=.2$ otherwise.
+Write $\beta_0=\log(v/(1-v))$ and
+\[
+ x=\max_{w\in\{\ell,T\}}\left\{
+   \frac{w-\delta}{2}+\frac{B(R)-\beta_0}{w+\delta}\right\},
+ \qquad
+ A_j^*=\int_0^R h^j e^{xLh}\gamma(m_0+h)\,dh.
+\]
+Then set
+\[
+ \epsilon=\frac{1.025L A_1^*}{A_0^*+q(m_0-c)-q(m_0)} .
+\]
+Every row gives
+$0<\epsilon<.22$, $x\epsilon<1$ and
+$(Lc+\epsilon)e^{-xLc-(Lc)^2/2}>\epsilon$.
+We claim $g_-(m+x)\le m+\epsilon$.
+For $h<-c$ the contribution to the numerator of this comparison
+is favorable by order. For the other earlier ranks use
+\[
+ (A_h-\epsilon)e^{x A_h-A_h^2/2}
+ \le \begin{cases}
+ -\epsilon,&h\le0,\\
+ (Lh-\epsilon+\epsilon^3/2)e^{xLh},& h>0 .
+ \end{cases}
+\]
+On $[-Lc,0]$ use log concavity after changing sign. For $d\ge0$
+use $(d-\epsilon)e^{-d^2/2}\le d-\epsilon+\epsilon^3/2$ and
+monotonicity of the resulting upper after multiplication by $e^{xd}$.
+The bound integrates to a negative value at $(m_0,R)$ since
+$1.025(1-.22^2/2)>1$. Its only sign change is from negative
+to positive. Negativity persists after decreasing the upper endpoint to $r$
+and multiplying the density by the decreasing ratio $\gamma(m+h)/\gamma(m_0+h)$.
+
+\paragraph{The levels of the error.}
+Let $u=t-\epsilon$, $u_0=\ell-\epsilon$, $Y_*=(u_0v)^{-1}$.
+Reduce the log odds to $B=\min\{b(r),D^2/2+\beta_0-DY_*\}$.
+The level $\alpha$ of
+$W(z)=(1+e^{-B-Dz+D^2/2})^{-1}$ begins at
+$z=H(\log(\alpha/(1-\alpha)))$, where
+\[
+ H(\beta)=\max\left\{\frac D2+\frac{\beta-b(r)}D,
+                         Y_*+\frac{\beta-\beta_0}D\right\}.
+\]
+Each row gives $.8<Y_*<\ell$, $(T+\delta)/2<\ell$ and
+$u_0v>2\tau$. Thus $Y=H(\beta_0)$ satisfies
+$Yuv\ge1$ and $.8<Y<t$. For $Y\le z\le t$ we have $t-z\le x$
+by convexity of the expression defining $x$. By monotonicity
+of $g_-$, $s-g_-(s-z)\ge u$.
+
+On this interval $F(z)\ge uW(z)$. Indeed in the numerator for
+$s-uW-g(s-z)$ the earlier signals contribute at least
+$p_-(s-z)u(1-W)\ge N\phi(z)uW$. Each later signal $s+d$, $d\ge0$,
+satisfies $(uW+d)e^{-zd-d^2/2}\le uW$ since $zuW\ge1$.
+The signed quadratic in \eqref{eq:departure-upper} increases
+beyond this lower bound.
+
+Partition $[0,1]$ into $[0,v]$ and all tenths above $v$.
+For an interval $I_i=[x_i,y_i]$ put
+$w_i=y_i^2-x_i^2$, $d_i=2\tau(y_i-x_i)$, $k_i=w_i-d_i/u$.
+For $i>0$ let $\beta_i$ denote the mean of $\log(\alpha/(1-\alpha))$
+under density proportional to $\alpha-\tau/u_0$ on $I_i$.
+Set $H_i=H(\beta_i)$, including the initial interval with $H_0=Y$.
+We obtain
+\begin{equation}\label{eq:departure-lower}
+ J_\tau\ge u^2\sum_i [k_iQ(H_i)+\tau w_i\phi(H_i)]
+        -u_0^2[Q(\ell)+\tau\phi(\ell)]-\Delta .
+\end{equation}
+
+Indeed after division by $u^2$ integrate the comparison quadratic
+at $v$ and its derivative
+$2(\alpha-\tau/u)+2\tau z\alpha$ from $v$ to $W(z)$.
+Extending the comparison to $z>t$ costs at most $Q(t)+\tau\phi(t)$.
+For $i>0$ the two resulting integrals use $Q$ and $\phi$
+of the level threshold, with weights proportional to
+$\alpha-\tau/u$ and $\alpha$ respectively. Both are lowered
+by using the normalized density proportional to
+$\alpha-\tau/u_0$, since the ratio of the new density
+to either original density is nondecreasing and both integrands
+decrease. Each $k_i>0$ and $\tau w_i/k_i<.4$.
+Thus $Q+(\tau w_i/k_i)\phi$ is convex on $[.8,\infty)$,
+and Jensen gives the sum in \eqref{eq:departure-lower}.
+Finally $u^2[Q(t)+\tau\phi(t)]$ decreases since $u_0\ell>2$
+and $Q(t)\le\phi(t)/t$.
+
+\paragraph{The four corners suffice.}
+For each $i$ take a tangent at $z_i=H_i$ evaluated at
+$(T,R)$ in the lettered rows, and at
+$(5.44,R),(5.60,R),(5.95,R)$ in rows 1, 2, 3 respectively.
+Write
+\[
+ C(t,r)=p+at(2r-t)+2a\tau(t-r)
+       +u_0^2[Q(\ell)+\tau\phi(\ell)]+\Delta .
+\]
+By \eqref{eq:departure-upper}, \eqref{eq:departure-lower}
+and convexity, a contact requires
+\[
+ G(t,r):=u^2\sum_i\left[k_iQ(z_i)+\tau w_i\phi(z_i)
+  -(k_i+\tau w_i z_i)\phi(z_i)(H_i-z_i)\right]-C(t,r)\le0 .
+\]
+Divide by $u$. The maximizing branch of $H_i$ is independent
+of $i$. Thus $G/u$ is the minimum of the two expressions obtained
+by setting $H_i=\kappa D+h_0+(\beta_i-B_0)/D$ for
+$(\kappa,h_0,B_0)=(1/2,0,b(r))$ or $(0,Y_*,\beta_0)$.
+At fixed $t$ both are affine in $r$. At fixed $r$ put
+$\nu=\delta+\epsilon$, $a_i=w_i(1+\tau z_i)$.
+Up to affine terms in $u$ each expression is
+\[
+ -\kappa u^2\sum_i a_i\phi(z_i)-\frac{C(\epsilon,r)}u
+ +\frac{\sum_i(\nu a_i+d_i)\phi(z_i)(\beta_i-B_0)}{u+\nu}.
+\]
+The last numerator is at most
+$C_*:=\sum_i(\nu a_i+d_i)\phi(z_i)(\beta_i-\beta_0)\ge0$.
+At $r=r_0,R$ and hence throughout, $C(\epsilon,r)>C_*+.053$.
+Both expressions are concave since $(u+\nu)^{-3}<u^{-3}$.
+Therefore $G/u$ is concave in each variable separately.
+Its positivity at the four corners proves the exclusions.
+
+All row comparisons in this section use \texttt{Departure.py}
+with 256-bit ball arithmetic. The integrals defining the log
+odds means use the primitives
+$\alpha^2\log\alpha+(1-\alpha^2)\log(1-\alpha)+\alpha$
+and $\alpha\log\alpha+(1-\alpha)\log(1-\alpha)$ for weights
+$2\alpha$ and $1$ respectively, with continuous limits at one.
+The remaining integrals reduce to Gaussian moments of degree
+at most three by completing the square. The applications in
+Supplement H use the rows in the order specified in H59,
+Section 4.
+
+\section{The derivative and risk near a center}\label{sec:center-moments}
+
+Let $E(t)=\E(g(t+Z)-t)^2$ for a standard normal $Z$ and a report
+of at most linear growth. The two estimates below suffice for
+both the initial contacts and the later attachments.
+
+\begin{prop}\label{prop:contact-moments}
+If $p=E(0)\le.17$ and $E'(0)=0$, then
+\[
+ E'(t)>
+ \begin{cases}
+ t[.528+3.5(.17-p)],&0<t\le.59,\\
+ .310+2(.17-p),&.59\le t\le1.52.
+ \end{cases}
+\]
+At $.59$ both bounds hold. For $0<t\le.59$ one also has
+\[
+ tE'(t)>(1-.7t^2)E(t)-(1+1.4t^2)p+t^2(.625+.115t^2).
+\]
+\end{prop}
+
+\begin{proof}
+Write $x$ for a standard Gaussian, $f=g(t+x)$, $u=t^2$,
+$A=e^{-tx-u/2}$, $b=(1-.4u)^3$ and $k=3.9-.6u$.
+For $C\ge L>0$ and any $P$, completing squares gives
+\[
+ \E(Cf^2-2Hf)\ge-\E[(C-L)P^2+(H-(C-L)P)^2/L].
+\]
+Apply this with $L=\eta A$ to $G_1=(E'(t)-bE'(0))/t+k(p-.17)$
+and $G_2=[tE'(t)-(1-.7u)E(t)+(1+1.4u)p]/u-.625-.115u$.
+Differentiation gives $G_d=K+\E(Cf^2-2Hf)$ with
+$t^d(C,H)=(m,a)+A(n,h)$, where
+\[
+\begin{array}{c|cccccc}
+d&\eta&K&m&n&a&h\\\midrule
+1&2&2-.17k&x&tk-b(x+t)&1+tx&-b\\
+2&3/2&.375+.585u&tx-1+.7u&1+1.4u&u(x+.7t)&0 .
+\end{array}
+\]
+In row 1,
+\[
+ C/A=k-b+(x/t)(e^{tx+u/2}-b)
+ \ge k-b-(e^{u/2}-b)/(2.7u)>2 .
+\]
+For $x<0$ use $-txe^{tx}\le1/\mathrm e$ and $b\ge0$.
+The lower bound is concave on $[0,1.52^2]$ by the exponential
+series and exceeds two at both ends. In row 2 minimization gives
+$uC/A\ge1+1.4u-e^{-.2u}>1.5u$ through $.59$.
+
+Put $B=x^2+2$. Take $P=V/B$, where $V$ interpolates $BH/C$ in
+degrees $(3,3)$ at $x\in\{\pm4/3,\pm8/3\}$,
+$t\in\{\pm.59,\pm1.52\}$. Only for these data use the degree-18
+Taylor sum in the exponent of $A$ and round to the nearest millionth.
+This choice needs no interpolation error estimate.
+
+Here is a general way to integrate the squares. For $r=0,\pm1$,
+$i=0,1,2$ and $j=0,1$, Gaussian translation gives
+\[
+ \E[A^{-r}x^j/B^i]=(rt)^j\int v^j e^{(r+r^2v)u/2}\,d\nu_i(v).
+\]
+Use $\nu_0=\delta_1$. For $i>0$ write $1/B^i$ as the integral
+of $s^{i-1}e^{-Bs}/(i-1)!$ on the positive ray. Thus $\nu_i$
+is the image of $s^{i-1}e^{-2s}\sqrt v\,ds/(i-1)!$ by
+$v=(1+2s)^{-1}$. Reduce higher powers by $x^2=B-2$,
+then use Gaussian moments through four when $i=0$.
+For $M_{ij}=\int v^j\,d\nu_i$ integration by parts gives
+\[
+ (2j+1)M_{i,j+1}=M_{i-1,j}-2M_{ij}\quad(i>0),\qquad
+ M_{20}=(1-M_{10})/4 .
+\]
+The last identity follows by differentiating $x/B$ under the
+Gaussian. As in Appendix D.1, $M_{10}=I_0(\sqrt2)/\sqrt2$
+lies between $.3789$ and $.3790$ by $I_{18},I_{19}>0$.
+
+By reflection the bound is a sum of powers of $u$ times these
+integrals. Collect terms with the same power and $(r,i,j)$.
+The negative powers cancel.
+Expand through degrees $15,5$ in rows $1,2$, respectively.
+In each term the exponential rate has one sign and modulus at
+most one. From the first omitted power $m$ of the exponential,
+$u/(m+1)\le1/2$. Thus twice the sum of the absolute first omitted
+terms bounds the error. For the true measures the fixed sign of
+each rate permits taking absolute values after integration.
+Each signed coefficient is affine in $M_{10}$, so the sum
+of absolute values is convex in this moment. At both endpoints
+the error bound is below $.0001$. Neither endpoint has to
+represent a positive measure.
+At the same endpoints the Bernstein coefficients of the truncated
+bounds exceed $.5283$ and $.0017$ on $[0,.59^2]$. In row 1
+on $[.59^2,1.52^2]$ they exceed those of $.58574-.165u$
+(\texttt{Moments.py}, exact fractions).
+Now $k>3.5$ through $.59$, and the concave functions
+$t(.5855-.165t^2)$ and $tk$ exceed $.310$ and $2$ at both ends
+of $[.59,1.52]$. Use $E'(0)=0$ and $p\le.17$.
+\end{proof}
+
+\paragraph{A convergent way to choose the trial function.}
+For a fixed signed test this square estimate can be made as
+accurate as desired. Write \(C,H\) for its quadratic and linear
+coefficients and assume \(C\ge L>0\). For a trial function \(P\)
+its cost is an upper bound on the infimum. This holds even
+for higher degree polynomial trials, since clipping \(H/C\)
+approaches the pointwise minimum in the integral by
+\(\E[H^2/C]<\infty\). Subtract
+\(\E[(H-CP)^2/L]\) for a lower bound, by completing the square
+in the difference from \(P\). Thus one can minimize the width
+by ordinary least squares, with target \(H/C\) and weight \(C^2/L\)
+relative to the Gaussian law.
+
+Suppose \(H,C,L\) vary continuously in a parameter on a compact
+set, pointwise in the observation \(x\). Suppose
+\((H^2+C^2)/L\le A e^{B|x|}\) for fixed finite \(A,B>0\).
+For polynomial trials of degree at most \(n\), the minimum width
+then tends to zero uniformly. Indeed polynomials are dense for
+the weighted measure. A function orthogonal to them gives a
+finite signed measure whose Laplace transform is entire by
+Cauchy--Schwarz and whose derivatives vanish at zero. Uniqueness
+of the Fourier transform gives the claim. For each degree the
+Gram matrix is positive definite and its entries, the right
+side and the constant term are continuous by domination. Hence
+the minimum widths are continuous and decrease to zero, uniformly
+by compactness. With a scalar parameter on a compact interval,
+approximate the finitely many continuous coefficient functions
+uniformly by polynomials. The uniform Gram bound gives arbitrarily
+small additional width. The same argument works for polynomials divided
+by \(x^2+2\), by changing the weight and target accordingly.
+
+In the two rows above the apparent singularities at \(t=0\)
+are removable by Taylor expansion, with a common exponential
+majorant by the integral remainder formula. For \(T=1.52\),
+the first two derivatives of the translate give
+\(|H|+|C|\le c(1+|x|^3)e^{T|x|}\) and \(L^{-1}\le c e^{T|x|}\).
+The limits of
+\((C,H,L)\) are \((x^2+2.9,2x,2)\) and
+\((x^2/2+1.6,x,1.5)\), respectively.
+For Gaussian translates
+and polynomial coefficients, taking \(L\) to be a positive
+multiple of one translate makes the polynomial normal equations
+finite sums of Gaussian moments. The calculation above uses a
+short rational trial instead. The convergence assertion gives
+a way to improve a bound with a strict margin, without a claim
+that a particular signed test must suffice.
+
+\paragraph{Displacement and movement.}
+At a short contact with source distance $h$, $E'(t)=.08(h-t)$ gives
+\[
+ t\le\frac{.08h}{.08+.528+3.5(.17-P)}\le Lh
+\]
+for $p\le P$ and $(P,L)=(.11,.098),(.13,.108),(.17,.132)$.
+We also need $E(t)+.04(h-t)^2\ge.038h^2$ for
+$0\le t\le.59,\ 0\le h\le4.75$ in Supplement I, Section 5.3.
+
+To see this, let $f=g(Z)$ and $D=e^{tZ-u/2}$, $u=t^2$.
+Stationarity gives $\E Zf^2=2\E f$. Use $D\ge1+tZ-u/2$
+in $\E Df^2$ and Cauchy--Schwarz on $\E(D-1)f$. Thus
+\[
+ E(t)\ge u+(1-u/2)p-2t\sqrt{p(e^u-1)}
+ \ge u\left(1-\frac{u}{(1-u/2)^2}\right)\ge u(1-1.5u)
+\]
+by minimizing over $\sqrt p$ and using $e^u\le(1+u/2)/(1-u/2)$.
+For $t>0$ compare $1-1.5t^2$ with
+$R(h/t)=.76-.002(20-h/t)^2$. Through $.40$ the former is
+at least $.76$. On $[.40,.59]$ the largest admissible value
+$R(4.75/t)$ is convex in $t$ and the lower bound is concave.
+The comparison at both ends proves the claim. If $h>4.75$, the
+movement cost increases at fixed $t$, giving the same lower
+bound with $h$ replaced by $4.75$ on the right.
+
+\paragraph{Slope bounds after separation.}
+For all five columns of \emph{From low receiver errors to occupied
+signaling branches}, Theorem 7, use Supplement I, Theorem 4, with
+the same hypotheses and conclusions. At a measurement with only
+an inward gap of $5.27$, the two inequalities of Supplement I,
+Section 6.2, give $1.809,2.0767$, which suffice for $1.809,2.07484$
+in \emph{Curvature at a censored endpoint}, (1) and (2). Keep the
+full outward term in both inequalities.
+
+\paragraph{Signed integrals after separation.}
+Keep the reduction of Supplement I, Section 6.1. The logistic
+$Y_B/K$ is $q/(1+q)$ to the left of $B=1.72$ and $1/(1+q)$
+to the right, with $q=e^{-K|z-B|}$. Thus Proposition~1 with
+$N=8$ applies again. In the location test at $p=1.82$ it gives
+$\E[Y_B\mid Z\ge p]>3.18$ for $K=3.90$ by integrating each
+$q^j$ as $e^{jKB+(jK)^2/2}Q(p+jK)$.
+
+For the signed measure defining $F_d(B)$ use the exact atom and
+replace the reciprocal by $\sum_j c_jq^j/h$. The absolute error
+in the cut integral is at most $10K/h<.00008$, since
+$\int_0^\infty |P|\phi<10$. Indeed
+$|P|\le (5.27+2.4)(z^2+1)+z^3+2z$ on both pieces. Only cubic Gaussian moments remain,
+by $e^{tz}\phi(z)=e^{t^2/2}\phi(z-t)$.
+
+For $\delta=0$ use $c=1.75$ and the three values $d=0,.20,.60$
+in every row. For $\delta=1$ keep the original $c$ and $d$.
+Except at $(K,d)=(3.90,.60)$, the largest remaining $d$ in each
+row gives $P(c)>0$ and cut integral above $.00487$. Thus the
+shift comparison and tail bounds of Section 6.1 apply. At the
+exceptional endpoint $P\le0$ throughout. The same cut integral
+and $Y_B\le K$ beyond $c$ give $F_d(b)\ge F_d(B)>-.402$.
+
+For $\delta=0$ join successive lower bounds of $F_d(b)-D$ by
+lines $a-md$. Since $F_d(b)$ is affine in $d$, adding $.79d^2$
+gives at least $a-m^2/3.16$. With the separate $d=0$ bound for
+the other side, the three losses are below $.124,.00683,.000031$.
+This proves all eight rows of (8).
+
+\paragraph{A direct bound on the maximum slope.}
+In Supplement I, Theorem 4, use the first curvature bound and
+smooth inverse as in Section 6.2. Let $x=H\sup S'$ and use
+$C_0=.15$ in the first column, $.007$ elsewhere. Define
+\[
+ A(t)=t(1.81-C_0-t^2+t^4/8).
+\]
+The initial bound gives $x\le .08H W_0/A(W_0)<W_0$.
+On the actual image the width is at most $x$, so
+$A(x)\le .08H$. Yet $A$ is concave on $[.5,W_0]$ and exceeds
+$.08H$ at both ends. Thus $x<.5$.
+
+Independent copies give population variance at most $x^2/12$.
+By (9) and (11) we have $e_0''\ge2-D(x)$, where
+\[
+ v=x^2e^{7x^2/8}/12,\qquad D(x)=(4+2x^2)v-8v^2.
+\]
+Indeed the average posterior variance is at most $v<x^2/4$.
+Thus (8) implies
+\[
+ x(2.08-C-D(x))\le .08H
+\]
+with $C=.27+C_0$ or any applicable $C_1$ with $K\le G$ and
+$W\ge x$. At fixed $C$ the left side increases, since $v<.03$,
+$v'<.2$ and $D+xD'\le(4+6x^2)v+(4+2x^2)xv'<.62$.
+
+Let $L$ be the stated upper slope in each column. Starting at
+$x=HL$, take the least applicable $C$, checking the left side
+there and immediately after each increase of $C$. The breakpoints
+are $.35,.45$ in column four and $.37,.40,.45$ in column five.
+In every case the left side exceeds $.08H+.00020$, proving
+$x<HL$. The comparisons here and the remaining lower slopes and
+transfers of Section 6 use \texttt{Separation.py}.
+
+\section{A signed comparison of Gaussian reports}\label{sec:posterior-comparison}
+
+For a finite nonzero population \(P\) of scalar signals, let
+\(p_P\) be its observation density including mass, \(g_P\) its
+posterior mean and \(e_P(s)=\E(s-g_P(s+Z))^2\) for standard
+normal noise \(Z\). Write \(\phi,Q\) for the standard normal density
+and survival function.
+
+\begin{prop}\label{prop:signed-kernel}
+At observation \(y=s+z\) draw \(W\) from the posterior of \(P\).
+For \(i=0,1,2\), put
+\[
+ K_i(h,z)=h[(h-z)H_i(z)-H_i'(z)],\qquad
+ (H_0,H_1,H_2)=(1,z,z^2-1).
+\]
+Then \(e_P^{(i)}(s)\) is the integral of the conditional mean of
+\(K_i(W-s,z)\) against \(\phi(z)\,dz\), plus 2 when \(i=2\).
+Adding a population \(C\) changes this integral by integrating
+the difference of the conditional means for \(C\) and \(P\),
+weighted by \(p_C/(p_P+p_C)\).
+\end{prop}
+\begin{proof}
+For \(i=0\) use \(g_P'=\operatorname{Var}(W\mid y)\).
+Integrating \((y-s)(g_P-s)\) against the Gaussian gives the
+integral of this variance, leaving the square. Differentiate
+on the density and on the factor \(W-s\). The extra terms
+\(z,2z^2\) integrate to \(0,2\). The last claim follows by
+conditioning on the population. All posterior moments grow at
+most polynomially. A bounded subset of positive mass bounds
+the density below and the likelihood on \(|W|>3|y|+1\)
+absorbs its reciprocal.
+\end{proof}
+
+\paragraph{The risk from a branch and its remaining ray.}
+Normalize the branch to unit mass with centered action \(U\),
+\(|U|\le h\le.37\), \(\E U^2\le V\le.00084\).
+Add mass \(r\le.000035\) with actions \(\lambda\ge b\ge0\), in units of the branch mass.
+Let \(g\) be the combined report and
+\(q_t=\sqrt{e_g(t)}\). We claim that
+\begin{equation}\label{eq:one-ray}
+ \begin{aligned}
+ q_0^2&<.000002+3r,\\
+ |q_t^2-t^2|&<.00078
+ \quad(0\le t\le.34,\ b\ge8.09,\ r\le.000009).
+ \end{aligned}
+\end{equation}
+In the second row the error at \(t=.24\) is below \(.00056\).
+
+Write \(p,m\) for the branch density and report, \(P\) for
+the combined density and \(\phi_t(y)=\phi(y-t)\).
+By Proposition~\ref{prop:signed-kernel}, \(q_t^2-t^2\)
+integrates the posterior mean of \(W(W-y-t)\) against \(\phi_t\).
+The branch contribution is
+\[
+ \int \frac{\phi_t}{P}[(pm)'-tpm]
+ =\int \phi_t\frac pP m(g-2t),
+\]
+since \((\phi_t/P)'=(t-g)\phi_t/P\). The boundary term vanishes since \(|pm/P|\le h\). Thus the modulus
+is at most \(s_t(q_t+t)\), where
+\[
+ s_t=V e^{(V+h^2)/2+th}\sqrt{1+t^2}\ge\|m\|_{L^2(\phi_t)} .
+\]
+Indeed \(p\ge e^{-V/2}\phi\), and independent copies give
+\(\int \phi_t(pm/\phi)^2=\E[UU'e^{UU'+t(U+U')}]\).
+Replacing \(e^{UU'}\) by one costs at most
+\(V^2 e^{h^2+2th}\), and centering gives
+\(|\E Ue^{tU}|\le tVe^{th}\).
+
+Through \(y=6\), each added action contributes at most
+\[
+ e^{V/2}\lambda e^{t\lambda}\phi((\lambda+t-6)_+)
+\]
+per unit mass, by using \(p\) in the denominator and
+\(\phi_t\phi_\lambda/\phi=e^{t\lambda}\phi_{t+\lambda}\).
+Indeed we can replace \(\lambda-y-t\) by \((\lambda+t-y)_+\).
+At zero this bound is below \(2.5\) by maximizing in \(\lambda\).
+In the second row the contribution is nonnegative and the
+bound decreases with \(\lambda\) and increases with \(t\).
+Above 6 the posterior root mean square of \(W-y\) is at most
+\(\sqrt{y^2+V+2\log(1+r)}\) by Jensen on \(e^{(W-y)^2/2}\).
+Thus the absolute tail costs at most
+\(3\int_6^\infty y^2\phi_t(y)\,dy\).
+At zero this is below \(1.2\cdot10^{-7}\).
+Use \(s_0<.00090\) and \(s_0q_0\le q_0^2/6+3s_0^2/2\).
+In the second row the whole added contribution is below
+\(.000025\) in modulus. As \(s_t<.0011\), this gives
+\(q_t<t+.006\), proving both bounds (\texttt{Switch.py}).
+
+\section{One moment calculation for the outer switches}\label{sec:compact-price}
+
+Consider two populations \(A,B\) of masses \(M,N\) and actions
+\(U,d-V\) with \(\E U=\E V=0\). Put \(L=\log(M/N)\) and
+\[
+ \mathcal F=\frac1N\int e_{A+B}'\,dA,\qquad
+ \mathcal E^\tau=e_{A+B}(d+\tau)-e_B(d+\tau).
+\]
+For point masses at the means these quantities are
+\[
+ F=-f_d(d,L),\qquad
+ E^\tau= E(d,L-d\tau)+2\tau f(d,L-d\tau)/d,\quad E=f-f_L.
+\]
+Indeed the fitted report has zero first variation. Translate
+the first atom or vary the mass of the second to obtain \(F,E\).
+For the displaced price the observation shift changes the log
+odds by \(-d\tau\) and the cross term in the square gives
+\(2\tau f(d,L-d\tau)/d\).
+We use \(\tau=0\) except at the inward price of the last switch.
+
+\begin{prop}\label{prop:three-pairs}
+Use the following three rectangles, first for entry into group 5,
+then for its refinement, then for entry into group 6. The last
+two columns enclose the indicated corrections in millionths.
+\[
+\begin{array}{c|cc|rr}
+ &d&L&10^6(\mathcal F/F-1)&10^6(\mathcal E^0/E-1)\\\midrule
+ 1 &[7.31,8.83]&[8.66,9.45]&[1100,6800]&[200,5200]\\
+ 2 &[8.054,8.094]&[8.990,9.061]&[2500,4600]&[2100,3900]\\
+ 3 &[8.07,9.50]&[11.70,13.20]&[-1450,8500]&[-2100,7100]
+\end{array}
+\]
+The required support and moment bounds are
+\[
+\begin{array}{c|c|c|rrr}
+ &T&\text{support}&10^6\E T^2&10^6\E T^3&10^6\E T^4\\\midrule
+ 1,2&U&[-.03,.24]&[808,850]&[40,48]&[0,8]\\
+ 1,2&V&[-.354,.0313]&[0,817]&[-94,8]&[0,9]\\
+ 3&U&[-.0313,.34]&[0,840]&[-8,94]&[0,9]\\
+ 3&V&[-.367,.0241]&[0,531]&[-45,4]&[0,3.1]
+\end{array}
+\]
+For the displaced price use the same \(U\) as in row 2 and take
+\(V\) to be the negative of the \(U\) in row 3, with that row's
+bounds. For
+\[
+ 8.070\le d\le8.079023,\quad 9.0149\le L\le9.0360,\quad
+ 0\le\tau\le.34
+\]
+we have \(1500<10^6(\mathcal E^\tau/E^\tau-1)<4900\).
+Adjoining a population \(C\) of mass \(rN\) supported on
+\([d,\infty)\) with finite moments changes each ratio by at most
+\(10r\). Here both occurrences of \(B\) in \(\mathcal E^\tau\) are
+replaced by \(B+C\), and \(d,N,F,E^\tau\) stay fixed.
+\end{prop}
+
+\begin{proof}
+By Proposition~\ref{prop:signed-kernel}, \(K_1\) is antisymmetric in
+the two signals \(s,W\) for a fixed observation. Thus the force
+within \(A\) cancels. The price difference uses \(K_0\) at
+\(s=d+\tau\), with the posterior weight of \(A\).
+
+\paragraph{The binary measure.}
+Put \(x=y,\ w=d-y,\ p=M\phi(x),\ q=N\phi(w)\),
+\(\alpha=q/(p+q),\ \beta=1-\alpha\) and
+\(d\omega=pq\,dy/(p+q)\).
+Use \(\omega\) in the force and \(d\omega^\tau=e^{-\tau w-\tau^2/2}d\omega\)
+in the price. Brackets denote normalized integration against the
+corresponding measure. The integrands for \(NF,NE^\tau\) are
+\(D=d(xw-1),\ J=d(x+\tau)\).
+For \(a=\E e^{xU-U^2/2}-1\) write \(b=a', c=a''\).
+Tildes denote the corresponding functions for \(V,w\). Put
+\[
+\begin{aligned}
+ \Delta&=\tilde a-a,\qquad \rho=\beta a+\alpha\tilde a,\\
+ B_1&=[1-w(x+d)]b+wc,\quad B_2=[1-x(w+d)]\tilde b+x\tilde c,\\
+ S&=(w-\tau)\tilde b-\tilde c,\qquad C_0=S-(d+x+\tau)b+c .
+\end{aligned}
+\]
+By the kernels, the two integrands for \(N\mathcal F,N\mathcal E^\tau\)
+multiplied by \(1+\rho\) are respectively
+\[
+\begin{aligned}
+ &D(1+a)(1+\tilde a)+B_1(1+\tilde a)+B_2(1+a)
+       +2db\tilde b-c\tilde b-b\tilde c,\\
+ &J(1+a)+C_0-S\Delta/(1+\tilde a).
+\end{aligned}
+\]
+Indeed the force kernel is averaged against independent \(U,V\)
+with their likelihood factors. The price difference uses the
+posterior probability of \(A\) times the difference of the
+two conditional error kernels at \(s=d+\tau\).
+
+After division, subtract \(D,J\) and separate the linear terms
+\(D(\alpha a+\beta\tilde a)+B_1+B_2,\ C_0-\alpha J\Delta\).
+The remainders satisfy
+\[
+\begin{aligned}
+ (1+\rho)R_F&=-D\alpha\beta\Delta^2+\Delta(\beta B_1-\alpha B_2)
+              +2db\tilde b-c\tilde b-b\tilde c,\\
+ (1+\rho)R_E&=-S\Delta/(1+\tilde a)-\rho C_0+J\rho\alpha\Delta .
+\end{aligned}
+\]
+For \(P(x)\) and \(P'(x)\) of at most exponential growth,
+integration by parts gives \(d\langle\alpha P\rangle
+=\langle (w+\tau)P+P'\rangle\) for the price and the same identity
+with \(\tau=0\) for the force. Thus the linear terms can be replaced
+under the integral by
+\begin{equation}\label{eq:linear-pair}
+\begin{aligned}
+ &x(w^2-1)a-dwb+wc+w(x^2-1)\tilde a-dx\tilde b+x\tilde c,\\
+ &[(x+\tau)(w+\tau)+1](a-\tilde a)-d(b-\tilde b)+c-\tilde c .
+\end{aligned}
+\end{equation}
+
+\paragraph{The required moments.}
+Write \(X=d/2+L/d,\ Y=d/2-L/d,\ t=x-X\).
+The density in brackets is proportional to
+\(e^{-t^2/2-(L/d-\tau)t}/\cosh(dt/2)\), with \(\tau=0\)
+for the force. Thus in the price moments alone use \(L-d\tau\)
+in place of \(L\), keeping \(X,Y\) unchanged.
+Increasing \(L/d-\tau\ge0\) or decreasing \(d\) increases \(|t|\) in
+likelihood ratio order by the ratio of the corresponding
+hyperbolic cosines. Given \(|t|=u\), an odd conditional moment is
+\(-u^j\tanh((L/d-\tau)u)\). Thus all signed moments lie between those at
+\((d_-,L_+,0)\) and \((d_+,L_-,\tau_+)\), using subscripts for rectangle
+endpoints. The absolute moments with extra weight \(e^{.74u}\)
+are largest at the first of these two points. For orders through
+20 use the half integrals \(P_j(z)=\int_0^\infty
+ v^j e^{-zv-v^2/2}/(1+e^{-dv})\,dv\) at
+\(z=X-\tau,Y+\tau\), subtracting .74 from both arguments for
+the extra weight only in the numerator.
+
+Only \(P_0,P_1,P_2\) require Section~2. Put \(r_j=P_j/P_{j-1}\).
+Integration by parts gives \(q_j=j/r_j-r_{j+1}=
+\E_j[z-d/(1+e^{dv})]\), using the normalized integrand of
+\(P_j\), \(j\ge1\). Weighting by \(v\) increases means of increasing
+functions by nonnegative covariance. Thus \(r_j,q_j\) increase,
+and \(q_j\le z\). Since \(j/r_j\ge r_j+q_1\),
+\[
+ \frac{j}{z+b_{j+1}}\le r_j\le b_j,\qquad
+ b_j=\frac{\sqrt{q_1^2+4j}-q_1}{2}.
+\]
+Through order six apply these bounds to the smaller complement
+\(P_j(z+d)=I_j(z)-P_j(z)\), with
+\(I_j=(j-1)I_{j-2}-zI_{j-1}\). Then continue at \(z\).
+
+In Appendix E.2 take \(\tau=0,\ Z=\int d\omega,\ \xi=x/d-1/2\).
+The integrated binary force is \(NF=d^3Z\langle xw/d^2-1/d^2\rangle\).
+The two binary site increments are \(d^2Z\langle w/d\rangle/M\)
+and \(d^2Z\langle x/d\rangle/N\). At the first site use \(d^2Z/M\)
+for all derivative increments, with the kernel divided by \(d^2\).
+Use \(d^2\xi=L\pm dv\) through order six. The density of
+\(\xi\) is proportional to \(e^{-d^2\xi^2/2}h(\xi)\)
+with \(h(\xi)=1/\cosh((d^2\xi-L)/2)\).
+Put \(M_i=\E|\xi|^i,\ \mu=\E\xi\).
+Integration by parts and opposite monotonicity give
+\[
+ d^2M_{2j}\le(2j-1)M_{2j-2}+d^2|\mu|\sqrt{M_{2j}M_{2j-2}},
+\]
+since \(\E(\log h)'=d^2\mu\), also absorbing any exponential
+tilt into \(h\). Thus \(M_{2j}\le M_{2j-2}\) if
+\(d^2\ge d^2|\mu|+2j-1\). Pairing gives \(d^2|\mu|\le|L|\)
+before tilting, so \(M_6\) bounds absolute moments of orders
+6 through 24 in the signed calculations and through 16 in the
+coarse calculation, by Cauchy--Schwarz.
+
+For \(y=x,w\) the variance under every tilt is at most one
+by the same argument with the centered variable. Tilting by
+\(\lambda y\) adds at most \(d|\lambda|\) to the bound for
+\(d^2|\mu|\), still giving \(M_4\le M_2\le1\) for \(|\lambda|\le2\).
+Thus for \(0\le i,j\le2,\ z=e^{\mathrm i\theta}\),
+\(\|\xi^i z^j e^{yz-z^2/2}\|_2\le e^{\E y\cos\theta+1/2}\)
+by integrating the variance bound twice and taking
+\(\lambda=2\Re z\).
+For \(0<\E y\le m\), Cauchy's formula bounds each coefficient by
+\(e^{m+1/2}\sqrt{\pi/(8m)}\), using
+\(\cos\theta\le1-2\theta^2/\pi^2\) on \([0,\pi]\)
+and monotonicity of the angular mean by pairing.
+For \(|T|\le H<1\) multiply this bound by \(\E T^6/(1-H)\)
+for the terms above degree five in \texttt{LowDegree.py},
+and by \(H^4\E T^4/(1-H)\) above degree seven in \texttt{entry.py}.
+
+\paragraph{Signed terms.}
+Put \(h_j(x)=[v^j]\exp(xv-v^2/2)\). For \(2\le i\le7\),
+substitution of \(h_i,h_{i-1},h_{i-2}\) in
+\eqref{eq:linear-pair} gives the following coefficients of
+\(\E U^i\), using \(xh_i=(i+1)h_{i+1}+h_{i-1}\).
+\[
+\begin{aligned}
+ G_i&=(i+1)(w^2-1)h_{i+1}(x)-iwh_i(x)-h_{i-1}(x),\\
+ H_i&=(i+1)wh_{i+1}(x)-(i-1)h_i(x)+\tau(d+\tau)h_i(x).
+\end{aligned}
+\]
+For \(\E V^i\) exchange \(x,w\) and negate the price coefficient.
+For \(i\ge5\) use \(|\E T^i|\le H^{i-4}\E T^4\) on \(|T|\le H\),
+retaining nonnegativity at even orders.
+
+To divide \(\langle G_i\rangle,\langle H_i\rangle\) by
+\(\langle D\rangle,\langle J\rangle\), write \(x=X+t,\ w=Y-t\)
+and \(d=x+w\). Take the full independent intervals of \(X,Y\)
+from monotonicity. Use Bernstein coefficients of degrees \(8,2\)
+in the tested intercept and the other intercept, respectively.
+For \(z\in[l,h]\) the coefficient at index \(k\) of \(z^j\)
+in degree \(n\) is
+\[
+ [v^j](1+lv)^{n-k}(1+hv)^k/\binom{n}{j}
+\]
+by the binomial theorem. Apply the signed moment intervals to
+each coefficient. All denominator coefficients are positive,
+so the matching coefficient ratios enclose each quotient,
+by positivity of the Bernstein basis. In the extra term of
+\(H_i\) use the independent interval \([0,\tau_+(d_++\tau_+)]\)
+for its multiplier. Multiply by the moment
+bounds and sum.
+
+\paragraph{One absolute error bound.}
+For a displacement \(T\in[-l,h]\), let \(H=\max(l,h)\),
+let \(m_i\) bound \(|\E T^i|\) and let \(Z\) be the upper
+intercept for this group. Put \(h_i^+(z)=[v^i]e^{zv+v^2/2}\).
+With a common factor \(e^{.37u}\) suppressed, the discarded
+tail and the full derivative of \(a\) or \(\tilde a\) of order \(j=0,1,2\)
+are bounded respectively by
+\[
+ T_j=m_8 e^{Zh}h_{8-j}^+(Z+H+u),\qquad
+ A_j=T_j+\sum_{i=2}^7 m_i h_{i-j}^+(Z+u).
+\]
+Indeed factor out the displacement to power \(j\) and expand
+through order \(7-j\). At an intermediate displacement the
+exponential factor is at most \(e^{Zh+Hu}\), and the shifted
+Hermite argument has modulus at most \(Z+H+u\).
+
+Use \(T_j\) in \eqref{eq:linear-pair} to bound the linear tail
+and \(A_j\) in the two remainders. Take absolute sums with
+\(x,w,d\) replaced by \(X_++u,Y_++u,d_+\). In the price
+use \(\tau_+\) in positive terms and \(|w-\tau|\le Y_++u\).
+Keep the minus one
+in \(x^2-1,w^2-1,xw-1,w(x+d)-1,x(w+d)-1\), since their constant
+terms in \(t\) are positive. Jensen gives \(a,\tilde a\ge-.0005\),
+so both reciprocals cost at most \(1.001\).
+For polynomials write \(\vee\) for coefficientwise maximum.
+Use \(A_0\vee\tilde A_0\) for \(\rho\), adding \(.0005\)
+for \(\Delta\), and the maximum of the bounds on \(B_1,B_2\)
+for \(\beta B_1-\alpha B_2\). Use \(\alpha\beta\le1/4\) and
+\[
+ -a^2/4\le\rho\alpha\Delta=\rho(\rho-a)
+ =\alpha\tilde a\Delta-\alpha\beta\Delta^2\le|\tilde a\Delta|
+\]
+so again the maximum of the two bounds suffices in modulus.
+Integrate the resulting positive polynomials with the single
+factor \(e^{.74u}\), and divide by the least lower denominator
+coefficients. Adding these errors to the signed terms gives
+the table (\texttt{CompactPrice.py}).
+
+\paragraph{The following ray.}
+Let \(K_{ij}\) be the conditional mean of the force kernel
+for draws from groups \(i,j\), and \(Z_i\) that of the error
+kernel at \(d+\tau\). Put \(P=p_A+p_B\).
+The changes in \(N\mathcal F,N\mathcal E^\tau\) per unit observation are
+\[
+ \frac{p_Ap_C}{P+p_C}
+ \left[K_{AC}-\frac{p_B}{P}K_{AB}\right],\qquad
+ -\frac{p_Ap_C}{P+p_C}N\phi(w+\tau)
+ \left[\frac{Z_A-Z_B}{P}+\frac{Z_C-Z_B}{p_B+p_C}\right].
+\]
+Write an added action as \(d+\lambda\), \(\lambda\ge0\).
+By Jensen \(N\phi(w)/p_B\le1.001\). In the price carry
+\(\phi(w+\tau)/\phi(w)\) into the measure. For
+\(h=.37,\ X_1=|x|+h,\ Y_1=|w|+h,\ W_1=|w+\lambda|\),
+it therefore suffices to integrate
+\[
+\begin{aligned}
+ &(d+h+\lambda)(X_1W_1+1)+(d+2h)(X_1Y_1+1),\\
+ &1.001[(d+h+\tau)X_1+2(h+\tau)Y_1+(\lambda+\tau) W_1]
+\end{aligned}
+\]
+against the added mass and \((p_A/P)\phi(w+\lambda)\,dy\),
+with the stated ratio in the price.
+The latter measure is at most
+\[
+ \frac{d\omega}{N}\,e^{.0005}\E
+ e^{xU-U^2/2-w\lambda-\lambda^2/2}
+\]
+with \(\omega^\tau\) in the price, by Jensen on both compact groups.
+
+Put \(P_0=\langle x\rangle/d\). Pairing about \(d/2+\tau\) and
+\(X\) gives \(1/2\le P_0\le1/2+L/d^2<.705\).
+Under every exponential tilt in \(x\) the variance is at most
+one. Indeed integration by parts against the centered variable
+gives one as the variance plus
+\((d/2)\operatorname{Cov}(x,\tanh((d(x-d/2)-L)/2))\).
+Thus the tilt by \(U+\lambda\) shifts the mean between zero
+and \(U+\lambda\) in either order. Integrating the same variance
+bound twice, the factor at fixed \(U,\lambda\) is at most
+\[
+ e^{.0005}\exp\{dP_0U-(d(1-P_0)-U)\lambda\}.
+\]
+Averaging in \(U\) bounds it by \(1.05e^{-14v}\) for
+\(v=\lambda/d\). Indeed \(d^2/2-L-hd>14\), and with
+\(z=h(d_+/2+L_+/d_+)\) centering gives
+\(e^{.0005}[1+.001(e^z-1-z)/h^2]<1.05\).
+
+Since \(1/d<.137,\ h/d<.051\), the tilted root mean squares of
+\(X_1,Y_1,W_1\) divided by \(d\) are at most
+\(\sqrt{.705^2+.137^2}+2(.051)+v<.84+v\).
+Also \(\langle D\rangle/d^3\ge P_0(1-P_0)-2/d^2>.17\)
+and \(\langle J\rangle/d^2=P_0+\tau/d\ge1/2\).
+By Cauchy--Schwarz the two relative errors per unit added mass
+in units of \(N\) are at most
+\[
+ \frac{1.05}{.17}e^{-14v}(2.16+v)((.84+v)^2+.02),\qquad
+ 2(1.05)(1.001)e^{-14v}(1.36+v)(.84+v).
+\]
+Both are decreasing from values below ten. Integration over
+the ray proves the assertion.
+\end{proof}
+
+\paragraph{Earlier actions.}
+Put \(B_+=B+C\). For a probability law formed by adjoining
+a population \(A_-\) of finite moments to \(A+B_+\), suppose \(r\le1\),
+\(A_-\) lies below \(-g\), and \(M\ge M_0\), where
+\[
+ (g,M_0)=(7.25,6\cdot10^{-7})\ \text{in rows 1, 2 and the displaced row},
+ \qquad (7.80,6.5\cdot10^{-11})\ \text{in row 3}.
+\]
+The actions in \(B_+\) then exceed \(g\). In the force replace
+\(A\) by \(A_-+A\) both in the report and in the integral.
+In the price replace only the full report. These changes cost
+less than \(10^{-11}\) each in \(\mathcal F,\mathcal E^\tau\)
+themselves, before division by \(F,E^\tau\).
+
+Indeed pair an earlier signal \(-h\) with a later signal
+\(j\), taking \(j=d+\tau\) in the price. By Jensen,
+\[
+ \frac{\phi(y+h)\phi(y-j)}{p_A(y)}
+ \le\frac{1.001}{M}e^{-hj}\phi(y+h-j).
+\]
+For the force the left side bounds the weights, per pair
+and before division by \(N\), of both the new cross term
+and the reduction of the old one. The latter has the additional
+factor \(p_A/(p_A+p_{B_+})\), with the common denominator
+bounded below by \(p_A\). For the price the same bound applies
+to the posterior weight of the earlier signal times \(\phi(y-d-\tau)\).
+
+At \(y=j-h+Z\) put \(K=h+j+7+|Z|\).
+Both force kernels are bounded by \(K(K^2+1)\), including
+any draw from \(A\). For the price the earlier kernel is
+bounded by \(K^2\). Under the retained posterior the root mean
+square distance of a draw \(W\) from \(y\) is at most
+\(\sqrt{y^2+.001-2\log M}\le |y|+7\le K\), by Jensen on
+\(e^{(W-y)^2/2}\) and the same density bound. Thus its mean
+error kernel is bounded by \(2K^2\) in modulus.
+Since \(\|K\|_3\le h+j+9\) and the later mass divided by
+\(N\) is \(1+r\le2\), both errors are at most
+\[
+ \sup_{h,j\ge g}10(h+j+9)^3e^{-hj}/M_0
+ =10(2g+9)^3e^{-g^2}/M_0<10^{-11}.
+\]
+
+\subsection*{The inward price at the sixth switch}\label{sec:binary-fifth-price}
+Let \(g\) be the original full report, and \(u\) the completed
+fifth mean. For \(0\le t\le.34\) write
+\(A_z(t)=e_g(u+t)+.04t^2-.08zt\).
+
+\begin{thm}\label{thm:inner-price}
+Assume the displaced row above for the completed fourth and fifth
+groups, with the earlier action and mass bounds of row 1.
+Let the remaining ray have relative mass \(r\le.000009\) and
+actions above \(u+8.09\). Then
+\[
+ \min_{0\le t\le.34} A_{4.48}(t)>.0165,\qquad
+ A_{4.465}(.24)<.01988 .
+\]
+\end{thm}
+\begin{proof}
+The binary comparison in Appendix D.3 of the article applies
+throughout the displaced row, since \(d>7,\ 0\le dt\le L<d^2/4\).
+Thus \(E^t(d,L)=E(d,L-dt)+2tf(d,L-dt)/d\) decreases in \(d\),
+increases in \(L\) and is convex in \(t\).
+The multiplier of \(E^t\) lies between 1 and 1.005 even
+after allowing \(10r\). Include the separate error
+\eqref{eq:one-ray} and \(10^{-11}\) for earlier signals. Thus for
+\[
+ K(t)=1.04t^2-.08zt+\eta E^t(d,L)
+\]
+we have the following two comparisons.
+\[
+\begin{array}{c|rrr|l}
+ z&d&L&\eta&\text{bound}\\\midrule
+ 4.48&8.079023&9.0149&1&A_z(t)\ge K(t)-.00079\\
+ 4.465&8.070&9.0360&1.005&A_z(.24)\le K(.24)+.00057
+\end{array}
+\]
+In the first row \(K''>2\) by convexity of \(E^t\).
+At \(.24\) the first row gives \(K>.01744,\ |K'|<.008\),
+and the second gives \(K<.01915\) (\texttt{Switch.py}).
+The minimum in the first row is therefore greater than
+\(.01744-.008^2/4-.00079>.0165\). The second upper bound
+is below \(.01915+.00057<.01988\).
+\end{proof}
+\end{document}

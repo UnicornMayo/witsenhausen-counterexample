@@ -1,0 +1,4 @@
+3202 hat and density entries checked
+15392 vertex weights checked
+7361 site loss upper bounds checked
+220 curvature debits and 73 omitted credits checked

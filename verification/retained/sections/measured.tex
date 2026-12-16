@@ -1,0 +1,98 @@
+\subsection{Uniqueness on the retained interval and recovery on the whole line}\label{sec:measured}
+
+A comparison starting at a trial bounds the unrestricted value.
+For uniqueness at fixed displacement we compare \emph{every pair}
+of admissible profiles on \(I=[-48.78,48.78]\). We use the compact
+class \(\mathcal V\) of \path{Stability.pdf}, Sections~6 and 8.
+For each of the thirteen groups let \(c_i\) be the constant
+Legendre coefficient at phase zero, before restricting the end
+panels, and \(T_i^0\) the corresponding action profile in
+conditional rank. The class consists of nondecreasing profiles
+satisfying the following constraints.
+\begin{itemize}
+\item The ten inner boundaries lie within \(.00005\) of their reference
+values in source coordinates. The two outer boundaries have their
+prescribed signs and absolute values in \([40.359,40.386]\).
+\item Group \(i\) has actions within \(.209\) of \(c_i\).
+For \(|i|\le5\) their conditional \(L^2\) distance from \(T_i^0\)
+is at most \(.001\).
+\item For \(i=\pm6\) the outward action mean belongs to
+\([44.594699,44.625024]\). After centering, the conditional
+\(L^2,L^4\) norms are at most \(s=.039/1.6\) and \(24^{1/4}s\),
+respectively.
+\end{itemize}
+Every optimal sender restricted to \(I\) satisfies these bounds
+by \eqref{eq:retained13} and the outer branch estimates, as proved
+in the cited sections. Here the small gap \(U-L\) is essential.
+For example, \(\lambda b^2<U-L\) with
+\(\lambda=1.08459\cdot10^{-7}\) gives \(|b|<4\cdot10^{-8}\).
+Theorem~\ref{thm:ordinary-full} imposes none of these constraints
+on competitors.
+
+For \(S\in\mathcal V\) let \(z_j=G(x_j)\) be the absolute ranks of
+its twelve internal boundaries. Write \(r(S)=\sum_{j=5}^8 z_j-2\)
+and let \(P_I(t)\) be the minimum of \(J_I\) on \(\mathcal V\) at
+\(r=t\). This is the displacement in \eqref{eq:clipped} because
+the two exterior rays have equal mass and opposite extreme labels.
+
+\begin{thm}[Quadratic growth on the retained interval]\label{thm:measured}
+Each attainable displacement \(t\) has a unique minimizing profile
+\(S_t^*\) in \(\mathcal V\). The minimizer on \(\mathcal V\) is
+\(S_0^*\), which is odd up to null sets. Throughout the attainable range,
+\begin{equation}\label{eq:measured}
+ P_I(t)\ge P_I(0)+4\cdot10^{-6}t^2,\qquad
+ L<P_I(0)<L+5.573\cdot10^{-27}.
+\end{equation}
+\end{thm}
+\begin{proof}
+The class is convex in boundary ranks and mass-weighted profiles.
+Indeed, interpolation gives a convex combination on each group
+with weights proportional to its two masses. Uniformly bounded
+monotone profiles are precompact in each finite \(L^p\), and
+all the constraints are closed. Sections~5--6 of \path{Stability.pdf},
+using the pair estimates in \path{verification/central/Class.pdf},
+give the tangent inequality of Theorem~\ref{thm:slice} with
+\(\omega=.48\) and remainder at least
+\[
+ .006\sum_j f_j^2/\Gamma_j+.001\sum_i n_i\|\xi_i\|_2^2 ,
+\]
+where \(\Gamma_j\) is the maximum density on the larger interval
+allowed for boundary \(j\) in that supplement. This proves uniqueness
+at fixed \(t\).
+
+Set \(R(b)=\sum_{j=5}^8 G(Q_j(b))-2\). On \(|b|\le.0001\)
+we have \(.15237<R'(b)<.15238\), and \(R\) covers the attainable
+range. Section~8 of \path{Stability.pdf} verifies the hypotheses
+of \eqref{eq:uniform} for every member at its matched \(b\).
+Thus \(P_I(R(b))>L+\lambda b^2\) whenever \(R(b)\) is attainable.
+The trial \(T_0\) is feasible at zero displacement and satisfies
+\(J_I(T_0)<L+5.573\cdot10^{-27}\) by the interpolation in
+\path{Scalar.pdf}, Sections~2--3.
+
+It remains to compare with \(P_I(0)\) near zero. The eight samples
+from Appendix~\ref{sec:phase-price-D} also give the amount subtracted
+from the trial cost. This bounds the gradient. Centered differences
+of the cost and gradient at two scales bound the second
+derivatives along the trial (\path{Scalar.pdf}, Section~2).
+On chords joining
+slice minimizers with \(|b|\le b_0=10^{-9}\), transport the trial
+tangent to the point of the chord and divide by \(R'(b)\),
+using the linearly interpolated \(b\). For the resulting direction
+the bounds of \path{Scalar.pdf}, Sections~1 and 4, give in
+\eqref{eq:one-row}
+\[
+ c-l^2/m\ \ge\
+ \frac{9.5\cdot10^{-8}-(6.6\cdot10^{-7})^2/.00094}{.15238^2}
+ >4\cdot10^{-6}.
+\]
+Finally,
+\((\lambda-4\cdot10^{-6}\cdot.15238^2)b_0^2>5.573\cdot10^{-27}\).
+Reflection preserves the class and reverses \(r\).
+Corollary~\ref{cor:scalar-growth} proves \eqref{eq:measured},
+and uniqueness on the zero slice gives oddness.
+\end{proof}
+
+For the full problem \eqref{eq:completion} gives \(J_*\ge P_I(0)\).
+The exterior term may depend on the displacement. The theorem
+therefore does not assert oddness or uniqueness for the full
+Gaussian source.

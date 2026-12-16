@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.90in,bottom=.92in,left=.97in,right=.97in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor,booktabs}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{21,55,78}
+\definecolor{jade}{RGB}{0,96,89}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Ordinary scalar Gaussian control}
+\fancyhead[R]{\small\color{jade}H70 with H72 \quad 13 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{1.7pt}
+\setlength{\emergencystretch}{1.5em}\allowdisplaybreaks[2]\raggedbottom
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calP}{\mathcal P_2}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Tests at a measured departure}\\[5pt]
+{\small\color{jade}Signed pressure on a polygon, attachment to a center and the next measurement}
+\end{center}
+Use the ordinary setting and notation of H69. Retain $a=.04$, $q(x)=\mathbb P(X>x)$, and $Q,\phi$ for the standard normal survival and density. Reflect source, action, observation and report together on the left. We work on one wing at a time. For each of the two cases use the corresponding hypotheses of H69 together with the following bounds.
+\begin{itemize}
+\item On 5 take $o=v\in[35.894,35.906]$, $31.966\le\ell\le31.979$, $e(o)\le.092$, measured through at least $n+3.75$. Use an entering gap of $7.07$ and $e<.27$ throughout.
+\item On 6 take $o=w$, $\ell\le40.37172$, $e(o+.25)\le.1115$, measured through at least $n+4.15$.
+\end{itemize}
+Here $n$ is the old center, $o$ the measured action mean. At the actual first departure write $T=o+z$, and $s=o+t$ for \emph{any} far contact.
+\begin{theorem}
+The first bounds below and the estimates for the completed fifth group hold without a new center. The last column requires the indicated risk bound at the competing action.
+\[
+\begin{array}{c|ccc}
+ i&z&t&\text{if also }e(s)<.27\\\hline
+ 5&(4.20,4.85)&>7.87&t>8.10,\quad t-z>3.46\\
+ 6&(4.775,5)&>8.68&t-z>3.68
+\end{array}
+\]
+Suppose in addition that there exists a diagonal center $m>T$ with the distance and error limits in the first two columns below. Then $T$ has exactly two contacts, its far trace has error below $.27$, and the branch of $m$ extends analytically to this trace. Measure it up to the first departure or $m+4.40$ for 6, and through $m+4.30$ for 7. Write $P$ for its endpoint. Then $S'>.0176$ and $e(S)<.27$ throughout, with
+\[
+\begin{array}{c|cc|ccrc}
+ i+1&m-o\le&e(m)\le&m-T&P-m\ge&S'<&\operatorname{osc} S<\\\hline
+ 6&9.44&.155&(3.46,5.10)&4.15&.03854&.367\\
+ 7&10.050001&.1475&(3.68,5.276)&4.30&.03853&.370
+\end{array}
+\]
+The later-to-measured mass ratios are below $1.4\cdot10^{-6}$ and $3.6\cdot10^{-8}$, respectively. In particular, the seventh branch covers all ranks from its incoming cut through $57.58$.
+\end{theorem}
+
+\newpage
+\section{One signed test for both sides of a switch}
+We give details of the arithmetic reduction since the two signs at the height cap differ. Use a local origin $o$ and at a contact $s=o+t$ of $T=o+z$ put $F(y)=s-g(s-y)$. If $e(o+c)\le p$, stationarity and comparison with $o+c$ give
+\[
+ \int [(1+\tau y)F^2-2\tau F]\phi(y)\,dy=e(s)-\tau e'(s)
+ \le p+a(t-c)(2z-t-c)+.08\tau(t-z).
+\]
+If $e(s)<.27$ one can instead use $.27+.08\tau(t-z)$, which \emph{decreases} in $z$. Use both $z$ endpoints in every comparison, even when an endpoint depends on $t$.
+
+Assume the prefix before $T$ has report at most $s-u$ and observation density at $s-y$ at least $q(T)\phi(y)e^{B(z)+Dy-D^2/2}$, where $u=t-\epsilon$, $D=t+\delta$, $B$ affine. For a level $b\in(0,1)$ the two tests
+\[
+         y\ge D/2+(\operatorname{logit} b-B)/D,\qquad yub\ge1
+\]
+give $F(y)\ge ub$. Indeed the prefix pays the entire possible contribution of later actions $s+k$ since $(ub+k)e^{-ky-k^2/2}\le ub$ for $k\ge0$. Strict order across distinct sources supplies this condition also at unused ties.
+
+For the integrated comparison use the common upper limit $5.4$ on $y$. Take $t\ge t_0\ge5.45$, $u_0=t_0-\epsilon$. Choose $Y>1$ and $b_0$ with $Yu_0b_0\ge1,\ u_0 b_0>2\tau$. Assume the prefix conditions for $Y\le y\le5.4$. Decrease $B$ to at most $D^2/2-DY+\operatorname{logit} b_0$. Start with the quadratic at $ub_0$ when the threshold for $b_0$ is reached, and integrate its level derivative for $b>b_0$. Split $[b_0,1]$ into ten equal intervals and include the initial piece $[0,b_0]$. On each piece $[l,h]$ put
+\begin{align*}
+ W&=u^2(h^2-l^2),\qquad K=W-2\tau u(h-l),\qquad A=\tau W,\\
+ DH_i&=\max\{DY+\beta_i-\operatorname{logit} b_0,\ D^2/2+\beta_i-B(z)\}.
+\end{align*}
+Here $\beta_i$ is the mean logit with weight $b-\tau/u_0$, or the constant $\operatorname{logit} b_0$ on the initial piece. Then the lower test is
+\[
+       \sum_i[KQ(H_i)+A\phi(H_i)]-u^2[Q(5.4)+\tau\phi(5.4)]-1.075\tau^2 .       \tag{1}
+\]
+
+\newpage
+Indeed the normalized weight on each later interval shifts upward relative to either original density $b-\tau/u$ or $b$, by likelihood ratio. Both tail functions decrease. Jensen applies to their sum since $K,A\ge0$ and the argument exceeds one. Extending through infinity costs at most the displayed upper-tail term. For $\tau=.1,.2$ the negative part outside the test costs at most
+\begin{align*}
+ &\tau^2(1+\tau^2+3\tau^4+15\tau^6/(1-16\tau^2)+Q(4))\\
+ &\quad+2\tau\int_4^\infty(20+2y)\phi(y)\,dy+
+ \int_{1/\tau}^\infty(\tau y-1)(20+2y)^2\phi(y)\,dy <1.075\tau^2 .
+\end{align*}
+Pair the completed squares on $[-4,4]$ and expand $1/(1-\tau^2y^2)$ through the quadratic in $\tau^2y^2$ with geometric remainder. The positive tail uses the square again. For the negative tail, $|F(y)|\le20+2|y|$ by the entropy bound on the posterior second moment about the observation. There is mass above $10^{-26}$ in the first source unit of the group used below, within 11 of $s$. In the two later tests one can take the unit starting at $m-3.46$ or $m-3.68$.
+
+At each chosen anchor $(t_*,z_*)$ use the tangent to $KQ+A\phi$ at $H_i(t_*,z_*)$, holding $K,A$ at their actual values. Multiply the difference of the resulting lower and the contact upper by $D$. Because the arms of the maximum differ by the same quantity for every layer and each tangent slope is negative, the expression is the minimum of the two sums formed with a single arm throughout. Each sum is affine in $z$. At either affine endpoint in $z$ it is a polynomial in $t$ of degree at most four. The checker recovers Bernstein coefficients from its values on the five equally spaced nodes. No Gaussian quadrature or interpolation of the physical policy is needed.
+
+\paragraph{Likelihood input.}
+The following rows are in order of use. Rows C and D are only invoked in Section 4 after a first slope bound. The origin there is the new center $m$.
+\[
+\begin{array}{c|cc|c|cc|cc}
+ &o_{\min}&l&z&p&c&\delta&\epsilon\\\hline
+ A&35.894&31.979&[3.75,4.85]&.092&0&0&.05\\
+ B&44.60852&40.37172&[4.15,5]&.1115&.25&0&.03\\
+ C&43.98&40.52&[2.20,4.15]&.155&0&.240&.207\\
+ D&53.28&49.60&[2.20,4.30]&.1475&0&.250&.207
+\end{array}
+\]
+
+\newpage
+Use for $B(z)$ the tangent at the top $z_*$ of the tested domain to
+\[
+                \log(q(l)/q(o_{\min}+z))-.001 .
+\]
+This is a lower by increasing hazard. In A and B use Jensen on the measured group and $V/2+\log(1+r)<.001$ in H69 notation. By monotonicity the prefix report at observations through $o+x$ exceeds $o$ by at most
+\[
+ \left[V(e^{xw}-1)/w+rh e^{xh}\right]e^{V/2}<\epsilon,\qquad
+      x=7,8\quad\text{respectively}.
+\]
+For negative displacements use $x+u_{\rm left}/2$ in place of the secant ratio, smaller in both cases. Here $u_{\rm left}$ is the measured left radius, and $w,h$ are the H69 measured and extra upper displacements. The test only uses $t-y\le x$. All earlier actions improve the report. In C and D use the mass between $o-(o_{\min}-l)$ and $o+z$, whose odds increase with $o$. Its displacement lies between $-\delta$ and $\epsilon$ by Section 4. Since the larger gap gives the smaller exponent, $Dy-D^2/2$ is a lower on the likelihood exponent. Explicitly $y\le t+(\delta-\epsilon)/2$. The subtraction of the tail mass costs less than $.001$ in log.
+
+For $3.16\le t\le5.45$ one noise point suffices. The lower on $B$ is $9.8$. Take $y=.80$ through $4.70$ and $1.35$ thereafter. With $\sigma$ the logistic function put
+\[
+       b=(t-.207)\sigma(9.8+(t+.25)y-(t+.25)^2/2).
+\]
+Then $yb>1$ and $b^2 Q(y)>1.05$ by log concavity in $t$ and endpoint substitution. Monotonicity gives $e(s)>1.05$, larger than the trial upper. The remaining exclusions are the following domains in $(z,t)$. At the right ends of the first A and B rows and the C and D rows movement alone excludes all larger $t$.
+\[
+\begin{array}{c|cc|c@{\qquad}c|cc|c}
+ &z&t&\text{upper}&&z&t&\text{upper}\\\hline
+ A&[3.75,4.20]&[5.45,8.70]&p&B&[4.15,4.775]&[5.45,9.60]&p\\
+ A&[4.20,4.85]&[5.45,7.87]&p&B&[4.775,5]&[5.45,8.68]&p\\
+ A&[4.20,4.32]&[7.87,8.10]&p&C&[2.20,4.15]&[5.45,8.80]&p\\
+ A&[4.32,4.85]&[7.87,8.10]&.27&D&[2.20,4.30]&[5.45,9.10]&p\\
+ A&[t-3.46,4.85]&[7.87,8.31]&.27&&&&
+\end{array}
+\]
+In the last A row it suffices to use $t\ge8.10$, after the previous tests. All coefficients divided by the maximum $D$ exceed $.00488$ in \texttt{outward\_tests.py}, which specifies the short lists of anchors.
+
+
+\newpage
+\section{Completing label five}
+Use A after H69 on label 5. The first far contact satisfies $t>3.16$ since $n\ge o$. The uncapped tests give $4.20<z<4.85$ and $t>7.87$ for every far contact. We defer the tests requiring $e(s)<.27$ to Section 3. The corresponding uncapped tests B for label 6 require the additional sixth-group data of the theorem.
+
+The whole fifth width is at most $.0313+.65<.69$, and its variance at most $.000817+.000035(.65)^2<.00084$ by centering at $v$. Both entering and outgoing gaps exceed $7.07$. For the outgoing gap use $7.87-.65>7.07$ and strict order. In the application the entering gap satisfies $8.070-.24-.0313>7.07$. Apply H64 on both sides with $K=6.90$, $W=1.18$, width $.69$ and variance bound $.00084$. Then
+\[
+ S'\le .08/[2.08-.00174-(4+2(.69)^2)(.00084)e^{.00084/2+.69^2}]<.03865 .
+\]
+This holds on the entire true branch. Its length is at most $40.756-31.966$, so the width is below $.34$. The completed mean $u$ satisfies $0\le u-v\le.00002275$ by H69.
+
+Center each group at its own mean. The first row follows now. The second applies only after attachment and the length and slope tests of Sections 3 and 4.
+\[
+\begin{array}{c|c|ccc}
+ &\text{support}&M_2&|M_3|&M_4\\\hline
+ 5&[-.0313,.34]&.000981&.000094&.000009\\
+ 6&[-.0241,.367]&.000581&.000045&.0000031
+\end{array}
+\]
+Indeed the map from a mean-one exponential variable to the conditional source, then the action, has derivative bounded by $b=25L/T_0$ for an entering rank $T_0$ and slope $L$. This uses the increasing hazard bound including truncation. Centering gives the left support above $-b$. The centered action is dominated in convex order by the centered linear map of slope $b$, since the difference of the quantiles is decreasing with integral zero. For any convex test subtract a supporting line at the crossing. The second and fourth centered moments are bounded by $b^2,9b^4$, and Cauchy gives $3b^3$ for the third. Use $T_0\ge31.966,40.09$ and $L=.03865,.03854$, respectively. All these steps are independent of a refined rank estimate.
+
+\newpage
+\section{Attaching the trace to an available center}
+Here we first use the new center $m$ supplied by H71. The charge in H71 is positive on a set of positive conditional mass. Its proof uses the uncapped tests above. Since $m$ is its unique contact, all far contacts are below it. For the opposite trial $o+c$ let $D$ be an upper bound on $m-o-c$, and put $A(y)=e(m-y)$, $p_0=A(0)\le P_0$, $Y=e(o+c)$ or its stated upper. By strict order, any contact from a far trace at $T$ to this center has $0\le y\le b$, where
+\[
+ (D,P_0,Y,b)=(9.44,.155,.092,1.57),\quad(9.801,.1475,.1115,1.38).
+\]
+In the second row $m-o\le10.050001$. The actual distance to the opposing action is above $7.87$ on both rows. Comparison with that action and averaging the trials at the two ends with barycenter $m-y$ give
+\[
+ A'(y)\le a(D-y)+(Y-A(y))/(D-y),\qquad
+ A(y)\le B(y)=P_0+ay(D-y)+(Y-P_0)y/D .
+\]
+Indeed the first upper increases with spacing by the distance bound. In the second first increase the error at the center to $P_0$, then increase the spacing.
+
+Write $x=.17-P_0$. If $0<y\le.59$ and $A(y)\ge.27$, the I62 endpoint test gives
+\[
+ .10+x+(.198+1.4x)y^2+.115y^4
+       < yA'(y)\le y[a(D-y)+(Y-.27)/D].
+\]
+This is impossible using $y^4\ge .56y^2-.28^2$ and the negative discriminant. For $.59\le y\le1.09$ integrate the I62 derivative lower on $[0,h]$, $h=.59$, and use positivity to $1.09$. This gives
+\[
+ A(y)\ge p_0+C,\qquad
+ C=.526h^2/2+x(1.75h^2-h^4/8).
+\]
+Since $P_0+C>Y$ and $D-y>1$,
+\[
+ .310+h(3.5-h^2/2)(.17-p_0)
+ < A'(y)\le a(D-h)+(Y-P_0-C)/D+(P_0-p_0).
+\]
+The difference of the left and right bounds exceeds $.000089$ at $p_0=P_0$ on both rows and increases for smaller $p_0$. The term with $x$ in $C$ matters for this test.
+
+\newpage
+For $l=1.09\le y\le b$ put $\omega=\sqrt2(y-l)$. The I62 backward test gives
+\[
+ .460+l(3.5-l^2/2)x < A'(l)\le A'(y)\cos\omega+\sqrt2(A(y)-.31)\sin\omega.
+\]
+After substitution of the upper for $A'(y)$, test the affine expression at $A(y)=0,B(y)$. At zero use $a(D-l)+Y/(D-b)<.37$. At the top the derivative upper equals $B'(y)$. The resulting expression increases by $B(y)>.35$ and has endpoint value smaller than the left side by more than $.024$. All such contacts therefore have $y<.59$ and $A(y)<.27$. They belong to the same strictly convex component by I62. Thus there is exactly one far trace and analytic attachment, including all unused ties.
+
+The risk bound now permits both capped tests in A. For label 5 they give $t>8.10$ and $t-z>3.46$. The entering distance $C_0=m-T$ exceeds $3.46$ or $3.68$ by the trace bounds. For label 6 the I62 derivative comparison gives $A(y)\ge.263y^2$ on this short segment, hence
+\[
+ .0344 C_0^2\le H(T)\le.092+.04(9.44-C_0)^2.
+\]
+This proves $C_0<5.10$. On label 7, $C_0<10.050001-4.775<5.276$. In particular
+\[
+    43.98<m<45.35\quad\text{or}\quad 53.28<m<54.66.
+\]
+The inward signal gap exceeds $7.07$ by $8.10-.65$ or $8.68-.30$.
+
+\section{One-sided curvature and measurement}
+Use the I62 single-center test from $m$ up to the first far contact or radius $d=4.40,4.30$, respectively. The outward length $h=P-m$ exceeds $2.20$ and all short actions have error below $.27$ with displacement below $.59$. The later mass ratio satisfies
+\[
+ r(h)\le q(m_0+h)/(q(m_0-c_0)-q(m_0+h)),\qquad
+ (m_0,c_0)=(43.98,3.46),(53.28,3.68).
+\]
+The bound includes all later ranks even at an artificial endpoint. Before the length test we use only the displayed upper at $h=2.20$.
+
+\newpage
+Use the one-sided curvature proof of H64. Denote by $J(w,x,V)$ and $C(w,x,V,r,L)$ the restricted and free-side debits there, with $w$ a width upper, $x$ a distance bound to the measurement mean, $V$ a variance upper and $L$ the noise cutoff. With $u=m-S(T+)$ use
+\[
+ w=u+.59,\qquad V=u^2/4+.019(.097u+.019),\qquad L=3.25.
+\]
+Indeed the conditional upper-side fraction is below $.019$ by the preceding odds calculation at $h=0$, and positive source excess there is dominated by an exponential of mean $25/m_0$. Apply the displacement bound $.135$ and center at $m-u/2$ as in H64.
+
+On the inward portion the measurement mean lies in $[m-u,m+.002]$, since its positive excess over $m$ is at most $.019(.135)(25/m_0)<.002$. Use $x=u+.002$ and the displayed upper for $r(2.20)$. At $u=.255,.59$,
+\[
+             .00087+J+C+.08C_{\max}/u<2.08-.078 ,
+       \qquad C_{\max}=5.10,\ 5.276 .
+\]
+By convexity in $u$ this holds between those points. Subtracting the stationary identities at $m$ and the entering trace would give the opposite inequality. Thus $u<.255$. On the whole image use $u=.255$ in $w,V$, and $x=w$. Replacing $.08 C_{\max}/u$ by $.08/.047$ keeps the strict inequality. Hence $S'<.047$ throughout.
+
+A first far contact by $h=4.15$ on label 6 or $4.30$ on label 7 would have displacement above $3.16$. On the prefix from $m-c_0$ to that contact the displacements lie between $-.047C_{\max}$ and $.047d$. Thus C or D excludes every such contact, including a tie at the stated radius. Only now may we use the smaller upper bounds $1.4\cdot10^{-6}$ and $3.6\cdot10^{-8}$ on the remaining mass ratio.
+
+\paragraph{The full width in the curvature bound (H72).}
+Let $\lambda\le .047$ be the supremum of the slope on the measurement. In the free-side estimate of H64 set $L=4.30$ and use
+\[
+ x=w=\lambda(C_{\max}+d),\qquad V=\lambda^2v_*^2,
+ \qquad v_*=.625,\ .507 .
+\]
+The Gaussian excess estimate bounds the distance from the mean to the entering trace. At either trace we can use the whole width, since the mean lies between them. The conditional source quantile in a mean-one exponential coordinate has derivative at most $25/T\le v_*$. Applying this bound and the slope bound to two independent draws gives the stated variance. In particular $w<.46$ and the inward gap permits the $.00001$ debit of H64.
+
+\newpage
+For a positive test slope $p$ substitute $p$ for $\lambda$ in $w,x,V$ and define
+\[
+ D(p)=2.08-.00001-J(w,x,V)-C(w,x,V,r,4.30)-.08/p.
+\]
+The stationary equation gives $D(\lambda)\le0$ by passage to the supremum. The program \texttt{full\_width.py} gives the following strict lower bounds.
+\[
+\begin{array}{c|ccc}
+ \text{label}&\lambda_*&D(\lambda_*)&D(.047)\\\hline
+ 6&.03854&.00080390&.37234\\
+ 7&.03853&.00168947&.37463
+\end{array}
+\]
+The two losses have nonnegative power series in $p$. Thus $D$ is concave and positive throughout $[\lambda_*,.047]$. It follows that $\lambda<\lambda_*$ on each row. No gap on the outward side has been assumed.
+
+For completeness $e(S)\le p+.04\lambda_* C_{\max}^2$ with $p=.155,.1475$ respectively, by integrating $.08(X-S)S'$ on either side of the center. For measured mass $M>10^{-17},10^{-23}$, respectively, put $Z_0=\sqrt{.37^2-2\log M}$. By averaging over the measured label, the entropy argument gives $|g(s+y)-s|\le Z_0+2|y|$. With $b=3.30$, differentiation on the kernel and monotonicity of $g$ imply
+\[
+ e''(s)\le2+(b^2-1)e(s)+2\int_b^\infty(y^2-b^2)(Z_0+2y)^2\phi(y)\,dy .
+\]
+The mixed term is nonpositive by monotonicity. The resulting lower on the sender slope exceeds $.0176$ on both rows. This completes the measurement argument.
+
+\paragraph{Dependencies and remaining inputs.}
+H69 excludes persistence. The uncapped tests in Sections 1 and 2 precede H71, which proves occupation. Sections 3 and 4 then attach and measure the next branch using I62 and H64. In the paper the step from 5 to 6 precedes H73. The step from 6 to 7 requires additional bounds on the sixth group. It is unnecessary for the value estimate.
+\end{document}

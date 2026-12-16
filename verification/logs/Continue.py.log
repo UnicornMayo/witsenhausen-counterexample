@@ -1,0 +1,51 @@
+Verification manifest 23bd699c16e4e30f9c81975b71ce4d4cc432784002ff14ce72cd5988fe15f5bc
+common log moment and upper tilt mean [0.021257167334 +/- 2.52e-13] [0.0076321116951 +/- 8.77e-15]
+prefix: L*, lower factor, upper mean, remote errors [9.0250000000 +/- 3e-14] [0.99687630801 +/- 8.26e-13] [5.7132891724 +/- 1.12e-11] [4.5825363306e-12 +/- 1.28e-23]
+prefix: L*, lower factor, upper mean, remote errors [12.470000000 +/- 3e-14] [0.99753456028 +/- 1.59e-12] [6.2855659468 +/- 4.90e-11] [7.1423490345e-14 +/- 3.68e-25]
+separated side: mean lower, tail upper [1.4647620144 +/- 3.65e-11] [3.5670358930e-5 +/- 2.97e-16]
+source start and conditional variance [31.660000000 +/- 3e-14] [0.54574731632 +/- 3.55e-12]
+source start and conditional variance [40.090000000 +/- 1e-14] [0.35664520638 +/- 4.58e-12]
+minimum length, odds, hazard slack [5.6400000000 +/- 1e-15] [0.00035765362807 +/- 2.07e-15] [1.2464800000 +/- 3e-15]
+p, full width, width at minimum length, margin, unpaired margin [0.040300000000 +/- 3e-17] [0.38285000000 +/- 3e-16] [0.22729200000 +/- 3e-16] [0.034503137707 +/- 1.53e-14] [0.026837875679 +/- 1.66e-13]
+p, full width, width at minimum length, margin, unpaired margin [0.27400000000 +/- 3e-16] [1.1800000000 +/- 1e-15] [1.1800000000 +/- 1e-15] [0.077480751752 +/- 1.30e-13] [0.077480751752 +/- 1.30e-13]
+p, full width, width at minimum length, margin, unpaired margin [0.12421052632 +/- 4.22e-12] [1.1800000000 +/- 3e-15] [0.70054736842 +/- 1.06e-12] [1.0630613917 +/- 4.27e-11] [0.61465727773 +/- 4.66e-12]
+p, full width, width at minimum length, margin, unpaired margin [0.20921985816 +/- 3.98e-12] [1.1800000000 +/- 1e-15] [1.1800000000 +/- 3e-15] [0.45376813871 +/- 3.62e-12] [0.45376813871 +/- 3.62e-12]
+minimum length, odds, hazard slack [7.1900000000 +/- 3e-15] [3.2432868125e-5 +/- 2.02e-16] [2.6714600000 +/- 3e-15]
+p, full width, width at minimum length, margin, unpaired margin [0.038650000000 +/- 1e-17] [0.33432250000 +/- 3e-16] [0.27789350000 +/- 3e-16] [0.0011101655970 +/- 6.19e-15] [-0.00011516482909 +/- 5.09e-16]
+p, full width, width at minimum length, margin, unpaired margin [0.040300000000 +/- 3e-17] [0.34859500000 +/- 3e-16] [0.28975700000 +/- 3e-16] [0.085218241736 +/- 4.93e-13] [0.083853137702 +/- 2.32e-13]
+minimum length, odds, hazard slack [7.7400000000 +/- 1e-15] [1.0338782462e-6 +/- 1.75e-17] [6.3063680000 +/- 3e-15]
+p, full width, width at minimum length, margin, unpaired margin [0.038540000000 +/- 3e-17] [0.36613000000 +/- 3e-16] [0.29829960000 +/- 3e-16] [0.00025252626117 +/- 8.06e-16] [0.00019887347904 +/- 5.04e-16]
+p, full width, width at minimum length, margin, unpaired margin [0.040300000000 +/- 3e-17] [0.38285000000 +/- 3e-16] [0.31192200000 +/- 3e-16] [0.090588573635 +/- 4.03e-13] [0.090527956693 +/- 3.43e-13]
+PASS both prefix inputs, curvature and slopes.
+Entry into 5
+fourth exit B, slope cap for B, tangent, derivative, margin [9.318425721 +/- 7.71e-11] [1.315691689 +/- 2.26e-10] [6.640000000 +/- 3e-14] [-0.9269411595 +/- 4.68e-11] [0.2098938589 +/- 3.16e-11]
+Fourth stop margin [0.02175767807 +/- 2.54e-12]
+Occupation at (8.07,9.025), f F E [0.145068 +/- 3.14e-7] [0.255050 +/- 7.31e-7] [0.090163 +/- 3.85e-7]
+Initial lower force and price margins above 2681 954 millionths
+Initial upper force and price margins above 2565 721 millionths
+Refined lower force and price margins above 204 59 millionths
+Refined upper force and price margins above 15 13 millionths
+Risk at the measured fifth mean between 0.08886752809 and 0.09077827109
+PASS both switch comparisons and the fifth risk from the occupation point
+lower quadratic, trial upper [0.118080 +/- 4.08e-7] [0.146407 +/- 4.92e-7]
+lower quadratic, trial upper [0.118195 +/- 6.57e-7] [0.146407 +/- 4.92e-7]
+occupation 5 at endpoint, gain, slack [3.730000000 +/- 3e-14] [0.005054150560 +/- 3.33e-13] [0.0003041505597 +/- 3.22e-14]
+occupation 5 at endpoint, gain, slack [4.090000000 +/- 3e-14] [0.004756133106 +/- 3.87e-14] [6.133105961e-6 +/- 3.24e-16]
+refined contact, risk lower [7.310000000 +/- 3e-14] [0.2360424913 +/- 1.70e-11]
+initial fifth length B, slope cap for B, tangent, derivative, margin [10.31633820 +/- 1.07e-9] [1.579515158 +/- 2.60e-10] [7.707878115 +/- 2.08e-10] [0.06516377683 +/- 1.22e-12] [0.02634903085 +/- 2.11e-12]
+Upper terminal price [0.05752179200 +/- 1e-16]
+fifth length B, slope cap for B, tangent, derivative, margin [12.02425846 +/- 1.44e-9] [1.627608945 +/- 1.15e-10] [8.241370868 +/- 2.36e-11] [0.005688142283 +/- 9.14e-14] [0.002450831137 +/- 3.49e-13]
+sixth initial action B, slope cap for B, tangent, derivative, margin [12.69488580 +/- 3.53e-9] [1.643763594 +/- 2.74e-10] [7.550000000 +/- 1e-14] [-0.8623496468 +/- 2.27e-11] [0.08443832791 +/- 5.0e-14]
+Completed fifth log odds [12.02468346 +/- 1.44e-9] [12.81963023 +/- 4.79e-9]
+Entry into 6
+Occupation at (8.70,12.47), f F E [0.163385 +/- 4.60e-7] [0.303784 +/- 8.54e-7] [0.105626 +/- 4.41e-7]
+Sixth lower force and price margins above 50 137 millionths
+Sixth upper force and price margins above 91 52 millionths
+PASS the sixth comparison from the occupation point
+lower quadratic, trial upper [0.133799 +/- 5.27e-7] [0.164642 +/- 5.43e-7]
+lower quadratic, trial upper [0.133923 +/- 6.81e-7] [0.164642 +/- 5.43e-7]
+occupation 6 at endpoint, gain, slack 4.000000000 [0.002471293069 +/- 4.02e-13] [0.0006512930686 +/- 1.20e-15]
+occupation 6 at endpoint, gain, slack [4.360000000 +/- 1e-14] [0.001827192349 +/- 2.02e-14] [7.192349020e-6 +/- 1.39e-16]
+refined contact, risk lower [8.100000000 +/- 1e-13] [0.2215706978 +/- 2.46e-11]
+initial sixth length B, slope cap for B, tangent, derivative, margin [13.76219354 +/- 9.16e-10] [1.933754061 +/- 5.14e-11] [8.341902909 +/- 3.14e-10] [0.02240566877 +/- 3.88e-12] [0.02505865877 +/- 3.47e-14]
+PASS both occupations, five contact bounds and all three switch comparisons

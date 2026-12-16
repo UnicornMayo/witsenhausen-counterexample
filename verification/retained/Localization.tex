@@ -1,0 +1,1270 @@
+\documentclass[10pt]{article}
+\input{sections/preamble}
+\hypersetup{pdftitle={Gaussian localization and reconstruction. Supporting estimates}}
+\begin{document}
+\fancyhead[R]{\small\color{sea}Localization}
+\begin{center}
+{\LARGE\bfseries\color{ink}Gaussian localization and reconstruction\par}
+\medskip
+{\large Supporting estimates for Appendix E}
+\end{center}
+
+These calculations support the proof of localization in the accompanying
+paper. Sections~1 and~2 justify the contact and joint estimates in
+Appendices E.1 and E.2. Sections~3 and~4 supply the conditional
+occupation, persistence and posterior estimates used in Appendices E.3 and E.4.
+The order in which the hypotheses become available matters. For example,
+a measured mean can be used to test whether a branch persists, even
+when its last switch is still unknown.
+
+Use the notation and hypotheses of Appendix E. The source is
+\(N(0,25)\) with survival \(q\), \(a=.04\), and \(\phi,Q\) are
+the standard normal density and survival. Use \(g\) for the full
+posterior mean, \(e\) for its risk and \(S\) for the optimal sender.
+On the left reflect the whole experiment. The entry supplement
+is \path{Entry.pdf}. I, H and L denote the proofs I62, H63 and L63
+under \path{proof/Ordinary-lower}. Appendix G identifies the
+verification files.
+
+\section{Centers and contacts}
+\subsection{Rounding and caps in the ordered path}
+The separation lemma of Appendix E.1 separates components of \(\{e\le .34\}\)
+by more than \(3.60\). Since \(e''>1.031-3(.34)>0\)
+there, each is bounded with a unique minimum.
+At a minimum of risk above \(.11\) use its location and error
+(type C, labels 17 through 31). Otherwise use the inward site
+solving \(e'(z)=-.08\tau(z)\) and the masked error of Supplement I,
+Lemma 5 (type A, labels 0 through 16). Here \(\tau\) interpolates
+\(80\tau(i/20)=\operatorname{sgn}(i)\min(112,\lceil|i|/2\rceil)\).
+The mask can only reduce the charge to the common report, and the full
+site error in type A is at most \(.12\).
+
+For \(-480\le i\le480,\ 0\le n\le31\), interpolate labels
+within each type preserving their means. Use one independent
+uniform draw for all locations. The binary weights are bilinear
+interpolants of location and mark. They do not give action probabilities.
+Use the interpolation charge of Supplement I, Section 3.1, with vertex deductions and no
+conditional recovery.
+
+Allow all gaps of at least 71 steps. Mark the empty path and
+starts or finishes failing strict span beyond \(-150,150\).
+For each edge \((i,n)\to(j,m)\) with \(i\le150,\ j\ge0\)
+apply both columns of tests below, also to the reflected path.
+A failure marks the edge.
+\[
+ \begin{array}{c|c@{\qquad}c|c}
+    i & j-i & i & \text{maximum }m\\\midrule
+    i\le0 &128\text{--}137 &i\le95&16\\
+    0<i\le120 &123\text{--}143 &95<i\le120&17\\
+    120<i\le150 &117\text{--}150 &120<i\le150&19
+ \end{array}
+\]
+Put \(\eta=1/20\). The only endpoint information needed for
+the choice of cap is a bound on the full error. Set
+\[
+ j_n=\ind_{\{n>16\}}+\ind_{\{n>20\}},\qquad
+ K=180-6(j_n+j_m).
+\]
+At a site with available label \(n\) the error is at most
+\(.124+.108j_n\), by the type A bound and the upper incident
+type C knots. A rounded gap of \(d\) steps uses cap \(.48\)
+if \(d<K\), and \(.34\) otherwise. Both wings use \(.34\).
+Before rounding, use the higher cap if any draw does so.
+
+Indeed, for a gap with a high draw its true length \(G\)
+is below \((d+1)\eta\le K\eta\). As in Supplement I, Section~2.2,
+the only additional case is an action between the sites at
+distances \(r,s\ge2\). By the adjacent-pair projection lemma of Appendix D.1
+the sum of all three errors dominates
+\(\mathcal B_1(r)+\mathcal B_1(s)\).
+In the two-action estimate of Appendix E.1, if either lower bound is
+\(.82\), use just that pair and subtract its site error,
+at most \(.34\). Otherwise the sum less
+the two site errors is at least
+\[
+ 2(1.984-.124)-.36G-.108(j_n+j_m)\ge .48 .
+\]
+This proves the cap test without a separate table of distance
+bounds for the different labels.
+
+Let \(P_0,P^\circ\) be the exact base integrals with these fixed
+caps before and after rounding, and \(P\) the integral with the
+drawn caps. Let \(I_0\) be the available increments on always low
+intervals, including both ends. At either end with \(n\le20\)
+take the increment for source offsets from \(1\) to \(4\) using
+the action radius \(R_n\) in Section~3 of the entry supplement.
+On a low draw of a gap with such an end, \(K\ge162\).
+Both the original and the rounded length exceed \((K-1)\eta>8\).
+Thus the increments are disjoint and the opposite site price is at
+least \(.48\).
+The panel sum \(I\) therefore satisfies
+\[
+ I\le I_0+P^\circ-P,\qquad P_0+I_0\le J_* .
+\]
+Here \(I_0\) can maximize over compatible labels on each interval.
+A change of cap pays the increment before quadrature. Concavity
+in marks and the location chord bound give
+\(\E P^\circ\le P_0+a\eta^2/4\), with one active price at each
+source even when a site crosses it. The remaining allowance is
+\(a/(4\cdot80^2)+.005(1-1562399401/1562500000)\).
+Use Sections~1--4 of the entry supplement for the binary
+integrals, the stationary test on \([0,1.50]\) and both full tilt
+intervals of I, Lemma~5. Apply the interpolation proof of I,
+Section~3.1, to the exact credits. First fix the drawn labels. Given
+the rounded gap, replace each weight by its conditional mean by
+concavity. Interpolating back to the true gap recovers the
+weights at the true locations by affinity and independence of
+the location draw. Now average over the marks by concavity.
+The vertex allowance \(\max|\Delta w|\Delta\xi/4\) covers the
+covariance of the weight and error mark on each incident step.
+This gives the expectation bound in Section~6.
+
+Apply I, Section~4.1, to one passing draw. Inward tilt and
+rounding preserve closed grid windows and the retained sites are
+consecutive. Each \(0\le j\le150\) has predecessor \(i\le j-71\le79\),
+forcing type A. The incident upper knots at labels 17 and 19
+are \(.13,.17\). Thus the four spacing and error rows there
+apply, including a rounded inner index of zero. The first exterior
+center through \(10.40\) or \(11.65\) has predecessor at most
+\(4.70\) or \(5.95\), giving errors at most \(.11,.13\), respectively.
+
+\subsection{Excluding intermediate contacts}
+Use the two short-contact tests of Appendix E.1 and their parameters
+\(P,H,Y,d,D\). Write \(A(y)\) for the risk at displacement \(y\)
+from the stationary center and \(p=A(0)\). Put \(h=.59\).
+At a contact \(A(y)\le B(y)=P+y(b-ay)\), with
+\(b=2aH\) in case 1 and \(b=aD+(Y-P)/D\) in case 2.
+The first bound tests the center. For the second use the mixture
+of \(0,d\) with mean \(y\) from Section~3.1 of the paper, then increase
+\(d\) to \(D\). Stationarity at source \(x\) gives \(A'(y)=.08(x-y)\),
+hence \(A'\le B'\) in case 1. In case 2, testing \(d\) alone as in
+the same section gives for \(y\le1.52\)
+\[
+ A'(y)\le a(d-y)+\frac{Y-A(y)}{d-y}
+       \le a(D-y)+\frac{Y-A(y)}{D-y}.
+\]
+The right side increases with the trial distance since
+\(a(3.60-1.52)^2>.17\).
+
+\paragraph{Near the center.}
+Suppose \(p\le P,\ 0\le y\le h\) and \(A(y)\ge Q_*\) would imply
+\(A'(y)\le K-\lambda y\). Then \(A(y)<Q_*\) in every row.
+The last two rows will be used at the indicated departures.
+\begin{equation}\label{eq:contact-refine}
+\begin{array}{c|rrrr|r}
+ &P&K&\lambda&Q_*&10^6(4FG-K^2)>\\\midrule
+ \text{single center}&.17&.352&.08&.27&724\\
+                    &.154&.372&.08&.27&17699\\
+ \text{competing action}&.17&.3324&.04135&.27&23\\
+                    &.156&.35875&.04&.27&6444\\
+ \text{first departure}&.17&.188&0&.2077&23\\
+ \text{second departure}&.17&.216&0&.219&1216
+\end{array}
+\end{equation}
+For case 1 use \(A'\le B'\). For case 2 insert \(.27\) in the
+derivative bound and use \(1/(D-y)\ge1/D+y/D^2\).
+At zero use \(P<Q_*\). Otherwise the last derivative bound in
+Appendix E.1 and \(y^4\ge2vy^2-v^2\) with \(v=.275\) give
+\[
+ 0>F-Ky+Gy^2,\quad F=Q_*-P-.115v^2,\quad
+ G=.625-.7Q_*-1.4P+\lambda+.23v .
+\]
+But \(G>0\) and the last column gives \(4FG>K^2\) by substitution.
+
+\paragraph{Beyond the short interval.}
+For \(h\le y\le1.52\) the lower bound on \(A'\) in
+the derivative bounds in Appendix E.1 exceeds \(2a(H-h)\) in both rows
+of case 1. In case 2 integration gives
+\[
+ A(y)\ge A(h)>p+[.528+3.5(.17-P)]h^2/2>p+g ,
+ \qquad g=.09,\ .099
+\]
+in the two rows respectively. Since \(Y-P-g<0\) and \(D-y>1\),
+\[
+ A'(y)\le a(D-h)+(Y-P-g)/D+(P-p)<.310+2(.17-p)
+\]
+by substitution at \(p=P\). The gap increases as \(p\) decreases.
+
+For \(1.52\le y\le3.16\) give the center weight \(j\), with
+\(\log j\) affine in \(y\) and endpoint weights \(2.25,3.61\).
+A contact requires
+\[
+ \mathcal B_j(y)\le jp+A(y)\le jP+B(y).
+\]
+Divide by \(y^2\). The left side is log concave by Appendix D.1.
+The right side is log convex since both summands are. Indeed,
+\(B(y)=a(y+s)(R-y)\) with \(s>0,\ R>b/a>2y\), so
+\(2/y^2>1/(y+s)^2+1/(R-y)^2\).
+At the two endpoints the chords of \(\log(\mathcal B_1(y)/y^2)\)
+on \([1.50,2]\) and \([2,97/30]\) give
+\(\mathcal B_1(y)>.706,.836\), respectively. The unequal-weight
+bound in Appendix E.1 gives \(\mathcal B_j(y)>1.0052,1.4975\),
+whereas \(jP+B(y)\le.995124,1.496596\) in all four rows.
+This excludes the entire interval and replaces the weighted test
+in Supplement I, Section~5.2.
+
+\paragraph{Two or three actions.}
+For \(r\ge3.16\) the second line of the two-action estimate in Appendix E.1
+exceeds \(2P+ar(2c-r)\) by completing the square, for
+\((P,c)=(.17,2.20),(.13,2.38)\). Thus no contact can have
+this displacement from a center of risk at most \(P\) through
+source distance \(c\).
+
+At three sites with successive gaps \(r,s\ge3.16\),
+the adjacent-pair projection lemma of Appendix D.1 bounds the total risk below by
+\begin{equation}\label{eq:contact-far}
+ \mathcal B_1(r)+\mathcal B_1(s)>
+ \max\{3.90-.36(r+s),\, (94-8(r+s))/30\},
+\end{equation}
+since the first bound of the two-action estimate in Appendix E.1 is at least
+\(1.95-.36r\) here. At \(r+s\le7.70\) the total exceeds
+\(1.12\), ruling out a contact this far from both centers of
+risk at most \(.17\). Indeed the two endpoint trials give
+the upper bound \(3(.17)+ars\le3(.17)+a(3.85)^2<1.12\).
+At \(r+s\le9.20\) the total exceeds \(.68\), so between
+two such centers there is no further component of \(\{e\le.34\}\).
+This proves the comparisons needed in Supplement I, Section~5.2.
+For Section~5.3 use the short displacement and movement bounds
+at the end of the moment argument in Section~6 of the entry
+supplement. The intersection argument in Supplement I
+then gives the initial switches, including their two traces.
+
+\subsection{All contacts at the two initial departures}\label{loc:far}
+\paragraph{The error towards the preceding branch.}
+At a true cut \(x\) consider any contact \(s\), even an unused
+tie. Put \(F(z)=s-g(s-z)\) in outward coordinates. Suppose
+that at \(s-z\) the population below \(x\) has its own report
+at most \(s-k\), and density at least
+\(q(x)\phi(z)e^{B+Dz-D^2/2}\) for \(Y\le z\le L_0\), with
+\(k,D,Y>0\). Put \(h=D/2-B/D\), choose \(0<b<1\), and let
+\[
+ h_b=\max\{h,Y-\operatorname{logit}(b)/D\},\quad
+ \operatorname{logit}(\alpha)=\log(\alpha/(1-\alpha)).
+\]
+If \(kbY\ge1\), then
+\begin{equation}\label{eq:outer-level}
+ F(z)\ge k\alpha\quad
+ (b\le\alpha<1,\ h_b+\operatorname{logit}(\alpha)/D\le z\le L_0).
+\end{equation}
+Indeed, divide the posterior numerator for \(F-k\alpha\) by
+\(q(x)\phi(z)\). The prefix contributes at least
+\(k(1-\alpha)e^{B+Dz-D^2/2}\ge k\alpha\).
+Every later action is \(s+j,\ j\ge0\), by order, and its opposing
+contribution per unit of conditional mass is at most
+\((k\alpha+j)e^{-zj-j^2/2}\le k\alpha\).
+Only the observations in \eqref{eq:outer-level} need these prefix bounds.
+
+Integrate the levels against \(2\alpha\,d\alpha\) on \((0,1)\),
+using the threshold at \(b\) below \(b\).
+The clipped logit has mean \(\beta_b=1-b-\log(1-b)\) by integration.
+All thresholds are positive, so Jensen gives
+\begin{equation}\label{eq:one-mean-contact}
+ e(s)\ge\E F(Z)_+^2\ge k^2[Q(h_b+\beta_b/D)-Q(L_0)].
+\end{equation}
+Even a negative survival difference is a valid lower bound.
+We use this bound both here and at the outer contacts.
+
+\paragraph{Projection toward the following center.}
+To bound the error in the opposite direction we project the
+report as in Supplement H, \emph{All contacts at a first
+departure}, Lemma~2, with weight \(3\).
+
+Write \(m<n\) for the old and new centers, both diagonal contacts
+of risk at most \(.17\). At the true departure \(T=m+\rho<n\) take any far contact
+\(s=m+t\), including a tie of zero probability. Put \(y=n-s>0\)
+by strict order and the sole contact at \(n\).
+Of the hypotheses of Theorem~3 in the same supplement we use only
+\(m\ge m_0,\ 2.75\le\rho\le R,\ n-m\le d_+,\ t>\ell\)
+and \(|S-m|\le\lambda|X-m|\) on \([m-c,T]\) almost surely.
+We will exclude \(t\le p_*\) in both rows.
+\begin{equation}\label{eq:far-data}
+\begin{array}{c|cccccc|c}
+ m_0&c&\lambda&R&d_+&\ell&p_*& B\\\midrule
+ 7.50&2.38&.047&4.15&8.06&4.53&5.10&1.88\\
+ 12.60&2.08&.040&4.40&8.60&4.78&5.45&2.74
+\end{array}
+\end{equation}
+
+Suppose \(\ell\le t\le p_*\) and set \(F(z)=s-g(s-z)\). In both rows put
+\[
+ U=t-.04,\qquad D=t+.04,\qquad b=1/5,\qquad
+ Y=D/2-(B+\log 4)/D .
+\]
+The earlier-population estimate in Section~5 of the entry
+supplement applies with \(r_0=2.75\), displacement factor
+\(\lambda\) and observation \(m+3.5\). The displacement has
+the required sign by monotonicity about \(m\). In its notation both
+\(\delta\) and \(\epsilon\) are below \(.04\), and
+\[
+ \log\left(\frac{q(m_0-c)}{q(m_0+2.75)}-1\right)
+          -\tfrac12(V-.04^2)_+>B .
+\]
+For \(z\le t\) one may therefore increase \(\delta\) to \(.04\) in
+the Jensen bound before completing the square, giving the
+required density estimate with \(D,B\). On \(Y\le z\le\ell\) the earlier report is at
+most \(m+.04=s-U\), since \(t-Y\le3.5\) by convexity and
+the two endpoints. Also \(Y>1.50\) so \(UbY>1\).
+Equation~\eqref{eq:one-mean-contact} therefore gives
+\[
+ \E F(Z)_+^2\ge P(t)=U^2[Q(H)-Q(\ell)],\qquad
+ H=D/2-(B-\beta_b)/D .
+\]
+
+For \(F_-=(-F)_+\), Lemma~D.1 of the paper with weight three at
+\(n\) gives \(\E F(Z)_-^2\ge(\mathcal B_3(y)-.51)_+\).
+Testing the mixture of \(m,n\) with mean \(s\) and variance \(ty\)
+as in Section~3.1 of the paper gives the upper bound in
+\begin{equation}\label{eq:far-projection}
+ P(t)+(\mathcal B_3(y)-.51)_+\le e(s)\le .17+.04ty .
+\end{equation}
+
+We use the following shape property also at the outer cuts.
+With \(D,U>0\) of slope one, \(H=D/2-b_0/D\), \(b_0>0\),
+the function \(P=U^2[Q(H)-Q(\ell)]\) is decreasing and convex
+for \(0<H<\ell\le\infty\) and \(UHH'>4\).
+Indeed \(P'<0\) by \(\phi(H)>H Q(H)\), and \(H''<0\) gives
+\[
+ P''=2[Q(H)-Q(\ell)]+U\phi(H)
+             [H'(UHH'-4)-UH'']>0 .
+\]
+Here \(HH'=D/4-(B-\beta_b)^2/D^3\) increases, \(UHH'>5\)
+at \(\ell\), and \(H(p_*)<\ell\). We have \(P(p_*)>.2077,.219\) and
+\(P(\ell)>.36,.449\), respectively, with \(P'(\ell)>-.44\)
+in both rows (\texttt{Far.py}).
+
+If \(y\le3.16\), then \(n\) is the nearer center and the
+contact is short by Supplement I, Theorem~3. In the orientation
+from \(n\) towards \(s\), stationarity gives
+\(A'(y)=.08(t-\rho)\le .08(p_*-2.75)\).
+The last two rows of \eqref{eq:contact-refine} give
+\(e(s)<.2077,.219\), respectively, contrary to \(e(s)\ge P(p_*)\).
+
+Otherwise \(3.16<y\le d_+-t\le3.82\).
+Use \(\mathcal B_1(3.16)>.836\) from Section~1.2 and
+\(\mathcal B_1(3.82)>.6088\) from (E.1). The unequal-weight
+bound gives \(\mathcal B_3>1.3868,1.0207\) at these ends, so
+log concavity gives
+\[
+ \mathcal B_3(y)>1.02\exp(.46(3.82-y))
+              \ge1.02+.4692(t-\ell).
+\]
+Thus the gain covers the loss \(.44(t-\ell)\) in
+\(P(t)\ge P(\ell)-.44(t-\ell)\).
+Since \(ty\le\ell(d_+-\ell)\), the lower bound in
+\eqref{eq:far-projection} exceeds the upper by more than
+\(.058\) in both rows. This proves \(t>p_*\) even for an unused tie.
+The earlier weighted integrations in \texttt{Pair.py} and
+\texttt{Far.py} and the arithmetic in \texttt{Attachment.py}
+remain optional checks. We still use the equal-weight prices
+and the earlier-population bounds.
+
+
+\section{The comparison at a common displacement}
+\subsection{Additional information on the shorter chain}
+\paragraph{Extending the physical measurement through \(\beta=1.65\).}
+Use H63, \emph{Inputs}, subsection \emph{Short right side through
+\(\beta=1.65\)}, with the initial scalar contractions of L
+(\texttt{joincheck.py}, \texttt{extension}). For a short right
+wing on the closed interval \([-.012,1.65]\), write
+\(d_i=u_{i+1}-u_i\) and \(\ell_i\) for the inner to outer log mass
+ratio. We obtain
+\[
+\begin{gathered}
+ \beta>.68,\quad 21<u_3<22.68,\quad17.55<t_2<19.24,\quad6.96<d_2<7.34,\\
+ 3.47<t_2-u_2<3.90,\quad3.25<u_3-t_2<3.68,\quad4.16<\ell_2<5 .
+\end{gathered}
+\]
+By H the fixed point \(y\) is within \(.196\) of \(u_3\), so
+\(20.804<y<22.876,\ 3.054<y-t_2<3.876\). With incoming gap
+above \(5.27\), H62 row 3 forces a true cut \(T\) before the cap.
+Row D and the terminal radius test give \(2.85<T-y<4.40\),
+far offsets above \(4.96\) and slope below \(.039609\), hence
+width below \(.328\) and inward displacement below \(.154\).
+Repeat the second transition of Appendix E.1
+at \(23.654<T<27.276\), with \((R_*,D_*)=(4.40,8.60)\).
+The gap exceeds \(5.27\), the new center \(y'\) lies in
+\((26.254,31.476)\) with risk below \(.1690\), and H, Section~4,
+allows either kind of endpoint there.
+
+At the former terminal group the radius about \(y\) is below
+\(.039609(4.40)<.175\). Its incoming pair satisfies row 2
+of L by the bounds above, since the cut and both means are
+unchanged. For the new pair, \(2.28<y'-T<4.61\) and the new
+action radius is below \(.196\). Thus
+\[
+ 2.57<T-u_3<4.58,\qquad 2.08<u_4-T<4.81,\qquad
+ 5.27<u_4-u_3<8.60+.175+.196<8.98 .
+\]
+The lengths lie in \((4.75,8.77)\) and \((5.12,9.02)\),
+respectively. With \(15.35<T<27.66\) the same Gaussian mass
+bounds as in H, Section 5, give row 3. The first two rows
+are unchanged. Use the row 0 bound \(u_1\le11.02\) on the right and omit the
+auxiliary test placing the first right center within \(7.50\).
+The spacing upper \(d_0\le7.68\) still holds. Thus we use nine
+groups through \(\beta=1.65\) and eight above it. A negative
+middle mean can only come from two long wings. Reflect the entire
+law in that case. It suffices to consider \(\beta\ge0\), also
+in the central interval.
+
+\paragraph{The nearer center condition.}
+Here \(n\) counts the spacings on the right wing.
+Write \(k_i=t_i-(u_i+u_{i+1})/2\). For \(n=3\) we chose the
+nearer center. The fixed points of the two groups adjoining
+the signed cut \(-t_0^-\) therefore sum to at most zero.
+Both groups are nonterminal, so \(.02\le S'\le .04\) by L.
+For the fixed point \(y\), \(|x-y|\le4.40\), giving
+\[
+ S(x)\le y+.03(x-y)+.01|x-y|\le .97y+.03x+.044 .
+\]
+Let \(g_+,g_-\) be the mean source distances to this cut
+on its right and left. The source means sum to
+\(g_+-g_--2t_0^-\). Average the displayed bound on each group
+and add. With \(d=d_0^-\) and \(k=k_0^-\) this gives
+\[
+ 2\beta-d=2(k-t_0^-)
+ \le \frac{.03(g_+-g_--2k)+.088}{.97}.
+\]
+This also bounds \(t_0^-\), \(d\) and \(u_1^-=d-\beta\) from below.
+
+\subsection{Local moments and traces}
+Apply the following bounds to the same measured populations as in
+Appendix E.2, retaining the physical corrections throughout each
+enclosure. This local estimate is used whenever the reference
+comparison updates the group profiles.
+The stationarity equation determines the moments and both traces without
+series reversion. In the notation of L let \(Y=S-u,\ W=X-\bar x\)
+on a measured group and set
+\[
+ D(y)=2ay+e'(u+y)-e'(u),\qquad K=D'(0),\quad
+ H(y)=D(y)/K,\quad s=2a/K,\quad B=\E H(Y).
+\]
+Thus \(H(Y)=B+sW\). Write \(H(y)=y+\sum_{k=2}^6 p_k y^k\),
+allowing \(p_6\) to depend on \(y\) as in L. For \(1\le j\le4\)
+write \(H(y)^j=y^j+\sum_{k=j+1}^5 h_{jk}y^k+y^6 R_j(y)\).
+With \(m_k=\E Y^k,\ m_1=0\) put
+\[
+ C_j=\sum_{k=j+1}^5 h_{jk}m_k+\E[Y^6 R_j(Y)] .
+\]
+Taking expectations gives
+\[
+ m_j=\E(B+sW)^j-C_j\quad(j=4,3,2),\qquad B=C_1 .
+\]
+Use the range of \(R_j\) times the interval from zero to the sixth
+moment bound. Starting with \(B=C_1\), intersect three times in
+the displayed order, using \(m_4\ge m_2^2,\ m_5^2\le m_4m_6\)
+and \(m_5\in m_4[\inf Y,\sup Y]\).
+At signed source distance \(r\) from \(\bar x\) the endpoint
+action relative to \(u\) satisfies \(y=(B+sr)/(H(y)/y)\).
+For each frozen remainder the quotient is polynomial with constant term one.
+Intersect three times from the slope bound and use the integrated
+gain formula in L. Tighten the support by the two traces and the
+sixth moment by
+\(\|Y\|_6\le (|B|+s\|W\|_6)/\inf(H(y)/y)\).
+
+\paragraph{The off-center enclosures.}
+With \(P,A,C\) as in Appendix E.2, the first inclusion there
+intersects the current set for the errors in spacings and offsets.
+The second encloses a prescribed linear combination directly.
+Use \([.057,1.65]\) for \(n=4\) and \([1.65,3.67]\) for \(n=3\).
+Use 26 scalar passes of L and, for \(n=3\), six more with the
+translation test of the compact note at the first left edge.
+This gives \(6.07<d_i<8.2,\ -.555<\ell_i<8\), with
+\(d_i>6.6,\ \ell_i>0\) on each last pair.
+Start with source moments and slope bounds. A lower slope \(l\)
+gives \(m_2\ge l^2\E W^2\) by squaring differences of independent
+copies. Use this bound initially at \(n=3\) and in both measured
+updates for either chain. The compact and ray bounds retain all
+tail terms. The cap \(4.19\) in L admits an artificial end,
+whose distance exceeds \(4.209\).
+
+At successive stages use \(4,2,2\) comparisons and \(4,8,12\)
+equal parts for the reference residual. At every comparison
+intersect four times by the first inclusion, then project by
+the second and update the physical quantities. Use the
+nearer-center inequality after each
+scalar pass and each stage on the shorter wing, finally obtaining
+\(\beta<3.35\). The two measured stages on the two intervals
+require \(2(9+8)=34\) branch updates.
+
+\paragraph{The central enclosure.}
+For \(0\le\beta\le .057\) both wings have four measured groups
+beyond the middle. Keep the same reference \(P\) as on
+\([.057,1.65]\), with the nine-panel cut polynomials and the four
+quartic means. Use the same 26 scalar passes, normalized rows
+and four intersections per comparison. Add one profile stage
+with two comparisons, hence \(3\cdot9=27\) branch updates in all.
+Either endpoint may be censored.
+
+\subsection{The cost of inserting the last group}
+If the right wing has only three groups beyond the middle,
+we must supply the last group for the comparison.
+Let \(r_2,r,R\) be the last three trial boundaries, including
+the right endpoint, and \(C_3,c\) the last two constant coefficients.
+For the short bracket the geometry checks give
+\[
+ \begin{gathered}
+ 26<r<28.2,\quad 7<r-r_2<7.6,\quad R-r>6,\\
+ 0<c-r<4.1,\quad r-C_3<3.92,\quad 7.61<c-C_3<8.16 .
+ \end{gathered}
+\]
+Trim the last measured group at \(r\), or continue its inward terminal trace there. Put \(c\) on \((r,R)\). Write \(N=q(r)\) and \(A=q(r)-q(R)>0\).
+
+First keep only the prefix through \(r\). This step decreases the
+cost even if the inward terminal action must be extended. Write
+\(t=\min(z,r)\) with \(z\) the measured endpoint.
+Allow the inward trace at \(t\) to be a contact at \(y\)
+with \(|y-t|\le\delta\le10^{-11}\), covering the displaced states
+in the recovery supplement as well. Since \(z-u_3>3.68\),
+\(r-C_3<3.92\) and \(|u_3-C_3|<.21\), we have \(r-t<.5\).
+The trace lies within \(.21\) of \(C_3\).
+Thus \(y-S(t-)>3.25\), using \(3.68-2(.21)-\delta\)
+for \(z<r\) and \(7.61-4.1-.21-\delta\) otherwise.
+
+In (B.1) of the paper take \(W=r,\ \ell=3.25\). The hazard between
+\(t\) and \(r\) is below \(28.2/25+1/25.5\), so \(q(t)/N<1.8\).
+Call the normalized retained moment in (B.1) \(r_0\).
+Decreasing density bounds the mean on \([t,r]\) by its midpoint
+when \(t<r\), so
+\[
+ 4r_0\le4(.25+\delta)(1.8-1)<.81,\qquad
+ c_{\rm tail}:=\E[X-t+\delta\mid X>r]<.5+\delta+25/26<1.5 .
+\]
+Since \(\ell>c_{\rm tail}+2r_0\), the cost change at the original
+report satisfies \(\Delta J/(aN)<.81\ell-(\ell-1.5)^2=-.43\).
+Refitting the prefix can only lower its cost further.
+
+To bound movement on the added interval, let \(V\) have the law of \(X-r\) conditional on \(X>r\). The hazard exceeds \(x/25>1\) beyond \(r\), giving \(\E V^2<2\). Gaussian integration by parts gives \(\E V^2+r\E V=25\), so \(\E V>23/28.2>.8\). Enlarging the movement integral to the whole ray and maximizing over the two endpoints of \(0\le c-r\le4.1\) gives
+\[
+ a\int_r^R (x-c)^2\,dG(x)
+ \le aN\E[(V-(c-r))^2]
+ < .04N\max\{2,\,4.1^2-2(4.1)(.8)+2\}=.49N.
+\]
+
+For any block of the retained population with observation
+density \(p_i\), mass \(M_i\) and actions below \(c\) at distances to \(c\) between
+\(h_i,D_i\), use \(p_c=A\phi(\cdot-c)\).
+Write \(p=\sum_i p_i\) for the retained density and \(g_p\)
+for its estimate. By Jensen's inequality,
+\((c-g_p)^2\le\sum_i(p_i/p)D_i^2\).
+Multiply by \(pp_c/(p+p_c)\) and use \(p\ge p_i\) in each
+denominator. The refitting charge is bounded by the sum of
+\[
+ D_i^2\int\frac{p_i p_c}{p_i+p_c}
+ \ \le\ D_i^2\{M_i Q(h_i-t)+A Q(t)\},
+\]
+where \(Q\) is standard normal survival. Use \(p_i\) above \(c-t\)
+and \(p_c\) below.
+Use \((h_i,D_i,t)=(7.4,8.4,2.6)\)
+on the preceding group and \((13,66,5)\) on all earlier groups, whose combined
+mass is at most one. The distance bounds follow from the trial
+gaps in \([6.5,8.2]\) from the geometry test of
+Appendix F, the last gap below \(8.16\)
+and the action radius \(.21\).
+
+For clarity, use \(A\le N\), \(7\cdot10^{-9}<N<1.04\cdot10^{-7}\)
+and \(M_i/N<e^{7.82}\) on the preceding group.
+Indeed, by increasing hazard and the two Mills bounds
+\(x\phi(x)/(1+x^2)<Q(x)<\phi(x)/x\),
+\[
+ \frac{M_i}{N}\le1.032\frac{q(28.2-7.6)}{q(28.2)}
+ <1.032\frac{28.2+25/28.2}{20.6}\,e^{7.4176}< e^{7.82}.
+\]
+The same Mills bounds at \(5.64,5.2\) give the bounds on \(N\).
+For the two charges divided by \(N\) the upper Mills bound gives
+\[
+ 8.4^2(.00524+.00207)<.52,\qquad
+ 66^2(3\cdot10^{-7}+10^{-7})<.002 .
+\]
+For example, \(.4e^{-3.38}/2.6<.00524\) and
+\(.4e^{-3.70}/4.8<.00207\). All exponential comparisons follow
+by bounding \(e^x\) on \([0,1]\) by its sum through degree seven
+with remainder between zero and \(2x^8/8!\), then taking powers.
+In total, including the discarded tail, the increase is below
+\[
+ (.49+.52+.002-.43a)N<N<1.05\cdot10^{-7}.
+\]
+On the opposite side restriction suffices.
+
+
+\section{One action for the whole remaining ray}
+\subsection{The cost of avoiding the next component}
+At a true departure \(X_0\) apply the occupation lemma of Appendix E.1.
+The two costs of avoiding a nearby low-risk branch admit
+quadratic lower bounds with the same zero after subtraction
+of the constant in \(A\).
+
+Translate by the preceding action mean, \(\mu\) for group 5
+and \(v\) for group 6. In both cases the preceding measurement
+has already been proved to end at a true departure.
+Write \(z_0\) for the translated cut,
+\(x=z_0+\xi\) with \(\xi=X-X_0\), and \(L\) for the log ratio
+of the preceding group mass to \(N=q(X_0)\). Use
+\[
+ y=L-L_*,\qquad d=d_*+cy,\qquad b=d-z_0,\qquad K=d+1 .
+\]
+We send \(d\) in the trial. Measuring distances from one
+unit beyond \(d\) lets us use the same positive part in both
+lower bounds.
+Write \(m=m_0(X_0)\) for the mean excess. The inputs are
+\[
+\begin{array}{c|c|rr|rrrr|cc}
+ &X_0&X_-&X_+&L_*&H_y&d_*&c&b&m\\\midrule
+ 5&T&31.66&32.52&9.025&.37&8.07&.217&[3.73,4.09]&[.73,.755]\\
+ 6&R&40.09&40.71&12.47&.56&8.70&.19&[4,4.36]&[.59,.606]
+\end{array}
+\]
+Here \(X_-\le X_0\le X_+\), \(|y|\le H_y\), and
+\(25/(X_0+50/X_0)<m<25/(X_0+50/(X_0+75/X_0))\)
+by the Gaussian tail recurrence.
+In row 5 use \(3.946<z_0<4.39\) and \(8.99<L<9.07\) at
+\(z_0=4.15\), holding the fourth mass fixed. The source hazard
+lies between \(1.26\) and \(1.34\). In row 6 use
+\(L=\log(q(T)/q(T+u+z_0)-1)\), where \(u=v-T\), with
+\[
+ 31.883<T<32.06,\quad 3.911<u<3.947,\quad
+ 4.29<z_0<4.70,\quad u+z_0\le8.65 .
+\]
+Increasing hazard gives \(12.024<L<12.820\) at the two extremes
+of \(T\) and \(u+z_0\). In both rows \(b\) decreases in \(z_0\),
+since the derivative of \(L\) is at most \(1.70\). In row 6
+it increases in \(T,u\) at fixed \(z_0\). Substitution at the
+corresponding corners gives the stated ranges.
+
+\paragraph{Two bounds with a common zero.}
+Suppose the right trace exceeds \(t_0\). Take \(\eta=3/4\).
+The binary estimates proved below are
+\begin{equation}\label{eq:b-minor}
+ \begin{aligned}
+ B_1(d)&\le U_{\rm loc},\\
+ B_{3/4}(t)&\ge \lambda (K-t)_+^2 &&(t\ge t_0),\\
+ B_1(j)&\ge \tfrac13(K-j)_+^2 &&(j\ge W).
+ \end{aligned}
+\end{equation}
+Here and below the rows are
+\[
+\begin{array}{c|rrrrr}
+ &t_0&p&W&\lambda&U_{\rm loc}\\\midrule
+ 5&5.70&.17&8.79&.118&.1465\\
+ 6&7.54&.155&9.439&.13375&.16465
+\end{array}
+\]
+Here \(t_0>z_0\), \(W-t_0<3.16\), and
+\((K-W)^2/3<(.37)^2/3<.047\).
+Thus both minorants apply in the lemma, even with the cap in
+\(C\). Dropping the two restrictions in the infima after
+substitution and completing squares gives
+\[
+ A(x)\ge p/4+\alpha_1(K-x)_+^2,\qquad
+ C(x)\ge\alpha_2(K-x)_+^2,\qquad
+ \alpha_1^{-1}=25+1/\lambda,\quad\alpha_2^{-1}=25+1/.47+3 .
+\]
+
+The exponential comparison of Appendix E.3 now reduces the expected
+charge to two scalar endpoint tests per row. We verify the binary
+price inequalities \eqref{eq:b-minor} and the bound on the cost
+of the same trial at a provisional endpoint. The only observation
+laws required are the two tilts of a binary comparison below.
+
+\paragraph{Posterior averages under a change of observation law.}
+For a finite nonzero measure \(P\), write \(P_s\) for its
+probability tilt proportional to \(e^{su}P(du)\). Write
+\(P'\le_{\rm lr}P''\) if \(dP'/dP''\) decreases. This orders
+the expectations of increasing functions by the covariance inequality.
+
+\begin{lem}\label{lem:tilted-report}
+Let \(P\) have bounded support in \([-l,w]\).
+Draw \(Y\) with mean \(\mu\), finite exponential moments and
+variance at most one under every exponential tilt. Given \(Y\),
+draw an action from the Gaussian posterior of \(P\) at \(Y\).
+Its unconditional law \(R\) satisfies
+\[
+ P_{\mu-w}\le_{\rm lr}R\le_{\rm lr}P_{\mu+l},
+ \qquad
+ \E\Lambda(Y)\le\int e^{\mu u}P(du),\quad
+ \Lambda(y)=\int e^{uy-u^2/2}P(du).
+\]
+\end{lem}
+\begin{proof}
+For \(K(s)=\log\E e^{sY}\) we have \(K''\le1\),
+giving the bound on \(\Lambda\) by integration.
+The density \(dR/dP\) at \(u\) is
+\(D(u)=\E[e^{uY-u^2/2}/\Lambda(Y)]\). Its logarithmic
+derivative is the mean of \(Y-u\) under the weight
+\(e^{uY}/\Lambda(Y)\). Relative to the tilt \(u+l\)
+the weight \(e^{-lY}/\Lambda(Y)\) decreases, so
+\[
+ (\log D)'(u)\le K'(u+l)-u\le\mu+l .
+\]
+Reflection gives the other side.
+\end{proof}
+
+\paragraph{One set of prefix bounds.}
+In both rows use a centered group of mass \(M_0\ge6.5\cdot10^{-11}\)
+with law \(P\) on \([-l,w]\), \(l=.0313,\ w=.34\).
+Write \(U\sim P\), with \(\E U^2\le V=.000850\),
+\(\E U^4\le J=.000009\) and \(e^L=M_0/N\).
+Earlier actions lie below \(-j\), \(j=6.90\).
+At \(F=6.30\) we have
+\begin{equation}\label{eq:prefix-moment}
+ \int e^{Fu}P(du)<e^\psi,\qquad
+ \int uP_F(du)<\delta,\qquad
+ \psi=.0213,\quad\delta=.0077 .
+\end{equation}
+Indeed the exponential series is bounded by
+\[
+ C(F)=1+VF^2/2+\sqrt{VJ}F^3/6+
+ \frac{J}{w^4}\sum_{n\ge4}\frac{(Fw)^n}{n!}
+\]
+by Cauchy--Schwarz. We have \(\log C(F)<\psi\)
+and \(C'(F)-\delta C(F)<0\). The latter bounds
+\(\int(u-\delta)e^{Fu}P(du)\) above since each coefficient of
+positive order acquires the positive factor \(n/F-\delta\).
+Earlier actions only lower the prefix report. In particular the
+report is below \(\delta\) through \(F-l\) by the lemma at a point.
+
+Let \(f(t,\ell)\) be the fitted cost at \(0,t\) of masses
+\(e^\ell,1\), \(G=\log f\), \(H=t/2+\ell/t\) and
+\(p=\phi(y-t)/(e^\ell\phi(y)+\phi(y-t))\).
+Use the observation laws proportional to \(\phi p^i\), \(i=1,2\),
+with means \(\mu_i\). Integration by parts under any further tilt
+gives \(1=\Var(Y)+it\Cov(Y,p)\). For \(t>0,\ \ell\ge0\)
+both means are positive, and pairing the first density
+\(e^{-(y-t/2)^2/2}/\cosh(t(y-H)/2)\) up to scale about \(H\)
+gives \(\mu_1\le H\).
+Since \(\E_1p=1-\mu_1/t\), we also have
+\(\mu_2-\mu_1=\Cov_1(Y,p)/\E_1p\le1/(t-H)\) when \(H<t\).
+
+For \(t_0\le t\le K,\ 3/4\le\nu\le1\), take \(\ell=L-\log\nu\).
+Then \(H+l<F\) by using the largest \(t,\ell\).
+The lemma bounds the average prefix report under the first law
+by \(\delta\). The prefix density in units of \(N\) dominates
+\(e^L\phi\,e^{-V/2}\) by Jensen. The harmonic weight
+therefore dominates the binary weight with the same factor.
+Jensen on the squared distance gives, in the respective rows,
+\[
+ B_\nu(t)\ge \nu f(t,\ell)e^{-V/2}
+ (1-\delta/t)^2\ge\chi\nu f(t,\ell),\qquad
+ \chi=.9967,\ .9974 .
+\]
+
+For the upper price allow \(L\) up to \(9.688\) in row 5.
+Put \(t=d,\ \ell=L+\psi\). Then \(\ell<.18d^2\)
+and \(\mu_2\le H+3.125/d<F\).
+Write \(a_0=M_0\phi\Lambda/N,\ k=\phi(\cdot-d)\).
+By the lemma and convexity between \(0,F\),
+\(\E_2\Lambda(Y)\le e^\psi\). Taking the tangent in \(a_0\)
+at \(e^\ell\phi\), of slope \(p^2\), gives
+\(d^2\int a_0k/(a_0+k)\le f(d,\ell)\).
+
+Jensen in the prefix posterior splits the square over \(P\)
+and the earlier actions. Above \(w\) the likelihood increases
+on the support of \(P\), so its report lies in \([0,w]\).
+Below \(w\) allow \((d+l)^2\). For each earlier action \(-x\)
+use \(M_0e^{-V/2}\phi\) in the denominator and
+\(\phi(y+x)k(y)/\phi(y)=e^{-dx}\phi(y+x-d)\).
+As \((d+x)^2e^{-dx}\) decreases for \(x\ge j\), we get
+\[
+ B_1(d)\le f(d,\ell)+(d+l)^2 Q(d-w)
+       + e^{V/2}(d+j)^2e^{-dj}/M_0<f(d,\ell)+10^{-10}.
+\]
+Taking the tangent to \(G\) at \((d_*,L_*)\), denoted by stars,
+gives
+\[
+ B_1(d)\le
+ f_*\exp\{H_y|cG_{d,*}+G_{L,*}|+\psi G_{L,*}\}+10^{-10}
+ < U_{\rm loc},
+\]
+since \(cG_{d,*}+G_{L,*}<0\) in row 5 (\texttt{Continue.py}).
+
+\paragraph{Lower prices from the same binary experiment.}
+Set \(m=d_*^2(1/2-G_{L,*})\),
+\(M=d_*^3(G_{d,*}-1/d_*+d_*/4)\), \(M(v)=M+2mv+v^2\).
+By the overlap moment identities of Appendix D.3 with \(K=W\), \(m,M\)
+are the first two moments of \(L_*+s\) under the density
+proportional to \(\exp[-(L_*+s)^2/(2d_*^2)]/\cosh(s/2)\).
+Jensen applied to the change of weight gives
+\[
+ f(t,L_*+v)\ge
+ F_0(t,v):=f_*\frac{t}{d_*}
+ \exp\left(\frac{d_*^2-t^2}{8}+\frac v2+
+ \frac M{2d_*^2}-\frac{M(v)}{2t^2}\right).
+\]
+
+It remains to bound \(f(t,L_*+v)/(K-t)^2\) for \(t<K\).
+When \(v=y-\log(3/4)\), hold \(K-t\) fixed. The exact log price
+is concave in \(y\), so it suffices to use \(y=\pm H_y\).
+At either endpoint allow \(l=t_0+c(y-H_y)\le t<K\), covering
+the full range of \(K-t\). Write
+\[
+ \Gamma(t)=\log\frac{3\chi F_0(t,v)}{4(K-t)^2}.
+\]
+Use \(s=d-.2\) in both rows. At each endpoint \(y=\pm H_y\)
+the formula for \(F_0\) gives
+\[
+ \Gamma(l)>\Gamma(s),\qquad \Gamma'(s)<0,\qquad \Gamma''(s)>1,
+ \qquad e^{\Gamma(s)}\big(1-\Gamma'(s)^2/2\big)>\lambda
+\]
+(\texttt{Continue.py}). Indeed these four tests suffice since
+\[
+ \Gamma^{(3)}(t)=2/t^3+12M(v)/t^5+4/(K-t)^3>0 .
+\]
+On \([l,s]\) the convex derivative is negative at \(s\), so
+it can change sign only from positive to negative. The minimum
+is therefore at \(s\). On \([s,K)\) we have \(\Gamma''>1\).
+Completing the square gives
+\(\Gamma(t)\ge\Gamma(s)-\Gamma'(s)^2/2\).
+In both cases \(e^{\Gamma(t)}>\lambda\) by \(e^{-x}\ge1-x\).
+
+For \(v=y,\ W\le t<K\), the logarithmic derivative of
+\(F_0(t,y)/(K-t)^2\) is
+\(1/t-t/4+M(y)/t^3+2/(K-t)>0\), since \(0<K-W<.37\)
+and \(K<10\). At \(t=W\) the logarithm of this ratio has
+derivative in \(y\) at most \(1/2-2c/.37<0\). Thus we need
+only \(t=W,\ y=H_y\), where the ratio times \(\chi\)
+exceeds \(1/3\).
+This proves \eqref{eq:b-minor} since for \(t\ge K\)
+nonnegativity suffices. All evaluations use the three unsigned
+half moments at \((d_*,L_*)\) from Section~2 of the entry supplement.
+
+\subsection{Testing persistence from the measured mean}
+Keep the measured mean \(o\) fixed and use
+\(d=d_*+c(L-L_*)\) as in the occupation test.
+At the respective applications \(H(t)\ge as^2\).
+With \(b<\bar b\), \(B_1(d)<\bar U\), the persistence inequality in Appendix E.3 gives the savings below.
+\[
+\begin{array}{c|cc|rr|rr|r}
+ &o&t&s&\sigma& \bar b&\bar U&\text{saving above}\\\midrule
+ 5&\mu&T\ge\mu+4.39&4.40&.79&3.76&.147&.020\\
+ 6&v&R_0\ge v+4.70&4.66&.62&4.07&.165&.011
+\end{array}
+\]
+
+In row 5 use the fourth measurement itself, whether or not
+\(T\) is a switch. Holding its mass \(M\) fixed, apply the hazard
+bounds to \(L=\log(M/q(T))\) over \(4.39\le T-\mu<4.611\).
+Thus \(9.29<L<9.688\), \(d<8.214\), and \(b\) decreases with
+\(T-\mu\). At \(4.39\) we have \(L<9.3916\), giving \(b<3.76\).
+
+In row 6 take \(t=R_0\), even at an artificial stop.
+By the refined test below, \(31.966<T<31.979\) and
+\(3.92<v-T<3.935\). If \(t-v\ge4.70\), the length
+\(h=t-T\) lies in \((8.62,8.65]\). Integrate the hazard between
+\(x/25\) and \(x/25+1/x\). Then
+\[
+ 12.507<h(2T+h)/50\le \log(q(T)/q(t))
+ <12.562+\log(1+8.65/31.966)<12.812 .
+\]
+Thus \(12.47<L=\log(q(T)/q(t)-1)<12.812\).
+With \(d=8.70+.19(L-12.47)\) this gives
+\(.62<b=d-(t-v)<4.07\). The measured mass exceeds
+\(q(32.06)-q(38.81)>6.5\cdot10^{-11}\).
+The upper price comparison gives \(B_1(d)<\bar U\) in both
+rows. Since \(25/t\le\sigma<b<s\), substitution of the upper
+bounds on \(b,B_1(d)\) in the persistence inequality in Appendix E.3
+gives the last column.
+
+\subsection{Using the occupation prices at the switches}
+The trial for occupation already gives the binary loss and its two
+derivatives near the switch. We bound their changes on the straight
+segment to each test in Appendix E. The inputs of Section~3.1 give
+\[
+\begin{array}{cc|ccc}
+ d&L&10^6 f&10^6 F&10^6 E\\\midrule
+ 8.07&9.025&<146000&(255049,255051)&(90162,90164)\\
+ 8.70&12.47&(163384,163386)&(303783,303785)&(105625,105627)
+\end{array}
+\]
+since \(F=-f_d\) and \(E=f-f_L\).
+
+Use \(p_K,b_K,\delta=d^{-2}\) from Appendix D.3. In that proof
+\(0\le-\E_V s\le\delta L\E_V s^2<7\delta L/2\) by conditioning on
+\(|s|\). Thus \(1/2-\delta L\le p_V\le1/2-\delta L+7\delta^2L/2\).
+Differentiating \(F=d^3V-2dW\) gives
+\[
+ -(\log F)_d=d\frac{b_V-5\delta+2\delta^2/b_W}{1-2\delta/b_W},
+ \qquad
+ (\log F)_L=p_V-\frac{2\delta(p_W-p_V)}{b_W-2\delta}.
+\]
+Use \(p_V\le p_W\le1/2\), \(p_V(1-p_V)\le b_W\le1/4+\delta\)
+and \(0\le p_V(1-p_V)+\delta-b_V<7\delta^2/2\). Substitution gives
+\[
+\begin{array}{cc|ccc}
+ d&L&p_V&-(\log F)_d&(\log F)_L\\\midrule
+ {}[8.054,8.094]&[8.9795,9.0715]&(.36,.371)&(1.54,1.64)&(.338,.371)\\
+ {}[8.70,8.72]&[12.3493,12.47]&(.335,.346)&(1.64,1.74)&(.31,.35)
+\end{array}
+\]
+The corresponding price bounds follow from \(E_d=F_L-F\)
+and \(E_L=(F+2f/d)/d\).
+
+\paragraph{The two brackets at \(T\).}
+Use the first rectangle for the four tests and the two opposite
+corners of the refined rectangle. For increments \(x,y\) in \(d,L\),
+bound the change in \(\log F\) by
+\([-1.64,-1.54]x+[.338,.371]y\).
+Using \(1+z\le e^z\le1/(1-z)\) for \(z<1\) gives
+\(.249<F<.258\) on all six segments. When \(x<0\) also \(y<0\),
+so \(f<.146+.258(.016)\). Otherwise \(f<.146/(1-.0465/2)\)
+since \(f_L/f\le1/2\). Thus \(f<.151\) and the change in \(E\)
+lies in \([-.171,-.156]x+[0,.038]y\). In particular the two
+opposite corners give \(.088699<E<.0903588\) throughout the
+refined rectangle by monotonicity. Including the multiplier
+and separate error gives \(.08880<e_g(v)<.09084\).
+
+\paragraph{The bracket at \(R\).}
+Use \(L=12.3493,12.408\) and mean excess \(.6009,.6015\)
+at the lower and upper tests, respectively. For the latter bounds
+apply the recurrence of Section~3.1 at \(40.3597,40.385\).
+For the log odds use
+\[
+ \log\frac{q(x)}{q(y)}
+ =\frac{y^2-x^2}{50}+\log\frac{y+m_0(y)}{x+m_0(x)}
+\]
+at \((31.979,40.3597),(31.966,40.385)\), subtracting \(.000009\)
+at the first for the omitted ray and adding \(.0000014\) at
+the second. Here \(m_0(31.979)<.748,\ m_0(31.966)>.745\).
+For the last logarithm of a ratio \(r\), put \(t=(r-1)/(r+1)\).
+The error above \(2(t+t^3/3)\) is at most \(2t^5/(5(1-t^2))\).
+
+Use the second rectangle. At the lower test only \(L\) decreases,
+by \(h=.1207\). Thus for \(u=.35h\),
+\[
+ F>.303783(1-u+u^2/2-u^3/6),\qquad
+ E>.105625-h(.303785+2(.163386)/8.70)/8.70 .
+\]
+For the lower test derivative also use \(F<.303785/(1+.31h)\).
+At the upper test take \(x=.02,\ y=-.062,\ z=1.64x-.31y\).
+Then \(F<.303785/(1+z+z^2/2)\). Along the segment the averages
+of \(F,f\) exceed \(.2952,.1572\), respectively. Indeed their
+logarithms decrease at rates at most \(1.74x-.35y\) and
+\(8.72x/4-y/2\) per unit segment parameter, using \(F/f\le d/4\).
+Integrate \(e^{-r}\ge1-r\). Hence
+\[
+ E<.105627-.65x(.2952)+y(.2952+2(.1572)/8.72)/8.72 .
+\]
+Inserting the bounds in the force and price residuals gives the
+margins in Appendix E. The rational substitutions are in
+\texttt{OnePoint.py}.
+
+\section{Contact, length and slope bounds}
+These estimates use only the branch being measured, the earlier
+population and the mass left on the ray. Put
+\(r_x(d)=q(x+d)/(q(x)-q(x+d))\).
+If a measured interval starts at \(A\ge x\) and has length at least
+\(d\), its remaining mass relative to its own is at most \(r_x(d)\)
+by increasing hazard. The same bound holds by inclusion if the
+interval contains \((x,x+d)\). We use the ratio to
+exclude an early departure and to bound the loss of curvature.
+
+\subsection{One likelihood test for the five contact bounds}\label{sec:outer-likelihood}
+Consider a contact \(s=o+t\) at a cut \(o+j\), with
+\(3.13\le t\le8.80\). We use \eqref{eq:one-mean-contact} with
+\(L_0=\infty,\ b=.44,\ Y=.78\). Suppose the prefix report is at
+most \(o+\epsilon\), and the likelihood bound holds with
+\(2.95\le D\le t+\delta,\ B>1.14\).
+For \(k=t-\epsilon\ge2.95\) we obtain
+\begin{equation}\label{eq:outer-normal}
+ e(s)\ge k^2 Q(\max\{1.25,h\}),\qquad
+ h=\frac{t+\delta}{2}-\frac{B-1.14}{t+\delta}.
+\end{equation}
+Indeed \(kbY>1,\ \beta_b<1.14\),
+\(Y+(1.14-\operatorname{logit} b)/2.95<1.25\) and
+\(D/2-(B-1.14)/D\) increases with \(D\).
+
+\paragraph{One likelihood bound.}
+At the proposed departure \(o+j\) suppose \(H(o+j)\le P+aj^2\),
+so \(e(s)\le U=P+at(2j-t)\). With \(j_0\le j\le J\) the following
+rows exclude \(3.13\le t\le t_1\). Use
+\[
+ B(j)=-\log r_x(C+j)-v_0,\quad
+ (v_0,\epsilon,\delta)=
+ \begin{cases}
+ (.02,.18,.21)&\text{at a fixed point},\\
+ (.000425,.03,0)&\text{at a measured mean}.
+ \end{cases}
+\]
+\begin{equation}\label{eq:contact-rows}
+\begin{array}{l|rrrrrr|r}
+ &x&C&j_0&J&P&t_1&\text{margin above}\\\midrule
+ T&24.10&3.653&3.946&4.39&.025&6.64&.209\\
+ \text{length of 5}&31.66&3.44&2.20&3.75&.156&8.80&.026\\
+ R&31.883&3.911&3.75&4.29&.058&8.80&.0024\\
+ \text{entry into 6}&31.883&3.911&4.29&4.70&.058&7.55&.084\\
+ \text{length of 6}&40.09&3.59&2.20&4.15&.156&8.80&.025
+\end{array}
+\end{equation}
+For \(t_1\ge8.80\), \(U(t_1,J)<0\) and \(U\) decreases thereafter.
+
+At a measured mean \(o=\mu,v\), take \(D=t\).
+The completed fourth and fifth groups start at or above \(x\)
+and have length at least \(C+j\).
+Jensen gives the likelihood bound with \(v_0\) half the variance
+allowance. All required observations are at most \(6.4\) above
+\(o\) by the two endpoints of \(t/2+(B(J)-\operatorname{logit} b)/t\).
+For centered offsets \(U_0\) with \(|U_0|\le W=.367\) and variance
+at most \(V=.000850\), the report at this observation is at most
+\[
+ o+e^{V/2}V\max\{(e^{6.4W}-1)/W,6.4+W/2\}<o+.03 .
+\]
+Indeed subtract \(\E U_0=0\) in the posterior numerator.
+Use the exponential secant on positive offsets and
+\(1-e^{-s}\le s\) on negative offsets. Jensen bounds the
+denominator from below. Earlier actions only lower the report.
+
+\paragraph{Length from a fixed point.}\label{par:protect-length}
+In rows 2 and 5 use \(o=m\), the new fixed point. If a far
+contact occurs by \(m+J\), then \(j>2.20,\ t>3.16\) by
+the stopping and attachment lemma of Appendix E.3. The interval \((m-C,m+j)\)
+starts at or above \(x\) and belongs to the measured branch.
+Its offsets lie in \([-.21,.18]\) by the preliminary slope
+\(.0403\). Earlier actions are smaller. The conditional mean
+distance \(D\) to \(s\) lies in \([t-.18,t+.21]\) and the
+variance is at most \(.39^2/4\). Jensen gives the stated bound.
+
+\paragraph{Comparison at fixed likelihood.}
+Put \(d=t+\delta\) and \(\lambda=-q'/q\). In each row
+\[
+ 0<B'(j)\le\lambda_*=\frac{\lambda(x+C+J)}
+ {1-q(x+C+j_0)/q(x)}<2,\qquad B(j_0)-1.14>\lambda_*J .
+\]
+At fixed \(h=d/2-(B(j)-1.14)/d\), increase \(t\).
+Then \(j'\ge d/(2\lambda_*)+j/d\) and
+\[
+\begin{aligned}
+ k^3\frac d{dt}\frac U{k^2}
+ &=.08[tkj'-(t+\epsilon)j+\epsilon t]-2P\\
+ &\ge .08[3.13^2(2.95)/4-.57(4.70)]-2(.174)>0 ,
+\end{aligned}
+\]
+since \(t+\epsilon-tk/d\le2\epsilon+\delta\).
+The normalized difference between \eqref{eq:outer-normal} and
+\(U\) therefore decreases until \(j=J\) or \(t=t_1\).
+At \(t_1\) the unnormalized difference decreases in \(j\) since
+\(h(t_1,J)>1.25\) and \(\lambda_*\phi(h(t_1,J))<.08\).
+
+Set \(j=J\). The expression \(k^2Q(1.25)-U\) increases in \(t\)
+and is positive at \(3.13\). Where \(h\ge1.25\),
+\(d-h=\sqrt{h^2+2(B(J)-1.14)}>4\) and \(k/d>.90\).
+Thus \(khh'>4\) and the shape property in
+Section~\ref{loc:far} gives
+\(G''>.08\) for \(G=k^2Q(h)-U\). Use
+\(u=\min\{t_1,2.8+\sqrt{2.8^2+2(B(J)-1.14)}-\delta\}\).
+The last column bounds \(G(u)-G'(u)^2/.16\) from below,
+using \(G'(u)_+\) in place of \(G'(u)\) only at \(u=t_1\).
+The tangent plus \(.04(t-u)^2\) proves the claim
+(\texttt{Continue.py}).
+
+\subsection{Slope bounds on a measured branch}\label{sec:outer-slopes}
+\begin{lem}\label{lem:occupied-slope}
+Suppose a nondecreasing stationary sender with the full
+Gaussian posterior mean has an analytic branch on \((A,B)\)
+with risk below \(.27\), width at most \(W\le1.18\) and
+action variance at most \(V\). Write \(p\) for its supremum
+slope. Then \(p\le.274\) and
+\begin{equation}\label{eq:slope-test}
+ 2.08\le .08/p+(4+2W^2)V e^{W^2}+C_-+C_+ .
+\end{equation}
+On either side one can take \(C_\pm=.00004\) for a gap of
+at least \(6.40\). For relative mass at most \(r\), and any
+\(L>1\) one may also take \(C_\pm=M(W,r,L)+N(W,L)\), where
+\[
+\begin{aligned}
+ P_W(z)&=2+(2+W^2)z^2+Wz(z^2+1)+(z^2-3)^2/8,\\
+ M(W,r,L)&=r\phi(0)e^{W^2/2}
+ \left(\frac12+\int_0^L P_W(z)e^{Wz}\,dz\right),\\
+ N(W,L)&=\tfrac14[L^3+6L+4W(L^2+3)+4W^2L]\phi(L)
+       +\left(\tfrac52+\frac1{L^2-1}\right)Q(L).
+\end{aligned}
+\]
+\end{lem}
+
+\begin{proof}
+The equation \((.08+e''(S))S'=.08\) and
+\(e''+3e>46/45\) give \(p\le.274\). Let \(g_0,e_0\)
+denote the report and risk of the branch alone. At an action
+\(s\) on it put \(f(z)=g_0(s+z)-s\). The posterior moments give
+\(|f|\le W,\ |f''|\le W f'\), whence
+\[
+ e_0''(s)=2\E[(1-f'(Z))^2+f(Z)f''(Z)]
+ \ge 2-(4+2W^2)V e^{W^2}.
+\]
+Indeed average the posterior variance \(f'\) about the branch
+mean \(m\). By Lemma~\ref{lem:tilted-report} at \(Y=s+Z\),
+the averaged posterior lies between tilts of the branch with
+parameters in \([-W,W]\). For \((u-m)_+^2\) use the upper
+tilt and for \((u-m)_-^2\) the lower one. Either density
+relative to the branch is at most \(e^{W^2}\) by Jensen.
+
+\emph{Ordered populations.}
+At \(s+z\) draw an action from the full posterior and,
+independently, one from the branch posterior. For each exterior
+side orient the axis toward it and write \(h,a\) for the two
+offsets from \(s\). The contribution to \(e''-e_0''\) is the
+integral against \(\phi(z)\,dz\) of the conditional mean of
+\begin{equation}\label{eq:outer-direction}
+ (h-a)[(z^2-1)(h+a)-z(z^2+1)]=:D
+\end{equation}
+on the event that the first draw belongs to this side, with
+zero elsewhere. Indeed \(e''-2\) integrates the posterior mean
+of \((z^2-1)h^2-z(z^2+1)h\). The conditional variance in
+\(h^2\) is the derivative of the conditional mean, so integration
+by parts gives the usual mixed term \(-4z(g(s+z)-s)\).
+The two branch draws cancel in expectation. Reflection preserves
+the formula. We have \(h\ge0,\ h\ge a,\ |a|\le W\).
+For \(|z|>1\) write \(T=z+2z/(z^2-1)\), so
+\(D=(z^2-1)(h-a)(h+a-T)\). Thus \(D\ge0\) below \(-1\).
+
+\emph{A separated side.}
+For \(h\ge6.40\) and \(-1\le z\le2\),
+\(D/h^2\ge z^2/2-1.024\), since \(a^2/h^2<.035\),
+\((h-a)/h^2<.186\) and \(z(z^2+1)\le2.5z^2+1/8\)
+on \([0,2]\) by factoring \(z(z-1/2)(z-2)\).
+The logarithmic derivative of the posterior weight at each \(h\)
+is \(h-(g(s+z)-s)\ge6.40-\sqrt{.27/Q(2)}>2.95\)
+by monotonicity and the risk bound. With \(\phi\) included,
+the mean on this interval is at least that of \(N(2.95,1)\)
+truncated above at 2, by likelihood ratio order and lower truncation.
+It is therefore at least \(2.95-\phi(.95)/Q(.95)>1.44\).
+Jensen gives a nonnegative contribution. Take \(b=4.78\).
+On \([2,b]\) convexity gives \(T<h+a\) by the two endpoints.
+Thereafter \(T'\le1\), and when \(D<0\) we have
+\(h-a<T+2W<z+3\). Thus the loss is at most
+\[
+ \int_b^\infty(z^2-1)(z+3)(z-b)\phi(z)\,dz
+ =(b+3)\phi(b)+2Q(b),
+\]
+below \(.00004\).
+
+\emph{A side of small mass.}
+For \(z\ge L\), completing the square in \(h-a\) gives
+\(-D\le (z^2-1)(T+2W)^2/4\).
+Integration gives \(N\), bounding \(1/(z^2-1)\) by
+\(1/(L^2-1)\). Elsewhere divide the likelihood by the
+branch contribution per unit mass. For \(-1\le z\le0\) this
+bounds the weight including \(\phi(z)\) by
+\(e^{W^2/2}\phi(h)\) per unit relative mass since \(h\ge a\).
+Use \(-D\le(1-z^2)h^2\) and \(4/(3e)<1/2\).
+
+On \([0,L]\) the corresponding bound is
+\(e^{W^2/2+Wz}\phi(z-h)\). Put \(u=z-h,\ q=z^2-3\). Then
+\[
+ -D\le (2+W^2)z^2+Wz(z^2+1)+qzu-(z^2-1)u^2.
+\]
+The square \((q-4zu)^2\ge0\) and \(P_W(z)\ge2(1+z^2)\)
+give \(-D\le P_W(z)(1+u^2/2)\le P_W(z)e^{u^2/2}\).
+This proves the bound \(M\) with no lower restriction on \(W\).
+\end{proof}
+
+\paragraph{Keeping length and mass together.}
+If the branch starts at or above \(x\) and its length \(d\) lies
+in \([d_0,d_1]\), put \(W(d)=\min\{W_0,pd\}\), \(W_0=1.18\).
+For \(0\le z\le L\), the product
+\(r_x(d)e^{W(d)^2/2+W(d)z}P_{W(d)}(z)\) decreases provided
+\[
+ d_0\lambda(x+d_0)\ge2+W_0(W_0+L) .
+\]
+Indeed \(P_W\) has degree two in \(W\) with nonnegative
+coefficients. Before the cap the logarithmic derivative is at
+most \(-\lambda(x+d)+[2+W_0(W_0+L)]/d\). Above the cap only
+the mass ratio decreases. The half term in \(M\) satisfies the
+same bound. Thus in \eqref{eq:slope-test} we can use
+\[
+ V=vp^2,\quad W=W(d_1),\quad C_-=.00004,\qquad
+ C_+=M(W(d_0),r_x(d_0),L)+N(W(d_1),L),
+\]
+where \(v\ge\Var(X\mid X>x)\) by the spread estimate in Appendix D.2.
+The following rows satisfy the hazard condition already with
+\(\lambda(t)\ge t/25\). The last column is a lower bound on the
+deficit of the right side of \eqref{eq:slope-test} from \(2.08\).
+\[
+\begin{array}{c|rrrrr|c|r}
+ &x&d_0&d_1&v&L&\text{excluded slopes}&\text{deficit}\\\midrule
+ \text{before}&31.66&5.64&9.50&.546&3.20&[.0403,.274]&.034\\
+ 5&31.66&7.19&8.65&.546&4.33&[.03865,.0403]&.0011\\
+ 6&40.09&7.74&9.50&.357&4.33&[.03854,.0403]&.00025
+\end{array}
+\]
+Between the breakpoints \(p=W_0/d_i\) the right side is convex
+in \(p\), since apart from \(1/p\) all terms have power series
+with nonnegative coefficients there. Check the endpoints and any
+interior breakpoints (\texttt{Posterior.py}). Thus \(p<.0403\)
+before the length test and \(p<.03865,.03854\) afterwards.
+The final widths are below \(.34,.367\), and the remaining mass
+ratios are below \(.000033,.0000014\), respectively.
+
+\subsection{Entry into either outer branch}\label{par:entering-actions}
+Here is the common argument once a branch through \(m\) has
+been attached at \(A\) by the occupation lemma of Appendix E.1.
+Let \(o=\mu,v\) respectively, \(s=S(A+)\), and use the measurement caps of
+\(R_0=\min(R,n+4.65,T+8.65)\) and \(m+4.40\), respectively,
+in the stopping and attachment lemma of Appendix E.3. We use
+\[
+ H_*< H(A)\le P+.04(A-o)^2,\qquad
+ m-o<D,\quad e(m)<.155,\quad s-o>t_1 .
+\]
+The earlier actions lie below \(o+w\). The rows give the inputs
+and the resulting bounds \(C_-<m-A<C_+,\ s-o>t_2\).
+\[
+\begin{array}{c|rrrrr|rrr}
+ A&H_*&P&D&w&t_1&C_-&C_+&t_2\\\midrule
+ T&.6298&.025&8.79&.24&6.64&3.44&4.57&7.31\\
+ R&.67314&.092&9.44&.34&7.55&3.59&5.10&8.10
+\end{array}
+\]
+Indeed testing \(m\) gives the lower distance bound since
+\(.155+.04C_-^2<H_*\). The upper one follows from
+the lower entry cost \(C^2/27\) in Appendix E.3, since
+\(C_+^2/27>P+.04(D-C_+)^2\).
+
+Now \(m>35.10\) by \(A>31.66\) in the first row and
+\(A>40.09\) in the second. The caps therefore extend past \(m+3.75,m+4.15\), respectively,
+and for group 5 the shorter cap lies at most \(4.65\) beyond \(m\).
+Here \(e(m)<.154\) for group 5 by the occupation test.
+The entering gap exceeds \(t_1-w\ge6.40\). Thus the preliminary slope test applies.
+Throughout the branch, \(|x-m|\le5.10\) and
+\(|x-S(x)|\le |x-m|\). Integrating \(e'(S)=.08(x-S)\)
+from the center gives
+\[
+ e(S)\le e(m)+.04(.0403)(5.10)^2<.197 .
+\]
+On \(t_1\le t\le t_2\) apply \eqref{eq:outer-normal} with
+log bound \(B(j_0)\) from rows 1 and 4 of \eqref{eq:contact-rows},
+respectively.
+There \(h>2,\ khh'>4\), so the same shape property gives
+a decreasing lower bound. At \(t_2\) it exceeds \(.236,.221\),
+respectively. This proves \(s-o>t_2\).
+
+In particular the gap now exceeds \(7\), and in the second row
+\(m>s>v+8.10>43.90\). Thus both rows meet the center and distance
+hypotheses of the length test in Section~\ref{sec:outer-likelihood}.
+It excludes even ties through \(m+3.75,m+4.15\), respectively.
+The final slope and ray bounds follow from the corresponding
+rows in Section~\ref{sec:outer-slopes}. Each application uses
+only the inputs at that cut.
+
+\paragraph{The lower slope.}
+After the length test the measured mass exceeds \(10^{-17}\)
+since \(A<32.52,\ B>38.81\) or \(A<40.76,\ B>47.91\).
+For an action \(s\) on the measurement Jensen applied to the
+reciprocal likelihood under the full posterior gives
+\[
+ |g(s+y)-s|^2
+ \le \left(|y|+\sqrt{(|y|+.37)^2-2\log(10^{-17})}\right)^2
+ \le 5y^2+119 .
+\]
+For the first inequality use just the measured contribution
+to the density. For the second apply
+\((a+b)^2\le3a^2+3b^2/2\) and
+\((|y|+.37)^2\le4y^2/3+4(.37)^2\).
+In the kernel derivative the mixed term
+\(-4\E[Z(g(s+Z)-s)]\) is nonpositive by monotonicity.
+With \(b=3.25\), integration by parts therefore gives
+\[
+\begin{aligned}
+ e''(s)&\le2+(b^2-1)(.197)
+      +2\int_b^\infty (y^2-b^2)(5y^2+119)\phi(y)\,dy\\
+ &=2+(b^2-1)(.197)+2[134b\phi(b)+(134-124b^2)Q(b)]<4.36.
+\end{aligned}
+\]
+Hence \(S'>.018\).
+\end{document}

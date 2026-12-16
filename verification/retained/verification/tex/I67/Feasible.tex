@@ -1,0 +1,86 @@
+\section{An independent whole-source feasible value}
+Define the sender \(A\) by the original nineteen polynomials
+at zero phase. For each exterior ray let \(x_e\) be the
+corresponding outermost cut and \(s_e\) the corresponding
+\texttt{shift} in the \texttt{exterior} array of \texttt{base.json}.
+On that ray set
+\[
+ A(x)=s_e+2\cdot10^{-11}(x-x_e).
+\]
+This replaces the two zero slopes in the file. Since
+\(|s_e|<|x_e|+10\) and the slope lies in \([0,1]\),
+\(|A(x)|\le |x|+10\) on both rays.
+
+Keep the central seventeen panels through absolute source
+\(69.84610176955\ldots\), the exact next-to-last cut.
+The omitted source has \(|X|>69\) and \(|A|\le|X|+10\).
+On the retained source \(|A|<65\), so its fitted report is
+bounded by \(65\). Write \(J_{17}(A)\) for this restricted
+fitted cost and \(J(A)\) for the full fitted cost. Evaluating the
+restricted report on the omitted states costs at most
+\(.04(2|X|+10)^2+(|X|+75)^2\le6X^2\) per state. Thus
+\[
+ 0\le J(A)-J_{17}(A)\le
+     6\mathbb E[X^2{\bf1}_{|X|>69}]<7.36\cdot10^{-39}.
+\]
+
+Use 46 Gauss--Legendre nodes on each retained panel. Its
+length is below 11. On the panel ellipse of ratio 4 the action
+differs from its constant coefficient by less than one, the
+source modulus is below 84 and its imaginary part below 11.
+For any report bounded by 65 the transformed cost including the
+source density and Jacobian has modulus below \(2\cdot10^5\).
+Taking infima as before gives error at most
+\(17(2\cdot10^5)11\cdot4^{-92}<1.53\cdot10^{-48}\).
+
+For the resulting positive discrete prior compute the retained
+movement plus the action second moment, less the observation
+integral of the squared first likelihood moment divided by the
+likelihood. The lattice uses \((k+1/2)/80\) through modulus 88.
+Write \(D\) for a neighboring center gap and \(m,m'\) for the
+two discrete panel masses. Direct tests give
+\[
+       6<D<10.3,\qquad
+       D(D-.4)/2-|\log(m'/m)|>14 .
+\]
+Every action is within .20 of its own center. Hence in moving
+one panel farther than an incident panel, the total absolute
+likelihood decreases by a factor at least \(e^{14}\) by the
+Gaussian distance comparison. Use the same argument at each
+further step. On the strip of height .22 the incident half-angle
+is at most \(.22(10.3/2+.20)\), so \eqref{ratio} exceeds .30.
+The observation integrand is bounded in modulus by
+\(65^2 e^{.22^2/2}/.30\) times the real likelihood at the real
+part of the observation. Total quadrature mass is below two.
+Thus the observation error is below
+\[
+ 50000\left[\frac{2}{e^{2\pi(80)(.22)}-1}
+                  +\frac{2\phi(22.9)}{22.9}\right]<10^{-43}.
+\]
+The sum, with all errors included, gives
+\[
+ .166922310095540647682618268095948<J(A)
+           <.166922310095540647682618268095951 .
+\]
+This upper price uses a physical sender on all source ranks and
+one receiver fitted to that law. The source restriction serves
+only to bound the numerical error.
+
+\paragraph{Verification details.}
+All displayed decimal bounds in the comparison use directed ball
+arithmetic, with rational polynomial substitution for the trial
+and exact integer minors for the matrix. On a half-step observation
+lattice of rate \(G\) starting at \(-H+1/(2G)\), use
+\[
+ \phi(y-s)/\phi(y)=
+      \exp(s(-H+1/(2G)-s/2))\,(\exp(s/G))^j
+\]
+at the \(j\)-th observation. Factoring \(j=2Gk+l\) gives a matrix
+product for each likelihood moment. No support mask, threshold
+division or panel deletion is used in the finite sums.
+The directory \texttt{verification/price/I67} contains
+\texttt{model67.py} and \texttt{interface67.py} for Section~1,
+\texttt{fractions64.py} for Section~2, \texttt{matrix67.py} for
+Section~3, \texttt{price67.py} and \texttt{cert67.py} for Section~4
+and \texttt{upper67.py} for this section. The physical measurements
+in Section~1 remain separate hypotheses.

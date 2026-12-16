@@ -1,0 +1,1683 @@
+\documentclass[10pt]{article}
+\input{sections/preamble}
+\hypersetup{pdftitle={Stability of signaling populations with a common receiver}}
+\fancyhead[L]{\small\color{ink}Stability of signaling populations}
+\fancyhead[R]{\small\color{ink}Research note}
+\title{Stability of signaling populations with a common receiver}
+\author{Companion to the Gaussian value calculation}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\noindent
+When a cut moves, two effects are easily confused. The source paired
+with a particular conditional rank changes. The receiver also changes
+because the same observation comes from a different mix of groups.
+We separate these two inputs and solve exactly for the feedback from
+the further change in the actions. We then let the cuts move as well.
+We first quantify the error of an arbitrary policy before making any group assumption. The subsequent comparisons use the full fit on the specified population.
+If the measured population is a restriction, the last part of
+Section~\ref{sec:action} identifies the additional input due to the
+unmeasured labels.
+
+\section{What a small cost excess implies before localization}
+\label{sec:regret}
+
+\subsection{The exact source constant}
+
+Let \(X\) have a continuous positive density \(p\) on \(\R\),
+finite second moment and quantile \(Q\). Put \(g_0=p\circ Q\).
+The quantity governing the estimate below is
+\begin{equation}\label{eq:source}
+ K_p=\inf\{\|G'\|_{L^2(0,1)}:\ G\ge g_0,\ G\text{ concave},
+ \ G(0)=G(1)=0,\ G\text{ absolutely continuous}\}.
+\end{equation}
+Allow \(+\infty\). Thus a one-dimensional concave majorant of
+the density at each rank determines the constant.
+
+Let \(V\) be finite convex, \(T=V'(X)\), and \(U\) any action
+coupled to \(X\), with \(U,T\) square integrable. Suppose
+\begin{equation}\label{eq:support}
+ V(x)\ge V(X)+U(x-X)-b\quad\text{for all }x,\qquad
+ \E b\le\epsilon .
+\end{equation}
+All inequalities in \(x\) hold simultaneously, almost surely.
+Write \(M_\alpha\) for a variable with law
+\((1-\alpha)\mathcal L(T)+\alpha\mathcal L(U)\) and let
+\(s_\alpha=\operatorname{sd}(M_\alpha)\). Let \(D=\E|U-T|\)
+and \(W=\int_\R|\Pr(U\le y)-\Pr(T\le y)|\,dy\).
+This is the mean absolute discrepancy after matching the two
+action laws by quantile, since their superlevel sets are then nested.
+
+\begin{thm}[Sharp constant for a supporting slope]\label{thm:level}
+If \(K_p<\infty\), then
+\begin{equation}\label{eq:levels}
+ \frac{D^2}{s_{1/2}}+\frac{W^2}{s_{1/6}}\le4\epsilon K_p .
+\end{equation}
+Use zero for \(0/0\). Even in the weaker bound
+\(D^2\le4\epsilon K s_{1/2}\) for equal action laws, the smallest
+possible \(K\) for this source is \(K_p\). In particular a finite
+bound of this form exists exactly when \eqref{eq:source} is finite.
+\end{thm}
+
+\begin{proof}
+At action level \(y\), put \(t=\Pr(T\le y)\), \(s=\Pr(U\le y)\),
+\(m=(s+t)/2\). Write \(D_y\) for the event that the two threshold
+indicators differ, \(d=\Pr(D_y)\), and
+\(B_y=\E[\ind_{D_y}|X-Q(t)|]\), zero when \(d=0\).
+Then
+\begin{equation}\label{eq:cross}
+ \int B_y\,dy=\E\big[V(X)+V^*(U)-XU\big]\le\epsilon .
+\end{equation}
+Apply the counting lemma in Appendix~A of the article with
+primitive \(V\) and action \(U\). Each crossed level contributes its
+distance to the source threshold, possibly infinite. The slack is
+at most \(b\) by \eqref{eq:support}, so at almost every level with
+\(t=0,1\) the crossing mass vanishes.
+
+The least price in each direction uses the nearest source ranks.
+These fill \([m-d/2,t]\) and \([t,m+d/2]\), since the masses
+on the left and right are \((d+t-s)/2\) and \((d+s-t)/2\).
+Let \(P(v)=\int_0^v Q(r)\,dr\) and
+\(D_P(v,t)=P(v)-P(t)-Q(t)(v-t)\). For any admissible \(G\) with finite derivative norm,
+\begin{align}
+ B_y&\ge P(m+d/2)+P(m-d/2)-2P(m)+2D_P(m,t)\notag\\
+    &\ge\frac{d^2}{4G(m)}+\frac{(s-t)^2}{4G((5t+s)/6)} .
+ \label{eq:two-directions}
+\end{align}
+Indeed \(P''=1/g_0\ge1/G\), and \(1/G\) is convex.
+The second difference averages \(P''\) with a symmetric triangular
+weight of mass \(d^2/4\) centered at \(m\). The last term averages
+it on the segment from \(t\) to \(m\) with mass \((m-t)^2\) and
+barycenter \(t+(m-t)/3\). Apply Jensen to both. Endpoints follow
+by continuity of \(P\).
+
+For any absolutely continuous \(H\) vanishing at both endpoints
+with square-integrable derivative and for a square-integrable
+variable \(M\) of quantile \(Q_M\),
+\begin{equation}\label{eq:quantile-ibp}
+ \int H(\Pr(M\le y))\,dy
+   =-\int_0^1 H'(u)Q_M(u)\,du
+   \le\|H'\|_2\operatorname{sd}(M).
+\end{equation}
+Integrate \(H'\) from zero for \(y<0\) and backwards from one
+for \(y\ge0\), then interchange integrals. The product is integrable
+by Cauchy--Schwarz. Apply this identity with \(H=G\) to the
+two mixtures in \eqref{eq:two-directions}. Integrating \(d\)
+and \(|s-t|\) separately by Cauchy--Schwarz proves \eqref{eq:levels}.
+
+For necessity take a nondecreasing step function \(T\) with finitely
+many jumps \(a_j>0\) at ranks \(u_j\in(0,1)\). Take a primitive
+in source coordinates for \(V\). At each boundary exchange the
+adjacent rank intervals of length \(\tau g_0(u_j)\), disjoint
+for small \(\tau>0\). The action law stays fixed. Put
+\(H_0=\sum_j a_jg_0(u_j)\). Then \(D=2\tau H_0\), and the mean
+conjugate slack is \(\tau^2 H_0+o(\tau^2)\) by \eqref{eq:cross}
+and \(Q'=1/g_0\). Any proposed constant must satisfy
+\begin{equation}\label{eq:dual-source}
+ K\ge\sup\frac{\sum_j a_jg_0(u_j)}
+ {\|\sum_j a_j(\ind_{\{r<u_j\}}-u_j)\|_{L^2(dr)}} ,
+\end{equation}
+since the denominator is \(\operatorname{sd}(T)\).
+
+To see that this supremum reaches \(K_p\), first impose the
+obstacle \(G\ge g_0\) only at a finite grid in \((0,1)\).
+Take the upper concave polygon through or above the given points
+and the two zero endpoints, using only actual data points as
+interior vertices. With \(a_j\) its positive drops in slope at
+these vertices, its derivative is precisely the sum in
+\eqref{eq:dual-source}, since both functions have integral zero.
+Hence \(\|G'\|_2^2=\sum_j a_jG(u_j)=\sum_j a_jg_0(u_j)\).
+The quotient equals \(\|G'\|_2\). On increasing grids of dense
+union, if the supremum is finite the derivatives are bounded in
+\(L^2\). Take a weakly convergent subsequence. Integrating up to
+each rank gives pointwise convergence to an absolutely continuous
+concave function satisfying the entire obstacle by continuity.
+Weak lower semicontinuity gives \(K_p\le K\), as claimed.
+\end{proof}
+
+The polygons give a converging calculation of \(K_p\).
+Their norms increase since \(\sum_j a_jg_0(u_j)=\int G'H'\)
+for any interpolant \(H\) agreeing at the vertices and vanishing
+at the endpoints, and the integral can only increase for a
+majorant. For log-concave \(p\) the function \(g_0\) itself is
+concave, with derivative \((\log p)'\circ Q\) almost everywhere
+and zero endpoint limits. The polygons converge to \(g_0\).
+It follows that \(K_p^2=\int(p'/p)^2p\), the Fisher information,
+including the possibility of an infinite value.
+
+For example, let \(p\) be proportional to
+\(\phi(x)(1+\min\{\sqrt{|x|},1\})\), with \(\phi\) the standard
+Gaussian density. Its score has a nonintegrable square at zero.
+Nevertheless if \(c\phi\le p\le C\phi\), then
+\(g_0\le(C/c)\phi\circ\Phi^{-1}\) with \(\Phi\) the standard
+Gaussian distribution function. Indeed for \(v=\Phi(Q(u))\)
+one has \(u\ge cv,\ 1-u\ge c(1-v)\). Apply concavity of the
+Gaussian profile to \(u=cv+(1-c)w\), \(w\in[0,1]\).
+Thus \(K_p\le C/c\).
+
+\paragraph{Relation to score matching.}
+On continuous positive densities with a continuous density
+quantile vanishing at the endpoints, the limiting polygon is
+the least concave majorant. Its squared derivative norm is the
+antitonic information for location of
+\href{https://doi.org/10.1214/25-AOS2572}{Feng, Kao, Xu and
+Samworth (2026)}, introduced in convex \(M\)-estimation.
+Our calculation identifies the same quantity through the loss
+from changing the action at the same state. The examples proving
+necessity are feasible finite-alphabet senders for the original
+team. They preserve the action law, hence the receiver and its
+estimation cost. This sharpness concerns the price of rearrangement
+over all senders, without restricting their total costs.
+
+\begin{prop}[Source comparison and independent addition]\label{prop:stam}
+If \(X\) has variance \(\sigma^2\) and \(Z\) is standard Gaussian
+coupled increasingly to \(X\), then
+\[
+ \E|X-\E X-\sigma Z|^2
+ \le 2\sigma^2\big(1-1/(\sigma K_p)\big).
+\]
+Thus \(\sigma K_p\ge1\), with equality precisely for a Gaussian.
+For independent sources of continuous positive densities \(p,r\),
+finite second moments and finite constants,
+\[
+ K_{p*r}^{-2}\ \ge\ K_p^{-2}+K_r^{-2},
+\]
+with equality exactly when both sources are Gaussian.
+\end{prop}
+\begin{proof}
+If \(K_p=\infty\), use \(1/K_p=0\) and nonnegative covariance
+of increasing functions. Otherwise take \(G\) of finite derivative
+norm. For \(J=\phi\circ\Phi^{-1}\), integration by parts and
+Cauchy--Schwarz give
+\[
+ \Cov(X,Z)=\int_0^1 J/g_0\ge\int_0^1 J/G
+ \ge\left(\int_0^1 G/J\right)^{-1}\ge\|G'\|_2^{-1}.
+\]
+Indeed \(\int G/J=-\int G'\Phi^{-1}\).
+Boundary products vanish since both profiles are \(O(\sqrt u)\)
+at zero and the quantiles are \(o(\,1/\sqrt u\,)\) by square
+integrability, and likewise at one. Take the infimum of the
+norms and expand the square.
+
+For a bounded increasing \(C^1\) function \(h\),
+\(\E h'(X)\le K_p\operatorname{sd}(h(X))\).
+Indeed bound the density at \(x\) by \(G(F_X(x))\) and integrate
+by parts, subtracting the mean of \(h\). To apply this bound take
+\(Y\) independent with density \(r\) and put \(S=X+Y\).
+Both densities are bounded since their constants are finite.
+Let \(G_n\) be the polygons on nested grids of dense union for
+the density quantile of \(S\), and set
+\(h_n(S)=-G_n'(F_S(S))\) and \(K_n=\|G_n'\|_2\).
+These centered step variables have variance \(K_n^2\).
+Their conditional means \(u_n(x)=\E h_n(x+Y)\),
+\(v_n(y)=\E h_n(X+y)\) are bounded increasing \(C^1\) functions.
+At the jumps \(a_j\) of \(h_n\) at \(b_j\), the vertex identity gives
+\[
+ \E u_n'(X)=\E v_n'(Y)=\sum_j a_j(p*r)(b_j)=K_n^2 .
+\]
+The conditional means are projections onto orthogonal centered
+subspaces. Therefore
+\[
+ 0\le\E|h_n(S)-u_n(X)-v_n(Y)|^2
+ \le K_n^2-K_n^4(K_p^{-2}+K_r^{-2}).
+\]
+Taking limits proves the claim.
+
+In case of equality the residual tends to zero. For \(n\ge m\)
+the vertex identity gives
+\(\langle G_n',G_m'\rangle\ge K_m^2\).
+Thus \(\|G_n'-G_m'\|_2^2\le K_n^2-K_m^2\), so the derivatives
+converge strongly to the derivative of the limiting majorant
+\(G\). The limit \(h(S)=-G'(F_S(S))\) is additive in \(X,Y\).
+By positivity and continuity of the densities this gives
+\(h(x+y)=u(x)+v(y)\) Lebesgue almost everywhere with locally
+integrable functions. The mixed distributional derivative gives
+\(h''=0\). Hence \(h\) is affine with positive slope since its
+variance is positive. Consequently \(G\) is strictly concave.
+On any open gap above the obstacle it would be affine, since every
+compact subinterval there eventually contains no polygon vertices
+by uniform convergence. Thus \(G\) is the density quantile of
+the sum, whose score is therefore affine. The sum is Gaussian,
+and equality in the sum of the two variance bounds forces both
+summands to be Gaussian. The converse follows directly.
+\end{proof}
+
+
+\begin{cor}[A weighted comparison]\label{cor:level-weight}
+Let \(\ell\ge0\) be Lipschitz with constant \(L_\ell\).
+Assume \(H=(\ell\circ Q)^2G\) is absolutely continuous with zero
+endpoint values and square-integrable derivative, for an admissible
+\(G\). Then
+\[
+ \E[\ell(X)|U-T|]\le L_\ell\epsilon+
+       2\sqrt{\epsilon\,\|H'\|_2 s_{1/2}} .
+\]
+For \(X\sim N(0,\sigma^2)\) and \(\ell(x)=|x|\), taking \(G=g_0\)
+gives \(\|H'\|_2=\sqrt7\,\sigma\).
+\end{cor}
+\begin{proof}
+Among the crossing states the mass on the right of \(Q(t)\)
+minus that on the left is \(s-t\). Moving the center to \(Q(m)\)
+moves toward the heavier side and passes mass at most \(|s-t|/2\).
+The integral of absolute distance decreases weakly along this
+move, by its one-sided derivatives. Hence
+\[
+ \E[\ell(X)\ind_{D_y}]\le L_\ell B_y+\ell(Q(m))d .
+\]
+Use \eqref{eq:two-directions} and \eqref{eq:quantile-ibp}.
+In the Gaussian case \(H'=2Q-Q^3/\sigma^2\), giving the claim.
+\end{proof}
+
+\subsection{Two comparisons for the sender}
+
+
+Let \(X\sim N(0,\sigma^2)\), \(\sigma>0\), let \(U\) be any square-integrable
+action coupled to \(X\), and let \(g\) be the receiver in use.
+The sender may use independent randomization. The observation
+noise is independent of the source and of this randomization.
+Write \(J_*\) for the infimum over deterministic pairs and put
+\[
+ J=\E[a(U-X)^2+e_g(U)],\quad
+ \delta=J-J_*,\quad R=\sigma+\sqrt{J/a},\quad
+ \epsilon=\delta/(2a).
+\]
+Here \(a>0\) and \(e_g\) is nonnegative and lower semicontinuous
+with \(J<\infty\). A Gaussian observation has this property by
+Fatou's lemma, even for a measurable \(g\). We use two increasing
+functions of \(X\).
+\begin{itemize}
+\item \(T_\nu(X)\) has the law \(\nu\) of \(U\). It preserves the
+joint law of action and observation.
+\item \(T_g(x)\) minimizes \(a(t-x)^2+e_g(t)\) over \(t\). It keeps
+the report fixed while changing the signal distribution.
+\end{itemize}
+Existence of \(T_g\) follows from coercivity, and subtracting the
+two optimality inequalities orders the minimizing actions at distinct
+states. The extreme choices agree except at countably many states.
+Both \(T\)'s have \(\|T\|_2\le R\), by the triangle inequality.
+
+\begin{thm}[Stability of ordering and of the sender response]
+\label{thm:regret}
+For either \(T\) above let \(M\) have the equal mixture law
+of \(U\) and \(T(X)\). Then
+\begin{align}
+ \E|U-T(X)|&\le 2\sqrt{\epsilon\operatorname{sd}(M)/\sigma},
+ \label{eq:global}\\
+ \E[|X|\,|U-T(X)|]&\le\epsilon+
+              2\sqrt{\epsilon\sqrt7\,\sigma\operatorname{sd}(M)} .
+ \notag
+\end{align}
+Write \(A_0=J/a,\ C=A_0(1+\sqrt{8+A_0/\sigma^2})\).
+For \(D=\|U-T(X)\|_2\),
+\begin{equation}\label{eq:global2}
+ D^2\le2\sqrt{\delta/a}\,D+2\epsilon+4\sqrt{\epsilon C}.
+\end{equation}
+The observation rule enters only through the action-dependent
+loss. The exponents \(1/2\) in mean absolute error and \(1/4\)
+in root mean square error are sharp as \(\delta\downarrow0\)
+whenever a deterministic optimal rule has a jump.
+\end{thm}
+\begin{proof}
+For each \(T\) there is a convex function \(V\) with derivative
+\(T\) almost everywhere and a nonnegative random variable \(b\)
+with \(\E b\le\epsilon\) satisfying \eqref{eq:support}.
+For \(T_g\) take
+\[
+ V(x)=\sup_t\{xt-t^2/2-e_g(t)/(2a)\}.
+\]
+The slack \(2ab\) is the cost saved by replacing the action at
+\(X\) by \(T_g(X)\) with the report fixed. For \(T_\nu\) take a
+primitive of the quantile coupling and
+\(b=V(X)+V^*(U)-XU\), with \(V^*\) the convex conjugate.
+Since \(V(X)+V^*(T_\nu(X))=XT_\nu(X)\) and the actions have
+the same marginal,
+\[
+ 2a\E b=2a\E[X(T_\nu(X)-U)] .
+\]
+This is exactly the movement cost saved, with the estimation cost
+unchanged. Integrability follows by bounding the primitive by
+\(|X|(|T_\nu(X)|+|T_\nu(0)|)\), up to a constant.
+
+The first two estimates follow from Theorem~\ref{thm:level}
+and Corollary~\ref{cor:level-weight}. In particular
+\(\operatorname{sd}(M)\le R\). If \(D_0=\E|U-T_\nu|\) and
+\(W=\E|T_\nu-T_g|\), the joint form also gives
+\[
+ \max\{(\E|U-T_g|)^2+W^2,\ D_0^2+2W^2\}
+ \le 4\epsilon R/\sigma .
+\]
+For the second expression first rearrange, then respond at fixed
+report. Apply \eqref{eq:levels} to each saving separately, using
+the fact that \(T_\nu,T_g\) are both increasing.
+
+Finally let \(H(x)=\min_t\{a(t-x)^2+e_g(t)\}\).
+Then \(\ell=\sqrt{H/a}\) is 1-Lipschitz as an infimum of
+distances. Write \(2ab_g=a(U-X)^2+e_g(U)-H(X)\).
+It follows that \(|U-X|\le\sqrt{2b_g}+\ell(X)\) and
+\(|T_g-X|\le\ell(X)\).
+For \(T=T_g\), multiply the resulting bound on \(|U-T|\)
+by \(|U-T|\) and use Cauchy--Schwarz. For the rearrangement let
+\(v=U-T_\nu(X)\). Equality of the second moments and
+\(\E[Xv]\le0\) give
+\(D^2=2\E[vU]\le2\E[v(U-X)]\).
+In either case
+\[
+ D^2\le 2\sqrt{\delta/a}\,D+2\E[\ell(X)|U-T|] .
+\]
+
+Put \(f=\ell^2\) and \(F=(f\circ Q)g_0\). Then \(\E f(X)\le A_0\),
+\(|f'|\le 2\ell\) almost everywhere and \(F\) has zero endpoint
+values. Gaussian integration by parts and the Gaussian
+Poincar\'e inequality give
+\[
+ \begin{aligned}
+ \|F'\|_2^2&=\E(f'(X)-Xf(X)/\sigma^2)^2\\
+ &=\E f'(X)^2+\sigma^{-2}\E f(X)^2
+ \le 8A_0+A_0^2/\sigma^2.
+ \end{aligned}
+\]
+The integrations hold by local absolute continuity and polynomial
+growth. For the equal mixture \(M\), the increasing coupling
+minimizes squared movement, so \(\|Q_M-Q\|_2^2\le A_0\).
+Indeed both \(U\) and \(T(X)\) have this movement bound.
+Consequently \eqref{eq:quantile-ibp} yields
+\[
+ \int F(\Pr(M\le y))\,dy
+ =\E f(X)-\langle F',Q_M-Q\rangle
+ \le A_0\big(1+\sqrt{8+A_0/\sigma^2}\big)=:C .
+\]
+Keeping this integral in the proof of
+Corollary~\ref{cor:level-weight} gives
+\(\E[\ell(X)|U-T(X)|]\le\epsilon+2\sqrt{\epsilon C}\).
+This proves \eqref{eq:global2}.
+
+For sharpness let the optimal sender jump by \(d>0\) at the
+interior source rank \(u_0\), with source value \(x_0\). Exchange
+its actions at ranks \(u_0-s,u_0+s\) for \(0<s<t\).
+The joint law of action and observation is unchanged.
+The same receiver has the original rule as its best response.
+Writing \(\Delta X(s)\) and \(\Delta T(s)\) for the right-minus-left
+differences, the excess and the two errors satisfy
+\[
+ \delta=2a\int_0^t\Delta X(s)\Delta T(s)\,ds
+     \sim\frac{2ad}{\gamma(x_0)}t^2,\quad
+ \E|U-T|\sim 2dt,\quad
+ \|U-T\|_2^2\sim2d^2t .
+\]
+Here \(\gamma\) denotes the source density. Interpolation of the
+two upper bounds gives \(\E|U-T(X)|^p=O(\sqrt\delta)\) for
+every \(1\le p\le2\). The same exchange gives
+\(\E|U-T(X)|^p\sim2d^p t\), so all these rates are sharp. This also explains
+why a bound in ordinary state coordinates can be much weaker
+than one obtained by matching ranks within each group.
+\end{proof}
+
+\paragraph{Gaussian value consequence.}
+For the parameters of the article and any policy costing at most
+\(U_{\rm val}=.166922310095540647682618268095951\), take
+\(\delta\le1.425\cdot10^{-22}\) and \(R<7.044\).
+For either comparison the mean absolute error is below
+\(1.01\cdot10^{-10}\). The root mean square errors are below
+\(2.61\cdot10^{-5}\) for both. These are comparisons to functions associated
+with the given policy. Neither comparator need be globally optimal.
+The actual switches established in the article give the sharpness
+example for this problem.
+
+For quadratic estimation there is also a useful exact accounting.
+If \(p_{T_g}\) and \(g_{T_g}\) denote the observation density and
+the refitted report after the sender response, then
+\[
+ \delta=2a\E b+\|g-g_{T_g}\|_{L^2(p_{T_g})}^2+J(T_g)-J_* .
+\]
+Here \(b=b_g\) is the full saving at fixed report divided by
+\(2a\), which may exceed the conjugate slack. This follows
+from orthogonality at the new population. Each successive response
+uses what remains of the original excess.
+
+
+\paragraph{Vector Gaussian sources.}
+There is also a proof using only two copies of a Gaussian source.
+It applies to a vector signal and an arbitrary downstream experiment
+whose frozen loss depends only on that signal. Let \(X\) be centered
+Gaussian with covariance \(\Sigma>0\) in \(\R^k\). Take \(T=\nabla V(X)\)
+for a convex \(V\) and suppose the vector version of
+\eqref{eq:support} holds, with \(\E b\le\epsilon\). Assume
+\(V(X)\) integrable and \(U,T\) square integrable. For a sender
+best response use the same supremum formula with inner products
+and squared Euclidean norms. Set \(C_0=\E\langle X,U+T\rangle\).
+Then
+\begin{equation}\label{eq:rotation}
+ \sqrt{2/\pi}\,\E\|\Sigma^{1/2}(U-T)\|
+   \ \le\ \sqrt{\epsilon(\epsilon+2C_0)} .
+\end{equation}
+Indeed, take \(X'\) an independent copy, independent also of \(U\).
+The two vectors \(Y_\pm=X\cos\theta\pm X'\sin\theta\) have the
+law of \(X\). Each linearization error
+\(V(Y_\pm)-V(X)-\langle T,Y_\pm-X\rangle\) has expectation
+\((1-\cos\theta)\E\langle X,T\rangle\).
+Bound the error chosen according to the sign of
+\(\langle X',U-T\rangle\) by their sum. By \eqref{eq:support}
+and the Gaussian first absolute moment,
+\[
+ \sqrt{2/\pi}\,\sin\theta\,\E\|\Sigma^{1/2}(U-T)\|
+ \le\epsilon+(1-\cos\theta)C_0 .
+\]
+Letting \(\theta\) tend to \(\pi\) shows \(\epsilon+2C_0\ge0\).
+Minimize after division by \(\sin\theta\), using
+\(s=\tan(\theta/2)>0\), to obtain \eqref{eq:rotation}.
+For a scalar signal the level argument above gives the
+smaller numerical constant used in the article.
+
+
+\section{The response of a fitted profile}\label{sec:action}
+
+Let \(\nu\) be a finite positive measure on labels, \(T\) a bounded
+scalar signal, \(Y=T+Z\) and \(Z\) independent standard Gaussian.
+Write \(p_T\) for the observation density including mass, \(g_T\)
+for the posterior mean, and
+\[
+ e_g(t)=\E(t-g(t+Z))^2,\qquad
+ \mathcal R_\nu(T)=\int e_{g_T}(T)\,d\nu .
+\]
+We write \(\langle\cdot,\cdot\rangle_\nu\) for integration against
+\(\nu\). For a bounded measurable perturbation \(h\), define
+\[
+ (B_T h)(y)=\E[(1+(T-g_T(y))(y-T))h\mid Y=y].
+\]
+Differentiating the posterior quotient shows that \(B_T h\) is the
+velocity of the fitted report. The operator \(B_T^*B_T\) has kernel
+\[
+ K_T(i,j)=\int
+ \frac{\phi(y-T_i)\phi(y-T_j)}{p_T(y)}
+ [1+(T_i-g_T(y))(y-T_i)]
+ [1+(T_j-g_T(y))(y-T_j)]\,dy .
+\]
+The adjoint uses observation measure \(p_T\,dy\) and label measure
+\(\nu\). Bounded signals and velocities give integrable Gaussian
+bounds with polynomial factors for the derivatives below.
+
+The first derivative of the fitted loss is \(e'_{g_T}(T)\).
+The second derivative with the report held fixed differs from
+the fitted second derivative by \(2\|B_T h\|_{p_T}^2\), by
+orthogonality of conditional expectation. Translation leaves
+\(\mathcal R_\nu\) unchanged, so its Hessian annihilates constants.
+Consequently half the Hessian is the operator
+\[
+ (\mathcal A_T h)(i)
+ =\int K_T(i,j)(h(i)-h(j))\,d\nu(j),\quad
+ \int K_T(i,j)\,d\nu(j)=e''_{g_T}(T_i)/2 .
+\]
+This is the pair identity of Section 4 of the article. We use its
+action on a vector, which retains signs lost on taking a norm.
+
+\begin{thm}[Averaging of the effective source change]\label{thm:res}
+Let \(a>0\). Match labels at equal conditional rank in two experiments.
+The initial and final masses are \(m_i,n_i>0\), with uniform conditional
+rank on each group. Take \(\nu\) to have the final masses \(n_i\).
+Let \(X,X'\) be the paired sources, \(T,S\) the actions, and \(g_0,g_1,g_2\)
+the fits for \(T\) at the initial masses, \(T\) at the final masses
+and \(S\) at the final masses. Write
+\[
+ \begin{aligned}
+ F_T&=2a(T-X)+e'_{g_0}(T),& F_S&=2a(S-X')+e'_{g_2}(S),\\
+ b&=X'-X+\frac{e'_{g_0}(T)-e'_{g_1}(T)+F_S-F_T}{2a}.
+ \end{aligned}
+\]
+Suppose \(K_{T+t(S-T)}\ge0\) almost everywhere for \(0\le t\le1\)
+at the final masses. For bounded data,
+\[
+ S-T=\mathcal P b,\qquad
+ \mathcal P=a(aI+\overline{\mathcal A})^{-1},\qquad
+ \overline{\mathcal A}=\int_0^1\mathcal A_{T+t(S-T)}\,dt .
+\]
+The operator \(\mathcal P\) is self-adjoint, preserves constants and
+integrals, and maps nonnegative functions to nonnegative functions.
+In particular
+\[
+ \int\Psi(S-T)\,d\nu\le \int\Psi(b)\,d\nu
+\]
+for every real convex \(\Psi\). This includes contraction in every
+\(L^p\), \(1\le p\le\infty\).
+\end{thm}
+\begin{proof}
+Integrate the derivative of the action gradient at the final masses.
+This gives \((aI+\overline{\mathcal A})(S-T)=ab\) with the displayed
+sign of the change of report. Let \(k\) denote the averaged kernel,
+\(d_i=\int k(i,j)d\nu(j)\) and \(D=\sup_i d_i<\infty\).
+If \(D=0\) the conclusion is immediate. Otherwise
+\[
+ R=I-\overline{\mathcal A}/D,\qquad
+ \mathcal P=\frac a{a+D}\sum_{j=0}^{\infty}
+           \left(\frac D{a+D}\right)^j R^j .
+\]
+The transition law of \(R\) at \(i\) is
+\((1-d_i/D)\delta_i(dj)+k(i,j)d\nu(j)/D\). It is a symmetric Markov operator. The series converges
+in every indicated operator norm. Jensen's inequality and invariance
+of the integral prove the assertion.
+\end{proof}
+
+For fixed group masses, two stationary actions therefore respect
+source order under a pointwise change of the source and have the
+same mean displacement as the source. With identical sources they
+agree. At changing masses one must include the displayed receiver
+correction. The two endpoint fits alone do not justify dropping it.
+When the groups satisfy the spacing, odds and band tests of
+Supplement I67, Section 2, at the final masses, the nonnegativity
+hypothesis holds throughout the interpolation. This applies to the
+comparisons of nine, eleven and thirteen groups in the article
+after their geometry tests.
+
+\paragraph{Effect of changes within groups.}
+If \(n_i K\ge c\) within every group, with \(c\ge0\), let
+\(C\) subtract the conditional means. Testing the equation against
+\(\xi=S-T\) gives
+\[
+ a\|\xi\|_\nu^2+c\|C\xi\|_\nu^2\le a\langle b,\xi\rangle_\nu .
+\]
+For a centered input \(Cb=b\), this implies
+\(\|C\xi\|_\nu\le a\|b\|_\nu/(a+c)\).
+For general inputs \(\|C\xi\|_\nu\le\sqrt{a/(4c)}\|b\|_\nu\)
+when \(c>0\), by completing the full square. The latter bound
+does not require the response to preserve group means. At
+\(a=.04,\ c=.615\) the first factor is below .062 and the
+second below .128.
+
+\paragraph{Exterior observations.}
+A physical contact on a measured interval is stationary for its
+full receiver \(g+h\), where \(g\) denotes the fit on the interval
+alone. In Theorem~\ref{thm:res} its measured residual is
+\(F=e'_g(T)-e'_{g+h}(T)\). With
+\(C_T v=\E[(Y-T)v\mid Y]\), direct differentiation gives
+\[
+ F/2=B_T^*h-\tfrac12 C_T^* h^2,\qquad
+ \|F/2\|_\nu\le \|B_T\|\|h\|_{p_T}+\tfrac12\|h\|_{L^4(p_T)}^2 .
+\]
+Here \(\|C_T\|\le1\) by conditional Jensen and independence of the
+noise. If \(q\) is the density of the omitted labels and \(g_e\)
+their conditional mean, then \(h=q(g_e-g)/(p_T+q)\). For \(r>1\),
+\[
+ \int p_T|h|^r\le
+ \frac{(r-1)^{r-1}}{r^r}
+ \int_{\rm omitted}\E|S-g(S+Z)|^r\,d\nu_{\rm full}.
+\]
+Use \(p_T q^{r-1}/(p_T+q)^r\le(r-1)^{r-1}/r^r\) and Jensen
+under the omitted posterior. These bounds require the indicated
+moments for a finite right side. They keep arbitrary omitted
+actions as inputs and impose no artificial endpoint condition.
+
+
+\section{Moving the cuts with the profiles}
+
+Let the source have a positive \(C^1\) density \(\gamma\) on a compact
+interval, with cumulative rank \(u\in[0,M]\) and inverse \(Q\).
+Let \(T\) be increasing, bounded, and represented on a fixed
+finite partition of the ranks. Write \(m_i\) for the group masses.
+Use the internal cumulative masses \(z_i\) and the functions
+\(m_i T_i(t)\) as independent coordinates, where \(t\) is conditional
+rank. A velocity is a vector \(f\) in the former coordinates and
+functions \(V_i\) in the latter. Set \(f_0=f_N=0\) and put
+\[
+ \begin{aligned}
+ \Delta&=(1-t)f_{i-1}+tf_i,& \epsilon_i&=(f_i-f_{i-1})/m_i,\\
+ Z_f&=Q'(u)\Delta,& h&=V_i/m_i-\epsilon_i T_i .
+ \end{aligned}
+\]
+The symbol \(Z_f\) denotes a source velocity. Let \(p=p_T\),
+\(d\nu=du\), and set \(c_f(y)=\Cov(T,\epsilon\mid Y=y)\).
+Introduce
+\[
+ H=aI+\mathcal A_T,\qquad
+ U f=a Z_f+B_T^*c_f,\qquad
+ D(f)=a\int Q'\Delta^2\,dT-\|c_f\|_p^2 .
+\]
+The Stieltjes measure includes the jumps of the action.
+
+\begin{thm}[Elimination of all action velocities]\label{thm:schur}
+Along a straight line in these coordinates the optimized total cost
+\(J\), including movement \(a\int(T-X)^2\,du\), has second derivative
+\begin{equation}\label{eq:persp}
+ \tfrac12 J''=D(f)-2\langle Uf,h\rangle_\nu
+                      +\langle Hh,h\rangle_\nu .
+\end{equation}
+If \(H\ge aI\), the infimum over \(V\) equals the finite quadratic form
+\[
+ \mathcal S(f)=D(f)-\langle Uf,H^{-1}Uf\rangle_\nu .
+\]
+The negative index and nullity of the second variation extended to
+\(\mathbb R^{N-1}\times\prod_i L^2(0,1)\) are the negative index
+and nullity of this form. The same is true on any subspace
+specified solely by linear equations on \(f\).
+\end{thm}
+\begin{proof}
+On the line the action velocity is \(h\) and its acceleration is
+\(-2\epsilon h\). The acceleration cancels the two terms in the
+product rule for an integral whose density changes at relative rate
+\(\epsilon\). With the report held fixed, half the second derivative of
+the estimation cost is therefore \(\int e_g''(T)h^2\,d\nu/2\).
+The report velocity is \(B_T h+c_f\), so refitting removes
+\(\|B_T h+c_f\|_p^2\). For the movement cost the source second moment
+is constant. The action square gives \(a\|h\|_\nu^2\).
+The source-action product contributes
+\[
+ -2a\int hZ_f\,du-a\int T\,d[Q'\Delta^2]
+ =-2a\int hZ_f\,du+a\int Q'\Delta^2\,dT .
+\]
+Here \(\Delta'=\epsilon\) and \(\Delta\) vanishes at both ends.
+These identities give \eqref{eq:persp}, without any stationary
+equation at the point of evaluation. Bounded perturbations suffice
+for the calculation and the quadratic form extends continuously
+to the stated Hilbert space. We use this extension of directional variations only.
+No Fr\'echet differentiability on the entire square-integrable
+space is needed. Completing the \(H\)-square gives
+\(\mathcal S(f)+\|H^{1/2}(h-H^{-1}Uf)\|_\nu^2\).
+For any \(f\), \(V\) can realize every \(h\). This invertible triangular
+change of variables proves the assertions about the two indices.
+\end{proof}
+
+\paragraph{A convergent calculation.}
+If \(K_T\ge0\), use \(R\) from Theorem~\ref{thm:res} at the single
+profile \(T\). For \(D_* \ge \sup_i\int K_T(i,j)\,d\nu(j)>0\) use
+\(R=I-\mathcal A_T/D_*\) and \(q=D_* /(a+D_*)\).
+Truncating
+\(H^{-1}=(a+D_*)^{-1}\sum_{j\ge0}q^j R^j\)
+before power \(k\) changes \(\mathcal S(f)\) by at most
+\(a^{-1}q^k\|Uf\|_\nu^2\). In fact the approximation to
+\(\mathcal S\) decreases to the exact form. The kernel operator
+\(B_T^*B_T\) is positive semidefinite, so
+\(0\le\mathcal A_T\le D_* I\) and \(R\ge0\) in quadratic form.
+An alternative using an arbitrary approximate response \(v\) is
+\[
+ 0\le D(f)-2\langle Uf,v\rangle_\nu+\langle Hv,v\rangle_\nu
+                  -\mathcal S(f)
+       \le a^{-1}\|Hv-Uf\|_\nu^2 .
+\]
+This estimate follows by completing the same square. It allows
+the response to be approximated on any convenient basis with
+a residual checked in the full space.
+
+\section{Stability between arbitrary profiles}\label{sec:finite}
+
+For each group let \(W_i\) be a bounded positive semidefinite operator
+on \(L^2(0,1)\), and put \(|h|_i^2=\langle W_i h,h\rangle\).
+Write \(Y=(z_i,m_i T_i)_i\). Let \(P\) be a linear map on the
+cut coordinates and \(A\) a fixed positive semidefinite cut matrix.
+A useful application of Theorem~\ref{thm:schur} is to verify
+\begin{equation}\label{eq:gap}
+ \tfrac12 J''(Y)[d,d]+|Pf|^2
+ \ \ge\ f^\top A f+\sum_i m_i |h_i|_i^2 .
+\end{equation}
+The cut matrix and the group metrics must be valid throughout the
+segment of interest. The mass \(m_i\) and the action velocity \(h_i\)
+in \eqref{eq:gap} are evaluated at the current point on the segment.
+Even though these vary, the finite comparison is explicit.
+
+\begin{thm}[Finite stability with moving masses]\label{thm:finite}
+Consider a convex class in the coordinates \(Y\), with positive
+group masses and bounded actions. Assume \eqref{eq:gap} on each
+segment in the class in its own direction. For endpoints
+\(Y_0=(z,mT)\), \(Y_1=(z+f,nS)\) write \(d=Y_1-Y_0\),
+\(\xi_i=S_i-T_i\) and \(Y_s=(1-s)Y_0+sY_1\). Then
+\begin{align}
+ J(Y_1)-J(Y_0)-J'(Y_0)d+|Pf|^2
+ &\ge f^\top A f+\sum_i n_i|\xi_i|_i^2,\label{eq:breg}\\
+ \tfrac12[J'(Y_1)-J'(Y_0)]d+|Pf|^2
+ &\ge f^\top A f+\sum_i \tfrac{m_i+n_i}2|\xi_i|_i^2 .\label{eq:mono}
+\end{align}
+The decrease in averaging the two decisions at fixed \(Pz\) satisfies
+\begin{equation}\label{eq:average}
+ (1-s)J(Y_0)+sJ(Y_1)-J(Y_s)
+ \ \ge\ s(1-s)\left(f^\top A f+
+     \sum_i\frac{m_i n_i}{(1-s)m_i+s n_i}|\xi_i|_i^2\right).
+\end{equation}
+For differing measurements subtract \(s(1-s)|Pf|^2\) on the right.
+\end{thm}
+\begin{proof}
+Subtract from \(J+|Pz|^2\) the function
+\[
+ \Phi(Y)=z^\top A z+\sum_i\frac{|m_i T_i|_i^2}{m_i}.
+\]
+Half the second derivative of \(\Phi\) is the right side of
+\eqref{eq:gap}. Thus the difference is convex along each segment.
+The first-order remainder of \(|mT|^2/m\) is exactly
+\(n|S-T|^2\), by expanding the square. This proves \eqref{eq:breg}.
+Exchange the endpoints and average for \eqref{eq:mono}. For
+\eqref{eq:average} apply convexity and the identity
+\[
+ (1-s)m|T|^2+sn|S|^2-
+ \frac{|(1-s)mT+snS|^2}{(1-s)m+sn}
+ =s(1-s)\frac{mn}{(1-s)m+sn}|S-T|^2 .
+\]
+\end{proof}
+
+In particular a minimum on a fixed-measurement convex class controls
+every competitor there by the right side of \eqref{eq:breg}.
+If \(A\) is positive on \(\ker P\) and the group metrics are
+definite, this proves uniqueness on that slice. The mass in this
+one-sided estimate is precisely the competitor's mass. No likelihood
+ratio comparing the two masses occurs in the conclusion.
+
+\paragraph{Quantitative response to errors.}
+Let the endpoints satisfy the variational inequalities for
+\(J-\ell_0,J-\ell_1\) against one another, where
+\(\ell_r\) are linear functionals in the coordinates \(Y\).
+This also permits residuals \(\epsilon_r\ge0\) on the right,
+in the convention \((J'(Y_r)-\ell_r)(Y_{1-r}-Y_r)\ge-\epsilon_r\).
+With \(\bar m_i=(m_i+n_i)/2\), write
+\[
+ D^2=f^\top A f+\sum_i\bar m_i|\xi_i|_i^2,\qquad
+ (\ell_1-\ell_0)d=b^\top f+\sum_i\langle b_i,\xi_i\rangle .
+\]
+For positive definite \(A,W_i\), put
+\(B^2=b^\top A^{-1}b+\sum_i\langle W_i^{-1}b_i,b_i\rangle/\bar m_i\),
+assuming bounded inverses. Then
+\begin{equation}\label{eq:input-output}
+ D^2\le |Pf|^2+\tfrac12 BD+\tfrac12(\epsilon_0+\epsilon_1).
+\end{equation}
+This follows by adding the two inequalities and using
+\eqref{eq:mono} and Cauchy--Schwarz. In particular \(D\le B/2\)
+at equal measurements and zero residuals. This factor follows
+from the convention of using half the Hessian.
+
+\paragraph{How an unobserved population enters.}
+For each endpoint let \(g_r\) be the fit on the measured population
+and \(G_r\) the fit on the full population. Write
+\(R_r(t)=e_{g_r}(t)-e_{G_r}(t)\).
+Suppose the two full policies satisfy the action stationarity
+equations on the measured branches and the equality of frozen costs
+at every interior switch, including any within a group. Assume
+there are finitely many smooth pieces with one-sided traces. These conditions hold at a physical optimum with
+such branches. Then \(J'(Y_r)=\ell_r\), where, with \(T_{0i}=T_i\),
+\(T_{1i}=S_i\), \(\dot m_i=f_i-f_{i-1}\),
+\[
+ \ell_r(d)=\sum_i\int_0^1
+ \{\dot m_i R_r(T_{ri})+R_r'(T_{ri})(V_i-\dot m_i T_{ri})\}\,dt .
+\]
+Indeed freezing \(G_r\) makes the first variation zero. The action
+terms vanish by stationarity, and the remaining boundary terms
+are the differences of the two frozen costs at each switch.
+Freezing \(g_r\) computes the measured derivative exactly. Subtract
+these frozen first variations to obtain the formula. Hence one
+may use in \eqref{eq:input-output}
+\[
+ b_j=c_j-c_{j+1},\quad
+ c_i=\int_0^1[R_1(S_i)-R_0(T_i)]\,dt,\qquad
+ b_i^{\rm act}=m_i R_1'(S_i)-n_i R_0'(T_i)
+\]
+for the cut vector and the group functions, respectively.
+Section~\ref{sec:action} bounds each force from the omitted labels.
+To justify these derivatives even with unbounded exterior actions,
+normalize the full action law and choose mass \(\alpha>0\) in
+\([-K,K]\). With \(p\) the full output density, posterior Jensen
+applied to \(\exp((T-y)^2/2)\) gives
+\[
+ |G_r(y)-y|^2\le-2\log(\sqrt{2\pi}p(y))
+               \le (|y|+K)^2+2\log(1/\alpha).
+\]
+Thus Gaussian convolution permits differentiation on compact action
+ranges. The report discrepancy and the displacement enter separately.
+Equal displacement alone gives no reason for the two full reports
+to agree.
+
+\paragraph{A change of source.}
+The same estimate applies to a change in the source quantile. For example,
+on the same total rank interval change \(Q\) to \(Q+u_*\), with
+\(u_*\) continuously differentiable and \(Q+u_*\) increasing. Up to an additive constant the
+new cost differs by \(-2a\int T u_*\,du\). At its stationary point
+use the following linear functional in the original comparison:
+\[
+ \ell(d)=2a\sum_i\int_0^1
+ \{V_i(t)u_*(u)+m_iT_i(t)u_*'(u)\Delta(u)\}\,dt .
+\]
+This follows by differentiating at conditional rank \(t\).
+The second term measures the change in where the source was
+sampled as a cut moved. It disappears when the cuts are fixed.
+
+
+\section{Consequences for the Gaussian value proof}
+
+Fix a nine-, eleven- or thirteen-group trial \(T\) in the
+corresponding displacement range of (F.1) of the article.
+Use \(a=.04\), its measured interval, jump form
+\(\mathcal D\) and sum \(\Pi(f)\) of the four central rank errors.
+For a bounded competitor \(S\) on the same interval suppose
+\(|n_i/m_i-1|\le.032\) and both actions lie within \(.21\) of
+the moving band centers in the original panel coordinates.
+Set \(Y_0=(z,mT)\), \(Y_1=(z+f,nS)\), and \(\xi=S-T\) at
+matched conditional ranks. The tangent term in (F.1) is
+\(J'(Y_0)[Y_1-Y_0]\) by Section~4 of the article. Thus
+\[
+ J(Y_1)-J(Y_0)-J'(Y_0)[Y_1-Y_0]+.48\Pi(f)^2
+ \ge .088\mathcal D(f)+.001\|\xi\|_n^2
+                  +.015\sum_i n_i\Var_i\xi .
+\]
+A terminal completion belongs to \(S\) and its cost is accounted
+for separately when returning to the full population.
+
+For a bounded velocity \(d=(f,V)\), take \(Y_1=Y_0+sd\).
+The trial lies strictly inside the bands, so the comparison applies
+for all sufficiently small \(|s|\), with cut errors \(sf\).
+On group \(i\) the new mass and action change are
+\(n_i=m_i+s(f_i-f_{i-1})\) and \(\xi_i=s m_i h_i/n_i\), where
+\(h_i=V_i/m_i-\epsilon_iT_i\). Divide by \(s^2\) and let \(s\to0\).
+By \eqref{eq:persp},
+\[
+ \tfrac12 J''(Y_0)[d,d]+.48\Pi(f)^2\ge
+ .088\mathcal D(f)+.001\|h\|_\nu^2+.015\sum_i m_i\Var_i h .
+\]
+The form extends by density to the Hilbert space of
+Theorem~\ref{thm:schur}. In particular \(\mathcal S\) is positive
+on nonzero cut velocities with \(\Pi(f)=0\), and the Hessian has
+at most one negative direction at a trial. Comparing two arbitrary
+profiles requires a bound at every point of their segment.
+
+\section{A convex region containing the physical restrictions}
+\label{sec:region}
+
+Use the thirteen-group trial on \(I=[-48.78,48.78]\), with
+groups \(-6,\dots,6\) and cuts \(1,\dots,12\) in increasing order.
+At phase zero let \(c_i,T_i^0,q_j^0\) be the constant coefficients,
+conditional rank profiles and source cuts. Let \(C\) subtract
+the mean on \([0,1]\). Define \(\mathcal U\) by the following
+constraints on bounded nondecreasing profiles.
+\begin{enumerate}
+\item The ten inner cuts have distance at most \(.001\) from
+\(q_j^0\) in source length. The absolute values of the two end
+cuts lie in \([40.359,40.386]\) with their prescribed signs.
+Write \(\Gamma_j\) for the supremum of the source density
+on the corresponding interval.
+\item Each action is within \(.21\) of \(c_i\). For
+\(|i|\le5\), \(\|T_i-T_i^0\|_{L^2(0,1)}\le.001\).
+\item For \(|i|=6\), the outward mean lies in
+\([44.594699,44.625024]\). With \(b_* = .039/1.6\), require
+\(\|CT_i\|_2\le b_*\) and
+\(\|CT_i\|_4\le24^{1/4}b_*\).
+\end{enumerate}
+With the zero-phase reference ranks \(z^0\), set \(w_j=\ind_{\{5\le j\le8\}}\),
+\(\Pi(f)=w^\top f\) and \(q(Y)=\Pi(z-z^0)\). Writing \(i_Y\) for the
+group label, symmetry and telescoping give
+\(q(Y)=-\int_I\max(-2,\min(2,i_Y(x)))\,dG(x)\)
+with the original source mass on \(I\).
+Use the metrics
+\[
+ d_0^2(f)=.006\sum_j f_j^2/\Gamma_j,\qquad
+ |v|_*^2=.001\|v\|_2^2+.015\|Cv\|_2^2 .
+\]
+
+\begin{thm}[Stability of the measured decision]\label{thm:physical}
+The class \(\mathcal U\) is convex in the coordinates of
+Theorem~\ref{thm:finite}. It contains the restrictions of all
+global minimizers in the Gaussian value theorem. For any two
+members, with the report reoptimized on \(I\), one has
+\begin{equation}\label{eq:physical}
+ J_I(Y_1)-J_I(Y_0)-J_I'(Y_0)d+.48\Pi(f)^2
+ \ \ge\ d_0^2(f)+\sum_i n_i|\xi_i|_*^2 .
+\end{equation}
+The conclusions \eqref{eq:mono}--\eqref{eq:input-output} hold
+with the same cut and group metrics and \(Pf=\sqrt{.48}\,\Pi(f)\).
+\end{thm}
+
+\begin{proof}
+On a segment the source ranks of cuts interpolate linearly.
+The profile of group \(i\) is the convex combination of its
+two profiles with weights proportional to \((1-s)m_i,sn_i\).
+The same statement holds after centering. This proves convexity.
+The combination weights need not agree between groups.
+
+\paragraph{Inclusion of physical decisions.}
+Here we use the retained comparison of Section~6.5 of the article,
+which is proved without this theorem. Write \(g_*=1.43\cdot10^{-22}\).
+Since \(U-L<g_*\), the common phase satisfies \(|b|<4\cdot10^{-8}\).
+The central comparison in Appendix E places the nine central actions
+within \(.160+|b|\) of their zero-phase centers. For the four
+others, the two-prefix bound of Section~6.5 at zero gives radius at
+most \(\max(.132+.032,.039(8.43-.55)-.0985)<.21\).
+The original trial jumps exceed \(6.54-.42=6.12\).
+At the ten inner trial cuts the density exceeds \(10^{-10}\)
+and the absolute trial speeds are below two. The preliminary
+distance bound is \(.016\) and all cuts have modulus below \(41\).
+Converting the rank error to length therefore gives
+\[
+ |x_j-q_j^0|
+ \le e^{41(.016)/25}
+       \sqrt{g_*/(.08\cdot.04\cdot6.12\cdot10^{-10})}
+        +2|b|<.001 .
+\]
+The two end intervals are the physical switch bounds of Appendix E.
+
+On a panel with endpoints \(x_0,x_1\), the source \(x\) at fixed
+conditional rank \(t\) satisfies
+\[
+ \gamma(x)\dot x=(1-t)\gamma(x_0)\dot x_0+t\gamma(x_1)\dot x_1 .
+\]
+The function \(\gamma\circ G^{-1}\) is concave since its derivative
+is \(-G^{-1}/25\). Thus the maximum endpoint speed bounds the
+speed at every conditional rank. For the inner eleven trial profiles
+the scaled Legendre coordinate has speed at most \(8/6\), since
+the lengths exceed six. The sum of coefficient speeds is below two
+and \(\sum k(k+1)|c_{ik}(b)|/2<.15\) for the nonconstant
+coefficients. This bounds the action speed by \(2.2\).
+The measured masses of these panels exceed \(6.5\cdot10^{-11}\).
+Consequently the retained action estimate gives
+\[
+ \|T_i-T_i^0\|_2
+ \le\sqrt{g_*/(.00025\cdot6.5\cdot10^{-11})}
+       +2.2|b|<.001 .
+\]
+
+On the sixth branch of either wing, restricting the measured
+interval to \(48.78\) changes the mean by at most
+\(.35(3\cdot10^{-7})\), by the slope and length bounds of
+Appendix E and the omitted to retained mass ratio.
+This gives the stated outward window from
+\([44.5947,44.625023]\).
+The source conditional on this last interval has hazard at least
+\(40/25=1.6\) by the Gaussian tail inequality. For two independent
+draws \(X,X'\), integrating the conditional survival function at
+\(X+t\) gives
+\(\Prob(|X-X'|>t)\le e^{-1.6t}\).
+Use the slope bound \(.039\), the two-draw formula for variance
+and conditional Jensen for the fourth power to obtain the two
+centered norm bounds. This is the only use of physical slope
+bounds in the moment calculation. We impose no positive lower
+slope on \(\mathcal U\).
+
+\paragraph{Curvature throughout the region.}
+Hereafter take any point of \(\mathcal U\). We give the details of
+the finite test to specify which parts of the argument use interval
+arithmetic. The same band and odds test of Supplement I67, Section~2,
+gives \(\mathcal A_T\ge .615 C\). In \eqref{eq:persp} discard the
+nonnegative continuous part of \(dT\). Put
+\[
+ d_j^\flat=c_{i+1}-c_i-.42,\quad
+ x_j=f_j\sqrt{a d_j^\flat/\gamma(q_j)},\quad
+ p_j=w_j\sqrt{\gamma(q_j)/(a d_j^\flat)}
+\]
+at the cut between groups \(i,i+1\). Thus \(p^\top x=\Pi(f)\),
+and the jump term dominates \(|x|^2\). After reserving the
+action metric \(|\cdot|_*^2\), completing the square in \(h\)
+leaves a loss bounded by
+\[
+ \ell+\frac{\|(I-C)(aZ_f+B_T^*c_f)\|^2}{k}
+       +\frac{\|C(aZ_f+B_T^*c_f)\|^2}{k+.60},
+ \qquad \ell=\|c_f\|_p^2,\quad k=.039 .
+\]
+Here \(C\) acts group by group and all action norms include mass.
+
+Use the pair expansion of \path{verification/central/Class.pdf}.
+In its notation let \(M_i=\sqrt{m_i}\E_i Z_f\),
+\(\theta_i=\sqrt{m_i}\epsilon_i\), and
+\(y_e=\sqrt{p_\circ}(\epsilon_{i+1}-\epsilon_i)\).
+The mean rows of \(B_T^*c_f\) are
+\(-\sum_{e\ni i}\sqrt{\phi_{ei}}m_{ei}^* y_e\)
+up to an error of norm at most \(\delta|\theta|\).
+Also \(\ell\le\sum z_e y_e^2+\delta|\theta|^2\)
+and \(\|CB_T^*c_f\|^2\le\Lambda\ell\).
+Here \(\delta=10^{-6}\) and \(\Lambda=.080\).
+Use the source bound \(7\|CZ_f\|^2\le25|\theta|^2-|M|^2\)
+of Section~1 of that note. With \(w=.0002\),
+\(L_0=5a^2/[3(k+.60)]\) and \(W=1+5\Lambda/[2(k+.60)]\),
+Young's inequality bounds the loss by
+\begin{align*}
+ &\frac{1+w}k\sum_i
+ \left(a M_i-\sum_{e\ni i}\sqrt{\phi_{ei}}m_{ei}^* y_e\right)^2
+ +W\sum_e z_e y_e^2\\
+ &\qquad+\left(W\delta+\frac{(1+1/w)\delta^2}k\right)|\theta|^2
+       +\frac{L_0}7(25|\theta|^2-|M|^2).
+\end{align*}
+For the centered terms the factors are \(5/3,5/2\).
+The mean error is charged once for the whole vector.
+
+\paragraph{Uniform inputs to the test.}
+For the inner eleven profiles a change of at most \(\varepsilon=.001\)
+in conditional root mean square changes the standard deviation
+by at most \(\varepsilon\). It changes the central moment of order
+\(j=3,4\) by at most \(j H^{j-2}\sigma\varepsilon\), using upper
+bounds on the centered radius and standard deviation of both
+profiles. Indeed interpolate at common conditional rank,
+differentiate the moment and apply Cauchy--Schwarz. On the two
+end groups use the stated norm bounds and Cauchy--Schwarz for
+the third moment. Every centered radius is below \(.35\),
+variance below \(.005\), and the total action diameter is below
+\(90\). The adjacent mean gap \(d\) lies in \((6.5,8.8)\),
+the absolute log odds are below \(1.55(d-.35)\) and the nominal
+crossing distances lie in \((1.8,5.85)\).
+
+In the remote estimate of I67, Section~3, use
+\(W_j=1.15e^{-(j-1)6.15(6.15-1.55)}\),
+\(s_j=9j+1\) and \(8.8(j-1)+4.3\) for the shifted Hermite factor.
+Every intervening mass exceeds the smaller end mass.
+The mean, energy and Hermite sums are bounded by their first terms
+at \(j=2\) divided by \(.999\), giving bounds
+\(8\cdot10^{-7},\,2.1\cdot10^{-7},\,.38\).
+Retain one full unit in each squared Hermite estimate.
+The factorial tail ratio from four is at most
+\(.35(1.2)/\sqrt5<.19\), so \(56\) replaces \(51\) in I67.
+The adjacent pairs use the full width \(.42\) and centered
+radius \(.35\) in Sections~2--3 of \path{verification/central/Class.pdf}.
+The calculation uses one interval for each coefficient, including
+the full uncertainty in the two mean rows of each edge.
+
+The class calculation in \path{verification/Matrices.py} gives
+\(\Lambda<.073\) before rounding up. Form the matrix of
+\(.975|x|^2+.48(p^\top x)^2\)
+minus the displayed loss bound. Subtract the row sums of the
+entry radii from the diagonal of the midpoint matrix. Symmetric
+elimination gives twelve positive pivots, all above \(.029\).
+This proves positivity. Thus \eqref{eq:gap} holds since
+\(.025|x|^2\ge .025(.04)(6.12)\sum_j f_j^2/\Gamma_j
+\ge d_0^2(f)\). Theorem~\ref{thm:finite} finishes the proof.
+\end{proof}
+
+For global minimizers \eqref{eq:input-output} still includes
+the effect of the exterior on the reports. Uniqueness at fixed
+measurement on \(I\) therefore leaves global uniqueness open.
+
+\section{A single scalar in the measured optimization}
+\label{sec:scalar}
+
+Let \(q(Y)\) be affine in the cuts, with linear part \(w^\top\).
+Suppose a nonempty compact convex class satisfies \eqref{eq:breg}
+with \(Pf=\sqrt\omega\,w^\top f\), \(\omega>0\), \(A>0\) and
+definite group metrics. For continuous \(J\) define
+\[
+ F(t)=\min_Y J_t(Y),\qquad
+ J_t(Y)=J(Y)+\omega(q(Y)-t)^2 .
+\]
+
+\begin{thm}[A scalar response]\label{thm:scalar}
+Each inner problem has a unique solution \(Y_t\).
+The scalar response \(m(t)=q(Y_t)\) is nondecreasing and Lipschitz
+with constant at most \(\omega w^\top A^{-1}w\). Furthermore
+\[
+ F'(t)=2\omega(t-m(t)),\qquad
+ \min_Y J(Y)=\min_{t\in q(\mathcal U)} F(t),
+\]
+where \(\mathcal U\) denotes the class. A decision satisfies the
+first-order variational inequality for \(J\) on the class exactly
+when it is \(Y_t\) at a fixed point \(m(t)=t\).
+\end{thm}
+
+\begin{proof}
+The penalty cancels the measurement term in \eqref{eq:breg}.
+At the minimizer of \(J_t\), every directional derivative toward
+a competitor is nonnegative. Thus the objective difference controls
+the squared distance on the right of \eqref{eq:breg}, proving
+uniqueness. For parameters \(s,t\) add the two objective comparisons
+with exchanged competitors and divide by two to obtain
+\[
+ f^\top A f+\sum_i\bar m_i|\xi_i|_i^2
+ \le\omega(t-s)(m(t)-m(s)).
+\]
+Use \(|w^\top f|^2\le(w^\top A^{-1}w) f^\top A f\).
+Comparing values at \(s,t\) using each other's minimizers now
+gives the derivative by squeezing. Minimization in \(t\) at fixed
+\(Y\) removes the penalty exactly. At \(t=q(Y)\) the penalty also
+has zero first derivative, so the variational inequality for \(J\)
+is equivalent to the sufficient one for the convex problem \(J_t\).
+\end{proof}
+
+\paragraph{An error bound for a finite calculation.}
+Use a grid containing both endpoints of the measurement interval,
+with maximum spacing \(h\). At each grid point let \(\widehat Y_t\)
+be feasible and let \(g_t\) bound
+\(\max_{Z\in\mathcal U}J_t'(\widehat Y_t)(\widehat Y_t-Z)\).
+Then
+\[
+ \min_t\{J_t(\widehat Y_t)-g_t\}-\omega h^2/4
+ \ \le\ \min_Y J(Y)\ \le\ \min_t J(\widehat Y_t)
+\]
+with both outer minima on the grid. The tangent inequality bounds
+each inner error by \(g_t\). For a global minimizer of \(J\), a
+grid point within \(h/2\) of its measurement charges at most
+\(\omega h^2/4\).
+
+In fact \(F(m(s))\le F(s)-\omega|s-m(s)|^2\)
+by using \(Y_s\) as the competitor. Iterating \(m\) from the two
+endpoints of the measurement range gives respectively increasing
+and decreasing sequences converging to the extreme fixed points,
+by monotonicity and continuity.
+
+For the class in Section~\ref{sec:region} take \(\omega=.48\)
+and \(q(Y)=\Pi(z-z^0)\), where \(z^0\) is the trial cut vector.
+One may refine the grid bound locally. Since \(F(t)-\omega t^2\)
+is an infimum of affine functions, interpolate lower bounds on \(F\)
+at \(a_0,b_0\) linearly and subtract
+\(\omega(t-a_0)(b_0-t)\) on that interval.
+The class of bounded monotone profiles with the stated constraints
+is compact in the product of the cut space and the group
+\(L^2\) spaces. Indeed take a convergent subsequence at rational
+conditional ranks, then use monotonicity at the continuity points
+of the limit and bounded convergence. The masses stay positive.
+The constraints are closed. The movement cost is continuous in these
+coordinates, and so is the fitted loss by bounded convergence on
+labels and a common integrable Gaussian bound on observations.
+
+The inner optimization also has an abstract convergent algorithm.
+Given \(Y\), minimize \(J_t'(Y)Z\) over the class. Move toward such
+a minimizer by the fraction \(2/(k+2)\) at iteration \(k=0,1,\ldots\).
+The gap in this linear minimization is the upper bound \(g_t\)
+just used. All second derivatives along feasible chords are uniformly
+bounded above by some \(B\). This follows from \eqref{eq:persp},
+the bounded action and cut ranges and the positive mass floors.
+If \(E_k\) is the inner objective error and \(\alpha_k=2/(k+2)\),
+\[
+ E_{k+1}\le E_k-\alpha_k g_k+B\alpha_k^2/2,\qquad g_k\ge E_k .
+\]
+Thus \(E_k\le2B/(k+2)\) for \(k\ge1\) by induction and
+\(\min_{j\le k}g_j\to0\) by summation. This statement assumes a
+linear minimization oracle. No such oracle is needed in the
+value proof. The scalar reduction applies to the measured
+optimization on the specified class. It makes no assertion that
+\(m(t)=t\) has a unique solution, or that the unmeasured actions
+can be prescribed from that equation.
+
+
+\paragraph{Finite linear bounds for the Gaussian class.}
+Here the linear minimization can itself be approximated with a
+certified error. Write its objective as
+\(b\cdot z+\sum_i m_i\int_0^1 a_i T_i\) with bounded \(a_i\).
+The coefficients in a directional derivative have this form by
+the first variation, and the profile constraints in this class
+are independent of the cuts. Minimize each profile term first.
+The remaining function of the cuts is affine on a box.
+
+Let \(P_N\) denote averaging on \(N\) equal cells of conditional
+rank, and \(r\) the band radius. A nondecreasing profile satisfies
+\(\|T-P_N T\|_1\le 2r/N\) by summing the oscillations.
+For the end groups use the same constraints on monotone step
+vectors. Conditional averaging preserves feasibility by Jensen.
+For an inner group impose
+\(\|v-P_N T^0\|_2\le\varepsilon=.001\) on the step vector \(v\),
+with the same order and band constraints. Thus the finite minimum
+minus \(2r\|a_i\|_\infty/N\) is a lower bound for the profile term
+before multiplication by \(m_i\). The cell integrals of \(a_i\)
+suffice to form its objective.
+
+Conversely set \(\alpha=\|(I-P_N)T^0\|_2\), which tends to zero.
+When \(\alpha<\varepsilon\), replace \(v\) by
+\[
+ P_NT^0+\sqrt{1-\alpha^2/\varepsilon^2}\,(v-P_NT^0).
+\]
+The trial itself lies in the band. The new step function is
+feasible by orthogonality and convexity, and its linear price
+changes by at most \(\|a_i\|_\infty\alpha^2/\varepsilon\).
+This proves convergence using only finite convex subproblems
+with constraints on second and fourth moments. For example, \(\alpha^2\le r^2/N\)
+by the variance bound on each cell and the sum of the oscillations.
+With a certified upper gap \(\bar g_k\) and a feasible step whose
+linear decrease is at least \(\bar g_k-C_0/(k+2)\), the same
+recursion holds with \(g_k\) replaced by \(\bar g_k\) and \(B\)
+by \(B+C_0\). Uniform boundedness of the linear coefficients
+follows from the positive mass floors and bounded profiles.
+The argument also applies to the smaller class below. It addresses the
+accuracy of the reduction. It gives no practical runtime claim
+at the precision of the value theorem.
+
+
+\section{From unrestricted policies to the scalar comparison}
+\label{sec:bridge}
+
+The response in Section~\ref{sec:scalar} can be defined on a
+slightly smaller class that has a useful extra property. In
+\(\mathcal U\) tighten the ten inner cut tolerances to \(.00005\)
+and the thirteen band radii to \(.209\). Call this class
+\(\mathcal V\). It is still compact and convex. All physical
+minimizers satisfy the tightened conditions strictly. Indeed the
+cut estimate in Section~\ref{sec:region} is below \(.000033\)
+and the outer radius is at most \(.20882\).
+
+Every \(Y\in\mathcal V\) has a unique matching trial phase
+\(|b|\le.0001\). Indeed the ten inner trial cuts have speeds
+in \((1,2)\), so the four measured cuts bracket their respective
+physical cuts at the two parameter endpoints. For
+\(r(b)=\sum_{j=5}^8[G(Q_j(b))-G(q_j^0)]\), where \(Q_j(b)\)
+are the trial cuts, one has \(.15237<r'(b)<.15238\). To check
+this, sum \(Q'_j\gamma(Q_j(b))\) using the endpoint density
+bounds on each interval (\path{verification/Matrices.py}).
+Thus \(r(b)=q(Y)\) has exactly one solution. The moving
+band centers have speeds below two in modulus. The inner cut
+errors are below \(.00025\), the outer ones below \(.016\) by
+the switch windows and the trial end cuts in Section~6.5 of the
+article. Consequently the mass and band tests there hold.
+For every such \(Y\), Proposition~6.3 of the article gives
+\begin{equation}\label{eq:slab}
+ J_I(Y)\ge \underline J_{13}(b)+.08\D_{13}+.00025\|\xi_{13}\|_n^2
+ > L+\lambda b^2,\qquad \lambda=1.08459\cdot10^{-7}.
+\end{equation}
+Here and below \(L,U_{\rm val}\) are the value endpoints of the
+article. The costs in \eqref{eq:slab} only use \(I\). This comparison
+starts at the trial. For a chord between two arbitrary profiles
+we still use the bound of Section~6.
+
+Define \(Y_t,F(t),m(t)\) as in Section~\ref{sec:scalar} on
+\(\mathcal V\), with \(q(Y)=\Pi(z-z^0)\) and \(\omega=.48\).
+By \eqref{eq:slab} at \(Y_t\), with matching phase \(b_t\),
+\[
+ F(t)>L+\lambda b_t^2+.48(t-m(t))^2
+       \ge L+\frac{\lambda t^2}{.15238^2+\lambda/.48}
+       \ge L+4.67\cdot10^{-6}t^2 .
+\]
+Indeed \(|m(t)|=|r(b_t)|\le.15238|b_t|\), so the middle
+inequality follows by Cauchy--Schwarz. Since \(F(q(Y))\le J_I(Y)\),
+every \(Y\in\mathcal V\) of measured cost at most \(U_{\rm val}\)
+satisfies \(|q(Y)|<5.53\cdot10^{-9}\). This bounds the scalar
+search relative to \(L\). The companion \path{Scalar.pdf} uses
+the curvature of the remaining direction near zero to prove
+uniqueness for the measured problem.
+
+Start with an arbitrary finite-cost policy, possibly with a
+randomized sender. Refit its report to get \(g\), then set
+\(B=T_g\) on the whole line. Write \(Y\) for \(B\) on \(I\)
+when it has the required representation in \(\mathcal V\).
+Let \(J\) denote the initial cost before either change.
+
+\begin{thm}[Approximation by a family of measured decisions]\label{thm:bridge}
+Suppose \(Y\in\mathcal V\) and set \(t=q(Y)\). Write \(m_i,T_i\)
+for the masses and profiles of \(Y\), and \(z_t,T_{t,i}\) for
+the cuts in rank and profiles of \(Y_t\). If \(b_t\) matches
+\(Y_t\), then
+\begin{equation}\label{eq:bridge}
+ \begin{split}
+ J-L\ >{}& J-J_I(Y)+d_0^2(z-z_t)+\sum_i m_i|T_i-T_{t,i}|_*^2\\
+         &+.48|t-m(t)|^2+\lambda b_t^2 .
+ \end{split}
+\end{equation}
+The first term is nonnegative. Membership holds for every global
+minimizer and for all policies of sufficiently small excess
+\(J-J_*\). The latter assertion is qualitative. It gives no
+numerical threshold for membership.
+\end{thm}
+
+\begin{proof}
+Both changes of policy decrease cost weakly. Refitting \(B\)
+and then restricting to \(I\) and refitting there also decrease
+cost weakly. Thus \(J-J_I(Y)\ge0\). Apply \eqref{eq:breg} to
+\(J_t\) at \(Y_t\) against \(Y\). The derivative term is
+nonnegative and \(J_t(Y)=J_I(Y)\), so
+\[
+ J_I(Y)\ge F(t)+d_0^2(z-z_t)+\sum_i m_i|T_i-T_{t,i}|_*^2 .
+\]
+Use \eqref{eq:slab} at \(Y_t\), retaining the penalty of
+\(J_t(Y_t)\). This proves \eqref{eq:bridge} without estimating
+an exterior cost.
+
+For the qualitative assertion, suppose there were exceptions
+with \(J_j\to J_*\). The joint source and action laws are tight
+by the movement budget. Along a weakly convergent subsequence
+the limit attains \(J_*\). Indeed the movement cost is lower
+semicontinuous. For the fitted estimation term apply Fatou's
+lemma to \(p_2(y)-p_1(y)^2/p_0(y)\), where
+\(p_k(y)=\int s^k\phi(y-s)\,d\nu(s)\) and \(\nu\) is the
+action marginal. These integrands converge pointwise since the
+three integrands defining the moments are bounded and continuous
+at fixed \(y\), with \(p_0(y)>0\). A limiting optimal randomized
+sender agrees almost surely with its best response by
+Theorem~\ref{thm:regret}.
+
+The refitted reports converge pointwise to the limiting report.
+They have a common linear growth bound by the posterior Jensen
+estimate after \eqref{eq:input-output}, since a common compact
+interval carries at least half the action mass. Thus their risks
+converge uniformly on compact action intervals by Gaussian
+domination and equicontinuity. On \(I\) the best responses are
+uniformly bounded by comparing with action zero. Any limit of a
+sequence of their contacts is therefore a minimizing contact at
+the limiting state.
+
+At the limiting optimum all contacts on \(I\) are strictly
+inside the tightened bands. To see why null sets matter here,
+between switches monotonicity places any contact between the
+two one-sided limits, which agree. At a switch the two-contact
+and attachment arguments of Section~6 and Appendix E of the
+article exclude a third contact, even one used only at a single
+source value. Both terminal branches extend past \(I\).
+Compactness now places every contact of the sequence in the
+union of the bands for all sufficiently large indices. Testing a
+point strictly inside each limiting branch gives occupation of
+every band. Order gives a single interval in each band, including
+its endpoints up to null sets.
+
+The cuts converge by testing either side of each limiting switch.
+At almost every conditional rank the source states then converge
+to a continuity point with a unique minimizing action. Bounded
+convergence gives convergence of the profiles in \(L^4(0,1)\).
+All remaining defining inequalities of \(\mathcal V\) are strict
+at the optimum. In particular the end moment bounds use \(.039\)
+in place of the smaller physical slope bound, and the end mean
+window has slack after restriction. Thus the sequence eventually
+belongs to \(\mathcal V\), a contradiction.
+\end{proof}
+
+For \(J\le U_{\rm val}\) with membership, \eqref{eq:bridge}
+gives \(|t-m(t)|<1.73\cdot10^{-11}\) and a conditional-rank
+root mean square discrepancy below \(3.78\cdot10^{-10}\) at
+the original masses. Both bounds apply to every optimizer.
+On \(\mathcal V\cap\{q=t\}\) the same proof for its unique minimum
+needs no penalty. Each \(Y_s\) minimizes on its own slice.
+Measured minimizers have phase below \(4\cdot10^{-8}\) in
+modulus by \eqref{eq:slab}, since \(\mathcal V\) contains a
+restriction of a global minimizer.
+
+There is a direct way to return to the original source ranks.
+Write \(\widetilde T_t\) for the action of \(Y_t\) on \(I\).
+The rank transfer of Corollary~6.4 of the article costs at most
+\(11\sum_j|z_j-z_{t,j}|\) here. Indeed each panel varies by at
+most \(.42\) and adjacent centers are less than \(8.8\) apart.
+Also \(\sum_j\Gamma_j<.16\). Thus, by Cauchy--Schwarz in
+\eqref{eq:bridge},
+\[
+ \int_I|B-\widetilde T_t|\,dG
+   \le\sqrt{(1000+121\cdot.16/.006)(J-L)}.
+\]
+Apply \eqref{eq:global} to the original sender \(U\) with the
+refitted report. When \(J\le U_{\rm val}\) and membership holds,
+\[
+ \E[\ind_{\{X\in I\}}|U-\widetilde T_t(X)|]<10^{-9},
+ \qquad \E|U-A(X)|<7.1\cdot10^{-8}.
+\]
+For the second estimate repeat the proof of Corollary~6.4 with
+\eqref{eq:slab} at \(Y\) and include the error \(1.01\cdot10^{-10}\)
+from the response. The constants are checked in
+\texttt{Stability.py}. In particular each conclusion holds for
+every optimizer. The article's value bound uses neither this
+bridge nor the matrix test for \(\mathcal U\).
+
+
+\section{How far can the fitted receivers be?}\label{sec:both}
+
+Comparing signals on a common label space also controls the two
+posterior means at the same observation. We can average the
+squared error under either observation law. The reason to match
+conditional ranks first is that it separates the probability moved
+across a jump from the distance an action moves within a group.
+
+\begin{lem}[A comparison of scores]\label{lem:score}
+Let \(F(y),G(y)\) be differentiable functions into a real Hilbert
+space with \(p=\|F\|^2>0,\ q=\|G\|^2>0\). At each \(y\),
+\[
+ \sqrt p\,|(\log p)'-(\log q)'|
+ \le 2\|F'-G'\|+\frac{2\|G'\|}{\sqrt q}\|F-G\|.
+\]
+\end{lem}
+\begin{proof}
+Use \(2\langle F/\sqrt p,F'\rangle=\sqrt p(\log p)'\).
+Subtract and add \(2\langle F/\sqrt p,G'\rangle\).
+The other multiplier has norm
+\(\|F/\sqrt p-\sqrt p\,G/q\|=\|F-G\|/\sqrt q\).
+\end{proof}
+
+Consider two scalar experiments with unit Gaussian noise. The
+signal labels in a common group \(i\) have masses \(a_i,b_i>0\),
+conditional rank \(t\) uniform on \([0,1]\), and actions
+\(S_i(t),T_i(t)\). Other labels, if present, are kept disjoint.
+Choose \(w_i\le\sqrt 8\) bounding the diameter of the union of
+both action ranges in group \(i\). Put
+\[
+ H_i^2=(\sqrt{a_i}-\sqrt{b_i})^2+
+        \tfrac14\sqrt{a_i b_i}\|S_i-T_i\|_2^2,\qquad
+ C_i=(\sqrt3+w_i)^2+2\log\frac1{\min(a_i,b_i)} .
+\]
+Let \(\eta\) be the sum of the two unmatched masses and \(M_2\)
+the sum of their unnormalized second action moments. Write
+\(R_*\) for an upper bound on both full root mean square actions.
+
+\begin{thm}[Transfer to both observation laws]\label{thm:score}
+For the two full observation densities \(p,q\) and their posterior
+means \(g_p,g_q\), with \(\rho=p\) or \(q\),
+\begin{equation}\label{eq:score}
+ \|g_p-g_q\|_{L^2(\rho)}
+ \le\sqrt{3\sum_i H_i^2+\eta}+
+ \sqrt{\sum_i C_iH_i^2+2M_2+2(1+R_*^2)\eta}.
+\end{equation}
+\end{thm}
+\begin{proof}
+In the Hilbert space of square-integrable functions of the labels
+take square roots of the joint densities,
+\(F_i=\sqrt{a_i\phi(y-S_i(t))}\) and
+\(G_i=\sqrt{b_i\phi(y-T_i(t))}\).
+Use zero on absent labels. Dependence on \(y\) is differentiable
+by Gaussian domination. The score of \(p\) is \(g_p-y\), and
+\(4\|G'\|^2/q=\E_q[Z^2\mid y]\), with \(Z\) the noise.
+This conditional moment satisfies
+\[
+ \E_q[Z^2\mid y]\le -2\log\int e^{-(y-s)^2/2}\,d\nu_q(s)
+ \le 2y^2+2R_*^2 ,
+\]
+where \(\nu_q\) is the signal law. Apply Jensen to the reciprocal
+likelihood under the posterior and then to the likelihood under
+the prior. Retaining just group \(i\) in the integral gives the
+alternative upper bound
+\((|y-m|+w_i)^2+2\log(1/b_i)\) for any
+\(m=(S_i(t)+T_i(t))/2\).
+
+At fixed label write \(u=(S_i-T_i)^2/4,\ c=e^{-u/2}\),
+\(h=(\sqrt{a_i}-\sqrt{b_i})^2,\ r=\sqrt{a_i b_i}\).
+Since \(F_iG_i=rc\phi(y-m)\), integration in \(y\) gives
+\begin{align*}
+ \int(F_i-G_i)^2&=h+2r(1-c)\le h+ru,\\
+ 4\int(F_i'-G_i')^2&=h+2r(1-c+cu)\le3(h+ru),\\
+ \int(y-m)^2(F_i-G_i)^2&=(1+u)h+2r(u+1-c)\le3(h+ru).
+\end{align*}
+The last bound uses \(u\le2\). For each label use the localized
+conditional moment estimate inside the second squared term of
+Lemma~\ref{lem:score}. The triangle inequality for
+\((|y-m|+w_i)(F_i-G_i)\) and the three integrals above give the
+coefficient \(C_i\) after integrating over \(t\). For the disjoint
+labels use the global bound and \(\E[(s+Z)^2]=1+s^2\).
+Taking the \(L^2\) norm in the lemma proves \eqref{eq:score}.
+All bounds are symmetric.
+\end{proof}
+
+\begin{cor}[The full Gaussian receiver]\label{cor:full-report}
+Let \(S\) be any optimizer in the article and \(A\) the explicit
+feasible sender. The full conditional means satisfy
+\[
+ \left(\E|g_S(Y)-g_A(Y)|^2\right)^{1/2}<8.5\cdot10^{-8}
+ \quad\text{for both }Y=S(X)+Z\text{ and }Y=A(X)+Z .
+\]
+\end{cor}
+\begin{proof}
+Use the thirteen groups of the article on \(I\), with no deletion
+from either receiver. Both policies lie in the zero-phase bands
+of radius \(.21\) there. Use disjoint labels for \(X\notin I\).
+Write \(\Delta=1.425\cdot10^{-22}\), \(\lambda=1.08459\cdot10^{-7}\).
+Let \(m_i(b)\) be the trial masses, \(n_i\) the physical masses,
+and \(W_i=\sqrt{n_i m_i(0)}\). For \(|b|\le4\cdot10^{-8}\)
+let \(\underline m_i\) be the Gaussian mass between the largest
+left and smallest right endpoints. Use the two choices of weights
+\[
+ k_i=1\quad\text{or}\quad
+ k_i=5+2\log(1/(.969\underline m_i))\le80 .
+\]
+The latter dominates \(C_i\) in \eqref{eq:score} since
+\(n_i\ge.969m_i(b)\) at the matching phase.
+
+In the coordinates
+\((\sqrt{k_i m_i},\sqrt{k_i W_i}\,T_i/2)_i\)
+the squared distance between the physical and zero-phase profiles
+is precisely \(\sum_i k_iH_i^2\). Keep \(W_i\) fixed throughout.
+For a bound \(L_i\) on the trial speed at fixed conditional rank,
+the squared speed in these coordinates is at most
+\[
+ B_k=\tfrac14\left[\sum_i k_i\dot m_i^2/m_i+
+          \left(\sum_i m_i(0)k_i^2L_i^4\right)^{1/2}\right],
+\]
+by Cauchy--Schwarz and \(\sum_i n_i\le1\).
+Indeed at conditional rank \(z\) on \([l,r]\), the state satisfies
+\(\gamma(x)\dot x=(1-z)\gamma(l)\dot l+z\gamma(r)\dot r\).
+By concavity of the density quantile,
+\(0\le\dot x\le\max(\dot l,\dot r)\).
+Use the Legendre notation of Corollary~6.4 of the article.
+The fixed-state derivative and \(P_t\) are positive, so take
+\[
+ L_i=\sup P_b+\frac{2|\dot r-\dot l|}{r-l}\sup P_t,
+ \qquad \dot m_i=\gamma(r)\dot r-\gamma(l)\dot l .
+\]
+ 
+At the matched phase \(m_i(0)<1.001m_i\), so \(W_i<1.02 n_i\).
+Using \(n_i-m_i=f_i-f_{i-1}\), Cauchy--Schwarz with the endpoint
+densities, and \((\gamma(l)+\gamma(r))/m_i<1.64\), we get
+\[
+ \sum_i(\sqrt{n_i}-\sqrt{m_i})^2
+ \le\sum_i\frac{(f_i-f_{i-1})^2}{3.93m_i}
+ \le\frac{2(1.64)}{3.93\,a\,6.12}\D_{13}.
+\]
+Thus the squared distance at this phase is at most
+\(1020\max_i k_i(.08\D_{13}+.00025\|\xi_{13}\|_n^2)\).
+Add the phase distance \(\sqrt{\sup B_k}|b|\) and use
+\eqref{eq:slab} at the physical profile, retaining the trial
+chord. It follows that
+\[
+  \sum_i k_iH_i^2\le\Delta(\sup B_k/\lambda+1020\max_i k_i).
+\]
+ 
+Finally the movement budget on the exterior for either sender is
+below \(\Delta/a\) in squared distance to \(X\). Indeed their
+separately fitted costs on \(I\) exceed \(L\), by the trial chord
+at zero for \(A\) and the retained comparison for \(S\).
+Thus
+\(M_2\le4\E[X^2\ind_{\{X\notin I\}}]+4\Delta/a\).
+The checks in \texttt{Stability.py} use \(R_*<7.044\).
+For the two choices of \(k\), the bounds for \(\sup B_k\) are \(.264,2.047\),
+respectively. Thus the unweighted and weighted distances are below
+\(1.864\cdot10^{-8}\) and \(5.198\cdot10^{-8}\).
+The unmatched mass is below \(4\cdot10^{-22}\) and
+\(2M_2+2(1+R_*^2)\eta<4\cdot10^{-18}\).
+Substitution in \eqref{eq:score} gives a bound below
+\(8.5\cdot10^{-8}\).
+\end{proof}
+
+
+\section{The sharp small-error bound for Gaussian posterior means}
+\label{sec:posterior-sharp}
+
+Let \(U,A\) be integrable real actions on one probability space.
+Take a standard Gaussian \(Z\) independent of the pair, and write
+\(g_U,g_A\) for the posterior means given \(U+Z,A+Z\).
+We separate a change of fit at one observation from a change of
+observation at one fit. Put
+\[
+\begin{aligned}
+ R_0&=\E|g_U(U+Z)-g_A(U+Z)|,\\
+ R_1&=\E|g_A(U+Z)-g_A(A+Z)|,\\
+ R&=\E|g_U(U+Z)-g_A(A+Z)|.
+\end{aligned}
+\]
+Write \(\omega_0(D),\omega_1(D),\omega(D)\) for their respective
+suprema over all pairs with \(\E|U-A|\le D\).
+
+\begin{thm}\label{thm:posterior-sharp}
+For \(D\ge0,\ t>0\) and \(b=\sqrt{2/\pi}\),
+\begin{equation}\label{eq:posterior-modulus}
+ \max\{\omega_0(D),\omega_1(D)\}
+ \le (2+bt)D+\frac{b}{t^2}e^{-t^2/2}.
+\end{equation}
+In particular \(\omega(7.6\cdot10^{-8})<9.88\cdot10^{-7}\). Moreover
+\[
+ \lim_{D\downarrow0}
+ \frac{(\omega_0(D),\omega_1(D),\omega(D))}
+      {D\sqrt{\log(1/D)}}
+ =\frac{1}{\sqrt\pi}(2,2,4).
+\]
+The same limits hold even when both \(L^2\) norms are bounded
+by any fixed positive constant and the actions must be
+nondecreasing functions of a common uniform rank.
+\end{thm}
+\begin{proof}
+Let \(p,q\) be the densities of \(U+Z,A+Z\). Differentiating
+the Gaussian convolutions gives
+\[
+ r(y)=g_A(y)-y=q'(y)/q(y),\qquad
+ g_A'(y)=\Var(A\mid A+Z=y)\ge0 .
+\]
+All posterior moments exist at each \(y\) by Gaussian weighting.
+In particular \(r(A+Z)=-\E[Z\mid A+Z]\).
+
+\paragraph{An integrated score bound.}
+For fixed \(u,a\) write \(\phi_a(y)=\phi(y-a)\),
+\(d=|u-a|\), \(k=|\phi_u-\phi_a|\), \(M(u,a)=\int k|r|\).
+For \(s=(|r|-t)_+\) one has
+\[
+ ks\le(\phi_u-\phi_a)_+|y-a|+\phi_a s e^{s^2/2}.
+\]
+Indeed if \(\phi_u>\phi_a\) and \(s\le|y-a|\), the first term
+suffices. Otherwise \(k\le\phi_a e^{s^2/2}\).
+
+The densities cross at the midpoint for \(d>0\). Integrating to
+either side with \(P=\int_0^{d/2}\phi(z)\diff z\) gives
+\[
+ \int k=4P\le bd,\qquad
+ \int(\phi_u-\phi_a)_+|y-a|=d(1/2+P)\le d .
+\]
+In the second integral the boundary terms cancel since
+\(\phi(d/2)=\phi(-d/2)\). As
+\(F_t(r)=s e^{s^2/2}\) is convex in \(r\), averaging over the
+pair and using conditional Jensen gives
+\[
+ \E M(U,A)\le(bt+1)D+\E F_t(Z)
+ =(bt+1)D+b e^{-t^2/2}/t^2 ,
+\]
+where the last integral reduces to
+\(\int_0^\infty x e^{-tx}\diff x=1/t^2\).
+\paragraph{Both contributions.}
+The score identity for each density yields
+\[
+ R_0=\int|p'-q'-(p-q)r|
+ \le D\int|\phi''|+\E M(U,A)
+ \le D+\E M(U,A),
+\]
+by translation of \(\phi'\) and \(\int|\phi''|=4\phi(1)<1\).
+Since \(\int q|r|\le b\) and \(\int|p-q||r|\le\E M(U,A)\),
+both evaluations of \(g_A\) are integrable. At almost every
+pair the difference at common noise has a fixed sign by
+monotonicity. Hence
+\[
+ \E_Z|g_A(u+Z)-g_A(a+Z)|
+ =\left|u-a+\int(\phi_u-\phi_a)r\right|
+ \le d+M(u,a).
+\]
+Averaging proves \eqref{eq:posterior-modulus}.
+For the numerical bounds use \(R\le R_0+R_1\),
+\(t=\sqrt{30}<5.48\), \(b<.8\) and \(e^{15}>20^5\).
+For the upper limits take \(t=\sqrt{2\log(1/D)}\) as \(D\downarrow0\).
+
+\paragraph{Three ordered actions.}
+Fix \(\epsilon>0\) and let \(a\) grow. Put
+\(m=e^{-a^2/2}\). Give \(A\) mass \(m\) at \(a\),
+mass \(a^{-4}\) at \(2a\), and the remaining mass at zero.
+On the middle event \(B=\{A=a\}\) put \(U=a+\epsilon\) and
+elsewhere \(U=A\). For every sufficiently small \(D\) choose
+\(a\) by \(D=\epsilon m\). Both second moments tend to zero,
+and the pair is ordered on the same three intervals of a
+uniform rank.
+
+On \(B\), at noise \(z\), the observation is \(a+t+z\), with
+\(t=0\) or \(\epsilon\). Divide the three likelihoods including
+their masses by \(\phi(t+z)e^{-a^2/2}\). They become
+\[
+ (1-m-a^{-4})e^{-a(t+z)},\qquad
+ e^{tz+t^2/2},\qquad
+ a^{-4}e^{a(t+z)} .
+\]
+Thus for \(z\ne-t\) the report divided by \(a\) tends to
+\(2\,\ind_{\{z>-t\}}\), and is bounded by two for large \(a\).
+For \(V=g_U(U+Z)-g_A(A+Z)\), dominated convergence gives
+\[
+ \frac{\E[V\mid B]}a\ \longrightarrow\
+ 2\int_{-\epsilon}^0\phi(z)\diff z .
+\]
+Since \(\E V=\E(U-A)=D\), testing with \(2\,\ind_B-1\) yields
+\(R\ge2m\E[V\mid B]-D\). As \(\log(1/D)\sim a^2/2\),
+\[
+ \liminf_{D\downarrow0}\frac{\omega(D)}{D\sqrt{\log(1/D)}}
+ \ge\frac{4\sqrt2}{\epsilon}\int_{-\epsilon}^0\phi(z)\diff z .
+\]
+Letting \(\epsilon\downarrow0\) gives \(4/\sqrt\pi\).
+Since \(\omega\le\omega_0+\omega_1\), the lower limit for
+each contribution is at least \(4/\sqrt\pi-2/\sqrt\pi\).
+The ordered examples
+obey the additional restrictions for every fixed positive
+norm bound once \(D\) is small enough.
+\end{proof}
+
+\end{document}

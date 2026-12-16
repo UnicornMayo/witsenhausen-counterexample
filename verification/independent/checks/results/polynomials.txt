@@ -1,0 +1,3 @@
+S4.1 risk derivative polynomial matched
+S5.1 all 9 ordered cross pairs and 24 diagonal tests passed
+S5.2 two allowances passed

@@ -1,0 +1,35 @@
+\subsection{The effect of nonadjacent populations}
+
+Order the signal populations, with compact masses \(m_i\), means \(u_i\), diameters at most .364 and variances at most .01. Each extreme population may have additional signals extending only outwards, of mass at most \(.028m_i\). Denote the full observation densities of the individual populations by \(p_i\), and set \(p=\sum_i p_i\). The compact means remain the test sites.
+
+At a cut compare the integral of \(e'\) over all populations to its left with \(T\) for the adjacent pair, dividing by the compact mass of the outward neighbor. At \(u_i\) compare \(e(u_i)\) with the separate-population error plus the two adjacent pair increments (only one at the end). Always keep the added signals in their own population, even when fitting a separate or pair posterior.
+
+\begin{lemma}[Remote error]\label{lem:cp-remote}
+Suppose there are at most nine populations. From a common interior population in each outward direction, the log ratios of consecutive compact masses follow rows \(0,1,2,3\) or \(0,1,3\) in the input bounds of Theorem~\ref{thm:measured63}. If consecutive supports have gaps at least \(4.92\), both comparison errors in absolute value are below \(6.69\cdot10^{-5}\). If instead consecutive compact means differ by at least \(6.07\), both errors are below \(1.91\cdot10^{-8}\).
+\end{lemma}
+\begin{proof}
+Put \(g=4.92\) or \(6.07-.364=5.706\), respectively. For the cumulative force the antisymmetric kernel cancels all interactions on the same side. Each nonadjacent pair across the cut has density weight \(p_a p_c/p\le p_a p_c/p_b\) with any intermediate \(b\). For the adjacent pair \(i,j\) the change of denominator gives one term per additional population \(k\) with weight
+\[
+ \frac{p_i p_j p_k}{(p_i+p_j)p}\le\frac{p_a p_c}{p_b},
+ \quad a<b<c\ \text{the sorted indices}.
+\]
+Here \(b\) belongs to the adjacent pair. The site comparison has the same bounds with the factor \(1.006\), after multiplying by the compact test mass. Indeed if \(Z_i\) is the conditional expectation of \((S-u)(S-y)\) in population \(i\), the site difference from its own error integrates \(\sum_{j\ne i}p_j(Z_j-Z_i)/p\) against \(\phi(y-u)\). Use \(m_i\phi(y-u_i)\le e^{.005}p_i(y)\) and subtract the adjacent increments.
+
+For draws \(s,t\) at the two extremes of a triple set \(A=u_b-s,\ C=t-u_b,\ D=A+C\). The lower bounds are \(A\ge g(b-a),\ C\ge g(c-b)\), using the diameter only once in the second case. The middle population is compact and Jensen gives \(p_b(y)\ge m_b e^{-.005}\phi(y-u_b)\). Now
+\[
+ \phi(y-s)\phi(y-t)/\phi(y-u_b)=e^{-AC}\phi(y-s-C).
+\]
+With \(Z=y-s-C\), the force kernel is bounded by \(D((D+|Z|)^2+1)\), the site kernel difference by \(2(D+.364)(D+|Z|)\). Indeed every intermediate draw is between \(s,t\), and the test mean lies in \([s-.364,t+.364]\) by the outward orientation of added signals. Their Gaussian integrals are bounded by \((D+1)^3\) and \((D+1)^3/5\), respectively, since \(D\ge9.84\).
+
+For a normalized force term with denominator \(m_i\) the resulting bound, writing \(n=c-a\), is
+\[
+ 1.08\,\frac{m_a m_c}{m_i m_b}(gn+1)^3 e^{-g^2(n-1)} .
+\]
+Use monotonicity in \(A,C\), \((b-a)(c-b)\ge n-1\) and \(1.006^2(1.028)^2<1.08\). For the site use one fifth of this expression.
+
+The log mass factor is at most \(8.518n\) since \(i,b\) are both in \([a,c]\) and can be matched in order to \(a,c\). For \(n=2\) it is at most \(5.765\). If \(i\) is an extreme, the ratio is that of one end to the middle. A step inwards from this middle cannot have type 3. If \(i=b\), the outward neighbor has smaller mass unless \(b\) is the common population, when both log ratios to it are at most .554. Let \(B_2,B_3\) be the displayed estimates for \(n=2,3\) with these log bounds. The latter dominates all \(n\ge3\) by \(g^2>8.518+1\).
+
+At a cut at most two nonadjacent pairs and two denominator changes have span two. There are at most \(20-1+7=26\) terms in total. At a site there are at most two nonadjacent pairs and four changes of span two, with at most \(8+14\) terms in total. Thus \(4B_2+26B_3\) works for both comparisons. Substitution gives the claimed bounds.
+\end{proof}
+
+In the second bound \(5.706\) is a distance from an extreme action to an intermediate \emph{mean}. We subtract the radius .364 only once. In differencing two cumulative forces the next error has coefficient \(e^{-\ell_{i+1}}\le1\). Thus the two bounds allow .00018 and \(2\cdot10^{-7}\) for the local pressure errors.

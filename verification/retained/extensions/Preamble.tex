@@ -1,0 +1,46 @@
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.02in,bottom=1.04in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,graphicx}
+\definecolor{ink}{RGB}{19,47,67}
+\definecolor{sea}{RGB}{1,95,96}
+\definecolor{pale}{RGB}{184,202,214}
+\definecolor{umber}{RGB}{151,74,0}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={The cost of signaling in decentralized control}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Signaling and optimal control}
+\fancyhead[R]{\small\color{sea}Witsenhausen's counterexample}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.26em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks[2]\raggedbottom
+\widowpenalty=5000\clubpenalty=4000
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{conj}[thm]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diff}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\mmse}{mmse}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\argmin}{arg\,min}

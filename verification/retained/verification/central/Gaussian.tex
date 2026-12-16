@@ -1,0 +1,938 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{ink}{RGB}{19,47,67}
+\definecolor{sea}{RGB}{1,95,96}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Gaussian estimates for the measured comparison}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Signaling and optimal control}
+\fancyhead[R]{\small\color{sea}Gaussian estimates for Appendix F}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.26em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]\raggedbottom
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{prop}[lem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\bfseries Gaussian estimates for the measured comparison\par}
+\vspace{5pt}
+{\color{sea}Supplement to Appendix F}
+\end{center}
+
+Moving mass across a cut changes the odds of the two adjoining
+groups. To control the saving from refitting the receiver we need both
+the response to these odds and the cost of moving the group means
+relative to one another. We prove these estimates for a trial and
+a competitor, using the receiver fitted on the entire measured
+interval each time. Section~5 uses the same matrix bound for the two
+longer trials and gives a separate bound for the nine-group trial.
+Section~6 bounds the error in evaluating the price of a common
+displacement.
+Throughout, I67 denotes \path{proof/I67/Thirteen.pdf}.
+
+\section{From panel dimensions to Gaussian concentration}
+
+Use the trial definitions in Appendix F.3. For the nine-group trial use
+\(|b|\le3.38\), and for the eleven- and thirteen-group trials use
+\(|b|\le .060\) for the curvature comparison. The thirteen-group price
+is needed only on \(|b|\le .000247\). Let \(G\) have density
+\(\gamma(s)=\phi(s/5)/5\) for the standard Gaussian density \(\phi\).
+On the successive source panels let \(T,S\) be the trial and competitor
+at matched conditional ranks with masses \(m_i,n_i\), respectively.
+For the standard deviations and means we use the probability law within
+the indicated panel. The relative increments
+\(\epsilon_i=n_i/m_i-1\) satisfy \(|\epsilon_i|\le\eta=.032\).
+Write \(\rho=1-\eta,\ \tau=1+\eta,\ \xi=S-T\).
+Both actions lie within \(.21\) of the moving constant coefficient
+in the original panel coordinates. Between consecutive panels write
+\(d\) for the positive gap of trial action means and \(D_c\) for the
+distance between these band centers.
+
+The following scalar bounds on the trials are checked in
+Section~\ref{sec:interval}. On a panel let \(h\) be the half-length,
+\(r\) its distance from zero, \(b_*\) the smaller distance from its
+conditional source mean to an endpoint and \(W_T\) its action range.
+For each neighbor of mass \(m_j\) put
+\(u=d/2+\log(m_i/m_j)/d\) on the side of the panel of mass \(m_i\).
+Then
+\begin{gather*}
+ 2h\ge5,\qquad \pi^2/(4h^2)+r^2/2500\ge.22,\qquad
+ .027\le T'_X\le.036,\qquad W_T\le\min(.26,.24+.027b_*),\\
+ D_c\ge6.54,\quad d\le8.72,\quad 0\le D_c-d\le.04,\quad
+ 2.91\le u,\qquad h(u+.007-r/10)\le11.9 .
+\end{gather*}
+The action diameter is at most \(90\). Trial values and means are within
+\(.15\) and \(.12\) respectively of their band centers. Subtracting the
+slope floor from the trial function bounds the absolute centered action
+by \(W_T-.027b_*\le .24\).
+
+The masses are unimodal. Indeed a width of at least
+\(G^{-1}(2/3)-G^{-1}(1/3)<4.31\) suffices. For a panel starting
+at or below the first tercile the mass dominates the whole left
+tail by concavity of \(\log G\). For a later start the panel ends
+above the second tercile and dominates the whole right tail by
+concavity of \(\log(1-G)\). The two concavity properties follow
+from monotonicity of the Gaussian hazard.
+
+\paragraph{Variance.}
+
+For the source coordinate $X$ conditioned on a panel,
+\[
+ \frac1{\Var X}\ge \frac3{h^2}+\max\{.016,.00096r^2\}
+ \ge .016+\frac{2.56}{\pi^2}.
+\]
+For the first branch, centering the panel at zero maximizes variance. Indeed for two independent draws in coordinates about the midpoint, condition on their average $a$. Their half-difference has density proportional to $e^{-s^2/25}$ on $|s|\le h-|a|$. Its second moment decreases with $|a|$. Translating the panel by $y$ tilts the density of $|a|$ by $\cosh(2y|a|/25)$, so cannot increase the variance.
+
+
+For the centered panel set $G=h^2/50$ and $I_j=\int_0^1 s^j e^{-Gs^2}\,ds$. Integrate the derivative of $(s-s^3)e^{-Gs^2}$ to get $I_0=3I_2+2G(I_2-I_4)$. Since $I_4/I_2\le3/5$ by decreasing reweighting, $I_0/(h^2I_2)\ge3/h^2+.016$.
+
+For the other branch, reflect the standardized interval $[-1,1]$ toward increasing density and match its mean with the density proportional to $e^{bs}$. Here $b\ge hr/25$ by likelihood-ratio ordering. The density ratio is log concave, so subtracting the secant through its two crossings proves convex domination by the matched exponential. Its variance is
+\[
+ V(b)=b^{-2}-\sinh^{-2} b\le (3+.6b^2)^{-1}
+\]
+with the limiting interpretation at zero. Indeed in
+\((3-.4b^2)\sinh^2 b\) the terms through degree four sum to
+\(3b^2+.6b^4\) and all higher coefficients are nonpositive. Thus the conditional source variance is at most
+\(h^2/(3+.6b^2)\), giving the second branch. Combining both with the length inequality in this section gives the stated constant by minimizing at $r^2= .016/.00096$. Thus $\Var T\le .036^2\Var X<.00475$.
+
+\paragraph{Tilting the centered action.} For either orientation let $U$ be the signed centered trial action. For $|x|\le u+.007$ put $t=.036h|x|\le.4284+.09b$. Replacing the action by the line of maximum slope increases its centered exponential moment. Along the interpolation the derivative has the sign of $x$ times the covariance of the exponential with the increasing difference of the two functions, after orienting the slope positively. Drop $-U^2/2$, use convex domination, and integrate the second derivative of the log normalizer. This gives
+\[
+ \log\E e^{xU-U^2/2}\le t^2\!\int_0^1(1-s)V(b\pm st)\,ds
+ \le\left(\frac{.4284^2}3+\frac{.09^2}{.6}\right)
+ \frac{-.09-\log(.91)}{.09^2}<.03975.
+\]
+Here $(1-.09s)t\le .4284+.09|b\pm st|$. This is the estimate used at the two nominal crossing distances in each pair.
+
+\section{The relative motion of two group means}
+Use the trial mass for norms and let \(C\) subtract each group mean.
+The two reports \(g_0,g_1\) fit the trial actions at the original
+and changed masses. The measure \(d\mu\) gives mass \(n_i\) to
+group \(i\), preserving its conditional distribution. Along the segment
+from \(T\) to \(S\) at these masses, the observation density and report
+are \(p,g\). In terms of actions \(s,t\), define
+\[
+ k_s(y)=[1+(s-g(y))(y-s)]\phi(y-s),\qquad
+ K(s,t)=\int k_s(y)k_t(y)/p(y)\,dy .
+\]
+With \(\cR_\mu\) the fitted estimation loss, the curvature identity in
+the article reads, for \(s=T+\lambda\xi\),
+\begin{equation}\label{eq:pair-kernel}
+ \tfrac12\frac{d^2}{d\lambda^2}\cR_\mu(s)=
+ \tfrac12\iint K(s(u),s(v))(\xi(u)-\xi(v))^2\,d\mu(u)d\mu(v).
+\end{equation}
+
+\paragraph{A common receiver.}
+Write \(p_i(y)\) for a trial group observation density including mass,
+\(p_{\rm obs}=\sum p_i\), \(D=(e'_{g_0}(T)-e'_{g_1}(T))/2\), and
+\(\theta_i=\sqrt{m_i}\epsilon_i\), \(\ell=\int p_{\rm obs}\Cov(T,\epsilon\mid y)^2\,dy\).
+For an adjacent pair \(e=(i,j)\), \(j=i+1\), denote the trial mean
+gap by \(d\), and put
+\[
+ u=d/2+\log(m_i/m_j)/d,\quad v=d-u,\quad
+ p_\circ=m_i\phi(u)=m_j\phi(v),\quad
+ \phi_{es}=p_\circ/m_s,\quad y_e=\sqrt{p_\circ}(\epsilon_j-\epsilon_i).
+\]
+Write \(x_{ei}=u,\ x_{ej}=v\). These are distances to the crossing of the two Gaussians
+centered at the group means. With \(q=p_i+p_j\) write
+\(\pi_s=p_s/q,\ W=p_i p_j/(p_\circ q)\) and
+\(r=(1+\pi_i\epsilon_i+\pi_j\epsilon_j)^{-1}\).
+For independent posterior draws \(T_i,T_j\) given \(y\) in their
+respective groups put
+\[
+ \Psi=\E[(T_j-T_i)((y-T_i)(T_j-y)-1)\mid y],\quad
+ m_{es}^*=\tfrac12\int W\pi_s r\Psi\,dy,\quad
+ z_e=\int W\pi_i\pi_j(\E[T_j-T_i\mid y])^2\,dy .
+\]
+Use (15) and (16) of I67, Section~3.3. Retain the adjacent
+terms with two distinct groups and bound all other terms by
+the remote estimates there. This gives
+\begin{align*}
+ \sqrt{m_s}\E_sD&=-\sum_{e\ni s}\sqrt{\phi_{es}}m_{es}^*y_e+R_s,
+     &|(R_s)_s|&\le\delta_m|\theta|,\\
+ \ell&\le\sum_e z_e y_e^2+\delta_e|\theta|^2,
+     &\delta_e&=\delta_m=10^{-6} .
+\end{align*}
+Reversing a pair reverses both \(\Psi\)
+and the difference of the relative mass changes, giving the same
+sign in the two mean rows. The remote errors include the change
+from full to pair denominators. Only the fit on the entire trial
+enters \(D\) and \(\ell\).
+
+\paragraph{Hypotheses on the trial.}
+The following consequences of Section~1 will be used repeatedly. Orient each centered action toward the other group,
+so \(U_i=T_i-\E_i T_i\) and \(U_j=\E_j T_j-T_j\) on \(e=(i,j)\).
+For either end \(s\) put \(K_s(x)=\log\E_s e^{xU_s-U_s^2/2}\).
+We use
+\[
+ |U_s|\le.24,\quad \E_s U_s^2\le.00475,\quad
+ K_s(x)\le.04\quad (|x-x_{es}|\le .007).
+\]
+The action range is at most \(.27\) within each group and
+\(90\) overall. Each mean is within \(.12\) of its band center.
+For consecutive groups the bounds are
+\[
+ 6.54\le D_c\le8.8,\quad 6.5\le d\le8.72,\quad
+ -.016\le D_c-d\le.042,\quad 2.91\le x_{es}\le5.85 .
+\]
+The masses are unimodal. Since both crossing distances are at
+least \(2.91\),
+\[
+ |\log(m_i/m_j)|/d\le d/2-2.91\le D_c/2-2.902 .
+\]
+This gives the stated odds bound at the changed masses since
+\(\log(\tau/\rho)<.065\). Also \(d(d/2-2.91)<1.5(d-.24)\).
+Thus the remote estimates of I67, Section~3.3, apply.
+The mean and energy series there have ratio below \(.001\)
+and first terms divided by \(.999\) below \(2\cdot10^{-7}\)
+and \(5\cdot10^{-8}\).
+
+\paragraph{Curvature in the group means.}
+By I67, Section~2, the kernel in \eqref{eq:pair-kernel} is
+nonnegative between groups and $n_iK>.615$ within a group.
+For the scalar check there, the Gaussian mass and second moment
+on $[-t,t]$ are
+$P_t=2\phi(0)\sum_{k\ge0}(-1)^kt^{2k+1}/(2^kk!(2k+1))$
+and $P_t-2t\phi(t)$. At $t=1.6$ the alternating bounds through
+$k=13,14$ give the intervals $(.89040,.89041)$ and
+$(.53545,.53546)$ used in the two endpoint inequalities in (13) of I67.
+
+We retain the curvature between neighboring groups. Two probability
+laws enter the proof. The product of two likelihoods divided by the
+observation density locates the observations that contribute to
+the curvature. Averaging over labels at each such observation
+then lets us use the small variance of the trial. The coefficient
+\(4.15\) below applies to the integrated tangent remainder. The
+proof uses the variance at the trial endpoint.
+
+\begin{lem}\label{lem:edge-curvature}
+Under the preceding band, mass and trial bounds,
+\[
+ \cR_\mu(T+\xi)-\cR_\mu(T)-\int e'_{g_1}(T)\xi\,d\mu
+ \ge .615\sum_i n_i\Var_i\xi
+     +4.15\sum_{e=(i,i+1)}p_{\circ,e}(\E_i\xi-\E_{i+1}\xi)^2.
+\]
+\end{lem}
+
+\begin{proof}
+On the segment $T+\lambda\xi$ let $p,g$ be the observation
+density and report at the changed masses. Fix an edge $e=(i,j)$,
+with centers translated to $-L,L$ and band radius $r=.21$.
+Let $2l=d$, $q_0=\log(m_i/m_j)/(2l)$ and $R=L-3.27$.
+We use $0\le R\le1.13$, $-.008\le L-l\le.021$ and
+$|q_0|\le L-2.90$. For actions $s,t$ in the respective groups put
+\[
+ h=(s+t)/2,\quad D=(t-s)/2,\quad x=D^2,\quad
+ A(y)=\phi(y-s)\phi(y-t)/p(y),\quad I=\int A .
+\]
+We first prove
+\begin{equation}\label{eq:edge-kernel}
+ K(s,t)\ge(19.8+20R)e^{3.7(D-L)}I .
+\end{equation}
+
+\emph{Concentration of the overlap.}
+Use brackets for averaging with density $A/I$.
+The crossing $q$ of the two group densities satisfies
+$|q|\le |\log(n_i/n_j)|/(2L)+r\le Q=L-2.66$
+by comparing both groups at the two common shifts $\pm r$
+of the centers. For $|y|\le L+r$, all other densities sum to
+at most $10^{-5}$ times this pair by the one-sided estimate of I67,
+with geometric ratio $e^{-6.54(2.80-2r)}$ on each side.
+We claim that for $|a|\le r$,
+\begin{equation}\label{eq:edge-moment}
+ \langle(y-a)^2\rangle\le(Q+|a|)^2+.435+.04R .
+\end{equation}
+
+At $q$ replace the two densities by unit-variance Gaussians matching
+their values and derivatives. Their means $c\pm M$ are the posterior
+group means there. Thus $M\ge L-r$ and $|c|\le r$.
+For $u=y-q$ the new overlap, using just these two Gaussians in
+the denominator, is proportional to
+\[
+ e^{bu-u^2/2}\operatorname{sech}(Mu),\qquad b=2h-q-c .
+\]
+Denote its expectation by $E_b$, taking $b\ge0$ by reflection.
+Under this law $|u|$ is stochastically dominated by $|Z|$ for a
+standard normal $Z$ reweighted by $w(Z)=1/(1+2.4Z^2)$.
+Indeed the likelihood ratio decreases on $u>0$ since $M-b\ge1.82$
+and
+\[
+ M\tanh(Mu)-b\tanh(bu)\ge1.82\tanh(3u)
+ \ge\frac{5.46u}{\sqrt{1+9u^2}}\ge\frac{4.8u}{1+2.4u^2} .
+\]
+Here $\sinh x\ge x$ for $x\ge0$, and the last step follows by
+squaring. Cauchy--Schwarz gives
+$\E w(Z)\ge(\E e^{-Z^2})^2/\E[e^{-2Z^2}/w(Z)]
+=5^{3/2}/(3\cdot7.4)>1/2$.
+Consequently $E_bu^2\le(1/\E w(Z)-1)/2.4\le5/12$ and
+$\Pr_b(|u|>2.43)\le4w(2.43)\phi(2.43)/2.43<.0024$.
+
+Since $E_bu=E_b[|u|\tanh(b|u|)]$, the cross term in
+$E_b(y-a)^2$ can be positive only if $0<b<.84$ and
+$0<q-a\le.84-b$. In that case $e^{-u^2/2}\cosh(bu)$ decreases
+on $u>0$. Comparing with the hyperbolic secant density, whose moment
+generating function is $\sec(\pi t/(2M))$ near zero by the beta
+integral, gives
+\[
+ E_bu^2+2(q-a)E_bu\le (1+.84^2/2)\pi^2/(4M^2)<5/12 .
+\]
+The true overlap is bounded above by the Gaussian replacement.
+On $|u|\le2.43$ it retains at least the fraction
+$(1-r^2u^2/2)/(1+10^{-5})$ of it, because the second derivative
+of each log density ratio is a posterior variance at most $r^2$.
+Thus it retains at least $.988$ of its integral. Dividing
+$(Q+|a|)^2+5/12$ by $.988$ proves \eqref{eq:edge-moment}.
+
+\emph{Curvature relative to overlap.}
+Let $S$ be a posterior draw given $y$ and $V=x-(y-h)^2$.
+Use the identity (6) of I67, Section~2, and integrate the term linear in
+$S$ by parts using $g(y)=2h-y-A'/A$. This gives
+\begin{align*}
+ 2K/I+4x&=\langle V(V+1+x-(S-h)^2)\rangle\\
+ &=\langle V(2x+1-S^2+2h^2-y^2)-4h(y-h)\rangle .
+\end{align*}
+For $V\ge0$, the one-sided second moment estimate of I67 gives
+$\E[S^2\mid y]\le H=(L+.215)^2$. For $V<0$, $S^2\ge(L-r)^2$,
+so replacing $S^2$ by $H$ costs at most $3.75(|y|+.21)^2$.
+The terms $y^4-2hy^3$ cover this cost since $|y|\ge3.06$ there,
+and are at least $-.01$ everywhere.
+
+Put $B=2x+1-H$ and $W=Q^2+.435+.04R$. Complete the square in
+$-(B+x+h^2)y^2+2h(B+2h^2-2)y$ and use \eqref{eq:edge-moment}
+with $a=h(B+2h^2-2)/(B+x+h^2)$. Dropping
+$h^2(H+3-2h^2)\ge0$ yields
+\[
+ 2K/I\ge F(x)=x(B-4)-(B+x+.045)W-.42(B-1.91)Q-.01 .
+\]
+Since $F(0)>0>F((H+3)/2)$, $F(D^2)$ factors into four real linear
+factors. Above its largest root $F(D^2)e^{-3.7(D-L)}$ is therefore
+log concave. For $D=L\pm r$ take the lower bound $c$ for the exponential
+in the second column. The remaining columns bound the coefficients
+of $cF(D^2)/2$ from below by substitution.
+\[
+\begin{array}{c|c|rrrrr}
+ D & e^{-3.7(D-L)}\text{ lower}&1&R&R^2&R^3&R^4\\\hline
+ L-.21&2.174&19.96&40.14&10.62&-3.20&-1.09\\
+ L+.21&.459&19.89&22.45&5.05&-.68&-.23
+\end{array}
+\]
+Both rows exceed $19.8+20R$ for $0\le R\le1.13$. Thus $F(D^2)>0$
+at both endpoints, so the same bound holds with the exact exponential.
+Since $(L-r)^2>(H+3)/2$, both endpoints lie above the largest
+root, proving \eqref{eq:edge-kernel}.
+
+\emph{Averaging over labels.}
+Translate the origin to the midpoint of the trial means. Write
+$y=q_0+v$, $\alpha=l+y$, $\beta=l-y$ and $k_*=1.85$.
+On $|v|\le1.5$ both distances lie in $[1.38,7.35]$, between
+the bands. Write the actions as $-l-X_i,l+X_j$. Each $X$ is
+$(1-\lambda)U+\lambda Z$, where $U$ is the centered trial action
+oriented outwards, and $Z$ lies in an interval of length $.42$
+with $|Z|\le.33$ by the trial mean offset bound. Set
+\[
+ F_i=\E_i e^{(\alpha-k_*)X_i+X_i^2/2},\quad
+ P_i=\E_i e^{-\alpha X_i},\quad C=\log(F_iF_j\max(P_i,P_j)),
+\]
+using $\beta$ for group $j$. At fixed $y$, Cauchy--Schwarz over
+independent labels in the two groups now gives
+\begin{align*}
+ &n_i n_j\E_{ij}[K(s,t)(\xi_i-\xi_j)^2]\\
+ &\quad\ge\frac{.968(19.8+20R)e^{-3.7(.021)}}{1+10^{-5}}
+ p_{\circ,e}(\E_i\xi-\E_j\xi)^2\!
+ \int_{-1.5}^{1.5}\frac{e^{-q_0v-v^2/2-C}}{2\cosh(lv)}\,dv .
+\end{align*}
+Indeed $D=l+(X_i+X_j)/2$, so the reciprocal of the product of
+the two likelihoods times $e^{-k_*(X_i+X_j)}$ has mean
+$F_iF_j/(\phi(\alpha)\phi(\beta))$. In $p/(n_i n_j)$ the
+incident densities contribute at most
+$(P_i\phi(\alpha)/m_j+P_j\phi(\beta)/m_i)/.968$.
+
+Average over $v$ with density proportional to $\operatorname{sech}(lv)$
+on the indicated interval. Then $\E v=0$, $\E v^2\le\pi^2/(4l^2)<.234$
+and $\|y\|_2\le\sqrt{(L-2.90)^2+.234}\le w_0=.61+R$.
+By H\"older's inequality $C$ is convex in $\lambda$, so only the
+endpoint expectations are needed. Put $l_+=L+.008$.
+
+At zero, $\E U^2\le.005$ and $|U|\le.25$ give
+$\log\E e^{aU}\le.005( e^{|a|/4}-1-|a|/4)/(.25)^2\le.0053a^2$
+for $|a|\le7.5$. Adding $U^2/2$ costs at most
+$.0026e^{7.5/4}<.017$ by $e^{U^2/2}-1\le.52U^2$ and Jensen.
+Thus
+\[
+ \E C(0)\le S_0=.0053[(l_++w_0)^2+2(l_+-k_*)^2+2w_0^2]+.034.
+\]
+At one, Hoeffding's inequality gives
+$\E e^{aZ}\E e^{-aZ}\le e^{r^2a^2}$, since the second
+derivative of the log moment generating function is a tilted
+variance on an interval of length $2r$. With $a=\alpha-k_*$ this gives
+\[
+ \log(P_iF_iF_j)\le.33(k_*+|\beta-k_*|)+.109+r^2(\alpha-k_*)^2
+ \le.33(l+|y|)+.109+r^2(l-k_*)^2 .
+\]
+For the second step set $b=l-k_*$. Since $|y|\le b+.47$, the
+increase $r^2(2by+y^2)$ for $y\ge0$ is at most
+$.66\min(y,b)$, the saving in the first term. For $y<0$ this
+increase is nonpositive. Interchanging the groups gives
+$\E C(1)\le S_1=.33(l_++w_0)+.109+r^2(l_+-k_*)^2$.
+
+Finally average over $\lambda$ with density $2(1-\lambda)$ for
+the tangent remainder. Applying Jensen's inequality to the integral
+in $v,\lambda$ gives the following lower bound for the coefficient
+of $p_{\circ,e}(\E_i\xi-\E_j\xi)^2$,
+\[
+ \frac{.968(19.8+20R)}{1+10^{-5}}\frac{\pi}{2l_+}
+ \left(1-\frac4\pi e^{-1.5(3.25)}\right)
+ \exp\left(-3.7(.021)-.117-\frac{2S_0+S_1}{3}\right).
+\]
+The parenthesis bounds the retained hyperbolic secant mass below.
+This expression is log concave in $R$, since $(19.8+20R)/l_+$ is
+positive and concave, and $S_0,S_1$ are convex. At $0$ and $1.13$
+it exceeds $4.16$ and $4.24$, respectively. Summing in
+\eqref{eq:pair-kernel} proves the assertion.
+\end{proof}
+
+\section{Pair integrals in log odds}
+In log odds the two terms of the mean response use one random
+variable. The second shifts it by an independent exponential.
+
+\begin{lem}\label{lem:pair-envelope}
+Suppose \(6.5\le d\le8.8\), \(2.90\le x_s\le5.85\), \(|U_s|\le.25\)
+and the range of \(U_s\) has length at most \(.28\). Assume
+\(K_s(x)\le.04\) for \(|x-x_s|\le.007\), where \(x_i=u,\ x_j=v\).
+For \(|\epsilon_s|\le.032\), put \(f(d)=\pi/8-3.3/d^2\). Then
+\[
+ f(d)-.028\le m^*_{es}/(d x_s)\le f(d)+.050,\qquad z_e\le .43d .
+\]
+\end{lem}
+\begin{proof}
+Use local notation \(A=y-\E[T_i\mid y]\), \(B=\E[T_j\mid y]-y\),
+\(D=A+B\) and \(t=\log(p_j/p_i)\), so \(t'=D\ge d-.5\).
+For the two conditional variances \(V_i,V_j\),
+\(A'=1-V_i,\ D'=V_j-V_i\). Since \(p_j'=Bp_j\),
+\[
+ p_j\Psi=p_j\{D(AB-1)+BV_i+AV_j\}=(p_jAD)'-2p_j DA'.
+\]
+Write \(m^0\) for \(m_{ei}^*\) at \(r=1\). Multiplying by
+\(\pi_i^2/(2p_\circ)\), integrating by parts and using
+\(\pi_i'=-D\pi_i\pi_j\) gives
+\[
+ m^0=\int_\R W\pi_i\{\pi_j AD-(1-V_i)\}\,dt,\qquad
+ z_e=\int_\R W\pi_i\pi_j D\,dt .
+\]
+The boundary term vanishes by Gaussian decay. Reflection gives
+the other mean estimate.
+
+\emph{Normalizing at the crossing.}
+Let \(a,b,l\) be the values of \(A,B,D\) at \(t=0\), and
+\(S=p_i/p_\circ\) there. On the stated intervals \(0\le K_s'\le K_s\).
+Indeed the tilt is increasing in \(U_s\), and
+\((1-w)e^{xw-w^2/2}\ge1+(x-1)w\) for \(2.89\le x\le5.86,\ |w|\le.25\).
+When the right side is positive, the derivative in \(w\) of the log
+ratio has the sign of \(w\), since
+\(x^2-2x-1-(x^2-2)w+(x-1)w^2>0\).
+Taking expectations gives \(K_s'\le1-e^{-K_s}\le K_s\).
+Hence the shift \(h\) from the nominal crossing satisfies
+\(dh=K_i(u+h)-K_j(v-h)\), with \(|h|\le.007\) by testing the endpoints.
+Evaluating the tilts there gives
+\[
+ a=u+h-K_i',\quad b=v-h-K_j',\quad l=a+b,\quad
+ \log S=(vK_i+uK_j)/d-h^2/2 .
+\]
+Thus \(a,b>2.85,\ d-.08\le l\le d\) and
+\(.9996<Sla/(du)<1.041\). Indeed the logarithm of this ratio differs from
+\[
+ \frac{(v+1/u)K_i+(u-1/u)K_j-K_i'-K_j'}d-\frac{K_i'}u
+\]
+by a term in \([-.0004,0]\), using \(s-.51s^2\le\log(1+s)\le s\)
+for \(|s|\le.02\). The expression lies in \([0,.04]\)
+since \(uv+1\ge2u+v\).
+
+\emph{The two laws.}
+Set \(p=b/l,\ q=a/l,\ \delta=q-1/2\), so \(|\delta|\le.18\), and put
+\(R=(p_i/(S p_\circ))^p(p_j/(S p_\circ))^q\).
+The weights make \((\log R)'=0\) at the crossing, where the
+two log densities have derivatives \(-a,b\). Use \(t\) as the
+new coordinate. Then \(W\pi_i\pi_j=SR e^{(1+p)t}/(1+e^t)^3\).
+Take \(\Theta\) with density proportional to the last fraction.
+Equivalently, \((1+e^{-\Theta})^{-1}\) has the
+\(\mathrm{Beta}(1+p,1+q)\) law.
+By the beta integral its normalizer is \(F(\delta)/2\), where
+\[
+ F(\delta)=\frac{\pi(1/4-\delta^2)}{\cos(\pi \delta)},\qquad
+ \E e^{s\Theta}=F(\delta-s)/F(\delta)
+\]
+for small \(s\). Similarly \(W\pi_i=SR e^{pt}/(1+e^t)^2\).
+In fact
+\[
+ \frac{e^{pt}}{(1+e^t)^2}
+ =2\int_t^\infty e^{-p(s-t)}\frac{e^{(1+p)s}}{(1+e^s)^3}\,ds .
+\]
+Thus this density has mass \(F(\delta)/p\) and after normalization
+is the law of \(\Theta-E\), with \(E\) independent exponential
+of rate \(p\). Consequently, writing \(F=F(\delta)\),
+\begin{align*}
+ z_e&=(SF/2)\E[(RD)(\Theta)],\\
+ I:=\frac{m^0}{Sla}
+ &=\frac F2\E\!\left[\left(R\frac{AD}{al}\right)(\Theta)\right]
+ -\frac F{ab}\E[(R(1-V_i))(\Theta-E)].
+\end{align*}
+
+We use \(.73 \delta^2\le F-\pi/4\le.75\delta^2,\ |F'|\le1.53|\delta|\)
+and \(1.46\le F''\le1.65\). Indeed Euler's cosine product gives
+\(F=(\pi/4)\prod_{k\ge1}(1-4\delta^2/(2k+1)^2)^{-1}\).
+The coefficients in \(\delta^2\) are nonnegative, so the bounds follow
+by taking \(0,.18\) in \((F-\pi/4)/\delta^2,F'/\delta,F''\), with limits at zero.
+
+\emph{Concentration in log odds.}
+Write \(w\) for distance with sign from the crossing and \(x=t/l\).
+Since \(V_s\le.28^2/4<.02\), we have
+\[
+ |w|\le1.1|x|,\quad |w-x|\le.01w^2/l,\quad
+ e^{-w^2/2}\le R\le e^{-.49w^2}.
+\]
+Indeed \(D\ge d-.5\), \(|D-l|\le.02|w|\), and \(\log R\) has zero derivative at
+the crossing and second derivative between \(-1\) and \(-.98\)
+in \(y\). In particular \(RD\le1.001d\), proving the energy bound.
+Also
+\[
+ 1-.51x^2\le R\le 1-.48x^2+.12x^4 .
+\]
+For \(|x|\le2\) use \(|w-x|\le.004|x|\) and the first three
+terms of the exponential series. Outside, use \(0\le R\le1\).
+
+At \(t=\Theta\), \(\E x^2=F''/(Fl^2)<.052\) and \(\E x^4<.012\).
+For the latter bound majorize the two density tails by exponentials
+of rates \(1+p,1+q\), giving
+\(48(1.32^{-5}+1.68^{-5})/(Fl^4)<.012\) by convexity.
+Since \(|A-a|\le |w|\), \(|A-a-w|\le.02|w|\) and
+\(|D-l|\le.02|w|\), expanding the product gives
+\[
+ \left|\frac{AD}{al}-1-\frac{x}{a}\right|
+ \le .022(1/a+1/l)|x|+.037x^2/(al).
+\]
+Thus \(\E[R AD/(al)]\) differs from
+\(1+\E x/a-\E x^2/2\) by at most
+\[
+ .022(1/a+1/l)\sqrt{.052}+.037(.052)/(al)
+ +.51\sqrt{.052(.012)}/a+.02(.052)+.12(.012)<.010 .
+\]
+For the second law use \(1-.02-.51 x^2\le R(1-V_i)\le1\).
+Independence and \(\E\Theta=-F'/F\) give
+\[
+ F\E[(\Theta-E)^2/l^2]=F''/l^2+2F'/(lb)+2F/b^2 .
+\]
+With \(G=F/2-F'/(2al)-F''/(4l^2)-F/(ab)\) this yields
+\[
+ -.0041\le I-G\le
+ .0041+\frac{.02F+.51(F''/l^2+2F'/(lb)+2F/b^2)}{ab}.
+\]
+
+Subtract \(f(l)\) before bounding the moments.
+\[
+ ab(G-f(l))=(F-\pi/4)(ab/2-1)-3.3\delta^2
+ +.825-\pi/4-pq F''/4-pF'/2 .
+\]
+This is at least \(-.108\), since \(ab\ge10\),
+\(.73(10/2-1)-3.3+1.65/4>0\) and \(p\delta\le.32(.18)\) for \(\delta\ge0\).
+For the upper bound write \(z=|\delta|\). Combining the last two
+displays and using \(F<.81\) gives
+\[
+ I-f(l)\le.0041+.375z^2+
+ \frac{.089+.41z-3.68z^2}{ab}<.021 .
+\]
+Here \(1.02F/b^2-(p/2-1.02/(lb))F'\le.102+.41z\).
+For \(\delta\ge0\) use \(b\ge2.85\), and for \(\delta<0\) use \(b\ge3.2\)
+to get \(.081+.521z\). In the fraction use \(ab=10\) or \(19.36\),
+whichever gives the larger value. Both bounds increase up to \(.18\).
+
+Finally the negative part in the defining integral of \(m^0/(Sla)\)
+is below \(.001\). For \(|w|\le2.4\) both distances are positive
+and \(AB\ge2.85(2.85-2.4)>1\). On either tail use
+\(W\pi_i/S\le e^{-2.85|w|-.49w^2}\) and
+\((-\Psi)_+/l\le2(1+6|w|+w^2)\), since each distance
+changes by at most \(|w|\). Bound the Gaussian factor at \(2.4\)
+and integrate the remaining polynomial times the exponential.
+Since \(1/1.032\le r\le1/.968\), the reweighted ratio lies
+between \(I/1.032-.00007\) and \(I/.968+.00007\).
+Use \(-.0149\le I-f(l)<.021\),
+\(f(d)-.002\le f(l)\le f(d)<.351\) and the bounds on \(Sla/(du)\)
+to conclude.
+\end{proof}
+
+\section{The centered response}
+Moving actions with zero mean in each group changes a Gaussian
+report through a derivative of the observation score. Integration
+by parts will let us use just the variance in each group and the
+variation of the report on a neighborhood of its mean.
+
+\begin{lem}\label{lem:score-response}
+Give the groups any of the intermediate masses
+\(m_i(1+s\epsilon_i)\), \(0\le s\le1\), normalize to unit mass and write \(Y=T+N\)
+with \(N\) standard normal and independent of the source. Let \(p,g\) be the
+observation density and fitted report. For a bounded action
+velocity \(h\) depending only on the source label put \(U(y)=\E[Nh\mid Y=y]\). Then the report
+velocity is \(U'\), and
+\begin{equation}\label{eq:score-identity}
+ \|U'\|_{L^2(p)}^2
+ =\big\|\E[(N^2-1)h\mid Y]\big\|_2^2
+   +\int (g'-1)U^2p .
+\end{equation}
+If \(\E_i h=0\) for every group, then
+\(\|U'\|_{L^2(p)}^2\le .10\,\E h^2\).
+\end{lem}
+\begin{proof}
+For a Gaussian observation \(g(y)=y+(\log p)'(y)\), while
+\(U\) is the derivative of \(\log p\) under \(T\mapsto T+t h\).
+Thus \(U'\) is the derivative of \(g\) in this direction.
+In \(L^2(p)\) the adjoint of \(\partial_y\) is
+\(\partial_y^*=-\partial_y+y-g\). Differentiating \(pU\)
+gives \(\partial_y^*U=\E[(N^2-1)h\mid Y]\).
+Since \(\partial_y\partial_y^*-\partial_y^*\partial_y=1-g'\),
+integration by parts gives \eqref{eq:score-identity}.
+Bounded actions and Gaussian decay justify the differentiations
+and remove the boundary terms.
+
+Drop the negative term and condition also on the group, using
+Jensen's inequality in both terms since
+\(g'(y)=\Var(T\mid Y=y)\ge0\).
+Fix a group and put \(\mu=\E_iT,\ V=T-\mu,\ v=\E_i V^2\).
+For \(z=y-\mu\) the conditional density of \(z\) is at least
+\(e^{-v/2}\phi(z)\) by Jensen. Set \(k_j=(-1)^j\phi^{(j)}\).
+For \(j=1,2\) the numerator of the corresponding conditional
+expectation is
+\[
+ \E_i[h k_j(z-V)]
+ =\E_i\left[h V\int_0^1 k_{j+1}(z-tV)\,dt\right],
+\]
+by centering. Cauchy--Schwarz in the group and Jensen in \(t\)
+therefore bound this group's contribution per unit mass by
+\[
+ v e^{v/2}\E_i h^2\,
+ \sup_{|V|\le .24}\int_0^1\!\!\int
+ \frac{k_3(z-u)^2+g'(\mu+z)k_2(z-u)^2}{\phi(z)}\,dz\,dt,\quad u=tV .
+\]
+The ratio \(\phi(z-u)^2/\phi(z)=e^{u^2}\phi(z-2u)\)
+turns the first integral into
+\(e^{u^2}(6+18u^2+9u^4+u^6)<7.5\).
+For the second, writing \(x=z-u\), we have
+\[
+ \frac{k_2(z-u)^2}{\phi(z)}
+ =e^{u^2}(x^2-1)^2\phi(x-u)
+ \le \frac{e^{.317t^2}}{\sqrt{2\pi}}(x^2-1)^2 e^{-.45x^2}.
+\]
+Here \((x-u)^2\ge .9x^2-9u^2\). For the first integral, the series in \(u^2=t^2 V^2\)
+has nonnegative coefficients. Its average over \(t\) is at most
+\(6+(7.5-6)/3=6.5\). For the second, first maximize
+\((x^2-1)^2e^{-.45x^2}\) globally and for \(|x|\ge5.76\),
+the latter valid when \(|z|\ge6\). The average of the exponential
+prefactor, apart from \(1/\sqrt{2\pi}\), is at most
+\(1+(e^{.317}-1)/3\) by the same series argument. The two bounds
+after integration in \(t\) are \(.765\) and \(.000154\).
+
+The variation of \(g\) on the line is at most the action
+diameter \(90\). On \([\mu-6,\mu+6]\) it is at most \(18.2\).
+Indeed the right endpoint lies before the next center, and the
+one-sided estimate (8) of I67 bounds the mean excess of centers
+beyond that neighbor by \(.005\). Hence
+\(g(\mu+6)-\mu\le8.72+.12+.21+.005<9.1\).
+If there is no such neighbor use the upper end of the group.
+Reflect for the left endpoint. The result follows by summing
+over groups since
+\[
+ .00475 e^{.00475/2}\big(6.5+.765(18.2)+.000154(90)\big)<.10 .
+\]
+\end{proof}
+
+To apply the lemma let \(g_s\) fit the intermediate masses and
+write \(r_s(y)=1+s\E[\epsilon\mid y]\) in the original population.
+Then \(\dot g_s=\Cov(T,\epsilon\mid y)/r_s^2\) and
+\(\|\dot g_s\|_{L^2(p_{\rm obs}r_s)}^2\le\ell/(1-s\eta)^3\).
+For any bounded centered test \(h\) in trial mass, take the action velocity
+\(h_s=h/(1+s\epsilon)\) in Lemma~\ref{lem:score-response}.
+It remains centered, with squared norm at the intermediate
+masses at most \(\|h\|^2/(1-s\eta)\). Write \(U_s'\) for the
+corresponding report velocity. Differentiating the frozen loss
+and the posterior mean gives
+\[
+ \int D h\,du
+ =\int_0^1\!\int \dot g_s(y)U_s'(y)p_{\rm obs}(y)r_s(y)\,dy\,ds .
+\]
+Indeed both inner products use the kernel
+\([1+(T-g_s(y))(y-T)]\phi(y-T)\), and the mass factor cancels
+against the denominator of \(h_s\). The lemma scales back to
+the original total mass on both sides. Cauchy--Schwarz and
+duality on centered tests now give
+\[
+ \|CD\|\le\sqrt{.10\,\ell}\int_0^1(1-s\eta)^{-2}\,ds
+ =\sqrt{.10\,\ell}/\rho .
+\]
+
+\section{Uniform verification on the phase intervals}\label{sec:interval}
+
+Use \texttt{python3 -B verification/central/Run.py} at the project
+root with \texttt{python-flint 0.9.0} and assertions enabled. The scripts test the coefficient bounds, individual panels and the
+quadratic form of Appendix F.2. The data loaders \texttt{Bounds.py}
+and \texttt{Bridge.py} check the four original file digests.
+For the last right panel restrict the base profile at \(48.78\)
+before adding its velocity. For the left panel reflect these data
+at opposite phase. For eleven groups take the inner eleven panels
+with their own exterior cuts. Each comparison uses its own fitted
+report.
+
+\paragraph{Moment interpolation.}
+Write \(b=\pm b_{\max}t\), \(0\le t\le1\), \(x=2t-1\).
+
+For a source interval with polynomial midpoint $y(x)$ and half-width $h(x)$, extract the constant density factor and write
+\[
+ J_F(x)=\int_{-1}^{1} F(s)e^{-a(x)s-b(x)s^2}\,ds,\qquad
+ a=yh/25,\quad b=h^2/50.
+\]
+The basis polynomials of either trial have $|F|\le1$. Let $Q(z)=\sum_{j\ge1}(|a_j|+|b_j|)z^j$, and write $e^{Q(z)}=\sum c_jz^j$. Denote by $I_N$ interpolation at $x_k=\cos(k\pi/N)$, $0\le k\le N$.
+\begin{prop}[Moment remainder]
+For $N\ge1$,
+\[
+ |J_F(x)-I_N J_F(x)|\le
+ \frac{1-x^2}{2}J_1(0)\left(Q'(1)e^{Q(1)}-\sum_{j=1}^N j c_j\right).
+\]
+\end{prop}
+\begin{proof} The absolute Taylor coefficients of $J_F$ are bounded by $J_1(0)c_j$ by the exponential series and integration. The expansion of $x^j$ in Chebyshev polynomials $T_m$ is a convex combination, by the cosine power formula. Its weighted average of $m^2$ is $j$ by differentiation at 1. On the interpolation nodes $T_m$ agrees with $T_l$ for $0\le l\le N$ obtained by folding $m$ modulo $2N$. They have the same parity, so the cosine difference formula and $|\sin(k\theta)|\le k|\sin\theta|$ give
+\[
+ |T_m(x)-T_l(x)|\le(m^2-l^2)(1-x^2)/2 .
+\]
+Apply this to each power above degree $N$ and sum. \end{proof}
+
+\paragraph{Propagation.} Store $p,r$ with $|f-p|\le r(1-x^2)$. To truncate, keep the endpoint chord and delete high Chebyshev coefficients of $(p-[p])/(1-x^2)$, adding their absolute sum to $r$. Multiplying by a record $q,s$ adds radius $r(\|q\|_1+s)+s\|p\|_1$, with coefficient norms. For an elementary function interpolate its value on $p$ to get $q$. For reciprocal and square root use the defects $1-pq$ and $q^2-p$, which vanish at both ends. Divide by $1-x^2$ first, then use positive denominator bounds. For log and exponential integrate the differential defects $pq'-p'$ and $q'-p'q$ from the nearer endpoint. Its distance is at most $1-x^2$. The exponential integrating factor costs at most $e^{\sup p-\inf p}$. Include the input radius by the derivative bound.
+
+
+\paragraph{Panel inequalities.}
+The routines use \(N=5\) and 420-bit real balls. At the six
+nodes, write the exponent as \(-as-bs^2\) in the panel coordinate
+\(s\). The zeroth moment follows by completing the square. The next
+moments follow by integrating the derivative of \(s^k e^{-as-bs^2}\).
+The full input polynomials are used at the nodes before compression.
+For an enclosure with polynomial \(p\) and radius \(r\), the minimum
+Bernstein coefficient of \(p-r(1-x^2)\) on \([-1,1]\) bounds the
+function below. In \texttt{Panels.py} the bound on the action derivative
+uses \(\max|T_j'|=j^2\) for Chebyshev polynomials and
+\(\max|P_j'|=j(j+1)/2\) for Legendre polynomials, obtained from
+their cosine expansions with nonnegative coefficients.
+The last band center is the original constant coefficient, even when
+the polynomial has been restricted. Both signs of phase include all incidences by reflection.
+
+\begin{lem}\label{lem:matrix}
+Let \(P(x)=\sum_k P_kx^k\) be a symmetric matrix polynomial.
+If \(A\) is symmetric with \(|A-P(x)|\le R\) entrywise and \(|x|\le1\),
+then for symmetric \(R\)
+\[
+ A\succeq \underline P(R):=P_0-\diag\left(\left(R+\sum_{k\ge1}|P_k|\right)\mathbf1\right).
+\]
+\end{lem}
+\begin{proof}
+The matrix in parentheses bounds \(|A-P_0|\) entrywise.
+Use \(2|z_i z_j|\le z_i^2+z_j^2\).
+\end{proof}
+
+For \(A=A_n(t)\) of Appendix F.2 we have
+\(|A-P(x)|\le(1-x^2)R\), where \(x=2t-1\).
+For nine groups keep the endpoint chord \([P]\) and apply
+Lemma~\ref{lem:matrix} to \((A-[P])/(1-x^2)\) with
+\(Q=(P-[P])/(1-x^2)\) in place of \(P\).
+Since \(1-x^2=4t(1-t)\) and the endpoints are exact,
+\[
+ A\succeq(1-t)^2A_9(0)+2t(1-t)C+t^2A_9(1),\qquad
+ C=\tfrac12(A_9(0)+A_9(1))+2\underline Q(R).
+\]
+
+\paragraph{Restriction to eleven groups.}
+For thirteen groups use \(\underline P(R)\) directly. Extend the eleven-group
+variables by zero on the two additional cuts and groups. The inner
+masses and profiles agree, so \(\theta_i,M_i\) are unchanged, as is
+\(\Pi\). Only the two extra pairs can change the form.
+For either pair let \(i,j\) be the inner and outer groups.
+Evaluating the affine cuts at \(b=\pm.060\) puts the cuts into
+\(i,j\) below \(32.05\) and above \(40.29\), respectively, in outward coordinates.
+Translating the Gaussian tail integral gives
+\[
+ \frac{m_i}{m_j}\ge\frac{1-G(32.05)}{1-G(40.29)}-1
+ \ge e^{(40.29^2-32.05^2)/50}-1>e^{11.5}.
+\]
+Thus \(u=d/2+\log(m_i/m_j)/d>5\), since \(d/2+11.5/d\)
+increases for \(d\ge6.5\). By Section~1, \(u\le8.72-2.91\), so
+\(c=(.461d-.875)u<19\). With \(z_j=\theta_j=0\), the pair adds at most
+\[
+ \phi(u)\left(\frac{25}{.285}z_i^2-1.5d\theta_i^2+10c|z_i\theta_i|\right)
+ \le \phi(5)\left(\frac{25}{.285}+\frac{100c^2}{6d}\right)z_i^2
+ \le .002z_i^2 .
+\]
+Subtracting \(.002\) on both inner \(z_i\) diagonals of \(\underline P(R)\)
+gives a lower bound for \(A_{13}\) and by restriction for \(A_{11}\).
+
+\paragraph{Verification.}
+In \texttt{Path.py} the coefficient of \(x_i\) in the rank shift
+\(f_i\) is \(\sqrt{\gamma(q_i)/(a\Delta_i)}\). Substitute in
+\(\theta_i,M_i\) by Appendix A.1 and expand the pair terms of F.1.
+Eliminate cuts first, then groups, each in increasing source order.
+The common matrix of order 25 has least pivot above \(.0233\).
+For \(A_9(0),C,A_9(1)\) the least pivots exceed \(.1376,.0622,.0259\).
+On the direction in F.2 add the sum of the absolute nonconstant
+coefficients and the error radius to the constant term. This bounds the
+unpenalized form above by \(-3.55\) for nine groups and \(-4.16\) for thirteen. The latter
+holds also for eleven since the two extra terms vanish.
+
+\section{Uniform error in the corrected trial costs}
+Use the notation, data and table in Appendix F.3 of the paper.
+The trial cost and both squared residual norms use the same MMSE estimator. The error
+estimates below bound each contribution in absolute value before
+addition. They apply also to the separate interpolants used in
+the supplement on quadratic growth. For \(Z\sim N(0,1)\) write
+\(\phi\) for its density and \(\gamma(x)=\phi(x/5)/5\).
+
+\paragraph{A common denominator estimate.}
+For complex parameters \(b=Bz\) on the stated ellipse, integrate observations
+along straight segments joining \(\kappa_1-20,\kappa_1,\ldots,\kappa_n,\kappa_n+20\).
+Keep the full posterior ratio and use ordinary complex squares.
+Write \(D=\kappa_{i+1}-\kappa_i,\ s=\kappa_i+\delta_i\).
+The polynomial bounds are
+\[
+\begin{array}{c|ccccc}
+ &X&s&L_i&D&\delta_i\\\midrule
+ \Re&[-49,49]&[-45,45]&[6.5,8.6]&[6.48,8.8]&[-.15,.15]\\
+ |\Im|\text{ at most}&2.1&2.1&.15&.15&.002
+\end{array}
+\]
+For nine panels also \(6.5<\Re D<8.2\).
+To bound real and imaginary parts, form products first and use
+\(T_k(z)=(w^k+w^{-k})/2\) on \(|w|=\rho\).
+Rotating the source factor \(L_i\gamma(X)\) by minus the phase of
+\(\gamma\) at either endpoint leaves angle at most
+\(\omega_i=|\Im L_i|/\Re L_i+\max_{h=i-1,i}|\Im(q_hL_i)|/25<.8\)
+by integrating the derivative of \(X^2/50\).
+Thus each mass retains at least .6 of its absolute integral.
+
+On \(y=\kappa_i+tD\), \(0\le t\le1\), use the common boundary for this
+rotation and center the angles of \(\phi(tD),\phi((t-1)D)\).
+Checking each incident panel \(j\) with its own step gives the angle bound
+\[
+ \omega_j+|\Im(D^2)|/4+\Re D\,|\Im\delta_j|
+       +|\Re\delta_j|(|\Im D|+|\Im\delta_j|)<1.3 .
+\]
+An outer segment has one incident panel with angle below
+\(.8+20.15(.002)\).
+At equal \(\xi\) the log modulus ratio of neighboring source
+factors costs at most
+\(\log(8.75/6.5)+[8.6(98-8.6)+2.1^2]/50<16\),
+since the real positions differ by at most 8.6.
+At real horizontal distance \(h\) from the incident reference level,
+the likelihood including source weight \(k\ge1\) panels farther
+out has log modulus ratio at most
+\[
+ 16k-\tfrac12[(h+6.48k-.15)^2-(h+.15)^2-(.302k)^2]\le-3k,
+\]
+using \(.15(k+1)+.002\le.302k\) for imaginary separation.
+Hence the posterior denominator retains at least
+\((\cos(1.3)-\epsilon)/(1+\epsilon)>.2\)
+of its absolute integral, \(\epsilon=(e^3-1)^{-1}\), so
+\(|g_b|<230\).
+
+\paragraph{Contour error and size.}
+This contour gives an even analytic approximation \(\widetilde J_n\),
+since the denominators stay nonzero and all segments have fixed
+parameter domains. At \(r=\Re(y-s)\) its slope gives
+\(|\Im(y-s)|\le.002+(.15/6.48)(|r|+.15)<.1(1+|r|)\).
+The majorant \(1.01e^{(1+r^2)/100}\phi(r)\,dr\) for
+\(|\phi(y-s)\,dy|\) integrates to less than 2, also after
+multiplication by \(.1+1.1|r|\).
+Integrating \((s-g_b)^2\) and
+\(2(s-g_b)+(y-s)(s-g_b)^2\) against this kernel, with
+\(|s-g_b|<280,\ |s-X|<95\), gives
+\(|C|,|F|,|B_j|<160000\) and corrected mean differences below
+540000 using the mass factor .6. The total absolute source mass is
+below \(13\cdot9\gamma(0)e^{2.1^2/50}<11\), and \(\Re \Delta_j>6\)
+gives \(|W_j|<1\). Thus
+\[
+ |\widetilde J_n|\le11(160000+345\cdot160000^2)
+                 +31.25\cdot12\cdot540000^2< M:=3\cdot10^{14}.
+\]
+For real \(b\), \(|s|,|g_b|\le45\). Each omitted observation
+integral costs at most \(2[(90^2+180)\Pr(Z>19)+90^2\phi(19)]<10^{-73}\)
+since \(|y-s|>19\), with \(Z\) standard normal.
+By the preceding bounds \(|\underline J_n-\widetilde J_n|<10^{-62}\).
+
+\paragraph{Source quadrature.}
+Use \(q\) Gauss--Legendre nodes per panel at each real sample.
+For an integrand bounded by \(A\) on an ellipse of ratio \(R\)
+the error is at most \(8AR^{-2q}/(1-R^{-1})\), since the integral
+and positive rule have norm two, agree through degree \(2q-1\)
+and the coefficient bound above applies. See also
+Theorem~4.5 of L.~N. Trefethen, \emph{Is Gauss quadrature better than Clenshaw--Curtis?}, SIAM Review 50 (2008), 67--87.
+At \(R=5\) the sums of absolute nonconstant coefficients weighted
+by \(5^k\) are below 3. Both bases have modulus at most \(5^k\)
+in degree \(k\), since Legendre polynomials also have nonnegative
+cosine coefficients by the binomial expansion of
+\((1-we^{it})^{-1/2}(1-we^{-it})^{-1/2}\), and equal one at 1.
+Thus \(|s|\le48,\ |\Im s|\le3,\ |X|\le61,\ |\Im X|\le11\).
+For any fixed real estimator bounded by 45, Gaussian integration
+bounds \(|e_g|,|e'_g|\) by \(93^2 e^{9/2},(186+4\cdot93^2)e^{9/2}\).
+With Jacobian times density below 4.5 and primitive length below 25,
+\(C,B_j\) and \(F^2\), including this weight, are bounded respectively
+by \(A=4\cdot10^6\) and \(A_2=5\cdot10^{13}\).
+
+\paragraph{Observation quadrature.}
+Let \(\widehat g\) be the MMSE estimator for the discrete source. In \(|\Im y|\le.27\) the
+remote likelihood ratios above still hold by equal positive quadrature
+weights at equal \(\xi\). All moduli acquire the same imaginary factor.
+Center the two incident angles at the midpoint of the reference levels bracketing
+\(\Re y\), or use just the last reference level on a ray. The angle bound
+\(.27(8.8/2+.15)<1.3\) gives \(|\widehat g|<225\).
+For the seventeen-panel rule in Section~6.5 of the paper,
+\texttt{upper67.py} checks radius .20, gaps \(6<D<10.3\) and
+\(D(D-.4)/2-|\log(m_i/m_{i+1})|>14\) for adjacent discrete
+masses. Thus remote panels cost at most \(e^{-14k}\) by successive
+likelihood ratios, and width .22 gives retained fraction above
+.30 using angle \(.22(10.3/2+.20)\).
+
+Add \(s^2,2s\) to the half-step lattice sums of spacing \(1/q\)
+on \([-65,65]\) for
+\(R\phi(y-s),[(y-s)R-2\widehat g]\phi(y-s)\), respectively,
+where \(R=\widehat g^2-2s\widehat g\).
+Each absolute strip boundary integral is at most
+\(e^{.27^2/2}(450+1.27\cdot225\cdot315)<10^5\).
+Periodizing at step \(1/q\) and shifting Fourier integrals to the
+strip edges bounds mode \(k\ne0\) by \(10^5e^{-2\pi(.27)q|k|}\)
+by Gaussian decay. Omitted grid points are at least 20 away and bounded
+by the preceding tail integral from 19 by monotonicity of the
+majorant. Thus either error is at most
+\(\omega=2\cdot10^5/(e^{2\pi(.27)q}-1)+10^{-73}\).
+
+\paragraph{Combining errors.}
+Put \(h=10\cdot5^{-2q},\ D_1=nAh,\ D_2=nA_2h\).
+Taking infima over the same bounded estimators changes the minimum cost by
+at most \(D_1\). Using the discrete estimator on the original population
+therefore costs at most \(2D_1\) above its minimum. This is the
+mean square difference of the estimators by projection. Cauchy--Schwarz with
+\(2+180|y-s|\) bounds the resulting force norm change by
+\(182\sqrt{2D_1}\). For panel mass \(m_i\) incident to boundary \(j\),
+\(W_j/m_i<36\) by integrating one unit inward from the boundary, and
+\(m_i\ge6\gamma(49)>10^{-22}\). Thus the risk factor 180 costs
+at most \(2\sqrt{36}\cdot180\sqrt{2D_1}\) in rank norm.
+With \(\widehat g\) fixed, each weighted mean changes under source
+quadrature by at most \(6\cdot10^{11}(A+5\cdot10^4)h\), using
+\(\sqrt{W_j}/m_i<6\cdot10^{11}\), mass integrand below 5
+and absolute discrete mean below \(10^4\).
+With discrete source mass below two, the two norm errors are bounded by
+\begin{align*}
+ D_F&=182\sqrt{2D_1}+\sqrt{D_2}+2\omega,\\
+ D_R&=2160\sqrt{2D_1}+2\sqrt{12}\{6\cdot10^{11}(A+5\cdot10^4)h+\omega\}.
+\end{align*}
+The nodal error for \(\widetilde J_n\) is at most
+\(D_1+2\omega+500[(2u+D_F)D_F+(2v+D_R)D_R]+10^{-62}<d\).
+
+\end{document}

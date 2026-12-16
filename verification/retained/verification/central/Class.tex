@@ -1,0 +1,284 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=1.02in,bottom=1.04in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,graphicx}
+\definecolor{ink}{RGB}{19,47,67}
+\definecolor{sea}{RGB}{1,95,96}
+\definecolor{pale}{RGB}{184,202,214}
+\definecolor{umber}{RGB}{151,74,0}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={The cost of signaling in decentralized control}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Signaling and optimal control}
+\fancyhead[R]{\small\color{sea}Witsenhausen's counterexample}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.26em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks[2]\raggedbottom
+\widowpenalty=5000\clubpenalty=4000
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{conj}[thm]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\diff}{\,\mathrm d}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\mmse}{mmse}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\argmin}{arg\,min}
+\hypersetup{pdftitle={Pair and transport estimates for the measured class}}
+\fancyhead[R]{\small\color{sea}Measured stability}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink}Pair and transport estimates for the measured class\par}
+\medskip Companion to Section~6 of \texttt{Stability.pdf}
+\end{center}
+Appendix F controls variations starting at a trial. Here we allow
+any starting point in the class \(\mathcal U\) of \texttt{Stability.pdf},
+Section~6. I67 denotes \path{proof/I67/Thirteen.pdf}.
+
+\section{Mass changes and refitting}
+Use the notation of that section and Appendix A.1 of the article.
+The cut bounds give \(\pi^2/(r-l)^2+\min_{[l,r]}s^2/2500\ge.22\)
+on each panel. Thus (A.1) gives \(7\|CZ_f\|^2\le25|\theta|^2-|M|^2\).
+At fixed actions, changing the masses changes the report by
+\(c_f(y)=\Cov(T,\epsilon\mid Y=y)\). Put
+\(\ell=\|c_f\|_{p_T}^2\) and let \(B_T\) differentiate the report
+in an action direction.
+
+For adjacent groups \(e=(i,j)\), \(j=i+1\), use their mean gap
+\(d\) and the crossing distances \(u,v\) of Appendix F.1. Put
+\(p_\circ=m_i\phi(u)=m_j\phi(v)\), \(\phi_{es}=p_\circ/m_s\)
+and \(y_e=\sqrt{p_\circ}(\epsilon_j-\epsilon_i)\).
+Let \(p_s\) be the observation density of group \(s\) including mass.
+With \(q=p_i+p_j\) write
+\(\pi_s=p_s/q,\ W=p_i p_j/(p_\circ q)\).
+For independent posterior draws \(T_i,T_j\) given \(y\) in their
+respective groups put
+\[
+ \Psi=\E[(T_j-T_i)((y-T_i)(T_j-y)-1)\mid y],\quad
+ m_{es}^*=\tfrac12\int W\pi_s\Psi\,dy,\quad
+ z_e=\int W\pi_i\pi_j(\E[T_j-T_i\mid y])^2\,dy .
+\]
+At zero reweighting the pair expansion of I67, Section~3, gives
+\begin{align*}
+ \sqrt{m_s}\E_s(B_T^*c_f)&=-\sum_{e\ni s}\sqrt{\phi_{es}}m_{es}^*y_e+R_s,
+     &|(R_s)_s|&\le\delta|\theta|,\\
+ \ell&\le\sum_e z_e y_e^2+\delta|\theta|^2,
+     &\|CB_T^*c_f\|^2&\le\Lambda\ell .
+\end{align*}
+Reversing a pair reverses both \(\Psi\) and the difference of the
+relative mass changes, giving the same sign in both mean rows.
+The remote errors include the change from full to pair denominators.
+Section~6 of \texttt{Stability.pdf} gives \(\delta=10^{-6}\) for
+the class. We check \(\Lambda<.073\) and use \(.080\) in the loss bound.
+
+\section{Evaluating an adjacent pair}
+For the rest of this pair calculation use local notation \([f]=\int Wf\,dy\),
+\(A=y-\E[T_i\mid y]\), \(B=\E[T_j\mid y]-y\), \(D=A+B\),
+\(P=AB-1\), and let \(V_i,V_j\) be the two conditional variances.
+Then \(\Psi=DP+BV_i+AV_j\). For smooth functions of polynomial
+growth with polynomially bounded derivatives,
+\[
+ [D\pi_j f]=[Bf+f'],\qquad [D\pi_i f]=[Af-f'],\qquad
+ 2z_e=[P+2-\pi_i V_i-\pi_j V_j].
+\]
+Indeed \(W'/W=B-D\pi_j,\ \pi_j'=D\pi_i\pi_j\). Integration by
+parts gives the first two identities. Integrating
+\((W\pi_jD)'\) gives \(2z_e=[D\pi_j A-\pi_jD']\).
+Use \(A'=1-V_i,\ D'=V_j-V_i\) to conclude. Bounded actions
+give Gaussian decay at both ends.
+
+At the nominal crossing, replace each density by the Gaussian of
+unit variance with the same value and first derivative. Its mean
+is the corresponding posterior mean at the crossing. For this
+pair \(V_i=V_j=0\), so the three charges are
+\[
+       M_i^0=\tfrac12[AP-P'],\qquad M_j^0=\tfrac12[BP+P'],
+       \qquad Z^0=\tfrac12[P+2].
+\]
+Only four overlap moments are needed, since \(A,B\) are affine.
+We next give the error bounds used for this replacement.
+
+Write \(h\) for displacement from the nominal crossing and orient
+the centered action \(U_s\) toward its neighbor. With
+\(x_i=u,\ x_j=v\), tilt by \(e^{x_sU_s-U_s^2/2}\), writing
+\(L_s,b_s,s_s\) for the normalizer, tilted mean and tilted variance.
+Set \(a_s=x_s-b_s,\ D_0=a_i+a_j\). In units of \(p_\circ\) the
+two tangent densities are
+\(L_i e^{-a_i h-h^2/2}, L_j e^{a_j h-h^2/2}\).
+At \(h_0=\log(L_i/L_j)/D_0\) they have equal height \(c_0\).
+The moment of \((h-h_0)^k\) under the tangent overlap equals
+\[
+ c_0\{I_k(a_i+h_0,D_0)+(-1)^k I_k(a_j-h_0,D_0)\},\qquad
+ I_k(a,d)=\int_0^\infty\frac{x^k e^{-ax-x^2/2}}{1+e^{-dx}}\,dx .
+\]
+
+\paragraph{Error of the tangent pair.}
+Put \(x=|h|,\ \lambda=.42,\ s=\max(s_i,s_j)\), and
+\(H_l=\sup|U_l|\). Each group has action range at most \(\lambda\).
+The ratio of a true density to its tangent is the moment generating
+function of the centered tilted action at \(\pm h\).
+Its logarithm lies between zero and
+\(\min(.025x^2,s_l x^2 e^{\lambda x}/2)\).
+Indeed its second derivative is the variance after further tilting,
+at most \(\min(\lambda^2/4,s_l e^{\lambda x})\) by the range bound
+and by testing the initial tilted mean. Each posterior mean moves
+by at most \(s_l x e^{\lambda x}\), both in the same direction.
+Thus \(|D-D_0|\le sx e^{\lambda x}\). Set
+\begin{align*}
+ d_+&=d+H_i+H_j,\quad J=|u-v|+H_i+H_j+2x,\quad
+ B_+=d_+^2/4-1+J^2/4,\\
+ E&=sx(d_+^2/2+B_+)+(s_i+s_j)xJd_+/2+
+          s_i(v+H_j+x)+s_j(u+H_i+x),\\
+ U&=sx^2d_+B_+,\qquad G=2d_+sx+d_+^2sx^2 .
+\end{align*}
+Writing \(4AB=D^2-(A-B)^2\) gives \(|P|\le B_+\) for either pair
+and \(|\Psi-D_0P^0|\le e^{\lambda x}E\), with \(P^0\) the tangent
+polynomial.
+
+On \(h\ge0\) take \(f=i,n=j\), and interchange them on \(h<0\).
+For tangent densities in units of \(p_\circ\) write \(S\) for the
+density of \(f\) and \(T\) for its square divided by that of \(n\).
+Absolute integrand errors for the two means and energy,
+in order \(n,f\), are bounded by
+\[
+ e^{\lambda x+.05x^2}
+ \left(\tfrac12 S(E+U/2),\quad\tfrac12 T(E+U),\quad TG\right).
+\]
+To see this, interpolate the densities geometrically, and let
+\(l\) be the larger log ratio. Along this path the weights
+\(W\pi_n,W\pi_f,W\pi_i\pi_j\) are bounded by
+\(e^{.05x^2}(S,T,T)\). Log differentiation bounds their absolute
+log derivatives by \(2l\), since the coefficients for \(W\pi_k\)
+are \(2(1-\pi_k),2\pi_k-1\) and for the last weight \(2-3\pi_k\)
+at each endpoint. For \(W\pi_n\) the first two coefficients are
+nonnegative if \(\pi_n\ge1/2\), giving \(l\). Otherwise use
+\(W\pi_n=(p_f/p_\circ)\pi_n^2\) and \(2\pi_n^2<1\).
+The bounds follow on integrating along the path.
+
+Call the resulting integrated errors \(E_i,E_j,E_z\).
+Then \(|m_{es}^*-M_s^0|\le E_s\) and \(z_e\le Z^0+E_z\).
+The entire interval for \(m_{es}^*\) is used in the mean row.
+
+\paragraph{Inputs for the Gaussian bounds.}
+For \(\mathcal U\) the action diameter is below \(90\), each
+\(H_i<.35\), each variance below \(.005\), and no intervening
+mass is smaller than both endpoint masses. At adjacent means
+we use \(6.5<d<8.8\), \(|\log(m_i/m_j)|<1.55(d-.35)\) and
+\(1.8<u,v<5.85\), as in Section~6 of \texttt{Stability.pdf}.
+To evaluate the initial tilt
+use Taylor expansion in \(U_s\) for
+\(\E[U_s^k e^{x_s U_s-U_s^2/2}]\), \(0\le k\le2\).
+Through total degree four the coefficients of \(U_s^{k+j}\)
+are \(\mathrm{He}_j(x_s)/j!\), with \(\mathrm{He}_j\) the probabilists'
+Hermite polynomials. The remainder is at most
+\[
+ \frac{\E U_s^4 H_s e^{x_s H_s}}{(5-k)!}
+ \max_{|z-x_s|\le H_s}|\mathrm{He}_{5-k}(z)|.
+\]
+Divide by the zeroth integral, bounded below by
+\(e^{-\E U_s^2/2}\), for the tilted moments.
+
+
+\section{Enclosing the class}
+
+Use a single interval for each coefficient. The inner eleven
+profiles are close in conditional root mean square to the trial
+at zero displacement. For a reference panel \(X=y+hs\),
+\(|s|\le1\), its conditional density in \(s\) is proportional
+to \(e^{-Fs-Gs^2}\), with \(F=hy/25,\ G=h^2/50\).
+The mass follows from the Gaussian distribution function.
+Integrating the derivative of \(s^k e^{-Fs-Gs^2}\) successively
+gives all moments needed to integrate the first four powers of
+the reference polynomial. Use the moment differences of Section~6
+of \texttt{Stability.pdf} for the inner profiles and its norm
+bounds directly for the two end groups.
+
+For the moving source panel \([l,l+d]\), write \(m\) for its mass.
+The endpoint ratios \(\gamma(l)/m,\gamma(l+d)/m\) are respectively
+increasing and decreasing in \(l\), by dividing the mass integral
+by the endpoint density. Both decrease with \(d\), using the same
+argument at fixed right endpoint for the second ratio and then
+moving that endpoint to the right. The distances from the conditional
+mean to the endpoints attain their bounds at corners as well.
+Indeed the conditional excess over \(l\) decreases with \(l\)
+by exponential tilting and increases with \(d\) by inclusion.
+Reflecting about zero gives the corresponding bounds from the
+right. These ratios and distances determine \(\theta,M\) in
+the normalized cut coordinates of \texttt{Stability.pdf}.
+
+\paragraph{One integration formula.}
+Introduce the common moments
+\[
+ H_k(x)=\int_0^\infty s^ke^{-xs-s^2/2}\,ds .
+\]
+Evaluate them by the recurrence
+\[
+ H_0(x)=\sqrt{\pi/2}\,e^{x^2/2}\operatorname{erfc}(x/\sqrt2),\qquad
+ H_1=1-xH_0,\quad H_{k+1}=kH_{k-1}-xH_k.
+\]
+For \(0\le z\le1,\ r>0,\ a_r=r/(1+r)\), expand
+\[
+ \frac1{1+rz}=\frac1{1+r}\sum_{\ell=0}^{K-1}a_r^\ell(1-z)^\ell
+             +\frac{a_r^K(1-z)^K}{1+rz}.
+\]
+For the two tangent half-lines take \(r=1,\ K=13\) and
+\(z=e^{-Ds}\), where \(D\) is the tangent gap. This leaves
+\(H_k(x)\) at interval arguments. For \(|x-x_0|\le R\),
+the error from using \(H_k(x_0)\) is at most \(R H_{k+1}(x_0-R)\)
+since \(H_k'=-H_{k+1}\). Bound the positive remainder of the
+reciprocal by \(2^{-13}\). In the tangent error integrals rescale
+the integration variable for the factor \(e^{-.90s^2/2}\).
+
+For the centered estimate of I67, orient each incident pair toward
+the neighbor. At the nominal crossing its odds against the own group
+are at most
+\[
+ e^{.0025}\left(1+.005\,\frac{e^{5.85(.35)}-1-5.85(.35)}{.35^2}\right)
+ < C=1.21
+\]
+by Jensen in the denominator and centered moments in the numerator.
+The log odds derivative is the difference of the two posterior
+group means. Thus it lies between \(a_-=\inf d-H_i-H_j>0\)
+and \(a_+=\sup d+H_i+H_j\), where \(H_i,H_j\) bound the centered
+action radii. At a lower bound \(t_0\) on the crossing the odds
+are still at most \(C\). At \(t_0-s,t_0+s\), respectively, for
+\(s\ge0\), the neighbor fraction is bounded by
+\[
+ 1-(1+Ce^{-a_-s})^{-1},\qquad (1+C^{-1}e^{-a_+s})^{-1}.
+\]
+Multiply by the Gaussian density and the squared Hermite polynomial
+of order \(2,3,4\) as appropriate. Apply the same expansion with
+\(K=9\). Drop the positive residual in the subtracted reciprocal and
+bound it by \(a_r^9\) in the other. All integrals again reduce to
+\(H_k\). Retain one unit for the nonneighbor contribution in
+each squared Hermite bound as in Section~6 of \texttt{Stability.pdf}.
+
+\paragraph{The matrix for the class.}
+With \(.080\) in the loss bound of Section~6 of \texttt{Stability.pdf},
+\path{verification/Matrices.py} encloses the matrix of
+\(.975|x|^2+.48(p^\top x)^2\) minus that loss. From each diagonal
+entry of the midpoint subtract the sum of the entry radii in its row.
+This gives a lower bound by \(2|x_i x_j|\le x_i^2+x_j^2\).
+All twelve pivots in source order exceed \(.029\).
+\end{document}

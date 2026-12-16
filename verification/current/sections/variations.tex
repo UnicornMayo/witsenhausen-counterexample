@@ -1,0 +1,189 @@
+\subsection{Gaussian mixtures, risk derivatives and refitting}\label{sec:calculus}
+
+The preceding comparison bounds the cost for a fixed sender.
+To study changes in the sender's policy, we return to
+\eqref{eq:signed-change}. For finitely many actions,
+\eqref{eq:two-variations} shows that refitting has no first-order
+effect on the estimation cost. At second order we need to know
+how the fitted estimate changes at each observation. With Gaussian
+noise we can compute both this change and the risk derivatives
+from the posterior distribution of the action.
+Fix a nonzero finite action measure $\mu$ with finite second
+moment and write $p=p_\mu$, $g=g_\mu$ and $e=e_\mu$. Let $W$ be a draw
+from the conditional distribution of the action given $Y=y$
+under the prior $\mu/\mu(\R)$. For any measurable function $b$ of at most polynomial
+growth, write
+\[
+ \E[b(W)\mid y]=\frac{\int b(w)\phi(y-w)\,d\mu(w)}{p(y)} .
+\]
+In particular, $g(y)=\E[W\mid y]$. Since
+$\partial_y\phi(y-w)=(w-y)\phi(y-w)$, differentiating the
+denominator gives $p'(y)=p(y)(g(y)-y)$. Differentiating the
+numerator in the same way and applying the quotient rule yields
+\begin{equation}\label{eq:score}
+ g(y)=y+(\log p)'(y)
+ \quad\text{and}\quad
+ \frac{d}{dy}\E[b(W)\mid y]=\Cov(b(W),W\mid y).
+\end{equation}
+The second identity is the scalar case of~\cite[Theorem~1]{dytso}.
+Taking $b(w)=w$ gives $g'(y)=\Var(W\mid y)\ge0$.
+
+For $R$ as in the bound following \eqref{eq:signed-change},
+$\phi(y-w)/p(y)\le C e^{-w^2/4}$ when $|w|>4(|y|+R)$.
+This part of $\E[|W|^k\mid y]$ is uniformly bounded in $y$.
+Elsewhere $|w|^k\le4^k(|y|+R)^k$, so
+$\E[|W|^k\mid y]\le C_k(1+|y|^k)$ for every integer $k\ge1$.
+Since $g$ grows at most linearly, the risk
+$e(s)=\int(s-g(y))^2\phi(y-s)\,dy$ extends
+to an entire function of $s$. Indeed, on compact subsets of
+$\mathbb C$ the integrand is bounded in absolute value by
+$C(1+y^2)e^{-y^2/4}$. For two groups, the square in the risk
+integral produces a cross term because $g(y)$ is a weighted
+mean of their estimates. The next formula expresses the risk
+and its derivatives as integrals of conditional expectations,
+which we can compute separately for each group.
+
+\begin{prop}[The risk and its derivatives as posterior expectations]\label{prop:signed-kernel}
+For each integer $j\ge0$, let $H_j(z)=(-1)^j\phi^{(j)}(z)/\phi(z)$
+be the $j$th Hermite polynomial and set
+$L_j(h,z)=h\{(h-z)H_j(z)-H_j'(z)\}$. Then for every $s\in\R$,
+\begin{equation}\label{eq:kernel}
+ e^{(j)}(s)=2\ind_{\{j=2\}}+
+ \int \E[L_j(W-s,z)\mid Y=s+z]\,\phi(z)\,dz .
+\end{equation}
+If we add a group with observation density $p_+$, the conditional
+expectation in \eqref{eq:kernel} at $y=s+z$ becomes a weighted
+mean of the two separate conditional expectations, with weights
+$p(y)$ for the original measure and $p_+(y)$ for the added group.
+\end{prop}
+\begin{proof}
+For $j=0$, set $y=s+z$ and use $g'(y)=\Var(W\mid y)$ to write
+\[
+ \E[(W-s)(W-y)\mid y]=(g(y)-s)^2+g'(y)-z(g(y)-s).
+\]
+Since $\phi'(z)=-z\phi(z)$, integration by parts against
+$\phi(z)\,dz$ cancels the last two terms, giving
+\eqref{eq:kernel} for $j=0$. Now change the integration variable
+from $z$ to $y$. Holding $y$ fixed as $s$ varies keeps the
+posterior distribution of $W$ fixed. The product rule and
+$H_j'=jH_{j-1}$ for $j\ge1$ give
+\[
+ \partial_s^j\big[(W-s)(W-y)\phi(y-s)\big]
+ =\big[L_j(W-s,z)+zH_j'(z)\big]\phi(z),\quad z=y-s .
+\]
+Since $H_1(z)=z$, Hermite orthogonality gives
+$\int zH_j'(z)\phi(z)\,dz=2\ind_{\{j=2\}}$. For the last assertion,
+condition on the group that produced $y$. The posterior probability
+of the added group is $p_+(y)/(p(y)+p_+(y))$.
+\end{proof}
+
+\paragraph{Translating one group.}
+Split $\mu=\mu_-+\mu_+$ into two nonzero action measures with
+observation densities $p_\pm$ and fitted estimators $g_\pm$.
+If we add $u$ to every action in the first group and keep $g$
+fixed, the derivative of the estimation cost at $u=0$ is
+$\int e'(s)\,d\mu_-(s)$, the analogue of the sum in
+\eqref{eq:two-variations}.
+Only pairs of actions from different groups contribute. Indeed,
+for action $s$ and posterior draw $t$, the function
+\mbox{$L_1(t-s,y-s)=(t-s)\{(y-s)(t-y)-1\}$} in \eqref{eq:kernel}
+changes sign on interchanging $s$ and $t$. Pairs within the first
+group cancel because their weight
+$\phi(y-s)\phi(y-t)\,d\mu_-(s)\,d\mu_-(t)/p(y)$ is symmetric.
+To evaluate the integral, differentiate $e(s)=\E[(s-g(s+Z))^2]$
+to get $e'(s)=2\E[(g(s+Z)-s)(g'(s+Z)-1)]$. Integrating over
+the first group and using $p_-(g-g_-)=(p_-p_+/p)(g_+-g_-)$ gives
+\begin{equation}\label{eq:translation-sensitivity}
+ \int e'(s)\,d\mu_-(s)
+ =2\int \frac{p_-p_+}{p}(g'-1)(g_+-g_-)\,dy
+ =-\int e'(s)\,d\mu_+(s).
+\end{equation}
+Interchanging the groups gives the last equality. For
+$V\sim\mu/\mu(\R)$, \eqref{eq:score} and $Z=Y-V$ give
+\mbox{$g'(Y)=\Var(V\mid Y)=\Var(Z\mid Y)$} and
+$V-g(Y)=\E[Z\mid Y]-Z$. By conditional Jensen's inequality,
+both have moments of every order even if $\mu$ has unbounded
+support. So does $L_1$ since, for independent posterior
+draws $s,t$ given $Y$, both $Y-s$ and $Y-t$ are marginally
+standard Gaussian.
+
+Refitting leaves this derivative unchanged. Let $g_u$ be the fitted
+estimator after the shift. For a fixed estimator $f$ of at most
+linear growth, the estimation cost changes by
+$\Delta_f(u)=\int[e_f(s+u)-e_f(s)]\,d\mu_-(s)$. By optimality of
+$g$ before the shift and $g_u$ afterwards, the change in minimum
+estimation cost lies between $\Delta_{g_u}(u)$ and $\Delta_g(u)$.
+As $u\to0$, $g_u\to g$ pointwise. For $|u|\le1$ the interval
+$[-R-1,R+1]$ retains at least the original mass of $[-R,R]$,
+so the linear growth bound holds uniformly. Differentiating
+the risk integral at fixed $y$ gives $|e_f'(s)|\le C(1+s^2)$ for
+both estimators. By dominated convergence, $\Delta_g(u)/u$ and
+$\Delta_{g_u}(u)/u$ both tend to $\int e'\,d\mu_-$.
+
+\paragraph{Reweighting the action distribution.}
+For bounded measurable $r$, choose $\varepsilon$ with
+\mbox{$1+\varepsilon r>0$} and set $d\nu(s)=(1+\varepsilon r(s))\,d\mu(s)$.
+Normalizing $\nu$ leaves $g_\nu$ unchanged. Taking the ratio of
+the observation densities gives $p_\nu(y)/p(y)=1+\varepsilon\E[r(W)\mid y]$,
+so \eqref{eq:score} yields
+\[
+ g_\nu(y)-g(y)
+ =\frac{d}{dy}\log\big(1+\varepsilon\E[r(W)\mid y]\big)
+ =\frac{\varepsilon\Cov(W,r(W)\mid y)}
+        {1+\varepsilon\E[r(W)\mid y]} .
+\]
+The covariance formula also appears in empirical Bayes
+estimation~\cite[(21)--(25)]{polyanskiy-wu}. For any nonzero finite
+action measure $\nu$ with finite second moment, \eqref{eq:score}
+gives $g_\nu-g=(\log(p_\nu/p))'$ even when $\nu$ assigns mass
+outside the support of $\mu$.
+Appendix~\ref{app:gaussian} uses this identity in
+\eqref{eq:relative-refit} to bound the saving from refitting when
+each action is replaced by a distribution with the same mean.
+
+\paragraph{The second variation.}
+Let $\mu_u=\mu_{\mathrm{fixed}}+\sum_i m_i(u)\delta_{s_i(u)}$,
+where finitely many positive masses and their locations vary
+smoothly with $\mu_0=\mu$. Dots denote derivatives at $u=0$.
+In $K'_s=\partial_s K_s$ we hold $g$ fixed.
+With $U(u)=U_{\mu_u-\mu}$, the saving in \eqref{eq:signed-change}
+is $\int U(u)^2/p_{\mu_u}\,dy$. Since $U(0)=0$, derivatives of the
+denominator contribute nothing to the second derivative at zero.
+Thus the saving has second derivative
+$2\int\dot U^2/p\,dy=2\|\dot U\|_{\mathcal H}^2$, where
+$\mathcal H=L^2(\R,dy/p(y))$ is a real Hilbert space.
+Subtracting this term from the second derivative at fixed $g$ gives
+\begin{equation}\label{eq:atoms-second}
+\begin{aligned}
+ \left.\frac{d^2}{du^2}\mathcal R(\mu_u)\right|_{u=0}
+  &=\sum_i\big[\ddot m_i e(s_i)
+       +(2\dot m_i\dot s_i+m_i\ddot s_i)e'(s_i)
+       +m_i e''(s_i)\dot s_i^2\big]\\
+  &\quad -2\left\|\sum_i
+      (\dot m_i K_{s_i}+m_i\dot s_i K'_{s_i})\right\|_{\mathcal H}^2 .
+\end{aligned}
+\end{equation}
+For small $|u|$ the measures $\mu_u$ assign a uniformly positive
+mass to a common bounded interval. The resulting lower bound on
+$p_{\mu_u}$ implies that for $s$ in any compact subset of $\mathbb C$,
+$|\partial_s^j K_s(y)|^2/p_{\mu_u}(y)$ is bounded by a polynomial
+in $|y|$ times $\exp(-y^2/2+C|y|)$. In particular,
+$s\mapsto K_s$ is real analytic as a map into $\mathcal H$.
+For $j=1,2$, the ratios $|\partial_u^j p_{\mu_u}|/p_{\mu_u}$
+grow at most polynomially in $|y|$ since
+$m_i(u)\phi(y-s_i(u))\le p_{\mu_u}(y)$. These bounds justify
+both differentiations under the integral.
+
+For $\nu_t=t\delta_\ell+(1-t)\delta_h$ with $\ell<h$ and $0<t<1$,
+write $p_t=p_{\nu_t}$ and $g_t=g_{\nu_t}$. The first sum in
+\eqref{eq:atoms-second} vanishes since the actions are fixed and
+the masses vary linearly. By \eqref{eq:signed-change},
+$p_t\partial_t g_t=K_\ell-K_h$ with $g=g_t$, so the estimation cost
+has second derivative $-2\int p_t(\partial_t g_t)^2\,dy$.
+If $\gamma$ is continuous and positive, the switch location
+$b=x_t=G^{-1}(t)$ changes at rate $1/\gamma(x_t)$. The transport cost has derivative
+$a[(x_t-\ell)^2-(x_t-h)^2]$ and second derivative
+$2a(h-\ell)/\gamma(x_t)$. Half the sum of the two second
+derivatives gives \eqref{eq:binary-curvature-intro}. For sloping
+branches, Section~\ref{sec:shift} shows how to move a switch while
+preserving the action at each rank within a group.

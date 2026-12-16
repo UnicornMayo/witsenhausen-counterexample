@@ -1,0 +1,2 @@
+tails and t near zero passed
+cells 573 800 largest upper [0.5109880372 +/- 4.52e-12] at [0.067322563 +/- 3.09e-10]

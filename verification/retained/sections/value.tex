@@ -1,0 +1,98 @@
+\begin{proof}[Proof of Theorem~\ref{thm:ordinary-full}]
+Supplement I67 specifies nineteen panels by their boundaries and degree-18
+Legendre coefficients in \path{checks/proof/I67/data/base.json}
+and velocities in \texttt{motion.json}. Each source interval maps
+affinely to \([-1,1]\). All decimals are exact rationals.
+
+\paragraph{A feasible rule on the whole line.}
+Take all nineteen panels at \(b=0\). On each exterior ray use
+\(A(x)=s_e+2\cdot10^{-11}(x-x_e)\) with outermost boundary \(x_e\)
+and tabulated shift \(s_e\), overriding the zero slope in the file.
+Let \(J_{17}\) be the cost on the central seventeen panels at
+original mass, with the MMSE estimator for these panels. Using the
+full estimator on the same panels gives \(J_{17}\le J(A)\).
+Conversely, the estimator for the seventeen panels is bounded by
+\(65\). On the omitted panels and rays, \(|X|>69\) and
+\(|A(X)|\le |X|+10\). Using the seventeen-panel estimator on these states gives
+\[
+ J(A)-J_{17}\le 6\E[X^2\ind_{\{|X|>69\}}]<7.36\cdot10^{-39}.
+\]
+
+Use I67, Section~5, with Addenda, Section~3,
+\emph{An elementary check for the feasible quadrature}.
+Applying the \(46\)-point Gauss--Legendre rule on the retained
+panels and taking infima over real estimators bounded by \(65\)
+costs less than \(1.53\cdot10^{-48}\) in error by the source
+ellipse bound at ratio 4. For the discrete prior the observation
+integrand is the squared first likelihood moment divided by the
+likelihood. On the strip of height \(.22\) the denominator retains
+a fraction above \(.30\) of the sum of moduli. Thus the half-step
+lattice of rate \(80\) through \(88\) costs less than \(10^{-43}\).
+The quadrature result in \path{verification/price/strict/upper67.py}
+is below \(.166922310095540647682618268095950\).
+Adding all three errors gives \(J_*\le J(A)<U\).
+
+\paragraph{Restriction at the same displacement.}
+For any minimizing pair take \(b\) from Proposition~\ref{prop:geometry}.
+Let \(J_I(S)\) be the cost with the MMSE estimator at original mass on \(I=[-48.78,48.78]\).
+Use panels \(-6,\ldots,6\) with moving internal boundaries and fixed exterior
+endpoints. Write each original end panel as \(U_0(z)+bV(z)\) in its
+outward affine coordinate \(0\le z\le1\), absorbing orientation in
+the coefficients. For the fraction \(\lambda\) of source \emph{length}
+retained at zero, use \(U_0(\lambda z)+bV(z)\) in the new coordinate.
+This restricts the feasible trial exactly at zero and preserves the
+one-sided limit at \(z=0\) for every \(b\), hence all twelve jumps.
+
+The eleven inner panels agree with the preceding trial. The common exterior
+endpoint cancels in every cumulative mass difference, so the
+ten physical switches retain their signed errors. In particular
+\(\Pi=\sum_{j=5}^8f_j=0\) in thirteen-panel numbering, while
+\[
+ \D_{13}=\D_{10}+
+       \sum_{j\in\{1,12\}}
+       \frac{a \Delta_j}{\gamma(Q_j)} f_j^2 .
+\]
+The conditional matching is unchanged on groups \(-4,\ldots,4\).
+We compare the other actions afresh and optimize each estimator on \(I\).
+
+\paragraph{Checking the physical groups.}
+For \(|b|<.000107\) the outward trial boundaries into
+groups 5 and 6 lie in \((31.971,31.973)\) and \((40.37,40.375)\)
+on either side. By \eqref{eq:fifthwindow} and \eqref{eq:window13},
+their source errors are below \(.016\). The eight inner errors
+are below \(.0026\) by Appendix~\ref{app:alignment}. All internal boundaries lie in \((-41,41)\).
+Lemma~\ref{lem:panel-change} gives relative mass errors below
+\(.031\) on every panel.
+
+The inner nine actions retain the bands about the moving
+coefficients. For groups 5 and 6 take the respective mean actions \(v,w\) through \(R,P\), with the same outward convention.
+The lengths used through \(R,48.78\) are between 7 and \(8.43\)
+by \eqref{eq:fifthwindow} and \eqref{eq:window13}.
+Both retained lengths exceed 4. The branches start between 31
+and 41 and have slopes below \(.039\). The original constant
+coefficients at zero are in \((36.0051,36.0052)\) and
+\((44.7250,44.7251)\). Each changes by less than \(.0005\),
+so the reference levels exceed the corresponding means by
+between \(.0985\) and \(.132\). Lemma~\ref{lem:two-prefixes}
+with \eqref{eq:prefix-constants} bounds both action deviations by
+\[
+       \max\{.132+.032,\ .039(8.43-.55)-.0985\}<.21 .
+\]
+
+Thus Proposition~\ref{prop:unified} applies with action differences
+\(\xi_{13}\) at matched conditional ranks. The thirteen-panel chord
+of Proposition~\ref{prop:phase-chords-D} gives
+\begin{equation}\label{eq:retained13}
+ J_I(S)>L+1.08459\cdot10^{-7} b^2
+           +.08\D_{13}+.00025\|\xi_{13}\|_n^2 .
+\end{equation}
+Dropping the nonnegative exterior cost and optimizing the estimator on \(I\)
+give \(J_*\ge J_I(S)\) by \eqref{eq:outside}, proving \eqref{eq:main}.
+The earlier estimate only established the hypotheses on the groups,
+so no overlapping costs were added.
+\end{proof}
+
+The positive terms in \eqref{eq:retained13} sum to less than
+\(U-L\) at every minimum. These estimates weight errors by
+probability. They give no pointwise guarantee at arbitrarily
+rare states.

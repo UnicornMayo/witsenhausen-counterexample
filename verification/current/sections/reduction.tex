@@ -1,0 +1,360 @@
+\section{A scalar comparison along a sequence of branches}\label{sec:matched}
+
+The Bellman comparison leaves open how the sender's action
+varies between switches. If the sender adds $c$ to every action,
+the receiver can replace $g(y)$ by $c+g(y-c)$ without changing
+the estimation error. The control cost still depends on $c$,
+so we fix the mean action $b$ on one branch to specify the
+common shift. For each $b$ we bound how much the controllers
+can save relative to a reference policy with that mean.
+Taking the infimum of the resulting cost bound over $b$ gives
+the reduction in Theorem B.
+
+\subsection{Comparing two policies}
+
+Moving a switch changes which states lie on each branch.
+As in Section~\ref{sec:shift}, we compare actions at equal
+ranks within a branch. More generally, for a nonatomic law
+of $X$, partition a state interval $I$ into consecutive
+intervals $I_1,\ldots,I_N$ of masses $m_i=\Pr(X\in I_i)>0$.
+In group $i$ let $z_i=\E[S(X)\mid X\in I_i]$ be the mean action
+and $u_i(x)=\Pr(X\le x\mid X\in I_i)$ the conditional rank.
+Write $S(x)=z_i+\widetilde V_i(u_i(x))$ for $G$-almost every
+$x\in I_i$. Given $X\in I_i$, the rank is uniform on $(0,1)$,
+so $\int_0^1\widetilde V_i(u)\,du=0$. Let $\theta$ record the
+interior endpoints and means, and put $\widetilde V=(\widetilde V_i)_{i=1}^N$.
+Write $J_{\mathrm{ctrl}}$ for the control cost on $I$ and $\mu_i$
+for the action measure of mass $m_i$ in group $i$. Adding the overlap
+penalties for adjacent groups to the cost with separate estimators gives
+\[
+ \mathcal J(\theta,\widetilde V)
+ :=J_{\mathrm{ctrl}}+\sum_i\mathcal R(\mu_i)+\sum_{i<N}B(\mu_i,\mu_{i+1}).
+\]
+For ordered supports, the remaining terms in
+Theorem~\ref{thm:neighbors} are nonnegative. Thus
+$\mathcal J(\theta,\widetilde V)\le J_I(S)$, the cost with
+one estimator fitted on $I$.
+
+Compare a reference policy $S^0$ with a policy $S^1$ on $I$,
+each with $N$ groups. Write
+$\mathcal J_{jk}=\mathcal J(\theta^j,\widetilde V^k)$.
+First move the switches and means to those of $S^1$, assigning
+$z_i^1+\widetilde V_i^0(u)$ to rank $u$ in the new group $i$.
+This keeps the centered actions fixed and changes
+$\mathcal J_{00}$ to $\mathcal J_{10}$. Adding
+$w_i(u)=\widetilde V_i^1(u)-\widetilde V_i^0(u)$ then gives
+$S^1$ and changes $\mathcal J_{10}$ to $\mathcal J_{11}$.
+Since $w=(w_i)$ changes the actions on the new intervals, we
+use their masses $m_i^1$ in the inner product
+$\langle f,h\rangle=\sum_i m_i^1\int_0^1 f_i(u)h_i(u)\,du$
+and its norm $\|\cdot\|$.
+
+We bound the first change by a quadratic in the displacement
+$\sqrt D$ of the switches and means, for instance
+$\sqrt D=\|\theta^1-\theta^0\|_2$. The second bound is quadratic
+in $w$. Its linear coefficient can vary with $\theta$, so the
+first bound includes $\mathcal E/2$ to absorb this variation.
+When $\mathcal J$ is differentiable, a natural choice for
+$\mathcal G_i^j$ is its $L^2(0,1)$ gradient in $\widetilde V_i$
+at $(\theta^j,\widetilde V^0)$ divided by $m_i^j$. Centering
+$\mathcal G_i^j$ leaves the linear term unchanged since $w_i$
+has mean zero.
+
+\begin{thm}[Reduction to one variable]\label{thm:scalar}
+Assume $J_*$ is attained. For each minimizer, suppose we can
+choose $S^0,S^1$ as above with a common statistic
+$b\in\Theta\subseteq\R$. Let $P(b)-s_b$ be a lower bound on
+$\mathcal J_{00}$ and assume $S^1$ has ordered action supports
+with $J_I(S^1)\le J_*+d_b$. If $S^1$ is the minimizer
+restricted to $I$, fitting on $I$ alone lets us take $d_b=0$.
+For each $b$, fix $\kappa>0$, $\beta,L_{\mathrm{sh}},\varepsilon\ge0$
+and $2\kappa_{\mathrm{sh}}>L_{\mathrm{sh}}$. Suppose there are
+$D,\mathcal E\ge0$ and vectors $\mathcal G^0,\mathcal G^1$ of
+square-integrable functions such that
+\[
+ \begin{aligned}
+ \mathcal J_{10}-\mathcal J_{00}&\ge\kappa D-\beta\sqrt D+\mathcal E/2,\\
+ \mathcal J_{11}-\mathcal J_{10}&\ge\langle \mathcal G^1,w\rangle+\kappa_{\mathrm{sh}}\|w\|^2,
+ \end{aligned}
+\]
+with $\|\mathcal G^0\|\le\varepsilon$ and
+$\|\mathcal G^1-\mathcal G^0\|^2\le L_{\mathrm{sh}}\mathcal E$. Then
+\[
+ J_*\ge\inf_{b\in\Theta}\left\{P(b)-s_b-d_b-
+ \frac{\beta^2}{4\kappa}-\frac{\varepsilon^2}{4\kappa_{\mathrm{sh}}-2L_{\mathrm{sh}}}\right\}.
+\]
+\end{thm}
+\begin{proof}
+By the norm bounds and Cauchy--Schwarz,
+$\langle\mathcal G^1,w\rangle\ge-\varepsilon\|w\|-\sqrt{L_{\mathrm{sh}}\mathcal E}\|w\|$.
+Using $\sqrt{L_{\mathrm{sh}}\mathcal E}\|w\|\le
+\mathcal E/2+L_{\mathrm{sh}}\|w\|^2/2$ in the sum of the two
+bounds eliminates $\mathcal E$. Since
+$J_*+d_b\ge J_I(S^1)\ge\mathcal J_{11}$, we obtain
+\[
+ J_*+d_b\ge P(b)-s_b+\kappa D-\beta\sqrt D+
+ (\kappa_{\mathrm{sh}}-L_{\mathrm{sh}}/2)\|w\|^2-\varepsilon\|w\| .
+\]
+Minimize the two quadratics in $\sqrt D$ and $\|w\|$ separately,
+then take the infimum over $b$.
+\end{proof}
+
+\subsection{A scalar comparison at each switch}
+
+Theorem~\ref{thm:scalar} compares policies with the same number
+of groups. In proving Theorem~\ref{thm:main}, we do not know
+in advance how many branches to retain. To compare the two
+groups adjoining each switch, we split each group's contribution
+to the bound between its endpoints. Partition $I$ into $N$
+consecutive intervals as above. Assume $X$ has a continuous
+law symmetric about zero and put $\bar G=1-G$.
+For a group of mean action $z$, let $[\ell(z),r(z)]$ be its
+reference interval and $F_z(x)$ its reference cost per unit
+mass at $x$ minus a constant $J_0$. Assume $\ell(z)=-r(-z)$
+and $F_{-z}(-x)=F_z(x)$. Choose a single function $v$ and
+errors $\eta_i\ge0$ so that each group $i$ of mean $z$ satisfies
+\[
+ \int_{\ell(z)}^{r(z)}F_z\,dG\ge v(-z)+v(z)-\eta_i.
+\]
+Assign $v(-z)$ to the left endpoint and $v(z)$ to the right.
+For adjacent groups $[x_L,x_{\mathrm{sw}}]$ and
+$[x_{\mathrm{sw}},x_R]$ with means $z<z'$, the two shaded
+terms belong to the shared switch $x_{\mathrm{sw}}$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[sea!10] (2.45,0) rectangle (7.35,0.58);
+\draw[ink,line width=0.45pt] (0,0) rectangle (9.8,0.58);
+\foreach \a in {2.45,7.35}{\draw[pale] (\a,0)--(\a,0.58);}
+\draw[sea,thick] (4.9,-0.11)--(4.9,0.72);
+\foreach \a/\b in {0/x_L,4.9/x_{\mathrm{sw}},9.8/x_R}{\node[below] at (\a,-0.04){$\b$};}
+\node[above] at (2.45,0.59){action mean $z$};
+\node[above] at (7.35,0.59){action mean $z'$};
+\node at (1.225,0.29){$v(-z)$};
+\node[text=sea] at (3.675,0.29){$v(z)$};
+\node[text=sea] at (6.125,0.29){$v(-z')$};
+\node at (8.575,0.29){$v(z')$};
+\end{tikzpicture}
+\end{center}
+If equality holds with zero error for the second group, then
+$v(-z')=\int_{\ell(z')}^{r(z')} F_{z'}\,dG-v(z')$.
+Thus $-v(z')$ at $x_{\mathrm{sw}}$ cancels $v(z')$ at $x_R$.
+To work outwards from a middle group of mean $b$, reflect
+both state and action on the left. We can then check the same
+bounds starting from $b$ on the right and $-b$ on the left,
+uniformly in $b$ and without fixing either switch.
+
+On $[x_L,x_{\mathrm{sw}}]$, write $\delta_{z,z'}(x)$ for
+the correction to $F_z(x)$ due to the right neighbor.
+If the left neighbor has mean $z_-$, reflection gives its
+correction as $\delta_{-z,-z_-}(-x)$. Each correction may
+depend on the log ratio of the group's mass to its neighbor's.
+At either end of $I$, write
+$\varnothing$ for the missing neighbor and set
+$-\varnothing=\varnothing$. If a formula is piecewise in $z$,
+specify which one-sided value to use at each breakpoint and
+reflect this choice with $z$. All integrals are finite and
+change sign when their limits are reversed.
+
+\begin{prop}[Local scalar comparison]\label{prop:local}
+Fix $a_0,a_1\ge0$ and penalties $D_z\ge0$ with $D_z(r(z))=0$.
+Suppose that for some $\eta_0\ge0$, $J_I(S)$ is at least
+$J_0\Pr(X\in I)-\eta_0$ plus the sum over the retained groups of
+\[
+ \int_{x_L}^{x_{\mathrm{sw}}}
+ \big[F_z(x)+\delta_{z,z'}(x)+\delta_{-z,-z_-}(-x)\big]\,dG(x)
+ -a_0\big[D_{-z}(-x_L)+D_z(x_{\mathrm{sw}})\big].
+\]
+Put $\varepsilon=\eta_0+\sum_{i=1}^N\eta_i$. To replace the
+lower limit $x_L$ of the right correction by $\ell(z)$, choose
+$\varepsilon_{z,z'}$ so that
+\[
+ \int_{x_L}^{\ell(z)}\delta_{z,z'}(x)\,dG(x)+a_1D_{-z}(-x_L)
+ \ge -\varepsilon_{z,z'}.
+\]
+Require this inequality in both orientations, including
+$z'=\varnothing$. The quantity $\varepsilon_{z,z'}$ may depend
+on $x_L$ and have either sign. Suppressing $x_L$ and the masses,
+write the contribution at the right switch as
+\[
+ T(z,z',x_{\mathrm{sw}})=v(z)+\int_{r(z)}^{x_{\mathrm{sw}}} F_z\,dG
+   +\int_{\ell(z)}^{x_{\mathrm{sw}}}\delta_{z,z'}\,dG
+   -(a_0+a_1)D_z(x_{\mathrm{sw}})-\varepsilon_{z,z'}.
+\]
+Count each adjacent pair once. At the two ends of $I$, use
+the actual endpoint $x_{\mathrm{end}}$ and mean $z$ on the
+right and negate both on the left. Then the total cost $J$ satisfies
+\begin{equation}\label{eq:local-total}
+ \begin{aligned}
+ J\ge{}&J_0+\sum_{\mathrm{pairs}}\big\{T(z,z',x_{\mathrm{sw}})+T(-z',-z,-x_{\mathrm{sw}})\big\}\\
+ &+\sum_{\mathrm{ends}}\big\{T(z,\varnothing,x_{\mathrm{end}})
+           -J_0\bar G(x_{\mathrm{end}})\big\}-\varepsilon .
+ \end{aligned}
+\end{equation}
+\end{prop}
+\begin{proof}
+Split the integral of $F_z$ at $\ell(z)$ and $r(z)$. The
+reference interval contributes $v(-z)+v(z)-\eta_i$ to the bound.
+The right endpoint contributes $\int_{r(z)}^{x_{\mathrm{sw}}}F_z\,dG$,
+and symmetry gives $\int_{x_L}^{\ell(z)}F_z\,dG
+=\int_{r(-z)}^{-x_L}F_{-z}\,dG$ on the left. Splitting the
+right correction at $\ell(z)$ gives the integral in $T$ and
+a remainder bounded below by $-\varepsilon_{z,z'}-a_1D_{-z}(-x_L)$.
+The left correction similarly contributes a deduction
+$a_1D_z(x_{\mathrm{sw}})$ at the right switch. This gives the
+coefficient $a_0+a_1$ at each endpoint. At a shared switch
+the group on the right contributes $T(-z',-z,-x_{\mathrm{sw}})$
+by reflection. Now use $J\ge J_I(S)$ and
+$\Pr(X\in I)=1-\sum_{\mathrm{ends}}\bar G(x_{\mathrm{end}})$.
+\end{proof}
+
+\subsection{Continuation beyond the last retained switch}
+
+In \eqref{eq:local-total} we used $J\ge J_I(S)$ and omitted the
+cost outside $I$. We can recover part of this cost without
+locating any further switches because the receiver cannot tell
+from $Y$ whether $X$ exceeds the last retained switch $x_0$.
+First fix a nondecreasing sender on $X\le x_0$ with action
+measure $\mu$. The remaining mass is $m(x_0)=\bar G(x_0)$,
+with $0<m(x_0)<1$. An extension with action measure $\nu$
+assigns actions in nondecreasing order to the next
+$\nu(\R)\le m(x_0)$ units of state probability. We require
+$\nu$ to have finite second moment and support at or above that
+of $\mu$. Let $J_{\mathrm{ctrl}}$ be the control cost on the
+added states alone. With the receiver fitted before and after
+the extension, \eqref{eq:parallel} gives the increase in cost
+\[
+ \Delta J(\mu,\nu)=J_{\mathrm{ctrl}}+\mathcal R(\nu)+B(\mu,\nu).
+\]
+For extensions to the whole half-line, the infimum of this
+increase per unit of remaining mass is
+\[
+ V_{\mathrm{cont}}(x_0,\mu)=
+ \inf_{\nu(\R)=m(x_0)}\Delta J(\mu,\nu)/m(x_0),
+ \qquad \inf\varnothing=+\infty .
+\]
+For $0<m(x_1)<m(x_0)$, split a full extension at $x_1$ and denote
+the action measure on $(x_0,x_1]$ by $\widetilde\nu$. The two
+increments add since the fitted cost up to $x_1$ cancels.
+Conversely, any admissible continuation from $\mu+\widetilde\nu$
+completes the extension. Hence
+\begin{equation}\label{eq:conditional-recursion}
+ m(x_0)V_{\mathrm{cont}}(x_0,\mu)
+ =\inf_{\widetilde\nu(\R)=m(x_0)-m(x_1)}
+ \big\{\Delta J(\mu,\widetilde\nu)+m(x_1)V_{\mathrm{cont}}(x_1,\mu+\widetilde\nu)\big\}.
+\end{equation}
+A nondecreasing global minimizer attains this infimum for its
+own restriction to $X\le x_0$, since a cheaper extension would
+reduce its total cost.
+
+The recursion requires the full measure $\mu$. For a lower
+bound we use the last group and the excess error on $I$.
+Now let $I$ be any interval ending at $x_0$, so there may be
+a left tail as well. Let $\mu$ be the action measure on $I$
+and put $I_+=(x_0,\infty)$. For any common estimator $g$ of
+finite cost, \eqref{eq:ortho} gives
+\[
+ J_g(P_I)=J_I(S)+R_++R_-,\qquad
+ R_\pm=\int p_\mu(y)\big(g(y)-g_\mu(y)\big)_\pm^2\,dy,
+\]
+where $u_\pm=\max\{\pm u,0\}$. For an action above the retained
+support, lowering the estimate below $g_\mu(y)$ can only
+increase the error. We can therefore bound the cost on the
+right for a given value $r$ of $R_+$ and minimize over $r$,
+leaving $R_-$ for the left tail.
+
+\begin{thm}[Continuation and stopping]\label{thm:continuation}
+Choose a submeasure $\mu_{\mathrm{end}}\le\mu$ of positive mass,
+such as the action measure of the last group. Assume the
+supports of $\mu-\mu_{\mathrm{end}}$, $\mu_{\mathrm{end}}$ and
+the actions on $I_+$ occur in that order. For $t\ge\sup\supp\mu$
+and an error budget $r\ge0$, put
+\[
+ b_{\mathrm{end}}(t,r)=\sup_{\lambda>0}
+       \frac{B(\mu_{\mathrm{end}},\lambda\delta_t)-r}{\lambda}.
+\]
+Then $b_{\mathrm{end}}(t,r)$ is the minimum of $e_f(t)$ over
+estimators $f$ with
+$\int p_{\mu_{\mathrm{end}}}(f-g_{\mu_{\mathrm{end}}})^2\,dy\le r$,
+and $e_g(t)\ge b_{\mathrm{end}}(t,R_+)$. Suppose we also have
+a lower bound $e_g(t)\ge P_x(t)$ at the actual action $t=S(x)$
+for almost every $x\in I_+$. Then $J_g(P_{I_+})+R_+$ is at least
+\begin{equation}\label{eq:scalar-stop}
+ \inf_{r\ge0}\left\{r+\int_{I_+}\inf_t
+ \big\{a(t-x)^2+\max(P_x(t),b_{\mathrm{end}}(t,r))\big\}\,dG(x)\right\}.
+\end{equation}
+The inner infimum ranges over $t\ge\sup\supp\mu$, with
+$P_x(t)=+\infty$ allowed to exclude actions. Assume all
+integrands are measurable.
+\end{thm}
+\begin{proof}
+Apply \eqref{eq:error-budget} with targets $g_{\mu_{\mathrm{end}}},t$
+and densities $p_{\mu_{\mathrm{end}}},\phi(\cdot-t)$.
+The linear growth bound in Section~\ref{sec:variations} ensures
+square integrability under both densities.
+The weights $(1/\lambda,1)$ give the minimum weighted error
+$B(\mu_{\mathrm{end}},\lambda\delta_t)/\lambda$.
+Taking $f\equiv t$ shows this minimum tends to zero as
+$\lambda\to\infty$, so the weights $(0,1)$ do not change the
+supremum. This proves the formula for the minimum risk.
+
+The support order gives $g_\mu\le g_{\mu_{\mathrm{end}}}\le t$.
+Replacing $g$ by $\max\{g,g_\mu\}$ leaves excess $R_+$ on $\mu$
+and cannot increase the error at $t$. By \eqref{eq:parallel},
+\begin{equation}\label{eq:tail-projection}
+ R_++\lambda e_g(t)\ge B(\mu,\lambda\delta_t)
+                         \ge B(\mu_{\mathrm{end}},\lambda\delta_t).
+\end{equation}
+The second inequality follows from $p_\mu\ge p_{\mu_{\mathrm{end}}}$
+and $t-g_\mu\ge t-g_{\mu_{\mathrm{end}}}$ in the overlap integral.
+Rearranging and taking the supremum over $\lambda$ gives
+$e_g(t)\ge b_{\mathrm{end}}(t,R_+)$. For $r=R_+$, the cost
+at $S(x)$ is at least the inner infimum in \eqref{eq:scalar-stop}
+for almost every $x\in I_+$. Integrate, add $R_+$ and take
+the infimum over $r$.
+\end{proof}
+
+Fix the sender on $I=(-\infty,x_0]$. With $g$ fitted to the
+full policy, the increment is $J_g(P_{I_+})+R_++R_-$. If any
+extension has increment below \eqref{eq:scalar-stop}, no
+extension satisfying the risk bound $P_x$ can be optimal. For
+bounded $I$, adding the reflected bound with $R_-$ counts the
+excess over $J_I(S)$ exactly once. Section~\ref{sec:terminal-cost}
+uses a single $\lambda$ and an affine bound on
+$B(\mu_{\mathrm{end}},\lambda\delta_t)/\lambda$.
+
+\begin{cor}[An affine bound at the last switch]\label{cor:stop}
+Under the support assumptions of Theorem~\ref{thm:continuation},
+fix $p\ge0$, $\alpha_{\mathrm{stop}},\lambda>0$ and $h\in\R$.
+For a measurable function $\underline L$, suppose that for
+almost every $x\in I_+$ the action $t=S(x)$ satisfies either
+$a(t-x)^2+e_g(t)\ge\underline L(x)$ or both
+\[
+ e_g(t)\ge p\quad\text{and}\quad
+ B(\mu_{\mathrm{end}},\lambda\delta_t)/\lambda\ge p+\alpha_{\mathrm{stop}}(h-t).
+\]
+For any measurable $0\le w(x)\le\alpha_{\mathrm{stop}}$ with
+$\int_{I_+}w\,dG\le\alpha_{\mathrm{stop}}\lambda$,
+the sum $J_g(P_{I_+})+R_+$ is at least
+\begin{equation}\label{eq:stop}
+ \int_{I_+}\min\left\{\underline L(x),
+ p+w(x)(h-x)-\frac{w(x)^2}{4a}\right\}dG(x).
+\end{equation}
+If the second alternative always holds, omit the minimum.
+When $w(x)=2a(h-x)_+$ meets both constraints, the second
+entry reduces to $p+a(h-x)_+^2$.
+\end{cor}
+\begin{proof}
+In the second case, \eqref{eq:tail-projection} gives
+$e_g(t)\ge p+\alpha_{\mathrm{stop}}(h-t)-R_+/\lambda$.
+Give this bound weight $w(x)/\alpha_{\mathrm{stop}}$ and
+$e_g(t)\ge p$ the remaining weight. Adding the control cost
+and completing the square in $t$ gives
+\[
+ a(t-x)^2+e_g(t)\ge p+w(x)(h-x)-\frac{w(x)^2}{4a}
+                    -\frac{w(x)R_+}{\alpha_{\mathrm{stop}}\lambda}.
+\]
+In the first case we may deduct the same amount
+$w(x)R_+/(\alpha_{\mathrm{stop}}\lambda)$ from $\underline L(x)$.
+The constraint on $\int_{I_+}w\,dG$ limits the total deduction
+to $R_+$, so integration gives \eqref{eq:stop}.
+\end{proof}

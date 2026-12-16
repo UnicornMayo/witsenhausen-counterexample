@@ -1,0 +1,94 @@
+\documentclass[10pt]{article}
+\input{sections/preamble}
+\input{sections/title}
+\input{sections/companion-numbers}
+\hypersetup{pdftitle={Supplementary material for \papertitle},pdfauthor={\paperauthors}}
+\renewcommand{\thesection}{S\arabic{section}}
+\fancyhead[L]{\small\color{ink}Supplementary material}
+\fancyhead[R]{\small\color{sea}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\large\bfseries\color{sea}Supplementary material for\par}
+\vspace{5pt}
+{\LARGE\bfseries\color{ink}\papertitle\par}
+\vspace{8pt}
+\paperauthors\par
+\vspace{4pt}
+\makeatletter\@date\makeatother\par
+\end{center}
+
+\noindent
+This supplement gives the calculations behind the cost bounds
+and switch estimates in the main paper. We use Witsenhausen's
+original parameters $k=1/5$ and $\sigma=5$, so the control weight
+is $a=k^2=1/25$. The sender observes $X\sim N(0,25)$ and chooses
+an action $V$. The receiver uses $Y=V+Z$, with independent
+standard Gaussian noise $Z$, to estimate $V$. The cost is
+\[
+ J(V,g)=\E\big[a(V-X)^2+(V-g(Y))^2\big].
+\]
+Write $G,\gamma,\bar G$ for the distribution function, density
+and survival function of $X$, and $\Phi,\phi,\bar\Phi$ for those
+of $Z$. The risk at action $s$ is $e(s)=\E[(g(s+Z)-s)^2]$.
+All finite decimals denote rational numbers. References beginning
+with S are internal to this supplement. All other section,
+theorem and equation numbers refer to the main paper.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Estimate & Main paper & Supplement\\
+\midrule
+Gaussian risks at several actions &
+Sections~\extref{sec:risk-diagnostics}--\extref{sec:curvature} &
+\ref{sup:binary}, \ref{sup:gaps}, \ref{sup:balance}\\
+Cost of the feasible policy & Section~\extref{sec:upper} & \ref{sup:policy}\\
+Local costs and gaps & Appendices~\extref{sec:site-choices}--\extref{sec:path-gap} &
+\ref{sup:gaps}, \ref{sup:weighted}\\
+Rounding and path minima & Section~\extref{sec:localization}, Appendix~\extref{sec:graph-application} &
+\ref{sup:arithmetic}--\ref{sup:paths}\\
+Center spacings, jumps and crossings &
+Sections~\extref{sec:central-switches}--\extref{sec:final} & \ref{sup:spacing}\\
+Continuation and stopping & Appendix~\extref{app:passage} &
+\ref{sup:derivative}, \ref{sup:slopes}, \ref{sup:mass}, \ref{sup:means}\\
+Group means and refitting & Sections~\extref{sec:means-cost}--\extref{sec:risk-coefficients} &
+\ref{sup:refit}--\ref{sup:coefficients}\\
+Reference groups and final switches & Section~\extref{sec:terminal-cost} &
+\ref{sup:nominal}--\ref{sup:terminal}\\
+Adjacent groups and spacing & Sections~\extref{sec:three-cuts}--\extref{sec:stability} &
+\ref{sup:curvature}--\ref{sup:pairs}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\markright{Gaussian risk bounds}
+\input{sections/supplement-gaussian}
+\input{sections/supplement-bellman}
+\markright{Continuation of the branches}
+\input{sections/supplement-branches}
+\markright{Cost bounds for adjacent groups}
+\input{sections/supplement-costs}
+
+\paragraph{Reproducing the numerical bounds.}
+Use Python 3.12 with assertions enabled and \texttt{python-flint}
+0.9.0. From the project root run
+\begin{verbatim}
+sh checks/run.sh > replay.txt
+cmp Verification.txt replay.txt
+\end{verbatim}
+The first comparison evaluates the feasible policy in
+Section~\ref{sup:policy}. The output headed \emph{Appendix C} covers
+the Bellman calculation in Section~\ref{sup:bellman}, and the
+output headed \emph{Appendix E} verifies the adjacent-group comparison
+of Lemma~\extref{lem:pair-test} as described in Section~\ref{sup:pairs}.
+The proof in Section~\extref{sec:stability} then combines the
+contributions from up to five pairs and both ends. These headings follow
+the numbering in the main paper.
+
+\begin{thebibliography}{1}
+\input{sections/mills-reference}
+\end{thebibliography}
+\end{document}

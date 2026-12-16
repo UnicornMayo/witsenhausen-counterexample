@@ -1,0 +1,131 @@
+\paragraph{Contact and tail bounds.}\label{app:contact-application}
+We now specialize Appendix~\ref{sec:order} to \(X\sim N(0,25)\),
+\(a=.04\) and independent standard Gaussian noise. As in
+Section~\ref{sec:benchmark}, \(g\) is the MMSE estimator for the full law,
+\(e=e_g\) its risk and \(S\) an optimal sender. The two-action comparison
+and convexity test hold for any estimator of at most linear growth.
+
+\paragraph{Two actions.}
+In \eqref{eq:pair-support} write \(l\) for the smaller likelihood
+and \(w\) for its ratio to the larger. Proposition~1 of the entry
+supplement bounds \(l/(1+w)\) below by
+\(l[h-T_8(1-2w)]/[(h+1)(1+w)]\), where \(h=T_8(3)=665857\).
+The quotient multiplying \(l\) is polynomial in \(w\), so on each
+side of the crossing its terms times \(l\) integrate to scaled
+Gaussian tails. This gives (\texttt{Pair.py})
+\[
+\begin{array}{c|rrrrrrrrr}
+ r&1.50&2&97/30&3.60&4&4.30&4.75&5&6\\\midrule
+ \mathcal B_1(r)>&.6966&.8991&.8225&.6971&.5487&.4417&.3013&.2368&.0747
+\end{array}
+\]
+Hence \(\mathcal B_1>.696\) on \([1.50,3.60]\),
+\(\mathcal B_1(2)>.696e^{.2}\), and
+\begin{equation}\label{eq:one-wall}
+\begin{aligned}
+ \mathcal B_1(r)&>\min\{.82,1.984-.36r\} &&(r\ge2),\\
+ \mathcal B_1(r)&>(47-8r)/30 &&(r\ge3.16).
+\end{aligned}
+\end{equation}
+Indeed \(\mathcal B_1>.82\) from \(2\) to \(97/30\).
+Thereafter use \eqref{eq:logline} on each consecutive log chord.
+For all six chords the minimum excess exceeds \(.0021,.00027\)
+for the respective lines (\texttt{Pair.py}), both negative beyond \(6\).
+
+\paragraph{Unequal weights.}
+Changing the odds translates the likelihood crossing. We can
+use the equal-weight estimates above for any \(j=e^L\). Centering \eqref{eq:pair-support} at the midpoint gives
+\[
+ \mathcal B_j(r)=\frac{r^2\sqrt j}{2}e^{-r^2/8}
+ \int\frac{\phi(x)}{\cosh((rx-L)/2)}\,dx
+ \ \ge\ \sqrt j\,e^{-L^2/[2(4+r^2)]}\mathcal B_1(r).
+\]
+Indeed, replace \(x\) by \(x+d\) in the integral. Under the
+probability density proportional to \(\phi(x)/\cosh(rx/2)\), the
+mean log ratio of the new integrand to the old one at \(L=0\)
+is at least \(-d^2/2-(rd-L)^2/8\). The linear terms vanish by
+symmetry and \((\log\cosh)''\le1\). Take \(d=rL/(4+r^2)\) and
+apply Jensen's inequality.
+
+\begin{lem}\label{lem:gaussian-separation}
+The risk \(e\) is strictly convex between any two actions at
+distance at most \(3.60\) with endpoint risks at most \(46/135\).
+\end{lem}
+\begin{proof}
+In Lemma~\ref{lem:separation-test} take \(L=3.60,\ \delta=1.50\),
+\(\lambda=3\) and \(p=46/135\). The two binary bounds exceed
+\(.696>2p\). The recurrence there with \(I_{24}>0\) gives
+\(c_\lambda>.62,1.031,1.149,1.24\) at
+\(\lambda=2,3,7/2,4\), respectively. Thus \(c_3>3p\).
+\end{proof}
+
+\begin{lem}\label{lem:b-occupation}
+Let \(0<p\le.17\) and take \((L,b,k)=(3.60,.047,.47)\)
+in Lemma~\ref{lem:suffix-branch}. Suppose
+\(S(u+)>t_0\ge u,\ t_0<W\le t_0+3.60\).
+If \(\mathcal M(d)>0\) for a trial \(d\) and some \(0<\eta<1\),
+the lemma gives an occupied branch through \(m\) with
+\(S(u+)<m<W\) and the mass bound with \(\varepsilon=0\).
+
+Suppose further that \(u\) is a departure and all contacts there
+except the inward limit exceed \(t_0\). This branch starts at \(u\)
+provided
+\[
+ W-t_0\le3.16,\quad e(m)\le.156,\quad
+ e(v)\le.092,\quad t_0-v\ge5.70,\quad W-v\le9.44
+\]
+for some \(v<u\). There is then just one outgoing contact.
+From \(S(u+)\) through \(m\) the branch satisfies
+\(|S-m|<.59\) and \(e(S)<.27\).
+\end{lem}
+\begin{proof}
+Lemma~\ref{lem:gaussian-separation} supplies convexity.
+Also \(p\le.17<aL^2\) and \(\Delta_g(d)\le0\). By \eqref{eq:directional-curvature},
+\(e''+4e>1.24\). Consequently \(e''>1.24-4p>0\) on each
+component, which is therefore bounded with a unique minimum \(j\).
+Integrating against \(\sin(2(r-s))/2\) for \(0<s<r\le.56\) gives
+\[
+ e(j\pm r)\ge e(j)\cos(2r)+.31(1-\cos(2r)).
+\]
+Since \(1-\cos(2r)\ge(2-2(.56)^2/3)r^2\), the right side
+exceeds \(.17\) at \(.56\). Within this radius replace \(e(j)\)
+by \(\min\{e(j),.047\}\) and use
+\((.31-.047)(2-2(.56)^2/3)>.47\).
+This proves \eqref{eq:component-growth} and hence the occupation claim.
+
+Only the attachment claim uses the short-contact estimate below.
+Apply Lemma~\ref{lem:diagonal-attachment} with \(n=m\) and
+\(L=t_0-v\) in case 2 of Appendix~\ref{sec:short}.
+Indeed \(L>(m-v)/2\) and \(m-v-L\le3.16\).
+\end{proof}
+
+\paragraph{The omitted ray.}
+Write \(q,m_0\) as in Lemma~\ref{lem:measured-force}.
+For \(0<A<B\le\infty\) the reciprocal hazard of the conditional
+excess \(X-A\) on \(A<X<B\) is
+\(\int_0^{B-A-t}e^{-(A+t)z/25-z^2/50}\,dz\) at \(0<t<B-A\).
+Thus the hazard increases, giving \eqref{eq:remaining-distance} at
+the entrance. For finite \(B\) the decreasing density gives
+\(F(r)\ge r/(B-A)\) in \eqref{eq:terminal-area}, so the cost bounds
+hold at both ends. On the full ray the same hazard comparison gives
+\(m_0(B)\le m_0(A)\) and \(m_0(B)<25/B\) for finite \(B\).
+
+At an optimum translation gives \(\bar d=0\). If \(v>A+m_0(A)\)
+and \(e(n)\le.17\), Lemma~\ref{lem:measured-force} gives, for \(h=B-n\),
+\[
+ 0\le\mathcal R/r\le .08\big[B-A+25/B+\sqrt{h^2+4.25}\,\big].
+\]
+For \(h\ge0\) the right side increases with \(B-A\) and \(h\) and
+decreases with \(B\) at fixed width. Thus
+\begin{equation}\label{eq:force-range}
+ \begin{array}{c|rr|c|c}
+ \text{group}&B\ge&B-A\le&h&\mathcal R/r<\\\midrule
+ 5&38.81&8.65&0\le h\le4.65&1.151\\
+ 6&47.91&9.50&0\le h\le4.40&1.191
+ \end{array}
+\end{equation}
+In Lemma~\ref{lem:outer-quantile} we may take \(b_0=25p_0/x_0\)
+for \(x_0>0\), since the hazard there exceeds \(x_0/25\).
+For the weighted test in Supplement H we use concavity of
+expected concave costs in the mean under exponential tilts
+\cite[Theorem~2.1]{balazs}.

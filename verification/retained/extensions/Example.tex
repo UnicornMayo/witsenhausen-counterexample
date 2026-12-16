@@ -1,0 +1,65 @@
+\documentclass[10pt]{article}
+\input{Preamble}
+\hypersetup{pdftitle={An asymmetric source with unrestricted actions}}
+\fancyhead[L]{\small\color{ink}Gaussian signaling}
+\fancyhead[R]{\small\color{sea}Research extension}
+\begin{document}
+\counterwithout{thm}{section}
+\counterwithout{equation}{section}
+\section*{An asymmetric source with unrestricted actions}\label{sec:example}
+
+Consider a mixture of three populations with weights \(\pi_i\ge.32\)
+and root mean square distances at most \(.02\) from centers \(x_i\)
+with consecutive spacings in \([8.98,9]\). Assume the source has a
+density positive between the extreme centers. For example, take
+Gaussian components with means \(-9,0,8.98\), standard deviations
+\(.02\) and weights \((.32,.33,.35)\). The sender observes only
+\(X\) and can use any real action.
+
+\begin{cor}\label{cor:three-branches}
+Take \(a=.005\) and standard Gaussian noise. A cost below \(.00033\)
+is attainable. For every policy costing at most \(.00033\), fit the
+report and take a sender best response. On \([x_1,x_3]\) the response
+has exactly three occupied branches. Each switch is within \(.62\)
+of the midpoint of its two centers. These conclusions hold for
+every optimum up to null modifications.
+\end{cor}
+\begin{proof}
+Couple \(X\) to its component center. To realize at most this
+cost with a deterministic sender, freeze the fitted report, choose
+a least-cost center at each state (breaking ties by index) and refit. Write \(q_i(y)=\pi_i\phi(y-x_i)\).
+The posterior variance times the observation density is
+\(\sum_{i<j}(x_i-x_j)^2q_i q_j/\sum_k q_k\).
+Replace the denominator in each term by \(q_i+q_j\).
+For a pair at distance \(h\), writing \(z\) for the observation
+relative to their midpoint, the resulting upper bound is
+\[
+ \sqrt{\pi_i\pi_j}\,h^2e^{-h^2/8}
+ \int\frac{\phi(z)\,dz}{2\cosh((hz+\log(\pi_j/\pi_i))/2)}
+ \le \sqrt{\pi_i\pi_j}\,b(h),\qquad
+ b(h)=\sqrt{\pi/2}\,h e^{-h^2/8}.
+\]
+Here \(\phi(z)\le\phi(0)\) and \(\int_\R 1/\cosh z\,dz=\pi\).
+By arithmetic means the adjacent coefficients sum to at most
+\((1+\pi_2)/2\le.68\) and \(\sqrt{\pi_1\pi_3}\le.34\).
+Since \(b\) decreases above \(2\), the total cost is at most
+\(a(.02)^2+.68b(8.98)+.34b(17.96)<.00033\).
+
+For any policy at this ceiling, refitting and responding give
+\(\E H(X)\le.00033\). In (3.2) of the article use
+\(.02+\sqrt{.00033/(.32a)}<.48\), so we may take \(r_i=.48\),
+\(p=.001152\), \(d\ge8.02\) and enlarge \(D\) to \(10\).
+With \(r=.25\) the risk threshold is below \(1/6\). The overlap
+test at \(h=.25\) follows from \(\Phi(-.125)>.45\).
+At \(h=5\), integration by parts gives
+\(25\Phi(-2.5)\ge25\phi(2.5)\,2.5/(1+2.5^2)>.14>2p+25a\).
+Theorem~3.1 of the article now gives the three branches.
+
+In the notation of its proof, compare the right contact
+\(t\ge v-r\) at the switch with \(u\). Since \(e_g(t)\ge0\),
+\(\xi_i\ge(t+u)/2-p/[2a(t-u)]\). Reversing sides gives
+the other bound, so the midpoint error is at most
+\(.48+r/2+p/[2a(8.02-r)]<.62\).
+An optimum must fit and respond almost surely.
+\end{proof}
+\end{document}

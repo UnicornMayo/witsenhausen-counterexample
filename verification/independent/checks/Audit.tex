@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,fancyhdr,lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Independent audit of the Witsenhausen value certificate},pdfauthor={Codex}}
+\definecolor{ink}{HTML}{152E44}\definecolor{deep}{HTML}{00685C}
+\definecolor{line}{HTML}{96B2B2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink} WITSENHAUSEN \quad / \quad VALUE CERTIFICATE}
+\fancyhead[R]{\sffamily\small\color{deep} INDEPENDENT AUDIT}
+\fancyfoot[L]{\sffamily\small\color{ink}16 December 2026 \qquad Scalar Gaussian control}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrule}{\color{line}\hrule width\headwidth height 0.5pt}
+\setlength\parskip{5.7pt plus .7pt minus .5pt}\setlength\parindent{0pt}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\renewcommand{\arraystretch}{1.15}\raggedbottom\emergencystretch=1em
+\newcommand{\page}[2]{\clearpage\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\color{deep}#1\quad}{\sffamily\bfseries\color{ink}\LARGE #2}\par\smallskip}
+\newcommand{\hd}[1]{\par\smallskip{\color{deep}\sffamily\bfseries #1}\quad}
+\newcommand{\file}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\src}[1]{\par\vfill{\small\raggedright\color{ink}\textbf{Sources and checks.} #1\par}\par}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\D}{\mathcal D}
+\newcommand{\sd}{\operatorname{sd}}\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\pdfbookmark[1]{Verdict}{verdict}
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont How close is the nineteen-panel policy?}\par
+{\large\sffamily\color{deep}Mathematical and computational audit of the proposed value interval}\par
+\medskip
+For independent \(X\sim N(0,25)\), \(Z\sim N(0,1)\), write \(V=S(X)\), \(Y=V+Z\) and
+\[
+ J(S,g)=.04\,\E(V-X)^2+\E(V-g(Y))^2,\qquad J_*=\inf_{S,g} J(S,g).
+\]
+\textbf{Verdict.} I verified the feasible endpoint independently. I also verified the exterior lower bound conditional on the retained comparison and physical branch estimates. I found no counterexample or numerical failure. I would keep the \(9.21\cdot10^{-26}\) gap conditional. I could not independently close the proof that every minimizer satisfies the retained estimate on page 7. The package itself states the dependency on page 1 of \file{Proof.pdf}.
+
+\hd{Unrestricted interval}
+With the separate computer-assisted proof in \file{current/}, which I reviewed and replayed, I obtain
+\[
+ \boxed{\quad 0.166911408\ \le J_*\le J(A,g_A)<0.166922310095540647682618268095951=U.\quad}
+\]
+This gives a gap below \(1.09021\cdot10^{-5}\). Page 11 distinguishes that review from the more extensively recalculated Bellman lower bound \(0.1665333834297198835\).
+
+\hd{If the retained hypotheses hold}
+The displayed lower endpoint \(0.166922310095540647682618176\) follows. Subtraction from \(U\) gives \(9.2095951\cdot10^{-26}\). My separate quadratures give, under the same physical and comparison hypotheses,
+\[
+ J_* > 0.166922310095540647682618181066,\qquad J(A,g_A)-J_*<8.704\cdot10^{-26}.
+\]
+This last improvement uses extra digits from an independent trial calculation. It has the same logical limitation as the proposed interval.
+
+\medskip
+\begin{tabular}{@{}p{.33\linewidth}p{.625\linewidth}@{}}
+\toprule
+\textbf{Claim}&\textbf{Assessment}\\ \midrule
+Existence and ordering & Verified up to null sets, including ties and asymmetric solutions.\\
+Physical entry and extension & Graph verified. Reconstruction and branch estimates reviewed with outstanding analytic checks.\\
+Four ranks and trial cost & Match and transfer verified given the inputs. Independent matrix and thirteen-panel price checks pass.\\
+Residual and both tails & Verified given the retained inputs. The two applications reserve the same sixth means correctly.\\
+Feasible policy & Verified with a second integration method on the whole problem.\\
+Arithmetic replay & Full run passed. The logs alone imply no statement about coverage of minimizers.\\
+\bottomrule
+\end{tabular}
+
+\src{Page numbers refer to this report. Paths in the report are relative to the extracted certificate unless identified as audit files. The accompanying archive includes code, results and two detailed mathematical supplements. No uniqueness claim is needed.}
+
+\page{02}{Unrestricted minimizers and the first path test}
+\hd{Existence does not require a panel ansatz}
+Allow arbitrary joint laws of \((X,V)\) with the prescribed first marginal. A bounded cost sequence has bounded second moments since \(V^2\le 2(V-X)^2+2X^2\). Take a weakly convergent subsequence. For \(k=0,1,2\) the functions \(v^k\phi(y-v)\) are bounded and continuous for each fixed \(y\), where \(\phi\) is the standard normal density. Their integrals \(p_k(y)\) converge and \(p_0>0\). Optimizing the report gives the nonnegative integrand \(p_2-p_1^2/p_0\). Fatou's lemma and lower semicontinuity of the control cost give attainment.
+
+Use the canonical version \(g=p_1/p_0\). It is smooth, \(g'=\Var(V\mid Y=y)\ge0\), and grows at most linearly. Indeed \(D(y)=\E e^{-(y-V)^2/2}\) is bounded below by restricting to any fixed bounded set of positive prior mass. Jensen under the posterior gives \((y-g(y))^2\le -2\log D(y)\). Thus the risk \(e_g(s)=\int(s-g(y))^2\phi(y-s)\,dy\) is smooth.
+
+For this fixed report a minimizing joint law must choose a minimizer of \(.04(s-x)^2+e_g(s)\) almost surely. Otherwise a rational replacement improves the cost on a positive-mass set, by continuity and countability. Cross-testing two states orders all their minimizing actions. Distinct extreme minimizers at the same state enclose an open interval disjoint from every other such interval, so ties occur at only countably many states. The source is atomless. Moreover a common minimizing action at distinct states would violate \(e'_g(s)=.08(x-s)\). This proves determinism almost surely and allows an ordered contact representative for each optimum. Changing null values of a raw policy need not preserve pointwise monotonicity.
+
+\hd{The ordering calculation in the retained revision}
+The path argument bounds an expectation over a common rounded location draw and risk labels. A graph lower bound for every failing draw above \(U\) forces positive probability of a passing draw. It would be incorrect to assert that all draws pass. I checked both span failures, either orientation of an offending gap, long gaps, an empty list and the use of the same middle population.
+
+The independent forward calculation avoids splitting the path at zero. It visits \(406{,}010{,}880\) directed edges on 961 positions with 32 labels. After the \(0.0000268844168\) deduction, the minimum is \(0.166454620607747342\) and the least failure is \(0.166934107857570737>U\). I checked all \(34{,}205\) integer inputs, including the \(7{,}957\) positive credits by direct integration between mask jumps. Restricting the positive integral to \([-5,5]\) still left slack above \(1.1672\cdot10^{-9}\) everywhere. This checks the discrete calculation. Its application depends on the continuous cost and rounding inequalities.
+
+\hd{Two checks on the reduction}
+For a high-cap draw on an edge of true source length \(d\), the step threshold implies \(d<9-.3(j_n+j_m)\) with \(j_n=\ind_{\{n>16\}}+\ind_{\{n>20\}}\). If neither pair gives the flat .82 alternative, the projected lower estimate is at least \(2(1.984-.124)-.36d-.108(j_n+j_m)\ge.48\). Thus labels at the change of cap do not create an uncovered interval. In the forward recursion I tracked both the cheapest unrestricted prefix and the cheapest with a failure. A failing edge uses the unrestricted previous minimum in the latter recursion. A passing edge propagates a previous failure. This tests the entire failure event without requiring the minimizing path to be symmetric.
+
+\src{\file{retained/sections/geometry.tex} lines 16--87, \file{retained/Localization.tex} 29--130, \file{Entry.tex} \S\S1--4 there, I62 \file{Entrance.pdf} \S1, \file{checks/table.py} and \file{flag.cpp}. Audit files in \file{checks/retained/} include \file{ordering.md}, \file{ordered.cpp} and both \file{ordered_*.py} files.}
+
+\page{03}{From a passing draw to occupied branches}
+A passing list describes low-risk centers. The existence of a center does not by itself put positive mass near that center. This is the first major point where the unrestricted claim requires more than the calculation on page 2.
+
+\hd{Reconstruction}
+I followed the choice of the middle group, the middle of three candidates or the nearer of two, the two orientations, and the possibility of a shorter side. The occupation argument needs ordered contact sets, strict convexity on short intervals and a test replacing the remaining ray followed by refitting. An isolated tie cannot substitute for positive mass. A negative middle mean is reflected only in the case with both wings long. The estimates keep four groups on the long side and three or four on the other. The ninth physical group is forced through middle mean \(\beta=1.65\). Above that value one comparison may complete the shorter side artificially.
+
+The enclosure update uses \(Mv=Rd+(M-RA)v\) for \(Av=d\). Every actual solution in the starting box stays in the intersection if the residual bounds are valid. This explains why 61 updates, with 34 and 27 in the respective families, can suffice without a convergence theorem. The middle mass must enter both sets of equations as the same unknown. I traced the temporary substitutions in \file{verification/Phase.py}, including the zero source perturbation, and the projected estimates in \file{two_boxes.py}. My check does not independently establish every starting box or every projection error.
+
+\hd{Switch tests}
+In outward coordinates let \(T,R\) be the entries into groups five and six. \(P\) is the sixth measurement endpoint, which can precede a true departure. The sharper conclusion in the detailed proof is essential. It gives
+\[
+\begin{gathered}
+31.966<T<31.979,\quad 40.3597<R<40.385,\quad 44.5947<w<44.625,\\
+ w=\E[S\mid R<X<P],\qquad P>44.5947+.056+4.15=48.8007 .
+\end{gathered}
+\]
+For the six corner tests I integrated directly over standard noise \(Z\). With spacing \(d\), log odds \(L\) and \(p=(1+\exp(-L+d^2/2-dZ))^{-1}\), the cost and force inputs are \(d^2\E p^2\) and \(\E[2d^3p^2(1-p)-2dp]\). The omitted absolute contribution outside \(|Z|\le14\) is below \(10^{-39}\). The least signed margins over the two corners and two tests in each round exceeded \(947.48,71.93,138.37\) millionths, respectively. The final log-odds endpoints lie inside \([12.3493,12.408]\). These tests check the signs given the error allowances. They do not establish those allowances.
+
+\hd{Remaining risk}
+I did not exhaustively rederive I62's interpolation and mask transfer, all H63 alternatives for occupation and unused contacts, the L63 joint error estimates, or the uniform physical residuals for the departure tests. A failure there could admit a competitor outside every later box. A computation restricted to thirteen groups could not exclude it.
+
+\src{Within \file{retained/}, see \file{sections/geometry-details.tex} 21--323, 905--945, 1000--1168, \file{Localization.tex} \S\S1--3, \file{Entry.tex} \S\S5--8, especially 1146--1546, H63, L63, \file{verification/Phase.py} 41--85 and 98--171. Audit file \file{retained/bridge.py}.}
+
+
+\page{04}{One displacement for both wings}
+I write \(\theta\) for the parameter called \(b\) in the retained manuscript. Below, \(b\) denotes the actual sixth mean used in the exterior calculation. Let \(G,\gamma,q\) be the distribution function, density and survival function of \(X\).
+
+\hd{Four central ranks}
+For \(2m+1\) groups indexed from the middle, the clipped label starts at \(-2\) and increases by one at each of four boundaries. Its negative expectation equals the sum of their four distribution functions less two. Hence, with boundaries numbered from one on the left,
+\[
+ f_j=G(x'_j)-G(Q_j(\theta)),\qquad
+ \Pi=\sum_{j=m-1}^{m+2} f_j.
+\]
+The right trial locations have form \(Q_i(\theta)\) in outward numbering. The signed left locations are \(-Q_i(-\theta)\). Both derivatives are positive. Consequently \(\Pi\) strictly decreases. Moving an outer endpoint does not enter this statistic.
+
+At the endpoints \(\theta_0\pm h\) the signed error is at most
+\(-l(h-e_0)+u(e_1-h)\) if the inner and next pairs have source errors \(e_0<h<e_1\), summed mean densities at least \(l\) and at most \(u\), respectively, and speed above one. This uses the same mean density for error and motion on each cut. Substitution gives the following strict margins.
+
+\begin{center}\small
+\begin{tabular}{@{}rccccccr@{}}
+\toprule
+Panels & \(\theta_0\)& \(h\)& \(e_0\)& \(e_1\)& \(l\)& \(u\)& margin \(\times10^6\)\\\midrule
+9 &\(\beta\)& .006& .00421& .00855& .09& .051&31.05\\
+11 &\(1.00493\beta\)&.00025&.0002&.0004&.126&.024&2.70\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Earlier trials establish hypotheses}
+If \(\beta\ge.057\), the nine-panel match has \(.05<\theta<3.38\). The corrected trial cost exceeds \(U\). With a short wing, \(\theta^2>2.7\) makes the excess greater than \(1.074\cdot10^{-7}\), more than the allowed completion cost \(1.05\cdot10^{-7}\). For the remaining case the eleven-panel match has \(|\theta|<.060\). The provisional fifth branch reaches past \(35.80+.056+3.75>39.60\). Using its action at 39.50 through the trial endpoint on each side costs at most
+\[
+ .08\{.04q(39.50)+4(1.1)(2.6)q(40.46)\}<2.731\cdot10^{-16}.
+\]
+The eleven-panel intercept \(.16692231009554017384\) and slope \(7.1268\cdot10^{-8}\) in \(\theta^2\) leave less than \(.80\cdot10^{-15}\) and force \(|\theta|<.000107\).
+
+\hd{Return to the actual sender}
+Discard that continuation. The thirteen-panel trial shares the inner eleven profiles and four matched cuts, now numbered 5 to 8. The sixth base polynomial is restricted in its original coordinate while its velocity uses the shortened coordinate. This keeps the entering trace. The original fifth and sixth discrepancies are calculated afresh. No earlier bound is added to their cost. At the final stage all boundary errors are below .016, the log mass change is below \(1.68(.016)<.030\), and the outer band radius is at most \(\max\{.132+.032,.039(8.43-.55)-.0985\}=.20882<.21\).
+
+\src{\file{retained/sections/} files \file{reconstruction.tex} 72--89, \file{geometry.tex} 138--165, \file{geometry-details.tex} 326--479 and 938--1043, \file{certificates.tex} 274--282 and \file{value.tex} 35--92. The two earlier cost chords were replayed. I did not independently recompute both of them.}
+
+\page{05}{Transfer from the matched trial}
+\hd{Original mass matters}
+In trial rank \(u=G(x)-G(\inf I)\) interpolate \(f_j\) linearly with zero exterior values. Write the result as \(\delta(u)\). Then \(v=u+\delta\) has derivative \(\nu_i=n_i/m_i\) on panel \(i\), where \(m_i,n_i\) are trial and actual probabilities. Matching equal conditional ranks gives \(\xi=S(v)-T_\theta(u)\), integrated with \(d\mu=\nu_i\,du\). A single estimator is fitted to each whole population. Normalizing each panel separately in the objective would change both the posterior and the units of the penalties.
+
+For \(Q\) the inverse rank map, let \(B'=Q\), \(Z=\delta/\gamma(Q)\). Carrying the trial actions to the new masses produces a linear cut term, a convex remainder \(2a\int D_B(v,u)\,dT_\theta\), and a saving from refitting equal to \(\int p\Cov(T_\theta,\nu\mid y)^2/\E(\nu\mid y)\,dy\). The remainder includes every jump. Concavity of \(\gamma\circ Q\) and \(|\nu-1|\le.032\) give the jump factor
+\[
+ A_\eta=2\int_0^1\frac{1-t}{1+.032t}\,dt>.98950079,\qquad
+ \D=\sum_j a\Delta_j f_j^2/\gamma(Q_j).
+\]
+Here \(\Delta_j\) is a trace jump. Replacing it by a spacing of means would be unjustified. Squaring \(Z'-xZ/25=\nu_i-1\) and summing over cells cancels the continuous internal traces. The cell Dirichlet inequality gives \(7\|CZ\|^2+|M|^2\le25|\vartheta|^2\), where \(C\) centers on each panel, \(M_i=\sqrt{m_i}\E_i Z\) and \(\vartheta_i=(f_i-f_{i-1})/\sqrt{m_i}\).
+
+\hd{Gaussian input and quadratic form}
+I checked the transfer from the receiver estimates in Appendix F, including the sign of the response and the distinction between the reweighted and original fits. It uses .615 for centered action curvature, 4.15 for relative mean curvature, .43 for the odds energy and .10 for its centered response, with the remote-group errors. Let \(x_j=f_j\sqrt{a\Delta_j/\gamma(Q_j)}\). With \(Y_2,B_{\rm m},\mathcal H\) as \(Y_2,B,\mathcal H\) in lines 58--65, 119--125 and 153 of \file{certificates.tex}, the remaining test is positivity of
+\[
+ .9015|x|^2-.015|\vartheta|^2-1.5Y_2-B_{\rm m}^{\top}\mathcal H^{-1}B_{\rm m}+.48\Pi^2 .
+\]
+Page 6 gives my independent test. Since \(\Pi=0\) and \(A_\eta-.9015>.088\), the available terms are at least \(.088\D+.001\|\xi\|_n^2\). Young's inequality consumes \(.008\D+.00075\|\xi\|_n^2\), with dual charges \(1/.032=31.25\) and \(1.032/.003=344<345\).
+
+For clarity, with \(\rho=.968,\ \tau=1.032\), my scalar check of the last square completion uses \(c_\ell=1/\rho+1.62(3)(.10)/\rho^2\) and \(b_0=3056(.01636a)^2-.027a/\tau\). The two costs that must fit within 1.5 and .015 are
+\[
+\begin{aligned}
+ .43c_\ell+917(.04)^2(.56)&<1.488873,\\
+ 25\max\{b_0,(b_0+1.62(1.5)a^2)/7\}
+   +10^{-6}c_\ell+140000\cdot10^{-12}&<.014824.
+\end{aligned}
+\]
+The relative motion term matters because the same group mean enters both neighboring pairs. Taking independent worst-case signs for all mean movements before the matrix calculation would lose this control.
+
+\hd{Qualification}
+I reviewed the hypotheses and estimates in the central Gaussian supplement and the referenced I67 kernel argument. I have not independently bounded every remote interaction, integrated curvature constant or interpolation error in those estimates. Matrix positivity alone would not fix a failure of those inequalities.
+
+\src{Within \file{retained/}, \file{sections/comparison.tex} 14--149, \file{sections/motion.tex} 5--35, \file{sections/certificates.tex} 11--245 and \file{verification/central/Gaussian.pdf} \S\S1--5.}
+
+\page{06}{Independent matrix and price calculations}
+\hd{Test for a missed negative direction}
+I used the trial data directly. For each panel I recomputed its mass, conditional source mean and action mean with 42-point Gauss--Legendre quadrature. On the ellipse of ratio 3 the affine coordinate has imaginary part at most \(4/3\), the panel length is below 9 and the action variation about the constant is below 10. The Legendre and Chebyshev modes are bounded by \(3^k\) there, by their integral or ellipse representations. The reduced sixth coordinate maps into that same ellipse. The three integrand moduli are below 1000. Truncating the Chebyshev series at degree 83 and bounding both positive functionals by their norms costs at most \(12(1000)3^{-84}\) per integral.
+
+I formed the Schur complement separately on eleven and thirteen panels. For nine panels I kept the means as free variables and bounded the matrix by its affine Taylor term on each interval plus radii for orders two through four, enclosing the fourth derivative on the entire interval. The quadrature errors can be held fixed in the differentiation since every allowed choice is enclosed, including the actual errors at any given phase. Positivity of the affine part follows from its two endpoints after deducting the radii. A symmetric interval matrix dominates its midpoint less diagonal row sums of absolute radii by \(2|ab|\le a^2+b^2\). I used elimination with checked positive pivots on these lower matrices.
+
+\begin{center}\small
+\begin{tabular}{@{}rcrrl@{}}
+\toprule
+Panels & Tested \(|\theta|\) through & Boxes & Least pivot exceeds & Form\\ \midrule
+9 & 3.38 & 128 & .003752 & joint\\
+11 & .060 & 64 & .046170 & reduced\\
+13 & .000247 & 1 & .002529 & reduced\\\bottomrule
+\end{tabular}
+\end{center}
+These are pivot bounds in the specified coordinates. Removing \(.48\Pi^2\) gives a value below \(-5.10\) at zero phase on the reduced central vector \((1,3,3,1)\) padded by zeros. The negative direction is real in the estimate. My thirteen-panel test covers the whole cost range needed here. The package additionally checks the wider comparison range through .060.
+
+\hd{Price with residuals}
+I recomputed \(\int C\,dG-345\int F^2\,dG-31.25\sum_j W_j(\E_jB_j-\E_{j+1}B_j)^2\) with the same primitive base point on both sides of each cut. Using 112 Fejér nodes per panel, a real observation grid of step .01, and a separate analytic continuation on \([-65,65]\) gives a node debit below \(5.4\cdot10^{-34}\). Reflection makes the cost even. Eight Chebyshev nodes in \(2(\theta/.000247)^2-1\) and an ellipse of ratio 500 in \(\theta/.000247\) give uniform debit below \(2.631\cdot10^{-30}\). The interpolant has strictly negative second derivative. Its endpoint chord less that debit yields
+\[
+ \underline J_{13}(\theta)>.16692231009554064768247581466418+1.08459405554\cdot10^{-7}\theta^2 .
+\]
+This independent numerical improvement is conditional on applying the transfer on page 5.
+
+\src{\file{retained/sections/certificates.tex} 246--371. Audit files \file{check_rank.py}, \file{check_phase13.py} and \file{phase13.md}. The latter derives the complex denominator bound, source and report errors, truncation, aliasing and chord estimates in detail.}
+
+
+\page{07}{What the two passes can charge}
+Let \(t=48.78\), \(I=[-t,t]\), \(g\) the original full fit, \(g_I\) the refit on \(I\), and \(p_I\) its observation density at original mass. The two inputs I require from the retained argument are the physical branch bounds on page 3 with the slopes and variances below, and the following inequality for each minimizer,
+\[
+ \begin{gathered} J_I(S)>L_0+\kappa\theta^2+.08\D_{13}+.00025\sum n_i\E_i\xi_i^2,\\
+ \kappa=1.08459\cdot10^{-7},\quad L_0=.16692231009554064768247581 .\end{gathered}
+\]
+Refitting is an exact identity. On \(I\) the cross term in the conditional squared error vanishes, leaving \(J_I(S)+\int p_I(g-g_I)^2\). Outside \(I\) keep \(g\) unchanged.
+
+\hd{Separate the two sixth means before making measurements}
+For each outward orientation \(o\) let \(b_o\) denote the actual sixth mean through \(t\) and \(\mu_{6,o}\) the corresponding trial mean at the common phase. Put \(M_o=.00025n_{6,o}(b_o-\mu_{6,o})^2\). Denote by \(E_{\rm rem}\) the entire retained penalty after removing both \(M_o\). Each sixth contribution left in it is exactly \(.00025n_{6,o}\Var\xi_{6,o}\). Thus
+\[
+ J_*>L_0+E_{\rm rem}+\sum_{o=\pm}\left(M_o+C_o+J_{{\rm ext},o}\right),
+ \qquad C_\pm=\int p_I\big[(g-g_I)_\pm\big]^2 .
+\]
+Here \(h_\pm=\max(\pm h,0)\), and \(J_{{\rm ext},o}\) uses the original estimator. All terms are nonnegative. The first budget is \(E_{\rm rem}<U-L_0=1.42458095951\cdot10^{-22}\). Once the sum in parentheses over both wings exceeds \(1.42319569\cdot10^{-22}\), the remaining budget is below \(1.38527\cdot10^{-25}<2\cdot10^{-25}\). Recompute the sum with the sharper measurements. Only that second sum enters the final result. The first sum is never added again.
+
+\hd{Independent rank and moment check}
+Let \(B=\sqrt{E/\kappa}\). At a cut \(x+C\theta\) use \(d=|C|B\) and the trace lower bound \(\Delta_*=\Delta(0)-2.8B\). Then \(|f|\le\sqrt{E\gamma(x-d)/(.0032\Delta_*)}\). I compared this directly with survival differences at the proposed endpoints. The least tested upper-end ratio exceeds 1.01654. The mass floors are \(q(T_{\max})-q(R_{\min})\) and \(q(R_{\max})-q(t)\). The upper bound on \(T\) has the correct direction.
+
+I used 68-point Gauss--Legendre quadrature on the original polynomial, truncated at \(t\), and a separate 96-point Fejér calculation. At zero the means are approximately \(35.899752867205\) and \(44.608654076739\), with variances \(.00047501410533\) and \(.00028741551767\). For the Gauss rule the ratio-3 ellipse and the checked coefficient sums allow an absolute error \(12(50000)3^{-136}\) on each unnormalized centered moment. This avoids cancellation in large power moments.
+
+\begin{center}\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Pass & \(B\) below & Fifth mass above & Sixth mass above\\\midrule
+1 & \(3.62473\cdot10^{-8}\)& \(8.05779\cdot10^{-11}\) & \(3.37493\cdot10^{-16}\)\\
+2 & \(1.35795\cdot10^{-9}\)& \(8.05789\cdot10^{-11}\) & \(3.39162\cdot10^{-16}\)\\\bottomrule
+\end{tabular}
+\end{center}
+The same joint upper bound \(E\) can be used to constrain each wing separately, since each retained term is nonnegative. It cannot be added as a new cost on either wing. In particular, a small total probability beyond \(t\) by itself gives no upper bound on the cost of arbitrary actions there.
+
+\src{\file{Proof.tex} 53--77 and 304--330, \file{Residual.tex} 1--72, \file{Residual.py} 51--143. Audit files \file{check_exterior.py} and \file{check_feasible.py}.}
+
+\page{08}{The near estimate and the omitted suffix}
+A change of phase moves the affine source location by at most \(1.34B\). After the constant Jacobian cancels, the density ratio is in \([e^{-2D},e^{2D}]\) for \(D=49(1.34)B/25\). The trial mean changes by at most \(1.4B+.14(e^{2D}-1)\). The trial standard deviation lies between \(e^{-D}s_i-1.4B\) and \(e^Ds_i+1.4B\) by minimizing distance to constants. The actual standard deviation differs from the moving one by at most \(\sqrt{4000E/\underline n_i}\) using centered matched discrepancies. This is the reason no sixth mean is needed.
+
+\begin{center}\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+Pass & \(R\) & \(T\) below & Actual fifth mean \(v\)\\\midrule
+1 & \((40.3685,40.3748)\)&31.972106 & \((35.89966,35.89985)\)\\
+2 & \((40.37154,40.37179)\)&31.9720972 & \((35.899749,35.899757)\)\\\bottomrule
+\end{tabular}
+\end{center}
+Both rows give fifth variance in \([.00046,.00048]\) and trial sixth mean in \([44.608653,44.608655]\). The second sixth variance is below .000341849. For pass one the centered error alone would allow about .00337. The physical bound through \(P\) is therefore important.
+
+\hd{From \(P\) back to \(t\)}
+Writing \(N=q(R)-q(t)\), I get \(q(t)/N<r=2.63\cdot10^{-7}\). With width below .367 this gives \(0\le w-b<10^{-7}\), by order and the omitted mass. Centering at \(w\) gives variance through \(t\) below \(.000531(1+r)<.000532\). The slope bounds .03866 and .03854 times \(25/T,25/R\) bound the lower radii by .0313 and .0241. Multiplying instead by the full lengths gives upper radii .34 and .325. Write \(\ell=.0241,\ H=.325\) and use \(\nu=.000532,.00035\) in the two passes.
+
+\hd{No unbounded tail was silently discarded}
+Translate observations by \(b\). Removing earlier actions raises the posterior. For the centered sixth action \(U_6\), shift the numerator by \(\ell\) before replacing \(\E e^{yU_6-U_6^2/2}\) below by \(e^{-\nu/2}\). The shifted integrand is nonnegative. The entire suffix is bounded by \(r(1+\ell+y_+)e^{y_+^2/2}\) since \(|u-y|e^{-(u-y)^2/2}\le1\) for positive \(y\), and for negative \(y\) one can set \(y=0\) for \(u\ge0\). At nonpositive observations monotonicity also permits \(A_0=e^{\nu/2}(\nu\ell/2+r)\).
+
+For \(Y_z\sim N(z,1)\), retain \(Y_z\le5.5\). Extend only the nonnegative group numerator to the whole line. This gives \(\E[(U_6+\ell)e^{zU_6}]\). Bounding the first two exponential divided differences at \(H\) gives the displayed \(D(z)\) in the note, including the signed term \(-\ell\Pr(Y_z\le5.5)\). Its chord is an upper bound on \([0,.65]\) by the positive series and convexity of \(\bar\Phi(5.5-z)\) there.
+
+Explicitly, write \(s=5.5\) and \(D_H(z)=(e^{Hz}-1)/H\). My integrated upper estimate is
+\[
+\begin{aligned}
+ D(z)={}&e^{\nu/2}\bigg[\nu D_H(z)+\ell\Big(1+\nu\frac{D_H(z)-z}{H}\Big)\\
+ &\quad +r\Big(1+\ell+(1+\ell+s)\phi(0)\frac{e^{sz}-1}{z}\Big)\bigg]
+ -\ell\big(1-\bar\Phi(s-z)\big).
+\end{aligned}
+\]
+The quotient at zero is \(s\). The suffix integral uses \(e^{y^2/2}\phi(y-z)\le\phi(0)e^{zy}\) on the finite interval \(0\le y\le s\). Extending this part to positive infinity would give a divergent estimate.
+
+\src{\file{Proof.tex} 84--136, \file{Rays.py} 143--165, \file{Residual.tex} 36--72. Here \(\bar\Phi\) denotes standard normal survival. The two mass floors and variance calculations appear in \file{results/exterior.txt}.}
+
+\page{09}{The fifth group and the signed correction}
+\hd{Lower posterior weight on the fifth group}
+For \(y\in[-7,-1.8]\), set \(a'=y+b-v\), \(x=a'u-u^2/2\) for the centered fifth action \(u\). Then \(1.69<a'<7\), \(x\ge-.0313a'-.0005\) and \(x^2\ge u^2(a'-.17)^2\). The cubic Taylor polynomial is a lower bound for \(e^x\) on both signs of \(x\). After averaging, the coefficient of the fifth variance is positive and increasing on this interval, so .00046 is the correct endpoint. For group six use \(e^{yu}\le 1+yu+y^2u^2e^{-\ell y}/2\) and drop \(e^{-u^2/2}\). The density ratio exponent \(d(y+d/2)\) increases in \(d=b-v\). These give the stated \(\pi(y)\) with the lower fifth mass and upper sixth mass.
+
+For the fifth mean subtract its centered prior mean. On the positive half of the support use the increasing exponential divided difference at .34. On the negative half use \(u^2(a'+.0313/2)\). Jensen in the denominator gives \(J_5\). The earlier posterior upper bound \(A\) is itself at least \(-(.2-y)\nu\) here by the shifted numerator and \(e^x\ge1+x\). Thus the decrease \(c\pi\) is justified even if \(A\) is negative. Concavity and endpoint checks give \(0<c<9\).
+
+\hd{Tangent and tail debits}
+Let \(T_i(z)=\int_{-7}^{-1.8}(c\pi)^i\phi(y-z)\,dy\). Both are convex on \(z\ge0\) since \(|y-z|>1\). Their tangents at .24, the upper chord for \(D\), and \((u-A)_+^2\ge u^2-2uA\) for \(u\ge0\) give \(J_2z^2-Kz+I_0\). The omitted costs satisfy
+\[
+ .65^2\bar\Phi(4.85)+18A_0\bar\Phi(1.8)<.000005,\qquad
+ 1.5^2\bar\Phi(4)<.000072 .
+\]
+For \(.65\le z\le1.5\), \(D(1.5)<.003\). The fallback \(z^2-.006z-.000072\) dominates at .65 and the difference increases, as \(J_2<1,\ K>.006\). Minimizing over all real \(z\) after adding \(.04(x-b-z)^2\) is safe. The resulting quadratic increases in \(x-b\) since \(2J_2(t-b_+)>K\). Using \(b_+\) gives \(N_*(x)\).
+
+In particular the near lower bound in state coordinates is
+\[
+ N_*(x)=a(x-b_+)^2+I_0-\frac{(2a(x-b_+)+K)^2}{4(a+J_2)} .
+\]
+The linear coefficient of \(z\) is negative. Its magnitude adds to \(2a(x-b_+)\) inside the square. I integrated in the translated variable \(x-t\) using the zeroth, first and second incomplete Gaussian moments.
+
+\hd{Correction belongs to a sign}
+On the right \(p_I\ge p_6\) and \(g_I\le g_6\), so \(C_+\ge\int p_6(g-g_6)_+^2\). On the left reflect \(x,V,y,g\) together. The same statement uses \(C_-\). For any \(k\ge0\) with \(\int_{\rm far} k\,dG\le1\), Tonelli allocates at most the assigned correction. At each \(y\) the minimizer of \(kp_6(u-g_6)_+^2+\phi(y-b-d)(u-b-d)^2\) lies between \(g_6\) and \(b+d\) since \(d\ge1.5>H\). Its value integrates to the claimed harmonic cost \(F_d(k)\). The near estimate used only the original report and no portion of this correction.
+
+\src{\file{Proof.tex} 139--219, \file{Rays.py} 167--231 and audit \file{check_exterior.py}, function \file{near}. The sign ambiguity on page 1 of the supplied note is addressed on page 14 here.}
+
+\page{10}{Far actions and continuous threshold coverage}
+\hd{Terminal overlap lemma}
+Set \(m=\underline n_6\), \(L=\log(mk)-\nu/2\). Jensen reduces \(kp_6\) to \(e^L\phi\), keeping the original \(g_6\) because the harmonic weight increases in either density. The smaller weight, normalized and expressed in \(u=d(y-d/2)-L\), is proportional to \(\phi((u+L)/d)/(2\cosh(u/2))\). In the exponential moment \(\E e^{Hu/d}\), pairing opposite \(u\)'s replaces \(\cosh(uL/d^2)\) by \(\cosh(u(Hd-L)/d^2)\). The latter is smaller since \(0\le Hd\le2L\). The normalized density has increasing likelihood ratio in \(y\) as \(L\) increases. At zero odds parameter the symmetric decreasing factor about \(d/2\) shrinks both tails. Thus \(\Pr(y<0)\le\bar\Phi(1.9)<.04\) for \(d\ge3.8\). Applying the posterior bound at \(y_+\) gives the .96 in the note. Jensen on the squared separation gives the stated positive-part square.
+
+\hd{Interpolation}
+The reciprocal of the harmonic integrand is a sum of log-convex exponentials. Marginalization gives log-concavity of \(f/d^2\), even in \(d\), and hence of \(f\) on \(d>0\). For \(1.5\le d\le3.8\), the support and monotonicity of \(f/d^2\) give \(F_d>1.16\) at the grid values. The geometric chord of \(f\) on each positive interval dominates its midpoint tangent. Minimize that tangent times a uniform lower factor plus \(\alpha d\) at both ends, also imposing \(12\alpha\) for \(d\ge12\). Since the actual \(F_d\) is an infimum of affine increasing functions of \(k\), interpolate in \(mk\), never in its logarithm. Completing the control square then costs \(\alpha^2/(4a)\) and at most \(.38(b_c-b_-)_+\) per unit mass for \(b_c=44.608654\).
+
+\hd{Coverage}
+Order forces a terminal interval, possibly empty, for \(S(x)-b\ge1.5\). Its start \(x_0\ge48.80\) since the sixth width through \(P\) is below .367. For \(x_0\in[l,h]\) normalize the weights over \([l,54.40]\), extending the first partial weight back to \(l\). Only the far subset uses the correction. Use the near integral to \(l\) and the lesser of its endpoint value and the decreasing far line at \(h\) on the uncertain part. All lines pass the left cap. Debit \(.38q(l)(b_c-b_-)_+\) once. The last case starts at 49.84 with cap \(1.02<N_*(49.84)\), so it includes every later start and infinity. Beyond 54.40 the nonnegative cost can be dropped. Zero-length partial cells give zero mass. All selected slopes and actual interpolation brackets are checked in ball arithmetic.
+
+Each wing adds \(.00025m\,\operatorname{dist}([b_-,b_+],[44.608653,44.608655])^2\) once. There are 33 contiguous mean intervals and 651 or 2601 threshold cases. Twice the common lower bound holds for arbitrary choices on opposite sides.
+
+\hd{Limits of the grids}
+For each cell let \(w=\max\{.06,1-.21(\bar x-49.44)\}\), with \(\bar x\) the midpoint of the part after \(h\) for the first cell. Put \(k=w/\int_l^{54.40} w\,dG\). The additional allocation replay bounds every \(\log(mk)\) strictly between 12.369 and 17.408, inside \([11.8,17.7]\). My calculation checks the actual bracket separately for each evaluated weight. The far lower line is
+\[
+ B_\alpha(x)=\beta_\alpha(k)-\alpha(x-b_c)-\alpha^2/(4a).
+\]
+The slope list ranges from .04 to .38 in steps of .005. Selecting one valid line by floating-point arithmetic can weaken a bound. Acceptance and evaluation use interval arithmetic. The zero line is also available.
+
+\src{\file{current/sections/prices.tex} 443--464, \file{Proof.tex} 221--330, \file{Rays.py} 120--140 and 234--355. The independent implementation also tests the empty far set and the endpoints of the mean range.}
+
+
+\page{11}{Separate assessment of the current bound}
+\hd{Verdict}
+I support \(J_*\ge .166911408\) as a computer-assisted lower bound on the unrestricted problem. The proof has its own localization, continuation and pricing argument. My strongest independent recalculation of its earlier stage gives the weaker floor below, without the later branch and Chebyshev price comparisons.
+
+\hd{Continuous comparison}
+Completing a square gives \(e''+\lambda e\ge4\chi\bar\Phi(\chi)/\phi(\chi)-2\) with \(\chi=\sqrt{\lambda-1}\). For \(\lambda=3,4\) the right sides exceed 1.03148 and 1.24027. On an interval shorter than \(\pi/\sqrt\lambda\), dividing the shifted risk by the positive comparison cosine rules out an interior maximum above the level set. Together with binary separation this gives a unique center on each component of \(\{e\le.34\}\). The inward shift for an accurate center offsets the control derivative. At a contact \(H=e+(e')^2/(4a)\), which supplies the additional displacement restriction.
+
+I bounded the Type 1 weighted integral divided by displacement directly. On the finite rectangle, 573 displacement intervals and 800 observation intervals give an upper bound .510989, with omitted tails below \(10^{-6}\). A separate small-displacement estimate gives .460001. Both are below .52. For the binary inequalities I used spacing intervals of length .001. For the weighted test freeze \(r=e^{5-d^2/4}/6\) at its largest value in the interval. The reduced harmonic integrand decreases in \(r\). Log-concavity at fixed \(r\) then permits the smaller endpoint value. The minimum surpluses exceed .000496 and .001846 for the unweighted and weighted tests. Beyond 6 and 6.39 respectively the declining targets are nonpositive.
+
+\hd{Independent graph}
+Opposite projections use disjoint signs of the error at an interior site. The common location draw limits spacing error to one step. I checked the damping of the likelihoods, the risk covariance deduction, capped and uncapped gaps and the missing-mass allowance. Recomputing all 57,117 integers and sweeping 557,736,070 directed edges gave
+\[
+ J_*\ \ge\ \frac{666133533718879534}{4\cdot10^{18}}=.1665333834297198835,\qquad
+ J_{\rm fail}=.1670340399629289185>U.
+\]
+The first bound needs the continuous comparison and rounding estimates. It applies even without using any consequence of a passing draw.
+
+\hd{From the passing draw to .166911408}
+After the branch comparison, two stopping losses leave \(.166910-2(.78)10^{-6}=.16690844\). A spacing at most 6.4 costs over 15.231 millionths against an available excess below 13.871. The five-pair improvement is at least \(2.266+.349-.004+.34+.017=2.968\) millionths. Terminal surplus covers missing pairs. I tested the six curvature cases and key polynomial signs. I reviewed the full Chebyshev code and replayed it, without independently rebuilding all coefficients or every auxiliary inequality.
+
+\src{\file{current/sections/} files \file{benchmark.tex} 65--203, \file{sites.tex}, \file{gaps.tex}, \file{paths.tex}, \file{continuation.tex} 268--314 and 389--407, \file{prices.tex} 617--696 and 828--1023. Audit supplement \file{current/}\allowbreak\file{current-notes.md} and programs in the same folder.}
+
+\page{12}{Feasible upper endpoint on the whole line}
+\hd{Policy identity}
+I compared the signed integer arrays in \file{current/checks/Upper.py} to the decimal strings in \file{retained/checks/proof/I67/data/base.json} using exact fractions. All 20 cuts, all 19 Legendre coefficients on each of 19 panels, the alternating parity under reflection and both exterior shifts agree. The ray slope is \(2\cdot10^{-11}\) as specified in the manuscript. Using the raw zero slope in the JSON would describe a different policy.
+
+\hd{Cost of the omitted states}
+Let \(J_{17}\) be the minimum reporting cost plus control cost for the central seventeen panels at their original mass. Using the full estimator there costs at least \(J_{17}\). Conversely the fitted report of the restricted prior is bounded by 65 on the real line. On the omitted panels and rays \(|X|>69\) and \(|A(X)|\le|X|+10\), so its use there costs at most \(6X^2\) per state. If \(h\) is the actual positive truncation cut divided by five, then
+\[
+ 0\le J(A,g_A)-J_{17}\le300(h\phi(h)+\bar\Phi(h))<7.104\cdot10^{-40}.
+\]
+This extension bounds the effect of the changed estimator as well as the cost outside the interval.
+
+\hd{Independent quadrature}
+Subtract the gain \(\int p_1^2/p_0\) from the zero-report cost on the restricted prior. At real observations the gain density is the maximum over \(|s|\le65\) of \(2sp_1-s^2p_0\). Uniform absolute error for this affine expression controls the maximum even where both moments are tiny. I used positive Fejér weights with 96 nodes per panel and binomial Legendre evaluation. On the ellipse of ratio 4 we have \(|\Im A|<2,\ |A|<67,\ |X|<82,\ |\Im X|<11\). Including the Jacobian, \(3\cdot10^5\) bounds the integrands. The degree-95 error is at most \(8(3\cdot10^5)4^{-96}/(1-1/4)\) per panel and integrand.
+
+For the observation integral I used a half-step lattice of rate 760 through 80, with strip height \(s=.023\). Factoring the common phase on either strip edge leaves angles in \([-65s,65s]\). Therefore the denominator retains at least \(\cos(65s)>0\) of the sum of moduli. Summing shifted nonzero Fourier modes costs at most
+\[
+ \frac{2(65)^2e^{s^2/2}}{\cos(65s)(e^{2\pi(760)s}-1)}<2.235\cdot10^{-43}.
+\]
+The source error is below \(1.396\cdot10^{-48}\). Omitting positive gain terms raises the estimated cost. For the reverse inequality I also bounded the missing gain by \(2(65)^2\bar\Phi(15-1/760)<3.165\cdot10^{-47}\). With all errors included I find
+\[
+\begin{gathered}
+ .16692231009554064768261826809594938525667334<J(A,g_A)\\
+ <.16692231009554064768261826809594938525738418 .
+\end{gathered}
+\]
+The slack below \(U\) exceeds \(1.6147\cdot10^{-33}\), independently of the lower-bound proof.
+
+\src{\file{retained/sections/value.tex} 7--33, \file{current/sections/}\allowbreak\file{supplement-bellman.tex} 2--59, \file{current/checks/Upper.py} 121--199. Audit \file{check_feasible.py} and \file{results/feasible.txt}.}
+
+\page{13}{Three calculations of the exterior contribution}
+\hd{The two supplied methods}
+I traced the default moment quadrature and the call to \file{heat_center}. Subtracting \(e^{-|u|/2}\) from \(1/(2\cosh(u/2))\) leaves magnitude at most \(e^{-3|u|/2}\). The transform coefficients used for the remainder kernel come from \(\pi\sec(\pi z)-1/(1/4-z^2)\). Expanding the Gaussian through order 29, its thirtieth derivative is bounded by \(\phi(0)\E|Z|^{30}\) from Fourier inversion. Integrating the absolute remainder gives the code's \(2\phi(0)(2/3)^{31}\E|Z|^{30}/d^{30}\). For the alternate series the exact factor lost is \(((1-e^{-|u|})/2)^{52}\le2^{-52}\). The signed sum therefore bounds the kernel integral below. The near alternative uses midpoint degree 17 and an interval coefficient of order 18 over each whole cell.
+
+\hd{Independent method}
+For each of 33 mean intervals I integrated the four near quantities using a 12-point positive Gauss rule on 130 cells of half-length \(h=.02\). On the enclosing complex square of half-width .08 I checked the real part of the denominator is positive and bounded each integrand by \(M\). The Cauchy bound on the disk then gives absolute error at most \(4hM\,4^{-24}/(1-1/4)\) per cell by polynomial exactness through degree 23.
+
+For the far overlap I used a positive sum in log odds,
+\[
+ f(d,L)=d e^{L/2-d^2/8}\int_{\R}\frac{\phi((u+L)/d)}{2\cosh(u/2)}\,du .
+\]
+With step \(h=.5\), strip height \(s=2.65<\pi\), the absolute horizontal integral divided by the real one is at most \(e^{(s/d)^2/2}/\cos(s/2)\). Shifting Fourier modes gives relative error at most \(2e^{(s/d)^2/2}/[\cos(s/2)(e^{2\pi s/h}-1)]<4\cdot10^{-14}\) for \(d\ge3.8\). Divide the sum over indices \(-120,\ldots,120\) by one plus this error. Dropping the rest is safe by positivity. Page 11 uses the same argument with \(d\ge1.5\) and error below \(2\cdot10^{-13}\). I bounded the convex \(d/2+L/d\) by its endpoint maximum and checked every selected line independently.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Both wings including means & Pass 1 in \(10^{-22}\)& Pass 2 in \(10^{-22}\)\\\midrule
+Supplied default, rounded down &1.42319569760961652&1.42366393405396931\\
+Supplied alternate, rounded down &1.42319569760961651&1.42366393405396930\\
+Separate positive quadrature, rounded down&1.423195832684408&1.423664022859067\\\bottomrule
+\end{tabular}
+\end{center}
+The weakest cells start at 49.4368 and 49.4380. Both use \(44.608814\le b\le44.608834\). Adding the independent contribution to the intercept on page 6 gives, after rounding down,
+{\small\[
+ .16692231009554064768247581466418+1.42366402285\cdot10^{-22}=.166922310095540647682618181066465 .
+\]} The difference from \(U\) is \(8.7029486\cdot10^{-26}\). This is the conditional improvement on page 1.
+
+\src{\file{Proof.tex} 333--359, \file{Rays.py} 58--140, \file{current/checks/Appendix_E_guarantee.py} 234--279, \file{results/replay.txt} 687--717 and audit \file{check_exterior.py}.}
+
+\page{14}{Amendments, repairs and reproducibility}
+\hd{Sign convention}
+The instruction at \file{Proof.tex} 72--74 is ambiguous. The negative part of a square is identically zero. The intended split, used in lines 195--219, is \(\int p_I[(g-g_I)_+]^2+\int p_I[(g-g_I)_-]^2\). I would print this formula explicitly and include the page 7 equation showing the two reserved charges. With those meanings I found no double use of estimation error.
+
+\hd{Which width bound applies}
+Section 1 of \file{retained/proof/Addenda.pdf} derives .329 for the older L67 cap \(n+4.40\). The operative fifth endpoint is \(R_0=\min(R,n+4.65,T+8.65)\). That cap alone does not imply the earlier .329 by the same argument. Here \(.03866(8.65)=.334409<.34\), and \(.546(.03866)^2<.000817\). The active argument already uses these weaker bounds in \file{geometry-details.tex} 746, 797, 1025 and 1039--1040. Cite them directly. No change to the exterior calculation is needed. The sharper final \(R,w\) bounds should be cited at lines 1149--1168 rather than inferred from the broader summary in \file{geometry.tex}.
+
+Section 2 corrects a real issue in the older reciprocal slope proof. The entering mean excess controls only one end. The other end needs the full branch width. I checked that \file{Localization.tex} 1057--1243 and \file{Posterior.py} use a full-width estimate and yield .03865 and .03854. Section 3 supplies an older quadrature check and a relaxation of outer bands. Neither is needed to justify the independent feasible integration or the direct .21 bands used here. Sections 4--6 do not supply a missing step in this value calculation. The older I67 comparison by itself would not establish the present four-rank inequality.
+
+\hd{Replay and provenance}
+I extracted a fresh copy and ran \file{python3 -B verify.py full} under Python 3.12.16 with python-flint 0.9.0 and assertions enabled. Exit status was zero. The three manifests passed with 405, 176 and 169 entries. The nine substantive recorded log blocks occurred in the fresh run. I separately ran \file{KappaAudit.py}, \file{NearAudit.py} and \file{Witness.py} and matched the other three logs. Both methods gave gaps near \(9.17025456\cdot10^{-26}\). The included \file{results/replay.txt} records the full run.
+
+\file{verify.py} 46--69 runs the current checks and the retained value selection, followed by phase, continuation, central, application and exterior checks. Appendix G.1 maps these to the proof in \file{retained/sections/}\allowbreak\file{verification.tex} lines 9--46. The value route omits unrelated historical scripts. The standalone and extracted \file{Proof.pdf} match byte for byte. The later release adds \file{PRECISION.md} and changes only the README and manifest besides it. I checked all 406 entries and compared the two releases bytewise. The full run applies unchanged to their common computational files. I could not independently authenticate the Git revision from the manifests.
+
+\hd{What would close the remaining qualification}
+The priority is a line-by-line check of the continuous entry and occupation estimates, the propagation of their errors through both wings, and the Gaussian receiver estimates on their full parameter domains. The earlier price chords also merit independent error verification. A successful tail replay cannot settle any of those issues. The evidence here supports the stated conditional implication.
+
+\src{The accompanying \file{Independent-checks.zip} contains reproduction instructions, the input hashes, the independent calculations, both technical supplements, the raw outputs and this report's source. All interval results assume correct library operations, finite enclosures and compiler behavior.}
+\end{document}

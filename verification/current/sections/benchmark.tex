@@ -1,0 +1,506 @@
+\section{Application to Witsenhausen's counterexample}\label{sec:original-parameters}
+
+We take $a=0.04$ and $X\sim N(0,25)$, with distribution function
+$G$ and density $\gamma$. All finite decimals denote rational
+numbers. We first construct a feasible policy. A list of accurate
+actions cannot occur at a minimizer if its least-cost completion
+exceeds this policy's cost. The remaining lists locate the switches
+well enough to compare the branches on either side.
+
+\subsection{A feasible policy on the whole line}\label{sec:upper}
+The odd sender $A$ in Figure~\ref{fig:policy} has nineteen polynomial
+pieces of degree at most eighteen and two affine tails.
+Let $I$ be the union of the seventeen central intervals. We use the
+estimator fitted on $I$ over the whole line to bound $J(A,g_A)$ from above.
+
+For $|V|\le R$ under a joint measure $P$ of mass in $(0,1]$, write $\E$ for integration against $P$. Put $p(y)=\E\phi(y-V)$ and
+$q(y)=\E[V\phi(y-V)]$. The fitted estimator is $q/p$, so
+\eqref{eq:ortho} gives
+\[
+ J(P)=J_{\mathrm{zero}}-\int_\R G_{\mathrm{gain}}(y)\,dy,
+ \quad J_{\mathrm{zero}}=\E[a(V-X)^2+V^2],
+ \quad G_{\mathrm{gain}}(y)=q(y)^2/p(y).
+\]
+Thus an upper bound on $J(P)$ requires a lower bound on the
+gain from fitting. Since the gain is nonnegative at every
+observation, we can omit terms from a quadrature sum once we
+have bounded the error of the full sum.
+
+\begin{lem}[Trapezoidal quadrature error in a complex strip]\label{lem:strip}
+For observation mesh spacing $h>0$ and $t>0$ with $Rt<\pi/2$,
+\[
+ \left|\int G_{\mathrm{gain}}(y)\,dy-h\sum_{j\in\mathbb Z} G_{\mathrm{gain}}(jh)\right|
+ \le \frac{2R^2e^{t^2/2}}{\cos(Rt)(e^{2\pi t/h}-1)} .
+\]
+\end{lem}
+\begin{proof}
+For $|v|\le t$ factor $e^{-\mathrm{i}yv+v^2/2}$ out of $p(y+\mathrm{i}v)$
+and $q(y+\mathrm{i}v)$. The remaining denominator
+$\E[e^{\mathrm{i}vV}\phi(y-V)]$ has real part at least $\cos(Rt)p(y)$.
+The remaining numerator before squaring has modulus at most $Rp(y)$.
+Thus $G_{\mathrm{gain}}$ is analytic in the strip and
+$|G_{\mathrm{gain}}(y+\mathrm{i}v)|\le R^2 e^{t^2/2}p(y)/\cos(Rt)$.
+The right side decays uniformly at infinity and integrates to at most
+$R^2e^{t^2/2}/\cos(Rt)$. Apply the trapezoidal rule for analytic
+functions in a strip~\cite[Theorem~5.1]{trap}.
+\end{proof}
+
+To evaluate each term we must also integrate over the initial
+state. In the tails of the observation distribution, small errors
+in $p$ can make the quotient $q^2/p$ difficult to bound. Instead use
+\begin{equation}\label{eq:gain-max}
+ G_{\mathrm{gain}}(y)=\max_{|s|\le R}\E[\phi(y-V)(2sV-s^2)] .
+\end{equation}
+The maximum occurs at $s=q(y)/p(y)$. The same identity holds for
+a quadrature rule with positive weights, so a uniform absolute
+error bound for the integrals at fixed $s$ also bounds the error
+in their maximum. Section~\extref{sup:policy} applies these bounds to
+$J_I(A)$ at original mass and adds the cost on $I^c$, giving
+\[
+ J(A,g_A)<0.166922310095540648 .
+\]
+We use the slightly larger value $U_0=0.16692231009566$ when
+testing whether a policy can be optimal.
+
+\subsection{Locating the accurate actions}\label{sec:accurate-actions}
+
+Let $g$ be the fitted estimator of any square-integrable action
+$V$ and write $e=e_g$. To apply \eqref{eq:bridge} on $I=[-20,20]$,
+we group the actions of risk at most $0.34$ into the connected
+components of $\{e\le0.34\}$. We first show that each component
+is short and separated from the others. This lets us use a single
+site to bound the cost near all the actions in that component.
+
+\begin{lem}[Separation of low-risk components]\label{lem:gaussian-separation}
+The risk $e$ is strictly convex between any two actions at
+distance at most $3.60$ with endpoint risks at most $46/135$.
+\end{lem}
+\begin{proof}
+In Lemma~\ref{lem:separation-test} take $d_{\max}=3.60,\ \delta=1.50$,
+$\lambda=3$ and $p=46/135$. By \exteqref{eq:site-binary}, both
+endpoint costs exceed $0.688>2p$. By \exteqref{eq:mills-tests}, $c_3>1.031>3p$.
+\end{proof}
+
+It follows that the components are intervals of diameter less
+than $1.50$, separated by more than $3.60$. Indeed, risks at
+distance in $[1.50,3.60]$ would sum to more than $0.688$.
+Lemma~\ref{lem:gaussian-separation} gives strict convexity between
+any closer pair, so each component has a unique minimum.
+
+\begin{defn}[Risk centers and site types]
+The \emph{risk center} $m$ of a component is its unique point of
+minimum risk. For $e(m)\le0.11$ we use a \emph{Type 1} site.
+With $\tau$ and $\rho$ as in Appendix~\ref{sec:site-choices},
+take the first point $z$ from $m$ toward zero satisfying
+$e'(z)=-2a\tau(z)$ and set $\xi=\E[\rho(Z)(g(z+Z)-z)^2]$.
+For $0.11<e(m)\le0.34$ we use a \emph{Type 2} site with $z=m$,
+$\tau=0$, $\rho\equiv1$ and $\xi=e(m)$.
+\end{defn}
+The inward shift at a Type 1 site lets the derivative of the
+risk offset part of the derivative of the control cost.
+The weight $\rho$ gives greater importance to observations far from the site, where neighboring
+actions are harder to distinguish. Appendix~\ref{sec:site-choices}
+proves existence of $z$ and gives the local bounds for both types.
+Outside the low-risk set, estimation costs more than $0.34$.
+Appendix~\ref{sec:path-gap} improves this bound by requiring the
+estimator to distinguish an intervening action from both neighbors.
+Sites outside $[-24,24]$ are too far from the retained state
+interval to affect the comparison.
+
+\subsection{One shortest-path calculation for all spacing tests}\label{sec:localization}
+To minimize over a finite set of paths, we round the positions
+and risk bounds of the sites in $[-24,24]$. Rounding the two
+endpoints of a gap independently could change its length by
+almost two grid steps. Using one random variable for the whole
+list reduces this error to less than one step. On the site grid
+of spacing $\eta=1/20$, write $z=\eta(i+\alpha)$ with
+$0\le\alpha<1$. Draw $\zeta$ uniformly on $[0,1]$ and round
+each $z$ to $\eta(i+\ind_{\{\zeta<\alpha\}})$. Each gap then
+takes at most two consecutive grid values and retains its mean.
+
+Round each risk bound independently to the adjacent values for
+its type, preserving its mean. Each allowed value has a label
+that also identifies the type (Appendix~\ref{sec:graph-application}).
+A vertex $v=(j,m)$ records the site grid index $j$ and the label
+$m$ of the rounded risk bound. An edge joins two vertices in
+increasing order if they are at least $72$ steps apart for
+two Type 2 sites and at least $84$ steps apart otherwise. We assign the costs in \eqref{eq:bridge} to
+vertices, edges and ends as in Appendix~\ref{sec:graph-application}.
+To obtain the adjusted cost $\mathcal C(\Gamma)$ of a path
+$\Gamma$, we subtract the rounding margin $\delta$ in
+\eqref{eq:rounding-margin} once.
+
+\begin{algorithm}[H]
+\caption{Minimum over all lists of sites}\label{alg:ordered-path}
+At each site grid index use every risk label. Write
+$c_{\mathrm{node}}(v)$ for the cost at $v$,
+$c_{\mathrm{left}}(v),c_{\mathrm{right}}(v)$ for its possible
+end costs, $c_{\mathrm{edge}}(u,v)$ for the cost of the gap
+including the binary bound, and $C_\varnothing$ for the cost
+of the empty list.
+In increasing order of index compute
+\[
+ V^{\mathrm{fwd}}(v)=c_{\mathrm{node}}(v)+
+ \min\big\{c_{\mathrm{left}}(v),\min_{u\to v}
+ (V^{\mathrm{fwd}}(u)+c_{\mathrm{edge}}(u,v))\big\}.
+\]
+Return $\min\{C_\varnothing,\min_v(V^{\mathrm{fwd}}(v)+c_{\mathrm{right}}(v))\}-\delta$.
+\end{algorithm}
+We compare the minimum over all paths with the minimum over
+those that fail a test of span, spacing or risk. A passing path
+extends beyond both ends of $[-7.50,7.50]$. On each gap meeting
+this interval the spacing and risk labels must satisfy
+\exteqref{eq:passing}. The tighter restrictions near zero reflect
+the greater probability of initial states near the origin.
+\begin{prop}[The two path minima, computer-assisted]\label{prop:two-minima}
+In Algorithm~\ref{alg:ordered-path}, every rounded list is admissible
+and its expected adjusted cost is at most $\int_{-20}^{20}H\,dG$.
+The minimum adjusted costs over all paths and over paths failing
+the span condition or any test in \exteqref{eq:passing} are, respectively,
+\[
+ M=0.1665333834297198835,\qquad J_{\mathrm{fail}}=0.1670340399629289185 .
+\]
+\end{prop}
+\begin{proof}
+The sites lie in distinct components, so their spacing is greater
+than $3.60$. In a pair with a Type 1 site the sum of the site risks
+is at most $0.12+0.34$, whereas $\mathcal B_1>0.476$ on $[3.60,4.20]$
+by \exteqref{eq:site-binary}. Thus such a spacing exceeds $4.20$.
+Since rounding changes the gap by less than one step, the
+rounded indices differ by at least $72$ or $84$ as required.
+The remaining claims follow from Appendices~\ref{sec:site-choices}--\ref{sec:graph-application}
+and the calculation in Section~\extref{sup:paths}.
+\end{proof}
+In particular $J_*\ge M$. For a policy of cost at most $U_0$,
+this leaves less than $0.000389$ for the four terms of
+\eqref{eq:excess-cost} combined. To locate the branches, we use the stronger
+bound $J_{\mathrm{fail}}$. A failure is detected either at
+a path endpoint or on a single edge. For each such edge,
+the same Bellman calculation supplies the cheapest path to its
+left and the cheapest path to its right. Write $\bar v=(-j,m)$
+for the reflection of $v=(j,m)$.
+The initial-state weights are even, the shift parameter is
+odd, and reflection preserves the binary lower bound and the
+covariance correction. Thus even after integer rounding
+the minimum suffix cost is $V^{\mathrm{back}}(v)=V^{\mathrm{fwd}}(\bar v)$.
+By \eqref{eq:bellman} the least unadjusted cost through $u\to v$ is
+\begin{equation}\label{eq:edge-minimum}
+ V^{\mathrm{fwd}}(u)+c_{\mathrm{edge}}(u,v)+V^{\mathrm{fwd}}(\bar v).
+\end{equation}
+Section~\extref{sup:paths} uses this formula to test every gap in
+a single forward calculation.
+
+Fix a sender $V$ and its fitted estimator $g$. Let $p$ be the
+probability that the rounded list passes all the tests. Each
+failing draw costs at least $J_{\mathrm{fail}}$ and every other
+draw costs at least $M$. Hence \eqref{eq:excess-cost} gives
+\begin{equation}\label{eq:path-probability}
+ M+(1-p)(J_{\mathrm{fail}}-M)\le J(V,g),\qquad
+ p\ge \frac{J_{\mathrm{fail}}-J(V,g)}{J_{\mathrm{fail}}-M}.
+\end{equation}
+In particular, if $J(V,g)<J_{\mathrm{fail}}$, at least one rounded
+list satisfies all the tests simultaneously. For a policy costing
+at most $U_0$, the probability of such a draw exceeds $0.2231$.
+
+\subsection{Risk centers and central switches}\label{sec:central-switches}
+
+\begin{thm}[Location of the risk centers]\label{thm:path-localization}
+Suppose $J(V,g)<J_{\mathrm{fail}}$, where $g$ is the fitted estimator
+for $V$. The risk centers of the components of $\{e\le0.34\}$
+extend strictly beyond both ends of $[-7.50,7.50]$. For consecutive
+centers $m_1<m_2$ whose closed interval meets $[-h,h]$, the following
+bounds hold.
+\begin{equation}\label{eq:center-spacing}
+\begin{array}{c|cccc}
+ h&0&4.75&6&7.50\\\midrule
+ m_2-m_1 &(6.10,7)&(6.03,7.35)&(6.02,7.35)&(5.70,7.70)\\
+ \max\{e(m_1),e(m_2)\}\ \le &0.11&0.11&0.13&0.17
+\end{array}
+\end{equation}
+Every center of modulus at most $10.90$ has error at most $0.11$.
+On either side the first center outside $[-7.50,7.50]$ has error
+at most $0.13$ if its modulus is at most $11.85$.
+\end{thm}
+
+\begin{proof}
+Take a passing draw by \eqref{eq:path-probability}.
+If a center lies in $[-j\eta,j\eta]$ for an integer $j\ge0$,
+its site and either possible rounding also lie there. Neither
+operation can carry a center across zero. The retained sites
+belong to consecutive components and remain in order. Thus the
+span condition for the draw implies the same condition for the
+centers, and every pair in \eqref{eq:center-spacing} occurs as
+an edge of the draw.
+
+The common rounding changes a gap by less than one grid step.
+To recover a center from its site we undo the inward shift,
+which by Appendix~\ref{sec:site-choices} is at most
+$2|\tau(z)|/19\le |z|/76$. For Type 1 the center risk is
+already at most $0.11$. For Type 2 the label bounds the full
+risk up to one rounding step. Applying these observations to
+the passing draw gives \eqref{eq:center-spacing} and the two
+remaining risk bounds. Section~\extref{sup:spacing} gives the
+calculation for each range.
+\end{proof}
+
+\begin{cor}[Location of the central risk centers]\label{cor:middle-centers}
+The central interval $[-7.50,7.50]$ contains two or three centers,
+including one of each strict sign. Select the middle of three or a
+nearer of two, and reflect if necessary to make the selected center
+$m_0$ nonnegative. Then
+\[
+ 0\le m_0<1.48\quad\text{with three},\qquad
+ 0.15<m_0<3.50\quad\text{with two}.
+\]
+Both incident spacings lie in $(6.02,7.35)$. With two centers the
+other has modulus greater than $3.05$ and the first exterior center
+on the positive side is below $10.85$.
+\end{cor}
+\begin{proof}
+The gap bound at zero gives centers of both signs in this interval,
+also when zero itself is a center. Four would require length greater
+than $3(5.70)>15$. With three, the right neighbor first gives
+$m_0<7.50-5.70$ and then $m_0<7.50-6.02$. With two, their spacing lies
+in $(6.10,7)$, giving the bounds on the nearer and farther moduli
+from half the spacing. The next center to the right lies above
+$7.50$ and below $m_0+7.35$, giving both remaining bounds.
+\end{proof}
+
+\paragraph{Averaging the spacing test.}
+One passing draw already bounds the distance between centers.
+To sharpen the lower bound on a site gap $d$ we use the
+probabilities of both possible rounded spacings. Consider a pair
+in \eqref{eq:center-spacing} for $h=4.75$ or $7.50$. Its edge
+meets $[-h,h]$ on every draw. Let $p$ and $q$ be lower bounds on
+the adjusted path cost when the rounded gap is at most $j_*$
+steps or exactly $j_*+1$ steps, respectively, with $q<U_0<p$.
+If the policy costs at most $U_0$, then so does the rounded path
+in expectation. Its mean gap $d/\eta$ must therefore exceed $j_*$.
+If $d/\eta\le j_*+1$, the larger spacing has probability
+$d/\eta-j_*$, giving $p-(d/\eta-j_*)(p-q)\le U_0$.
+In either case
+\begin{equation}\label{eq:mean-gap}
+ d/\eta\ge j_*+(p-U_0)/(p-q).
+\end{equation}
+The four cost bounds in \exteqref{eq:edge-thresholds} give
+$d>6.341$ for $h=4.75$ and $d>6.156$ for $h=7.50$.
+
+We can also quantify the effect of using a common estimator
+in place of separate estimators for adjacent pairs. Suppose a list has gaps of at least $6.156$ and
+we have a separate estimator for each adjacent pair. If the risks
+of the incident pairs sum to at most $\xi_i$ at each site $i$,
+one estimator can meet all the bounds $\xi_i+10^{-7}$ at once.
+Section~\extref{sup:spacing} proves this by summing the overlaps of
+nonadjacent pairs.
+
+\begin{lem}[Action support near low-risk centers]\label{lem:support-risk}
+For any sender with finite second moment and its fitted estimator, the
+distance $d_s$ from $s$ to the support of the action distribution satisfies
+\begin{equation}\label{eq:support-risk}
+ d_s^2\le e(s)+\sqrt{e(s)} .
+\end{equation}
+Under Theorem~\ref{thm:path-localization} the sender puts positive
+mass within $0.665$ of each center in $[-7.50,7.50]$ and within
+$0.764$ of the first exterior center on each side. These four or
+five intervals are disjoint.
+\end{lem}
+\begin{proof}
+In \eqref{eq:kernel} take $j=0$ and $Y=s+Z$. A draw $W$
+from the posterior given $Y$ satisfies $|W-s|\ge d_s$. Thus
+\[
+ d_s^2\le \E[(W-s)^2]
+       =e(s)+\E[Z(g(s+Z)-s)]\le e(s)+\sqrt{e(s)} .
+\]
+Now $0.11+\sqrt{0.11}<0.665^2$ and $0.17+\sqrt{0.17}<0.764^2$.
+The error and spacing bounds in \eqref{eq:center-spacing} give
+the assertions about mass and disjointness.
+\end{proof}
+\paragraph{A single switch between consecutive centers.}
+A switch may admit a third minimizing action that is never used with positive
+probability. To exclude such actions we test the risk at every
+intermediate action. The derivative condition at a center strengthens
+the binary cost even when the other action has high risk.
+
+\begin{thm}[One switch between accurate actions]\label{thm:single-switch}
+With unit noise and $a=0.04$, let $m<n$ be stationary points
+of the risk of an estimator of at most linear growth. Suppose both risks are at most $0.17$
+and $d=n-m\le8.06$. From state $m$ to state $n$ the best response
+has exactly one switch with exactly two minimizing actions. All minimizing actions lie
+within $0.59$ of one of the two points and have risk below $0.31$.
+
+For $5.70\le d\le7.70$ the switch lies within $0.45$ of $(m+n)/2$,
+the risks are below $0.27$ and the displacements on a side with
+endpoint risk at most $0.11$ are below $0.43$.
+\end{thm}
+
+The proof in Appendix~\ref{app:passage} needs neither an optimal
+sender nor an initial-state distribution. For an action far from both
+endpoints we show that the sum of two binary costs is least at
+the balanced split of the largest gap. This still costs more than
+mixing the two endpoints. Near each endpoint the vanishing risk
+derivative gives a sharper test.
+\begin{thm}[Branches of a best response]\label{thm:central-branches}
+Under the hypotheses of Theorem~\ref{thm:path-localization}, take
+the centers in $[-7.50,7.50]$ together with the first exterior
+center on each side. On the interval between the two exterior
+centers the best response to the fitted estimator has four or five
+successive branches, one through each center $m$ with $S(m)=m$.
+Each is analytic and strictly increasing, with
+$0<S'<0.266$ up to its one-sided limits. Between consecutive branches
+there is exactly one switch with exactly two minimizing actions. Every jump
+exceeds $5.03$, and the two jumps flanking the center selected in
+Corollary~\ref{cor:middle-centers} exceed $5.43$.
+These conclusions apply to every optimal sender in its nondecreasing
+best-response representative.
+\end{thm}
+\begin{proof}
+By \eqref{eq:center-spacing} each adjacent pair satisfies
+Theorem~\ref{thm:single-switch}, since at least one endpoint is in
+the central interval. On each branch the risk is below $0.27$, so
+$e''>1.031-3(0.27)=0.221$ by Lemma~\ref{lem:separation-test}
+and \exteqref{eq:mills-tests}.
+The inverse in \eqref{eq:station} gives the claimed regularity and
+slope bound, including at the one-sided limits. The radius estimate in
+Section~\ref{sec:contact-slopes} gives the jump bound. On each side
+of the selected center we have $d>6.03$ by \eqref{eq:center-spacing},
+since its modulus is below $3.50$. Both neighboring risks are
+at most $0.11$ by Corollary~\ref{cor:middle-centers} and the bound
+through $10.90$. The two displacements at either switch then
+sum to at most $0.098d$, giving the improvement. Every minimizer
+has cost below $J_{\mathrm{fail}}$, and with its fitted estimator the
+sender is a best response almost everywhere.
+\end{proof}
+
+\subsection{The unrestricted lower bound}\label{sec:final}
+
+Fix a minimizing sender $S$ and its fitted estimator. Such a pair
+exists by Section~\ref{sec:model}. Since the feasible policy of
+Section~\ref{sec:upper} costs less than $J_{\mathrm{fail}}$,
+Theorem~\ref{thm:central-branches} gives four or five branches
+between the two exterior centers, with jumps exceeding $5.03$.
+We complete each exterior branch up to its first outward switch,
+reflecting both state and action on the left. We add the next
+branch if the current mean action is below $17$ and the next
+center meets the distance and risk bounds of
+Proposition~\ref{prop:retain}. Otherwise we stop and bound the cost
+on the remaining half-line. This leaves the number of branches
+on each side free to vary.
+
+On the resulting interval $I$, each group consists of the initial
+states on one branch. By Proposition~\ref{prop:retain} the mean
+actions and switches satisfy \eqref{eq:recon-33}. Within each
+group the action differs from its mean by at most $0.375$ and
+has variance below $0.0107$. Fit the estimator on $I$ alone.
+Theorem~\ref{thm:neighbors} bounds the estimation cost from below
+by a sum of terms involving at most two adjacent groups. For each
+pair, first fit the estimator to point masses at the two means,
+keeping the original group masses. Formula~\eqref{eq:relative-refit}
+in Appendix~\ref{app:gaussian} expresses the saving from refitting
+to the actual actions as a weighted integral of the squared
+derivative of a density ratio. The displacements from each mean
+average to zero, so Lemma~\ref{lem:refit} bounds the saving by
+a weighted sum of squared variances. Completing the square in
+the centered action then gives the reference cost and the two
+corrections of Proposition~\ref{prop:local}, as shown in
+Appendix~\ref{app:branch-costs}.
+
+To include the exterior half-lines, split the excess cost in
+\eqref{eq:ortho} according to the sign of the change in the
+estimate. Theorem~\ref{thm:continuation} uses the positive part
+on the right and the negative part on the left, so each part
+is counted once. A smaller mass in the last group can weaken
+the lower bound on the half-line beyond it. By \eqref{eq:edges-bound}
+each adjacent pair contributes a nonnegative amount, and the
+last pair on each side covers the possible deduction in
+\eqref{eq:ray-credit} since its outer mean is at least $7.30$.
+By \eqref{eq:bellman-terminal} the remaining loss is at most
+$0.78\times10^{-6}$ per end. Taking $J_0=0.16691$ in
+\eqref{eq:local-total} thus gives
+\[
+ J_*\ge J_0-2(0.78\times10^{-6})=0.16690844 .
+\]
+This leaves less than $15.231\times10^{-6}$ between the lower
+bound and the cost of the feasible policy. If two successive
+mean actions differed by at most $6.4$, their contribution alone
+would exceed this difference. Theorem~\ref{cor:spacing-surplus}
+therefore rules out such spacings. The first three pairs on one side and the first two on the other,
+together with the terminal estimates when a pair is absent,
+recover at least $2.968\times10^{-6}$. Restoring this amount gives
+\[
+ J_*\ge 0.16690844+2.968\times10^{-6}=0.166911408 .
+\]
+Together with Section~\ref{sec:upper} this proves
+Theorem~\ref{thm:main}. The remaining terms in
+\eqref{eq:joint-stability} bound how far the actions, mean
+spacings and switches of a minimizer can lie from the predictions
+in Section~\ref{sec:stability}.
+
+\paragraph{Consequences for both controllers.}
+The spacing of the means also bounds the jump at every switch
+between retained groups. Let $q$ be such a switch, $d$ the
+difference of the two mean actions and $\bar x_-,\bar x_+$ the
+conditional means of $X$ on the left and right groups.
+Proposition~\ref{prop:retain} and Lemma~\ref{lem:slope-separated}
+give $S'<0.047$ on both branches. Averaging the slope bound from
+$q$ to the states in each group gives
+\[
+ S(q+)-S(q-)\ge d-0.047(\bar x_+-\bar x_-) .
+\]
+Both state intervals have length at most $w=8.76$. Extending
+each away from $q$ to length $w$ can only increase the difference
+of the means, giving $\bar x_+-\bar x_-\le M(q)-M(q-w)$, where
+$M(t)=\E[X\mid t\le X\le t+w]$. This difference is even in $q$
+and increases for $q\ge0$. Indeed, translating the interval to
+$[0,w]$ and differentiating the Gaussian density gives
+$M'(t)=1-\Var(X\mid t\le X\le t+w)/25$. By
+Lemma~\ref{lem:tilted-tail} this variance decreases with $|t+w/2|$.
+Since $|q|\le21.81$ by \eqref{eq:recon-33}, the difference is
+below $8.26$ by Section~\extref{sup:spacing}. Thus every such jump
+exceeds $6.4-0.047(8.26)>6.01$.
+
+At the two switches flanking a center nearest zero, both adjacent
+centers have risk at most $0.11$ by Theorem~\ref{thm:central-branches}
+and its proof, so the slope bound improves to $S'<0.045$.
+Each central switch has exactly two minimizing actions, so
+Corollary~\ref{cor:switch-response} applies to their simultaneous
+motion. By Proposition~\ref{prop:rigidity} no branch can agree
+with a polynomial on a set of positive measure, since an affine
+sender would have no jumps.
+
+Now consider any policy $(V,\tilde g)$ of cost at most $U_0$.
+Fit $g$ to $V$ and take a best response to $g$. At its three or
+four central switches let $\Delta_j$ and $m_j$ denote the jump
+sizes and mean crossing fractions of Theorem~\ref{thm:mistakes}.
+By Section~\extref{sup:spacing} every $\Delta_j$ exceeds $5.34$,
+and the two jumps flanking a nearest center exceed $5.67$.
+Fitting saves the first term below by \eqref{eq:ortho}, and
+taking a best response saves at least the second by
+\eqref{eq:regret}. The resulting policy still costs at least $J_*$,
+so the lower bound just proved gives
+\[
+ \int p(\tilde g-g)^2\,dy+\frac{0.04}{2\gamma(0)}
+            \sum_j \Delta_j m_j^2
+ \le J(V,\tilde g)-J_* <0.000010903,\qquad
+ \left(\sum_j m_j^2\right)^{1/2}<0.00321 .
+\]
+A full crossing occurs when $X<x_j$ and $V\ge r_j$, or when
+$X>x_j$ and $V\le\ell_j$. In either case $d_j=1$, so the
+probability of a full crossing at switch $j$ is at most $m_j$
+and hence below $0.321\%$. To bound the probability of any
+such crossing, we use the separation of the switches. A state
+close to one switch is far from the others, which bounds the sum
+of the shifted densities in Theorem~\ref{thm:mistakes}.
+Section~\extref{sup:spacing} gives $\sum_jm_j<0.00500$, so the
+probability of at least one full crossing is below $0.50\%$.
+
+\paragraph{Reproducing the finite comparisons.}
+The separate supplement (\texttt{supplement.pdf}) gives the
+parameter choices, integration errors and inequalities checked by
+the programs. Run \texttt{sh checks/run.sh} from the project root
+with Python 3.12, assertions enabled and \texttt{python-flint} 0.9.0.
+The program \texttt{Upper.py} bounds the cost of the feasible policy
+and \texttt{Path.py} verifies the Bellman minima and spacing tests.
+The program \texttt{Appendix\_E\_guarantee.py} verifies
+Lemma~\ref{lem:pair-test} on the two domains for adjacent groups
+described in Section~\extref{sup:costs} of the supplement.
+The file \texttt{Verification.txt} gives the expected output.

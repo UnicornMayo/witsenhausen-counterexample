@@ -1,0 +1,72 @@
+% Input from 3479729: sections/geometry.tex:138--165 and
+% sections/value.tex:35--56,82--88. See Residual.py for scalar bounds.
+\paragraph{The remaining budget on each wing.}
+Write \(\theta\) for the signed trial displacement
+and use outward coordinates. Let \(n_5,n_6\) be the actual masses on
+\((T,R),(R,t)\), and \(\xi_i\) the action differences at equal
+conditional ranks. Reserve the squared difference of the sixth means
+for the exterior comparison. The following deductions need only
+\[
+ \kappa\theta^2+.08\D_{13}
+ +.00025\big(n_5\mathbb E\xi_5^2+n_6\operatorname{Var}\xi_6\big)
+ \le E,\qquad \kappa=1.08459\cdot10^{-7}.
+\]
+Here \(\D_{13}=.04\sum_j\Delta_j f_j^2/\gamma(Q_j)\), with trial
+jumps \(\Delta_j\), trial cuts \(Q_j\) and rank errors \(f_j=G(x_j)-G(Q_j)\) at physical switches \(x_j\).
+In particular \(|\theta|<3.7\cdot10^{-8}\).
+For the actual fifth mean \(v\), the two budgets give
+\[
+\begin{array}{c|ccc}
+ E & R & T\text{ below} & v\\ \hline
+ 1.425\cdot10^{-22}&(40.3685,40.3748)&31.972106&(35.89966,35.89985)\\
+ 2\cdot10^{-25}&(40.37154,40.37179)&31.9720972&(35.899749,35.899757)
+\end{array}
+\]
+Both rows give a fifth action variance in \([.00046,.00048]\).
+They put the trial sixth mean between \(44.608653\) and \(44.608655\).
+In the second row the actual sixth variance is below \(.00035\).
+
+\emph{Verification.}
+Put \(B=\sqrt{E/\kappa}\). At either trial cut \(Q=x+C\theta\)
+put \(d=|C|B\). The sums of absolute velocity coefficients on the
+incident panels are below \(1.4\), so the jump is at least
+\(\Delta_*=\Delta(0)-2.8B>0\).
+Thus \(|f|\le F=\sqrt{E\gamma(x-d)/(.08\cdot.04\Delta_*)}\).
+For each proposed upper endpoint \(u\) the check is
+\(q(x+d)-q(u)>F\), and for each lower endpoint \(l\) it is
+\(q(l)-q(x-d)>F\), where \(q\) denotes Gaussian survival.
+This gives the cuts and the lower mass bounds
+\(\underline n_5=q(T_{\max})-q(R_{\min})\) and
+\(\underline n_6=q(R_{\max})-q(t)\).
+
+In the affine panel coordinate the state changes by at most \(1.34B\)
+and has modulus below \(49\). The constant Jacobian cancels on
+normalization, so the conditional density ratio relative to zero
+displacement lies between \(e^{-2D}\) and \(e^{2D}\), where
+\(D=49(1.34)B/25\). Denote the trial mean and standard deviation at zero
+by \(\mu_i,s_i\). The nonconstant coefficients have absolute sum
+below \(.14\). Thus the moving trial mean differs from \(\mu_i\)
+by at most \(H=1.4B+.14(e^{2D}-1)\). Its standard deviation lies
+between \(e^{-D}s_i-1.4B\) and \(e^Ds_i+1.4B\), by taking the
+infimum of the conditional \(L^2\) distance to constants.
+Both estimates allow either sign of the displacement.
+
+Set \(e_i=\sqrt{E/(.00025\underline n_i)}\).
+The fifth mean satisfies \(|v-\mu_5|\le H+e_5\).
+Subtract the conditional means of both matched actions and apply
+the triangle inequality to obtain
+\[
+ e^{-D}s_i-1.4B-e_i\le
+ \sqrt{\operatorname{Var}_i S}\le e^Ds_i+1.4B+e_i.
+\]
+In particular this calculation uses only the centered sixth discrepancy.
+The scalar checks in \texttt{Residual.py} evaluate the trial polynomials
+and their centered squares at zero displacement. The sixth integral
+stops at \(t\) in its original polynomial coordinate.
+For endpoints \(l,r\), the moments \(M_j=\int_l^r x^j\,dG(x)\)
+satisfy \(M_0=q(l)-q(r)\) and
+\[
+ M_j=25\big(l^{j-1}\gamma(l)-r^{j-1}\gamma(r)+(j-1)M_{j-2}\big)
+ \quad(j\ge1),
+\]
+omitting the last term at \(j=1\). These evaluations give both rows.

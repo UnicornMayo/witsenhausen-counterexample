@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{17,57,79}
+\definecolor{sea}{RGB}{9,102,99}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Witsenhausen's counterexample}}
+\fancyhead[R]{\small\textcolor{sea}{Localization \quad 16 December 2026}}
+\fancyfoot[L]{\small\textcolor{ink}{Value comparison \quad Revision 3479729 and accompanying checks}}
+\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries\color{sea}#1}\par}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\law}{\mathcal L}
+\begin{document}
+\head{From a minimizing sender to thirteen occupied groups}
+The delicate question is whether a sender attaining the unrestricted minimum must enter the class on which the accurate cost comparison is available. A small risk at some action gives no mass at that action. Conversely, an interval calculation centered on a good trial policy need not include a minimizer. We explain the two arguments that address these issues and the checks linking them.
+
+\sub{Statement and dependence on the archived estimates}
+Let \(X\sim N(0,25)\), \(Z\sim N(0,1)\) be independent, \(V=S(X)\), \(Y=V+Z\), \(a=.04\). Use the full fitted estimator \(g(y)=\E[V\mid Y=y]\), risk \(e(s)=\E[(s-g(s+Z))^2]\), and cost \(J=a\E[(V-X)^2]+\E[(V-g(Y))^2]\). Write \(G,\gamma,q\) for the distribution function, density and survival function of \(X\). Use the existence, ordering and pointwise minimization results in Sections 1--6 of the retained manuscript.
+
+\textbf{Localization implication.}
+Under the local Gaussian inequalities and finite bounds of that manuscript as specified below, take \emph{any} minimizing sender, up to changes on null sets. On \(I=[-48.78,48.78]\) it has thirteen successive occupied branches. With one signed displacement \(b\), \(|b|<.000107\), the four prescribed central rank differences sum to zero. Relative mass errors are below \(.031\) and the actions are within \(.21\) of the moving reference levels. Both outer branches continue past \(I\).
+
+Thus the common comparison and thirteen-panel chord in that manuscript yield
+\[
+\begin{split}
+ J_I(S)>{}& .16692231009554064768247581\\
+          &+1.08459\cdot10^{-7}b^2+.08\D_{13}
+                +.00025\sum_i n_i\E_i \xi_i^2 .
+\end{split}
+\]
+Here \(J_I\) refits the estimator on \(I\) at the \emph{original} mass.
+The \(n_i\) are actual group masses, \(\xi_i\) compares actions at equal conditional ranks, and \(\D_{13}\) is specified on the last page. This is the input to the exterior calculation in \file{Proof.pdf}.
+
+\sub{How to read this verification}
+References to E and F mean the appendices of \file{retained/main.pdf}. H and L mean H63 and L63 in \file{retained/proof/Ordinary-lower/}. The archived \file{retained/Localization.pdf} supplies supporting inequalities. This note gives a proof by reference, with new checks of the transitions. The analytic kernel and local comparison lemmas remain necessary. The new checks cover the original Gaussian law and the value bound only. They do not certify uniqueness or supply a formal proof in a proof assistant.
+
+\newpage
+\head{1 \quad From a path price to a passing draw}
+Work with one optimal joint law. Almost every chosen action minimizes \(a(s-x)^2+e(s)\), since otherwise a fixed rational action improves the cost on a set of positive mass. Optimality at two different states orders the minimizing actions by subtraction. Stationarity excludes equality. Multiple minimizing actions occur at only countably many states since their disjoint open spans contain distinct rationals. One-sided limits are minimizing actions by continuity. At a switch we still test \emph{all} minimizing actions.
+
+\sub{The order comparison}
+Integrate the source comparison only on \([-20,20]\), discarding the nonnegative cost outside. Retain comparison sites \(z\) in \([-24,24]\) for the separated components of \(\{e\le .34\}\), including unused ones. Any omitted site is farther than four from the tested states (I62, \S2.2). Apply the local site bounds of I62, \S2, with the updated caps and radii in the archived localization estimates, \S1.1. A location rounds on the \(\eta=1/20\) grid using one uniform threshold for all fractional parts. Marks round within each type, independently of one another and the location draw, with the correct means. An edge has at most two rounded spacings, consecutive when different.
+
+Choose the true cap high when any admissible draw has high cap. Take \(n,m\) from one witnessing high draw. Each actual endpoint risk is at most \(.124+.108j_n\) for its own label. With levels \(j_n=\mathbf1_{\{n>16\}}+\mathbf1_{\{n>20\}}\) the true spacing \(D\) is then below \(9-.3(j_n+j_m)\). In the remaining case of an intervening action at both distances at least two, projection gives either a single \(.82-.34\) bound or
+\[
+ 2(1.984-.124)-.36D-.108(j_n+j_m)\ge .48 .
+\]
+In a low draw with an eligible endpoint the length exceeds \(8\), including before rounding. Thus the two increment regions of length at most four do not overlap. When the true cap is high, its decrease on such a draw pays the increment. Otherwise use the true increment with the endpoint allowances in I62. These payments are alternatives.
+
+\sub{Interpolation across sites}
+At fixed marks and caps the active price minus \(a z^2\) is concave in the corresponding site location within its cell. For type A this follows by subtracting a supremum of affine functions of the tilt argument. For type C its quadratic coefficient is at most \(a\). If a site crosses the state during rounding its price stays below \(.31+a\eta^2\) and other sites are at least \(3.50\) away. For A their price is at least \(a h^2-.02(h+1.4)\) at distance \(h\). For C check the fifteen endpoint knots. At \(h=3.50\) both bounds exceed \(.34\), at \(h=4\) they exceed \(.48\). So the same active price works through a crossing.
+
+Choosing an active price before rounding costs at most \(a\eta^2/4\) once. The same chord argument in the source variable costs \(a/(4\cdot80^2)\). Mark concavity holds separately within each type. The type A floor follows by minimizing \((1.0195-2.3/16-a)u^2-.112u\), which exceeds \(-.005\). With the downward-rounded source weights the total allowance is
+\[
+ a\eta^2/4+a/(4\cdot80^2)+.005(1-1562399401/1562500000)
+ =.0000268844168 .
+\]
+
+\newpage
+\head{2 \quad Masked overlap and the rounding allowance}
+At each neighboring pair project the common estimator to the intervening action interval. At an interior site at most one of the two projected errors is nonzero at any observation, and neither exceeds the original error. Completing the weighted binary squares gives \(\sum_i B_i-\sum_i w_i\xi_i\le0\). Here \(B_i\) is the adjacent masked overlap, and in this paragraph \(\xi_i\) denotes the masked site error for type A and the full site error for type C, which dominates its masked error. Subtract each weighted error once. For a mark interval the covariance in a negative product costs at most \(\lvert\Delta w\rvert\Delta\xi/4\) by the variance of a Bernoulli variable.
+
+\sub{Why the eroded masks give a valid credit}
+Fix the drawn marks. Conditional on rounded spacing, replacing the two weights by their conditional means increases the expected credit by concavity of \(XY/(X+Y)\). Linear interpolation in spacing then recovers both true weights since the weights are affine within the location cells. In midpoint coordinates freeze both masks at their infima over the spacing step. This lowers the true credit. At a rounded endpoint the eroded mask \(\rho((|y\pm d/2|-\eta/2)_+)\) is at most that infimum by the reverse triangle inequality, since \(\rho\) is nondecreasing in absolute distance.
+
+For clarity take \(X_1=u A\phi(y+d/2)\), \(X_2=v B\phi(y-d/2)\) with fixed masks \(A,B\), affine weights \(u,v\) and standard normal density \(\phi\). Put \(I=d^2 X_1X_2/(X_1+X_2)\). On the spacing cell adjacent to a rounded gap \(k\), write \(l=(k-1)\eta\), \(D=(k+1)\eta\), \(s=D/4-2/D\), \(c_0=(s^2-2/D^2-1/4)_+\). With \(r\) bounding both relative weight slopes, differentiating twice and dropping the nonpositive square in I62, \S3.1, gives
+\[
+ I''\le I\,[c_0+s|y|+y^2/4+(2s+|y|)r].
+\]
+The bracket is nonnegative. Replacing the masks by one raises \(I\). Its remaining factor \(\operatorname{sech}((dy+\log(v/u))/2)\) integrates to \(2\pi/d\). Bounding \(|y|^j e^{-y^2/2}\) by \(1,.61,.74\) for \(j=0,1,2\) gives the chord debit
+\[
+ \frac{\eta^2}8\sqrt{\pi/2}\,l e^{-l^2/8}\sqrt{UV}
+ \,[M+(2s+.61)r],
+\]
+with endpoint weight maxima \(U,V\). The active table uses \(M=c_0+.61s+.185\). This larger allowance suffices without the optional eigenvalue bound in I62. Either endpoint covers the whole cell. Pay the debit also at \(k=180\), where the credit is omitted.
+
+After the covariance, curvature and common rounding deductions the expected path price is at most \(J_*\). The least failing price is \(.166934107857570737>J(A,g_A)\) for the feasible policy \(A\). Hence one draw passes \emph{all} tests. The archived graph and the forward audit traverse the same prices by different recursions. Neither assumes symmetry.
+
+\newpage
+\head{3 \quad Positive mass before attachment}
+A passing draw locates risk centers. Use I62, \S\S4.1, 5--6, H, and E.1 with the updated tests. When there are three central fixed points take the middle one. With two take the one nearer zero, resolving equality either way. Orient the chosen point to the right by reflecting the entire experiment if necessary. A wing is read in its outward coordinates.
+
+\sub{Which early occupation estimate is needed}
+At a true early departure \(T\) under the branch and separation hypotheses in H, \emph{One trial for occupation and spacing}, let \(N=q(T)\) and let \(\Delta\) be the old cost minus the cost of sending the trial action on the suffix and refitting. At a minimum \(\Delta\le0\). Let \(\mathcal G\) be the first outward component in the early trial. Proposition 1.1 and Theorem 2.1 there give a conditional rank weight \(0\le\eta\le1\), \(\E_T\eta>e^{-.90}\), such that
+\[
+ \Delta/N+\E_T[(1-\eta)(.17-e(S))_+\mathbf1_{\{S\in\mathcal G\}}]>.00085 .
+\]
+Dividing by \(.17\) gives conditional mass above \(.005\) in that component at error below \(.17\). Also \(.0014(1-e^{-.90})<.00085\), so its minimum risk is below \(.1686\). Separately, if all outward centers are at least \(D_*\) away, the spacing test gives \(\Delta/N>.00400\), impossible. The historical \(.002\) estimate in \emph{Measured wings} is unnecessary. These two estimates for the same alternative cannot be added.
+
+Use the persistence and departure tests in their stated order. In particular, at the second cut the improved slope on the completed branch precedes use of the \(4.92\) separation. Apply the far-action exclusion to unused ties as well. With order and local strict convexity this gives the outward branch through its fixed point, and the update can be repeated. A provisional endpoint at distance \(4.40\) keeps the remaining ray in the estimator. Count equality with a departure as real.
+
+The old \emph{whole-component} conclusion can also be recovered after attachment. Let \(B(T)\ge\Delta/N\) be the supremal normalized saving. The charge is at most \(.17(1-e^{-.90})\), hence \((.002-B(T))/.17<1-e^{-.90}+.00115/.17<.601\). The fixed point \(n\) satisfies \(n-T>2.08\), with \(T>10.25\). The whole intervening interval belongs to this component. Translating the survival integral gives
+\[
+ 1-q(n)/q(T)>1-\exp[-(10.25\cdot2.08+2.08^2/2)/25]>.609 .
+\]
+This last estimate applies to the entire component. The low-error subset need only have the earlier \(.005\) bound.
+
+\sub{The short side}
+The initial long and short counts give middle mean ranges \([-.162,1.65]\) and \([-.012,3.67]\). For the original short side on \([-.012,1.65]\), use 22 coarse passes before any extension. With \(t_2\) its last incoming switch, the seven enclosures are
+\[
+\begin{gathered}
+ \beta>.68,\quad 21<u_3<22.68,\quad 17.55<t_2<19.24,\quad 6.96<d_2<7.34,\\
+ 3.47<t_2-u_2<3.90,\quad 3.25<u_3-t_2<3.68,\quad 4.16<\ell_2<5 .
+\end{gathered}
+\]
+Here \(\ell_2\) is the log ratio of inner to outer measured masses. The first right fixed point beyond \(7.50\) gives \(u_1\ge 7.50-.039675\,\E_1(7.50-X)_+\) by the slope bound. This extra restriction belongs to this short calculation alone. The third fixed point is in \((20.804,22.876)\). Persistence now forces a true departure before the cap. Reapply only the second attachment step with radii \(4.40,8.60\). This makes the old terminal group nonterminal and appends one group. Preserve the first right mean upper bound \(11.02\) even in the extended chain. Do not impose the original long-side \(7.68\) upper bound on that mean.
+
+The input table of L, \S1.2, applies with this amendment. See \file{localization/H63/} for the case analysis. A negative middle mean can now be reflected with both sides long. Keep the longer measurement at equality \(\beta=1.65\).
+
+\newpage
+\head{4 \quad Reconstructing both wings with one estimator}
+Use outward coordinates \(o=\pm1\). On the left reflect the state to \(-X\), the sender to \(-S(-\cdot)\), the estimator to \(-g(-\cdot)\) and risk to \(e(-\cdot)\). The group means are \(u_0=o\beta,u_1,\ldots,u_n\). The switch between groups \(i,i+1\) is \(t_i=u_i+d_i/2+k_i\), where \(d_i=u_{i+1}-u_i\). The left wing has four spacings. The right has four or three. For mass \(m_i\), let \(g_i,w_i\) be the distances from its conditional source mean to the left and right endpoints in this coordinate. Use
+\[
+ m_0=q(-t_0^{\rm opp})-q(t_0),\qquad
+ \ell_i=\log(m_i/m_{i+1}),\qquad c=2a .
+\]
+Thus the middle segment contributes a single source mass. Its action mean changes sign under reflection, and its two endpoint distances exchange roles.
+
+\sub{Which ray terms appear}
+The normalized adjacent force \(H_i\) uses both populations, with any following ray on the last population. Its denominator is the measured mass \(m_{i+1}\). Let \(F\) be point force, \(\varphi,\psi\) the point ratios in \file{retained/verification/Compact.tex}. Use the three distinct multipliers \(\tau,\lambda,\eta\). Write
+\[
+ \begin{aligned}
+ U_i&=e^{-\ell_i}H_i,\qquad H_i=\tau_i F(d_i,\ell_i),\\
+ L_i&=U_i\,\varphi_i\lambda_i/\tau_i,\qquad
+ R_i=H_i\,\psi_i\eta_i/\tau_i,\\
+ P_i&=e(u_i)=v_i+R_{i-1}+L_i+\epsilon_i,\quad
+ R_{-1}=L_0^{\rm opp},\quad L_n=0 .
+ \end{aligned}
+\]
+Here \(v_i\) is the risk with that label alone, including its ray when present. At the middle group the two first increments enter once each. Stationarity and equality of the two one-sided costs at each \emph{internal} switch give
+\[
+\begin{aligned}
+ H_i&=c(d_i/2-k_i-g_{i+1})+U_{i+1}+\delta_i,\\
+ 0&=cd_i k_i+P_i-P_{i+1}
+       -a(\sigma_i^+ w_i^2-\sigma_{i+1}^-g_{i+1}^2),\\
+ U_n&=c\,q(T)\E[S-X\mid X>T]/m_n .
+\end{aligned}
+\]
+In the last line \(T\) denotes the measured endpoint in outward coordinates. To see the sign, total integrated risk derivative vanishes at the fitted estimator. Subtract the stationarity balances of consecutive prefixes. At the final prefix the complementary population is the entire ray, so the sender term there uses \(S-X\). This identity requires no tie at \(T\). The normalized savings \(\sigma^\pm\) compare each endpoint trace with its own group mean at that state.
+
+The notes in \file{localization/kernel/} derive the two-posterior-draw formulas, the nonadjacent errors, the ray corrections and the derivative and gain bounds. Use \((|\delta|,|\epsilon|)\le(.00018,.00008)\) first, and \((2\cdot10^{-7},10^{-7})\) after contracting the geometry. These allowances are \emph{local} inputs to the position estimates. They are never subtracted from the final cost.
+
+\newpage
+\head{5 \quad A finite inclusion argument}
+Fix a physical solution in the starting intervals. Freeze all the physical corrections, gains, separate costs, terminal offsets and terminal force at their values for that solution. Recompute the Gaussian masses from both wings. With \(y\) the vector of spacings and offsets, use the reference \(\widehat y(\beta)\) from the nine-panel switches and four quartic means per long wing. Its purpose is to make the errors small. No physical optimality is required of this reference.
+
+\sub{Exact finite differences}
+For the equations \(f\) take \(\log(\tau_i F_i/H_i)\) with \(H_i\) given by backward substitution, followed on each wing by the equal-cost residuals. Write \(\Delta\) for physical minus reference at this \(\beta\). For a Gaussian panel starting at \(x\) of length \(s\), let \(A,B\) denote the two endpoint densities divided by mass and \(\nu\) its variance divided by 25. Translation tilts the density. Differentiation at fixed length or fixed start gives
+\[
+ dg=-\nu\,dx+wB\,ds,\quad gA+wB+\nu=1,\quad
+ d\ell=\frac{w_{\rm in}+g_{\rm out}}{25}\,dt+
+      A_{\rm in}\,ds_{\rm in}-B_{\rm out}\,ds_{\rm out}.
+\]
+Use the averaged derivatives between endpoints for each function in its own arguments. In particular average \((-\kappa,p)=\nabla\log F\) on the segment in \((d,\ell)\).
+
+For a positive pair use \(\overline H=\int_0^1 H_0^{1-v}H_1^v\,dv\). Thus \(\Delta H=\overline H\,\Delta\log H\), and \(\overline H\) lies between geometric and arithmetic means. Ratios of logarithmic means lie between endpoint ratios by positivity of the integrands. Put \(D_i=\Delta H_i\). With the same index suppressed,
+\[
+\begin{aligned}
+ D_i&=c(\Delta d_i/2-\Delta k_i-\Delta g_{i+1})+\Delta U_{i+1},\\
+ D+\overline H(\kappa\Delta d-p\Delta\ell)&=\overline H f_{\rm pressure}(\widehat y),\\
+ \Delta U&=(\overline U/\overline H)(D-\overline H\Delta\ell),\\
+ \Delta L&=(\overline L/\overline U)(\Delta U+\overline U\Delta\log\varphi),\\
+ \Delta R&=(\overline R/\overline H)(D+\overline H\Delta\log\psi).
+\end{aligned}
+\]
+Set \(\Delta U_n=0\). Only positive endpoint pressures have been used. Form the differences of products in the cost equations with arithmetic endpoint averages, collecting the \(D\) coefficient in \(\Delta L-\Delta R\) before enclosing it.
+
+The resulting linear system has the form \(Av=Tr\) for \(v=y-\widehat y\), \(r=-f(\widehat y)\). The diagonal entries of \(T\) start at \(-\overline H\) for force rows and \(1\) for tie rows. Normalize by the coefficient of the row's own spacing or offset. The denominator is checked positive. Each normalized force entry is fractional linear in \(\overline H\) with the other factors fixed, so its two endpoint tests suffice.
+
+\newpage
+\head{6 \quad What the enclosure proves}
+Write \(M\) for the exact linear map to the switch and action-mean errors. Its rows on either side are
+\[
+ (Mv)_{t_i}=\sum_{j<i}v_{d_j}+v_{d_i}/2+v_{k_i},
+ \qquad (Mv)_{u_{i+1}}=\sum_{j\le i}v_{d_j}.
+\]
+For any fixed matrix \(C\), including the dyadic approximation used in \file{Joint.py},
+\[
+ v=CTr+(I-CA)v,\qquad Mv=MCTr+(M-MCA)v .
+\]
+Choose \(C\) as the midpoint of the computed inverse of the midpoint matrix. To enclose \(\Lambda r\) for \(\Lambda=CT,MCT\), take the hull over parameter subintervals \(B\) with midpoints \(b_0\) of
+\[
+ -\Lambda f(b_0,\widehat y(b_0))-
+ \Lambda[\partial_\beta f+f_y\widehat y']_B(B-b_0).
+\]
+In this expression \(\Lambda\) is held fixed for the chosen physical point. There is no missing derivative of the preconditioner or the physical corrections. Forming lengths as single polynomials before interval evaluation preserves the shared motion.
+
+\sub{The induction}
+Intersect the first inclusion four times, project with the second, and intersect the physical variables again. Every right side contains the same original solution whenever the preceding intervals did. The branch updates have this property too. In fact, for centered action \(Y_i=S-u_i\) and centered source \(W_i=X-\E_i X\), stationarity gives a normalized relation \(H(Y_i)=B+sW_i\). Subtract \(Y_i^j\) from the first four powers before taking expectations. Keep every sixth-order remainder as a bounded coefficient times \(Y_i^6\), including when it depends on the action. Evaluating at the two one-sided limits bounds the traces. The integrated cost remainder may differ from the trace remainder. See \file{localization/moments/} for the complete induction. Neither invertibility of every possible \(A\) nor convergence of an infinite iteration is needed.
+
+\sub{Second calculation for the original source}
+The new calculation rebuilds the reference, derivative, normalized rows and projections. It uses the same scalar Gaussian routines, moment and kernel inputs as the archived calculation. At 192 and 256 working bits the maxima are below the following outward bounds.
+\[
+\begin{array}{c|c|r|r|cc}
+ \beta&\text{right spacings}&\text{systems}&\text{updates}&e_0&e_1\\\midrule
+ {[.057,1.65]}&4&8&18&.003228&.007023\\
+ {[1.65,3.67]}&3&8&16&.004198&.008527\\
+ {[0,.057]}&4&10&27&.000171&.000328
+\end{array}
+\]
+The last row compares to the eleven-panel switches, including \(e_2<.000504\), \(e_3<.002148\). The short case yields \(\beta<3.315\). These are 26 systems and 61 branch updates before either terminal switch is identified. A separate 27th system is used only after the eleven-panel cost bound.
+
+\newpage
+\head{7 \quad One common displacement}
+Let \(Q_i\) be the two inner trial switches on a wing and \(t_i\) the actual ones. In signed coordinates put
+\[
+ \Pi(b)=\sum_{o=\pm1}\sum_{i=0}^1
+      \big[G(o t_i^o)-G(o Q_i(ob))\big].
+\]
+Each signed trial location increases with derivative above one. Thus \(\Pi\) decreases strictly. Suppose \(|t_i^o-Q_i(ob_0)|<e_i\), \(e_0<h<e_1\). At \(b=b_0+\sigma h\), \(\sigma=\pm1\), each signed difference times \(\sigma\) is at most \(e_i-h\). Multiply by the mean density on the segment between the two locations. With sums of these densities at least \(l\) on the inner pair and at most \(u\) on the next pair,
+\[
+ \sigma\Pi(b)\le-l(h-e_0)+u(e_1-h)<0.
+\]
+The two applications use the following rounded inputs, also valid for the archived wider enclosures.
+\[
+\begin{array}{c|cc|cc|cc|r}
+ \text{panels}& b_0 & h & e_0&e_1&l&u&10^6\,\text{margin}\\\midrule
+ 9&\beta&.006&.00421&.00855&.09&.051&31.05\\
+ 11&1.00493\beta&.00025&.0002&.0004&.126&.024&2.70
+\end{array}
+\]
+The same density multiplies the error and movement at each switch. The four-cut comparison is independent of the choice of outer endpoints.
+
+\sub{Excluding the outer range}
+For \(\beta\ge.057\) the first row gives a nine-panel match with \(.05<b<3.38\). The maximum boundary error and its product with the larger absolute endpoint are below \(.036\) and \(.72\). Gaussian mass variation then gives relative errors below \(.032\). Each action is within \(.21\) of its reference level. On a long wing restrict to the trial endpoint. On a short wing trim or extend the third group, refit the prefix and insert one constant action. This operation is solely for the comparison. The proof in \file{localization/phase/} accounts separately for movement and the two parts of estimation cost. Its total debit is below \(1.05\cdot10^{-7}\).
+
+The corrected nine-panel chord exceeds the feasible upper bound \(U\) by more than
+\[
+ 5\cdot10^{-11}+3.98\cdot10^{-8}(b^2-.05^2).
+\]
+The debit is zero when both sides are long. Otherwise \(b>1.65-.006\), whence \(b^2>2.7\) and the chord pays the debit with more than \(2.41\cdot10^{-9}\) to spare. Both cases contradict optimality. Thus \(0\le\beta<.057\).
+
+Use the second row from here on. It gives \(|b|<.0576\). The eight inner errors are below \(.0026\) using the trial speeds below \(1.153\). Actions on the nine groups are within \(.160+.012<.21\) of the moving reference levels. No outer endpoint has yet been assumed to be a switch.
+
+\newpage
+\head{8 \quad Establishing the fourth and fifth departures}
+On either side let \(T\) be the fourth measured endpoint with fourth group mean \(\mu\). Set \(z=T-\mu\) and \(P_T=\min_s\{a(s-T)^2+e(s)\}-az^2\). Before completing the branch the signed calculation gives \(\mu\in(27.75,27.90)\), \(3.946<z<4.611\). With \(Q_4\) the trial location, \(\zeta=4.1464\), \(s=z-\zeta\),
+\[
+ |\mu+\zeta-Q_4|<.005,\quad
+ |\log(m_4/q(\mu+\zeta))-9.0255|<.028 .
+\]
+Here \(m_4\) denotes mass. The inward trace alone gives
+\[
+ P_T-.0185+.08(.219)s
+ =H_3\rho_0+v_0+\epsilon_0-.0185+.08(.219)s
+       -.04\sigma_0\,[z+(H_3-N_0)/.08]^2 .
+\]
+The site increment is \(H_3\rho_0\). The separate risk is \(v_0\). The signed terminal term satisfies \(|N_0|<.000087\), with the force error included. The expression increases in \(H_3\) since \(\rho_0>\sigma_0[z+(H_3-N_0)/.08]\). Use monotonicity in the other inputs and clip the vertex of this concave quadratic in \(z\). The range is in \((-.001696,.001562)\) and \(.00824<P_T<.025\).
+
+\sub{First use of the outer continuation estimates}
+If \(z\ge4.39\), \(.00824+a(4.39)^2>a(4.40)^2\) contradicts the persistence test in E.3. The fourth fixed point \(y\) satisfies \(\mu-y<.008\) by order, the measured width \(.27\) and the tail ratio from its incoming switch. Thus \(T<y+4.40\), a true departure.
+
+Apply E.3's first occupation estimate at \(T\). The conditional risk shortfall exceeds \(4(.00475)=.019\), so the next component has conditional mass \(>.1117\) and minimum risk \(<.151\). After testing all tied actions and attaching the branch, write \(n\) for its fixed point, \(R\) for its departure (possibly infinite), and retain it to
+\[
+ R_0=\min\{R,n+4.65,T+8.65\},\qquad v=\E[S\mid T<X<R_0].
+\]
+The full allowed width is \(.03866(8.65)<.34\). Use \(.546(.03866)^2<.000817\) for the variance. These are the active estimates in E.3--4 and the archived localization \S4. A narrower historical cap would not justify this step.
+
+The first switch comparison gives \(8.054<v-\mu<8.094\) and \(|T-Q_4|<.018\), hence \(v>35.80\) and \(R_0>v+.056+3.75>39.60\). Both mass and action tests for eleven panels follow, even for a constant continuation from \(39.50\) to the trial endpoint. In particular the outer action deviation is at most \(\max\{.14+.032,.039(7.65-.55)-.070\}<.21\).
+
+\newpage
+\head{9 \quad Restricting the original sender}
+The eleven-panel comparison uses the temporary continuation on both sides. In the original estimator its total debit is at most
+\[
+ .08\bigl[.04q(39.50)+4(1.1)(2.6)q(40.46)\bigr]<2.7305\cdot10^{-16}
+\]
+by E.4. Refitting can only help. Subtract the intercept \(.16692231009554017384\) from \(U\) plus this debit. The remainder is below \(7.469\cdot10^{-16}\). Since the phase coefficient is \(7.1268\cdot10^{-8}\), the bound is \(|b|<.0001024\). Keep the published radius \(.000107\) below.
+
+\sub{Second and third switch comparisons}
+Discard the continuation. The original \(\beta\) is below \(.00042\), and the original \(T\)'s are within \(.01814\) of the zero-phase trial switches. Now apply the last system of the reconstruction. The updated log mass error is below \(.002\), and the endpoint price residual lies in \((-.001255,.001292)\). The second switch comparison gives \(|T-Q_4|<.0064\), \(31.966<T<31.979\), \(35.8947<v<35.905\), \(3.92<v-T<3.935\) on the same provisional branch.
+
+Since \(n-v>.056\) and \(v-T<3.935\), the caps satisfy \(n+4.65>v+4.706\) and \(T+8.65>v+4.715\). Persistence at that distance contradicts the replacement bound in E.4.2. Hence \(R_0=R\). The far-action tests give \(4.29<R-v<4.70\). At \(R\) the second occupation test gives conditional risk shortfall \(>4(.00182)=.00728\), mass \(>.0469\) and minimum risk \(<.14772\). Measure the sixth branch to its departure or \(m_6+4.40\), using \(m_6\) here for the sixth fixed point. Its endpoint \(P>m_6+4.15\) need not be a switch.
+
+The last switch comparison at \(R\) gives \(40.3597<R<40.385\) and \(44.5947<w<44.625\), where \(w\) is the mean on \((R,P)\). Since \(m_6-w>.056\), \(P>48.8007\). All six exterior switch tests are also recomputed at the stated allowances by the independent audit's \file{retained/bridge.py}.
+
+\sub{Final restriction}
+Restrict the unmodified sender on both sides at \(48.78\). Each signed switch error \(f_j=G(x_j)-G(Q_j)\) uses the same exterior mass offset in both terms. The eleven- and thirteen-panel trials agree on the ten old switches, so \(\sum_{j=5}^8 f_j=0\) with the same \(b\). The two new switches enter \(\D_{13}=\sum_{j=1}^{12} a\Delta_j f_j^2/\gamma(Q_j)\), with trial jump sizes \(\Delta_j\).
+
+Switch errors in state coordinates are below \(.016\). For \(A=41\), \(h=6\), the cell mass lemma gives \(K(41,47)\le (41/25+1/41)(1+e^{-10.56})/(1-e^{-10.56})<1.66448\). The relative mass error is below \(e^{.016(1.66448)}-1<.027\). The last two reference levels exceed their means by between \(.0985\) and \(.132\) using the original constant coefficients. The two-prefix estimate bounds their action deviations by \(\max\{.132+.032,.039(8.43-.55)-.0985\}<.21\). Compare these groups afresh at equal conditional ranks and refit on \(I\). This proves the stated implication.
+
+\end{document}

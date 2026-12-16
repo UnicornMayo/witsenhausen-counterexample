@@ -1,0 +1,17 @@
+PASS active compact pressure, both sites, derivative kernel, IBP and Hermite polynomials
+PASS span counts and log mass factors for every cut and site on both chains
+PASS remote at 4.92 cumulative and site [6.688826113e-5 +/- 2.60e-15] [1.836776300e-5 +/- 3.44e-15]
+PASS remote at 5.706 cumulative and site [1.908941560e-8 +/- 1.13e-19] [5.726681033e-9 +/- 5.92e-21]
+PASS endpoint, mass, shift, entropy and Taylor guards
+PASS rational continuation checks
+PASS launch constants
+PASS elementary tilted-source debits
+PASS compact
+PASS 114 compact rectangles with shifted-source inputs
+PASS exact point pressure and both price ratios with both gradients
+PASS independent ray bounds [5.270 +/- 3e-8] False [11.878453328 +/- 3.14e-10] [5.0078083165 +/- 3.44e-11] [1.8881142199 +/- 2.44e-11]
+PASS independent ray bounds [5.270 +/- 3e-8] True [4.6917145368e-5 +/- 4.25e-16] [2.3872800481e-5 +/- 1.27e-16] [6.8516961459e-6 +/- 4.00e-18]
+PASS independent ray bounds [6.600 +/- 3e-8] False [5.3142337773 +/- 4.23e-11] [3.3349550951 +/- 3.65e-11] [1.6721809748 +/- 4.09e-11]
+PASS independent ray bounds [6.600 +/- 3e-8] True [1.2586859978e-7 +/- 6.53e-19] [8.6828816853e-8 +/- 4.56e-19] [3.7551209474e-8 +/- 4.39e-19]
+PASS conditional fourth endpoint initial [-0.0016957430907 +/- 1.68e-14] [0.0015613545630 +/- 1.80e-14]
+PASS conditional fourth endpoint return [-0.0012545963467 +/- 4.08e-14] [0.0012912066072 +/- 3.76e-14]

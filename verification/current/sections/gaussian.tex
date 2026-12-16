@@ -1,0 +1,142 @@
+\section{Perturbation bounds for Gaussian mixtures}\label{app:gaussian}
+
+Two changes of the sender's policy enter the cost comparison.
+Within a group, spreading its actions about their mean changes the
+estimator fitted to the group means. Between two groups, changing their
+spacing or relative probability moves the observations at which the
+receiver has difficulty distinguishing them. We give bounds for both
+changes, with standard Gaussian observation noise throughout.
+
+\subsection{The gain from refitting}\label{sec:refitting}
+
+Let $\mu$ and $\nu=\mu+\lambda$ be nonzero finite positive action
+measures with finite second moments. Write $p=p_\mu$ and
+$1+u=p_\nu/p$. By the score identity \eqref{eq:score},
+$g_\nu-g_\mu=(\log(1+u))'$. Thus \eqref{eq:signed-change} gives
+\begin{equation}\label{eq:relative-refit}
+ U_\lambda=pu',\qquad
+ \int e_\mu\,d\nu-\mathcal R(\nu)=
+       \int \frac{p(u')^2}{1+u}\,dy .
+\end{equation}
+The first identity also follows by differentiating
+$u=(\phi*\lambda)/p$ for any finite signed measure $\lambda$.
+Hence $U_\lambda=0$ exactly when $\lambda$ is proportional to $\mu$,
+since Gaussian convolution is injective. In particular, if the total
+mass is fixed, equality of the fitted estimators determines the entire
+action distribution.
+
+For a finite mixture $\mu=\sum_i m_i\delta_{s_i}$ with $m_i>0$,
+put $\phi_i(y)=\phi(y-s_i)$, $\pi_i=m_i\phi_i/p$ and
+$Tf=\sum_i\pi_i f_i$. Write $\|h\|_p^2=\int h^2p$ and let
+$\Var_\pi$ denote variance under the weights $\pi_i(y)$ at fixed $y$.
+
+\begin{lem}[Derivative of a posterior average]\label{lem:posterior-derivative}
+Let $D=\max_i s_i-\min_i s_i$ and $c_D=\max(1,D^2/4)$.
+For polynomials $f_i$ put $C_i f_i=(y-s_i)f_i-f_i'$ and
+$Cf=(C_i f_i)_i$. With $g=g_\mu$,
+\begin{equation}\label{eq:posterior-derivative}
+\begin{aligned}
+ \|(Tf)'\|_p^2
+ &=\sum_i m_i\|f_i'\|_{\phi_i}^2+
+    \int p\big\{g'(Tf)^2+\Var_\pi(f)-\Var_\pi(Cf)\big\}\,dy\\
+ &\le\sum_i m_i\big(\|f_i'\|_{\phi_i}^2+c_D\|f_i\|_{\phi_i}^2\big).
+\end{aligned}
+\end{equation}
+\end{lem}
+\begin{proof}
+Differentiating $pTf$ gives $T(Cf)=(y-g)Tf-(Tf)'$.
+Squaring and integrating by parts yields
+$\|T(Cf)\|_p^2=\|(Tf)'\|_p^2+\int p(1-g')(Tf)^2$.
+For one atom this gives
+$\|C_i f_i\|_{\phi_i}^2=\|f_i'\|_{\phi_i}^2+\|f_i\|_{\phi_i}^2$.
+Subtract the first identity from the weighted sum of the single-atom
+identities and expand the two conditional variances.
+Finally $g'=\Var_\pi(s_i)\le D^2/4$, so
+$g'(Tf)^2+\Var_\pi(f)\le c_D T(f^2)$.
+\end{proof}
+
+Replace each $s_i$ by $s_i+W_i$, with $\E W_i=0$, $|W_i|\le b$,
+$v_i=\E W_i^2$ and $v=\max_i v_i$. For the new action measure
+$\nu=\sum_i m_i\mathcal L(s_i+W_i)$ the relative change in observation
+density is $u=Tf$, where
+\[
+ 1+f_i(y)=\E\exp\{(y-s_i)W_i-W_i^2/2\}
+ =1+\sum_{j\ge2}\frac{\E W_i^j}{j!}H_j(y-s_i).
+\]
+Jensen's inequality gives $1+u\ge e^{-v/2}$. The absence of a linear
+term explains the fourth-order gain from refitting. Indeed, by
+\eqref{eq:relative-refit} and \eqref{eq:posterior-derivative},
+\[
+ \int e_\mu\,d\nu-\mathcal R(\nu)
+ \le e^{v/2}\sum_i m_i v_i^2
+             \sum_{j\ge2}\frac{(j+c_D)b^{2j-4}}{j!}.
+\]
+Here $|\E W_i^j|\le v_i b^{j-2}$ and Hermite orthogonality gives
+the factor $j$ for differentiated terms. The factorial bounds give
+convergence of the series and its derivative in $L^2(\phi_i)$, so
+\eqref{eq:posterior-derivative} applies by polynomial approximation.
+The same bound on $\|u'\|_p^2$, without $e^{v/2}$, applies to any
+tail by restricting the sum to its orders. In Lemma~\ref{lem:refit}
+we use it only for the tail and keep the interaction of the two
+groups in the lower orders.
+
+\subsection{One expansion for reference and actual groups}\label{sec:even-kernel}
+One expansion will supply the risk and its derivatives for both
+the actual pair and the reference pair. Separate the exponential
+tails of the overlap kernel before expanding the Gaussian factor.
+The remainder of the kernel then decays three times as fast.
+
+In \eqref{eq:price-heat} put $G(d,L)=\E K(dZ-L)$,
+$G_k=(-\partial_L)^kG$, so $V=e^{-d^2/8-L/2}G$ and $A=d^2(V+V_L)$.
+Bounded Gaussian derivatives against the integrable kernel $K$ permit
+differentiation of the translated Gaussian
+under the integral. Write $x=d/2+L/d$, $y=d-x$, $v=L/d$, $\mu_j=\E|Z|^j$ and
+\[
+ b_j=[u^{2j}]\left(\pi\sec(\pi u)-\frac1{1/4-u^2}\right).
+\]
+Here $[u^j]$ extracts the coefficient of $u^j$. For any $n\ge1$,
+\begin{align*}
+ V&=\bar\Phi(x)+e^{-L}\bar\Phi(y)+
+ \phi(x)\sum_{j<n}\frac{b_jH_{2j}(v)}{d^{2j+1}}+
+ e^{-d^2/8-L/2}\mathcal E,\\
+ |\partial_L^k\mathcal E|&\le
+ \frac{2\phi(0)\mu_{2n+k}}{(3/2)^{2n+1}d^{2n+k+1}} .
+\end{align*}
+Indeed $G=\int K(t)\phi((L+t)/d)\,dt/d$.
+Subtract $e^{-|t|/2}$ from $K$ and integrate that term exactly
+to obtain the two tails. The residual is even, of magnitude
+$e^{-3|t|/2}/(1+e^{-|t|})$, with moment of order $2j$ equal to
+$(2j)!b_j$. Indeed for $|u|<1/2$ integrate $e^{ut}K(t)$ between
+$\R$ and $\R+2\pi i$. The vertical sides vanish and the residue at
+$\pi i$ gives $(1+e^{2\pi iu})\int e^{ut}K(t)\,dt=2\pi e^{\pi iu}$. Expand only the Gaussian through
+degree $2n-1$ in $t$. The Fourier integral for the standard Gaussian
+gives $\sup |\phi^{(j)}|\le\phi(0)\mu_j$, proving the stated error
+also after differentiation.
+
+\paragraph{Changes in both parameters.}
+At a constant center $(D,l)$ put $m_i=D^{i+1}G_i(D,l)$.
+For $a=(l-L)/D$, $b=d^2/D^2-1$, set $p_j=[t^j]e^{at+bt^2/2}$.
+For $|b|<1$, Fourier inversion gives
+\[
+ D^{k+1}G_k(d,L)=\frac1{2\pi}\iint K(t)e^{i\xi(t+l)/D-\xi^2/2}
+ (-i\xi)^k e^{-ia\xi-b\xi^2/2}\,dt\,d\xi
+ =\sum_{j\ge0}p_jm_{k+j}.
+\]
+Gaussian domination permits expansion of the last exponential.
+Taking $a=b=0$ gives $|m_i|\le\sqrt{\pi/2}\,\mu_i$.
+
+\paragraph{A common tail bound.}
+Use absolute values or the coefficient norm of Section~\extref{sup:pairs}.
+Write $A=\|a\|$, $B_0=\|b\|$. For $u_j=\|p_j\|$ take
+$(\alpha,\beta)=(A,B_0)/(N+1)$. For $u_j=\|p_j\|\mu_{k+j}$ take
+$\alpha=A\sqrt{N+1+k}/(N+1)$,
+$\beta=B_0\max\{1,(N+k)/(N+1)\}$.
+In either case $jp_j=ap_{j-1}+bp_{j-2}$ gives
+$u_j\le\alpha u_{j-1}+\beta u_{j-2}$ for $j>N$, since
+$\mu_i=(i-1)\mu_{i-2}$ and $\mu_i\le\sqrt i\,\mu_{i-1}$.
+Thus for $\alpha+\beta<1$,
+\[
+ \sum_{j>N}u_j\le\frac{(\alpha+\beta)u_N+\beta u_{N-1}}{1-\alpha-\beta}.
+\]
+For the translation multiply the weighted bound by $\sqrt{\pi/2}$.
+Section~\extref{sup:pairs} specifies the orders used for the cost comparison.

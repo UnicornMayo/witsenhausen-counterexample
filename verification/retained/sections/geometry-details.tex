@@ -1,0 +1,1176 @@
+\section{Gaussian localization and reconstruction}\label{app:geometry}
+
+We prove Proposition~\ref{prop:geometry}. A retained interval can
+end before the next switch. Truncating a branch changes its
+conditional mean and mass, while the MMSE estimator still uses
+the entire law. Matching the four central ranks in aggregate
+gives a displacement independent of either stopping point.
+
+We use this distinction twice. Nine groups exclude large displacements
+even if we have to supply a missing end group. Eleven groups narrow
+the displacement while the two fifth branches may still be incomplete.
+The sharper estimate determines where they end and how far the next
+branches extend.
+
+We use Supplements I, H and L of Appendix~\ref{sec:register} for the
+initial ordering and force estimates. The calculations supporting
+the local inequalities below are collected in \path{Localization.pdf},
+cited as \emph{Localization}. The trial data are specified in
+Appendix~\ref{sec:phase-price-D}.
+
+\subsection{Entry into the ordered class}\label{app:successors}
+\input{sections/contact-application}
+
+\paragraph{Mass and action bounds on a retained interval.}
+For all uses of Lemmas~\ref{lem:panel-change} and
+\ref{lem:two-prefixes} take \(\sigma=5\).
+If \(31\le l\le41\) and \(D,D_0\ge4\), the choices \(t=4\)
+and \(\lambda=1.8\) give
+\begin{equation}\label{eq:prefix-constants}
+ \E Y\le25/l,\qquad \E\min\{Y,D\}\ge1/1.8-4/(e^{7.2}-1)>.55 .
+\end{equation}
+
+\paragraph{From a passing path to occupied groups.}
+The dynamic program in Section~\ref{sec:localization} controls
+successive minima of the risk, including those that might never be
+used. To infer occupation we must also control actions that tie
+only at a switch. Such an action may carry no mass and yet prevent
+a neighboring branch from continuing.
+
+Section~1.1 of \emph{Localization} specifies the edge tests.
+The lower bound on pointwise cost is capped at \(.34\), or
+\(.48\) for gaps satisfying the stronger test there. The latter
+bound follows by applying Lemma~\ref{lem:project-binary} to an
+intermediate action and its two neighbors. The correction in Supplement I, Section~3.1,
+adds the sum of the binary bounds for adjacent pairs and
+subtracts the weighted error labels, once per vertex. One random draw rounds
+all locations on the path. On a path passing all tests, each central grid
+point has a predecessor in the appropriate orientation that
+implies the smaller error bound.
+For the first exterior risk minimizer the predecessor bound
+gives risk at most \(.11\) through \(10.40\) and \(.13\)
+through \(11.65\).
+
+Use the geometry of Supplement H, \emph{Measured wings}, Theorem~1, with
+the replacements below for Section~2 and the far-contact test.
+At an optimum, changing the action on a ray cannot reduce the cost.
+We use only the occupation bounds proved below. The third
+exterior branch stops at departure or radius \(4.40\), retaining
+the full following ray even at an artificial end.
+
+We use outward coordinates and reflect source, action, observation
+and estimator together on the left. Write \(\phi\) for the standard
+normal density and \(q\) for the source survival function.
+
+\subsubsection{Contacts near a risk minimum}\label{sec:short}
+
+Translate a stationary minimum to zero and orient the axis toward
+the contact. Write \(A(y)\) for the risk at displacement \(y\)
+and \(p=A(0)\). Call a contact short if \(y<.59\) and \(A(y)<.27\).
+We show that a contact with \(0\le y\le3.16\) is short in each
+of the following cases. In each case
+the first set of parameters gives the early comparison of
+Supplement I, Theorem~3, and the second covers the outer groups.
+\begin{enumerate}
+\item For a single minimum let \(p\le P\) and the source distance
+be at most \(H\), where
+\((P,H)=(.17,4.40)\) or \((.154,4.65)\).
+\item With \(p\le P\), let an action at distance \(d\) in the
+same direction have risk at most \(Y\). Take
+\[
+ \begin{array}{cc|cc}
+ P&Y&\text{range of }d&D\\\midrule
+ .17&.17&3.60<d\le8.60&8.60\\
+ .156&.092&5.70\le d\le9.44&9.44
+ \end{array}
+\]
+In the first row we use the nearer of two minima. In the
+second the competing action may be the preceding mean.
+\end{enumerate}
+
+Write \(h=.59\). At a stationary minimum with \(p\le.17\),
+Section~6 of the entry supplement gives
+\begin{equation}\label{eq:contact-moments}
+\begin{aligned}
+ A'(y)&>y[.528+3.5(.17-p)] &&(0<y\le h),\\
+ A'(y)&>.310+2(.17-p) &&(h\le y\le1.52),\\
+ yA'(y)&>(1-.7y^2)A(y)-(1+1.4y^2)p
+                   +y^2(.625+.115y^2) &&(0<y\le h).
+\end{aligned}
+\end{equation}
+These inequalities hold between contacts as well.
+Compare the contact with the minimum or with a random choice between
+the minimum and its competitor that has the same mean as the contact.
+In the two cases this gives
+\[
+ A(y)\le P+y(b-ay),\quad
+ b=2aH\quad\text{or}\quad b=aD+(Y-P)/D .
+\]
+Combining this upper bound with stationarity and
+\eqref{eq:contact-moments} handles \(y\le1.52\). At larger distances
+the binary risk bound for the minimum and the contact contradicts the
+same upper bound. The details, including the exclusion of a second
+contact out to source distance \(2.20\) and the initial switches,
+are in \emph{Localization}, Section~1.2.
+
+\begin{lem}\label{lem:diagonal-attachment}
+A local minimum \(n\) of \(e\) with \(e(n)\le.17\) is the unique
+contact at state \(n\). At a departure \(t<n\) suppose every
+contact except the inward limit exceeds \(v+L\). Take \(v,n\)
+as the opposing action and risk minimizer in either row of case 2 above.
+If \(L>(n-v)/2\) and \(n-v-L\le3.16\), there is a unique
+outgoing limit, attached to the branch through \(n\).
+\end{lem}
+\begin{proof}
+Apply the stationary point test of Appendix~\ref{sec:order}
+with \(\sqrt{.17/a}<3.60\) and Lemma~\ref{lem:gaussian-separation}.
+Order puts every other tie at \(t\), even an unused one, and
+every contact through \(n\) for \(t<x\le n\), in \((v+L,n]\).
+Case 2 makes them short. Strict convexity gives uniqueness,
+then closedness and analytic inversion give the branch.
+\end{proof}
+
+\paragraph{A bound from the earlier population.}
+At a state \(x\) fix any contact \(s\) and put \(F(z)=s-g(s-z)\).
+A lower bound on the density of the earlier population gives a
+lower bound on the contribution \(\E F(Z)_+^2\) to the risk
+at \(s\). The proof in \emph{Localization}, Section~1.3, integrates
+bounds on each level of \(F\) and applies Jensen's inequality
+once to their thresholds. It will also apply at the outer switches.
+
+\subsubsection{The first two departures}\label{sec:early-departures}
+Use Sections~1 and 3--5 of \emph{Measured wings} in Supplement H
+and the hypotheses in \path{proof/Ordinary-lower/H63/Inputs.md}.
+First apply \path{Persistence.pdf} to rule out continuation
+through the prescribed radius. At the true departure apply
+Section~4 of \path{Departure-layers.pdf} in the order given
+there, using Section~5 of the entry supplement for the ten
+four-corner tests. Rows A--D correspond to successive ranges of
+the risk minimizer \(y\) ending at \(10.40,11.65,15.20,23.30\).
+In A--C the first separation bound precedes the stronger departure
+test. For slopes use Supplement I, Theorem~4, with Section~6 of the
+entry supplement. At an endpoint truncated before a switch
+retain both terms of Supplement I, Section~6.2.
+
+Write \(y-c,T=y+r\) for the switches on either side of \(y\).
+We have \(2.08<c<4.36,\ 2.75<r<R_*\), with
+\((R_*,D_*)=(4.15,8.06)\) through \(y=15.20\) and \((4.40,8.60)\)
+thereafter through \(23.30\). The slope is below \(.047\),
+width below \(.386\), minimum action above \(y-.201\) and
+all subsequent actions exceed \(y+4.53\). The incoming gap
+exceeds \(4.92\), initially by the window test and subsequently
+by the improvement below.
+
+Apply Proposition~1.1 and Theorem~2.1 of Supplement H, \emph{One trial
+for occupation and spacing}, checked by \texttt{SuccessorEarly.py}.
+All earlier actions lie at least \(4.92\) below the matched
+origin. Average the auxiliary weights \((1-v/R)_+\) at a common
+upper conditional source rank, with \(v\) the excess above each
+trial threshold and \(R\) its auxiliary radius. This counts the
+excess estimation error on the unchanged prefix only once.
+The normalized saving plus the weighted risk shortfall exceeds
+\(.00085\). The normalized saving alone exceeds \(.00400\)
+if every outward minimum is at least \(D_*\) away. Apply these
+bounds separately. With \(\Delta\le0\) the
+first outward component has conditional mass above \(.005\)
+and minimum risk below \(.1686\) by the proposition, hence
+also the weaker \(.0035,.1690\) required here, by \eqref{eq:massquality}. Its minimizer
+\(n<y+D_*\) counts even in a spacing test that includes unused
+components. The unique best response at state \(n\) is \(n\) by
+Lemma~\ref{lem:diagonal-attachment}. Thus \(n>T\), since otherwise the old short branch
+would supply another contact.
+
+After each far test use Lemma~\ref{lem:diagonal-attachment}
+with \(v=y\) and \(L=5.10,5.45\), respectively, since
+\(8.06-5.10,\ 8.60-5.45<3.16\). This includes source distances
+beyond \(4.40\).
+To justify the far-contact tests, let \(m\) denote the previous risk minimizer
+and write \(s=m+t\), \(y=n-s\) for a proposed competing contact at
+the departure. Apply the integrated likelihood bound towards the earlier
+population, obtaining a lower bound \(P(t)\) for this part of the
+error. In the opposite direction, projecting the estimator onto
+\([s,n]\) gives the binary bound with weight three at \(n\). The
+two bounds use disjoint parts of the squared error. On the other
+hand, mixing \(m,n\) to give mean \(s\) bounds its cost from above.
+Thus
+\[
+ P(t)+(\mathcal B_3(y)-.51)_+\le e(s)\le .17+.04ty .
+\]
+The tests in \emph{Localization}, Section~1.3, exclude \(t\le
+5.10\) and \(t\le5.45\) in the respective rows.
+
+At the first switch use the first row with
+\(c>2.38\) and displacement factor below \(.047\). All far offsets exceed
+\(5.10\). In row A this gives a gap above \(5.10-.04619(4)>4.52\).
+The other gap exceeds \(5.08\), the length is below \(8.19\)
+and the width below \(.386\). Column four of Supplement I, Theorem~4,
+now gives slope below \(.039573\), as in B and C. Thus the next
+trial has incoming gap above \(5.10-.039675(4.15)>4.92\).
+The next risk minimizer lies in \((12.60,23.26)\), so C or D gives displacement factor below
+\(.040\), incoming length above \(2.08\) and preliminary far offset
+above \(4.78\). Row 2 gives offset above \(5.45\), hence gap above
+\(5.45-.039675(4.40)>5.27\). Retain \(D_*=8.06\) when \(y\le15.20\).
+
+These two switches lie in \((10.25,27.66)\).
+
+
+\subsection{Reconstruction at a common displacement}\label{app:alignment}
+
+With the orientation of Section~\ref{sec:benchmark}, nine retained
+groups give \(\beta\in[-.162,1.65]\), and eight give
+\(\beta\in[-.012,3.67]\) with a shorter positive side.
+Adding the missing group costs most when its mass is large.
+In that range we force its occupation, so \(\beta\) alone determines
+the number of retained groups. Fix one minimizer and keep both rays in its MMSE estimator.
+
+\paragraph{Extending the shorter partition.}
+Write \(u_i\) for the conditional action means, \(t_i\) for the
+outward boundaries, \(d_i=u_{i+1}-u_i\) and \(\ell_i\) for the inner
+to outer log mass ratios. The spacing \(d_i\) compares means, whereas \(\D\) uses the trial
+jumps \(\Delta_j\). We call each side of the middle group a wing. On the shorter side through
+\(\beta=1.65\) the third fixed point lies in \((20.804,22.876)\).
+The persistence test forces a true switch before the cap. The
+second transition of Appendix~\ref{sec:early-departures} therefore
+applies again, with \((R_*,D_*)=(4.40,8.60)\). The former terminal group
+keeps its switch, mass and mean. Its incoming pair satisfies
+row 2 of the spacing and offset bounds in Supplement L, Section~1.2,
+and the new terminal pair satisfies row 3
+(\emph{Localization}, Section~2.1). This gives nine groups through
+\(\beta=1.65\) and eight above it. A negative middle mean can only
+come from two long wings, in which case we reflect the entire law.
+
+\subsubsection{The two wings at a fixed middle mean}
+
+Write \(n=4\) or \(3\) for the number of spacings on the right. The left
+always has four. We bound the errors relative to moving trial boundaries, since
+the boundaries themselves travel much farther than these errors.
+Write \(k_i=t_i-(u_i+u_{i+1})/2\).
+When the right wing is short, comparing the fixed points on either
+side of the first left switch also gives
+\[
+ 2\beta-d\le\frac{.03(g_+-g_--2k)+.088}{.97},
+ \quad d=d_0^-,\quad k=k_0^- .
+\]
+Here \(g_+,g_-\) are the mean source distances on its right and left.
+We use this inequality to retain the convention that the fixed point nearer
+zero was selected (\emph{Localization}, Section~2.1).
+
+Use the force and equal-cost equations of Supplement L,
+Section~1.2, in coordinates \(y=(d_i,k_i)\) on the right and
+then the left, listing spacings first on each side. For each
+adjacent pair, integrate the derivative of the pair's estimation
+risk over the inner group and divide by the retained mass of
+the outer group. Denote this normalized force by \(H_i\).
+The pair estimator includes any attached ray. We bound the
+difference between \(H_i\) and the normalized full force \(A_i\)
+separately.
+
+Freeze the multipliers, costs, errors, endpoint gains, terminal
+distances and tail terms at the physical solution. Recompute all
+masses with the same central mass \(q(-t_0^-)-q(t_0^+)\).
+As in Supplement L, \emph{Solving by inclusion}, compute
+\(H_i\) backwards by (1) and use it in the risk increments at
+the group means. The force equations in \(f(\beta,y)=0\)
+have residuals \(\log(\tau_i F_i)-\log H_i\), where \(F_i\)
+is the binary force and \(\tau_i\) its multiplier. For the
+equal-cost equations subtract the right side of (2) in that
+supplement from \(2ad_i k_i\).
+For side \(o=\pm1\) use the nine-panel boundaries \(Q_i(o\beta)\) and
+quartics \(U_i\) from \texttt{basis} in \texttt{two\_boxes.py}
+at \(o\beta\), with \(U_0=o\beta\).
+The reference \(P\) has coordinates
+\[
+ \widehat d_i=U_{i+1}-U_i,\qquad
+ \widehat k_i=Q_i(o\beta)-(U_i+U_{i+1})/2 .
+\]
+Thus \(v=y-P(\beta)\) gives the exact projections \(Mv\)
+\[
+ t_i-Q_i(o\beta)=\sum_{j<i}v_{d_j}+v_{d_i}/2+v_{k_i},
+ \qquad u_{i+1}-U_{i+1}=\sum_{j\le i}v_{d_j}.
+\]
+
+At fixed \(\beta\) subtract the equations at the reference from
+those at the physical solution. Put \(r=-f(\beta,P(\beta))\).
+For each force row multiply the log difference by the logarithmic
+mean of the two positive endpoint forces. This avoids taking
+the logarithm of an intermediate force. Divide each force
+row by its spacing coefficient and each equal-cost row by its offset
+coefficient. This gives \(Av=Tr\) with diagonal \(T\), as derived
+in \emph{Compact comparisons} in the verification supplement.
+Use the two inclusions in \eqref{eq:projected} with \(C\)
+an approximate inverse of the midpoint of the enclosure of \(A\).
+For \(\Lambda=CT,MCT\) take the coordinatewise hull over equal
+parts \(I_0\) of the current \(\beta\)-interval with midpoints
+\(b_0\), of
+\[
+ -\Lambda f(b_0,P(b_0))
+ -\Lambda[\partial_\beta f+f_y P']_{I_0}(I_0-b_0).
+\]
+This encloses \(\Lambda r\) by differentiating only along the reference.
+Use four parts throughout the central calculation.
+
+\paragraph{Preserving the common solution.}
+A retained branch also constrains its one-sided limits and
+moments. If \(Y=S-u\) and \(W=X-\bar x\) denote the centered
+action and source on the group, stationarity gives
+\[
+ 2aY+e'(u+Y)-e'(u)=2aW+2a(\bar x-u)-e'(u).
+\]
+Taking powers and expectations tightens the enclosures for the
+moments of \(Y\). Substituting the two source endpoints then
+bounds both one-sided limits. \emph{Localization}, Section~2.2, gives
+the inequalities used at each step. Each intersection keeps
+the same physical solution. We do not assume that the iteration
+converges to it.
+
+\subsubsection{Matching the four central switches}
+The four central errors determine a common displacement before
+we know whether either outer interval ends at a switch.
+For \(\beta\ge .057\) use the nine-panel trial. The two ranges are
+\([.057,1.65]\) with four spacings on the right and \([1.65,3.67]\)
+with three. In the latter case the choice of the nearer fixed point and the
+finite enclosures give \(\beta<3.35\). For \(0\le\beta\le .057\)
+both wings have four retained groups beyond the middle. Use the
+eleven-panel trial to match the inner switches in this case.
+The moment updates in \emph{Localization}, Section~2.2, retain
+the same physical bounds on both wings.
+
+\paragraph{A common bracket for both trials.}
+The inner pair of boundaries moves more probability per unit distance.
+Its accuracy therefore matters more than that of the next pair.
+Write the four signed locations as \(o t_i\) and \(oQ_i(ob)\),
+where \(o=\pm1\) denotes the wing and \(i=0,1\). Suppose
+\(|t_i-Q_i(ob_0)|<e_i\) and \(Q_i'>1\) on the respective brackets.
+At \(b=b_0+\sigma h,\ \sigma=\pm1\), let \(\bar\gamma_{oi}\)
+be the mean density between the two signed locations. Then
+\begin{equation}\label{eq:phase-test}
+ \sigma\Pi(b)\le\sum_{o,i}\bar\gamma_{oi}(e_i-h)
+ \le -l(h-e_0)+u(e_1-h),
+\end{equation}
+provided \(e_0<h<e_1\), \(\sum_o\bar\gamma_{o0}\ge l\) and
+\(\sum_o\bar\gamma_{o1}\le u\). The same density multiplies the
+initial error and the motion of each boundary. Thus any tested radius
+\(h>(le_0+ue_1)/(l+u)\) brackets the unique zero, since every
+signed trial boundary increases.
+
+The two applications use the following bounds. The margin is the
+amount by which the last expression in \eqref{eq:phase-test}
+is negative.
+\[
+\begin{array}{c|cc|cc|cc|r}
+ \text{trial}&b_0&h&e_0&e_1&l&u&10^6\,\text{margin}\\\midrule
+ 9&\beta&.006&.00421&.00855&.09&.051&31.05\\
+ 11&1.00493\beta&.00025&.0002&.0004&.126&.024&2.7
+\end{array}
+\]
+Both rows use one reconstruction in \path{verification/Phase.py}.
+The input intervals allow the perturbations of \path{Supported.pdf},
+Sections~3--5. Setting the source transformation to the identity
+gives the present case. For the nine-panel cuts \(Q_i(t)=\sum_k c_{ik}T_k(t/3.8)\), the Chebyshev bound
+\(|T_k'|\le k^2\) gives, on \(|t|\le3.8\),
+\[
+ 3.8Q_i'(t)\ge c_{i1}-\sum_{k\ge2}k^2|c_{ik}|>3.82 .
+\]
+Bound the affine part at its endpoints for \(0\le b\le3.8\)
+and enlarge by \(e_i+\sum_{k\ge2}|c_{ik}|\).
+The two absolute coordinates for \(i=0\) are below \(7.2,3.4\),
+and those for \(i=1\) exceed \(9.9,6\), giving the stated density
+bounds. Thus \(.05<b<3.38\), and on the short chain
+\(b>1.65-.006\), so \(b^2>2.7\).
+
+For eleven panels we retain the same reference \(P\) in the
+physical equations, with the nine-panel polynomials and quartic
+means. One further stage of two comparisons gives \(27\) branch
+updates in all. Relative to the eleven-panel boundaries
+\(Q_i(t)=q_i+s_it\) the error bounds on either wing are
+\[
+ |t_i-Q_i(ob_0)|<e_i,\quad
+ (e_0,e_1,e_2,e_3)=10^{-6}(200,400,600,2300).
+\]
+Here \(1<s_i<1.153\). On \(q_i\pm(.0576s_i+e_i)\) the first
+absolute coordinate is below \(3.4\) and the second exceeds \(9.9\).
+Thus \(2\gamma(3.4)>.126\) and \(2\gamma(9.9)<.024\) give the
+second row. All eight errors remain below \(e_i+hs_i<.0026\)
+throughout this bracket.
+
+\subsubsection{Completing the nine-panel comparison}
+We first use the bracket for nine panels.
+On each retained group add the range of the centered action
+to the bound on its mean minus the moving constant coefficient.
+The resulting radius is below \(.21\) throughout the bracket,
+including at a censored endpoint.
+Each long endpoint exceeds its trial endpoint by more than \(.25\).
+The short endpoint \(z\) satisfies \(z-u_3>3.68\).
+Here use for \(e_i\) the individual projected error bound at each
+corresponding boundary, before rounding up the first two bounds for the
+displacement test. With \(r_i=e_i+h\sup|Q_i'|\), or zero at a shared boundary, we have
+\[
+ \max_i r_i<.036,\quad
+ \max_i r_i(|Q_i(ob)|+r_i)<.72 .
+\]
+For each of the nine trial lengths the constant Chebyshev coefficient
+exceeds the sum of the absolute values of the other coefficients by more than \(6.50\).
+
+\paragraph{Mass tolerances for all three comparisons.}
+Every trial length exceeds \(6.5\). All boundary displacements below are
+less than \(.04\), so we can use the same minimum length \(6\)
+in Lemma~\ref{lem:panel-change}. The following bounds on \(E_A\)
+suffice, with a shared exterior endpoint on each side.
+\[
+\begin{array}{r|rr|ccc}
+ n&A&E_A\le&K(A,A+6)<&|\log(\tilde m/m)|<&|\tilde m/m-1|<\\\midrule
+ 9&20&.036&.86&.031&.032\\
+ 11&32.11&.018&1.32&.030&.031\\
+ 13&41&.016&1.68&.030&.031
+\end{array}
+\]
+Indeed \(\rho\le e^{-5.52}<1/200\) in the first row and
+\(\rho<.001\) in the other two. For nine panels the preceding
+product bound gives \(E_A\le\max\{.036,.72/A\}\), including across
+the middle. For the longer trials we check below that every
+internal boundary has modulus at most \(A\), so the largest boundary error
+suffices.
+
+\paragraph{An extra group on the shorter wing.}
+If the right wing is short, write \(r\) for the proposed last
+internal boundary, \(R\) for the right trial endpoint and \(c\) for the
+last trial constant. Trim the third group at \(r\), or continue the
+inward limit to \(r\), and use \(c\) on \((r,R)\).
+Deleting the ray offsets the cost of continuation. Indeed
+\eqref{eq:debit} gives a saving greater than \(.43a q(r)\)
+at the original estimator. Recompute the MMSE estimator for
+the retained prefix. Adding the last group then increases the
+cost by at most \((.49+.52+.002)q(r)\), including movement and
+both contributions to the estimation cost.
+Thus the net increase is below \(q(r)<1.05\cdot10^{-7}\)
+(\emph{Localization}, Section~2.3). This artificial boundary
+does not enter the force equations for the original law.
+
+\paragraph{Excluding the outer range of displacements.}
+At the common zero let \(S_I\) be the nine-group comparison.
+On a long wing the trial endpoint lies inside the last retained
+group. On a short wing the constant continuation stays in its band,
+the added action equals the moving constant and the inserted
+boundary agrees exactly. Since the common left endpoint cancels in
+each rank difference, the signed sum remains zero. Use the
+completed mass bounds with the original source weights. By
+\eqref{eq:uniform} and the completion estimate,
+\[
+ \underline J_9(b)+.08\D+.00025\|\xi\|_n^2
+ \le J_I(S_I)
+ \le J_*+\ind_{\{\text{short wing}\}}\,1.05\cdot10^{-7}.
+\]
+For the right inequality first restrict at the original estimator,
+then minimize the estimation cost on the retained interval before
+adding a group. Proposition~\ref{prop:phase-chords-D} gives \(\underline J_9(b)>U\)
+throughout the bracket. On a short wing \(b^2>2.7\) gives
+\(\underline J_9(b)-U>1.074\cdot10^{-7}\). Both alternatives contradict
+\(J_*\le U\).
+
+\paragraph{The remaining range.}
+Consequently \(0\le\beta<.057\). From now on \(b\) is the
+eleven-panel match above, with \(|b|<.060\).
+The central enclosure places each action in groups \(-4,\ldots,4\)
+within \(.160\) of its translated reference level at \(b=0\).
+The shift of its moving constant coefficient differs from \(b\)
+by less than \(.012\), using the velocities of the nine inner
+panels and \(|b|\le.060\). Thus the required \(.21\) bands
+about these moving coefficients apply.
+This argument permits a truncated endpoint. We next show that each endpoint is a switch.
+
+
+\subsection{A sufficient length for the fifth branch}
+\label{app:attach}
+
+For the eleven-panel comparison it suffices that the fifth branch on each side
+extend past \(39.60\) in outward coordinates. To avoid
+assuming this conclusion in the cost comparison we stop each branch
+at a provisional endpoint and retain the remaining ray. We first
+derive two tests that apply at either departure.
+
+\subsubsection{Stopping one branch and attaching the next}\label{sec:pass}
+We can test persistence at any state without knowing whether a
+new branch starts there. At a genuine departure the separate
+occupation test gives a risk minimum through which the outgoing branch must pass.
+
+\begin{lem}[Stopping and attaching]\label{lem:pass-branch}
+Fix one minimizing pair with its full MMSE estimator. On the left reflect
+source, actions, observations and estimator together.
+\begin{enumerate}
+\item Let \(t>0\) be any threshold and \(o\) any origin. Suppose
+\(H(t)\ge as^2\), with \(s>0\). Put \(b=o+d-t<s\) and take
+\(\sigma\ge m_0(t)\). Replacing the suffix by \(o+d\) gives
+\begin{equation}\label{eq:stop-gain}
+ \Delta/q(t)\ge
+ a\big[(s-b)(s+b-2\sigma)-2\sigma^2e^{-s/\sigma}\big]-B_1(d),
+\end{equation}
+where \(B_1\) uses the prefix at \(t\), translated by \(o\).
+
+\item Under the attachment conclusion of
+Lemma~\ref{lem:b-occupation} at \(t\), put \(d=m-v,\ C=m-t\).
+Then
+\begin{equation}\label{eq:entry-cost}
+ C^2/27\le H(t)
+ \le\min\{e(v)+a(d-C)^2,\ e(m)+aC^2\}.
+\end{equation}
+For a cap \(m+C_0\) use \(C_0=4.40\) or, if \(e(m)\le.154\),
+any \(2.20<C_0\le4.65\). Stop the branch there or at
+its first far contact beyond \(m\), whichever comes first.
+Its endpoint \(B\) exceeds
+\(m+2.20\). From \(S(t+)\) to \(S(B-)\) we have
+\(|S-m|<.59,\ e(S)<.27\), hence width at most \(1.18\).
+A tie at the cap counts as a departure.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Section~\ref{sec:concentrations} gives \(H(t+V)\ge a(s-V)_+^2\).
+Apply Lemma~\ref{lem:suffix} with \(\mathcal C=0\),
+\(K(x)=a(t+s-x)_+^2\) and trial action \(o+d\). Integrating and
+increasing the mean excess to \(\sigma\) gives \eqref{eq:stop-gain}
+since \(b<s\).
+
+At the outgoing limit write \(S(t+)=m-y\), \(0\le y<.59\).
+Integrating the first inequality in \eqref{eq:contact-moments} gives
+\[
+ e(m-y)\ge e(m)(1-1.75y^2)+(.528+3.5\cdot.17)y^2/2\ge y^2/2.
+\]
+Minimizing \(y^2/2+(C-y)^2/25\) over the real line gives \(C^2/27\).
+Testing \(v\) and \(m\) gives the two upper bounds.
+
+By case 1 of Appendix~\ref{sec:short}, every contact out to
+the cap is short or has displacement above
+\(3.16\), and only short contacts occur through \(2.20\).
+By closedness the first far contact, if any, lies strictly
+beyond \(2.20\) and shares its state with the short inward
+limit. Otherwise the short branch continues through the cap.
+\end{proof}
+
+The two persistence tests use the same estimate for \(B_1\) as
+the occupation tests below. On either side the following
+conditions give a strictly positive saving in \eqref{eq:stop-gain}
+and hence exclude the proposed endpoint. The symbols \(\mu,v\)
+denote mean actions on consecutive retained intervals and \(T,R_0\) their respective
+endpoints. The constant trial satisfies \(\sigma<b<\bar b<s\)
+and \(B_1(d)<\bar U\). The test at \(R_0\) requires the first location bounds
+at \(T\), independently of whether \(R_0\) is a departure.
+\[
+\begin{array}{c|cc|rr|rr|r}
+ &o&t&s&\sigma& \bar b&\bar U&\text{saving above}\\\midrule
+ 5&\mu&T\ge\mu+4.39&4.40&.79&3.76&.147&.020\\
+ 6&v&R_0\ge v+4.70&4.66&.62&4.07&.165&.011
+\end{array}
+\]
+The hypotheses and numerical estimates in these two applications
+are specified in \emph{Localization}, Section~3.2.
+
+\subsubsection{Occupation at a true departure}\label{sec:outer-occupation}
+Let \(R\) denote the true departure after \(T\).
+At \(X_0=T\) or \(R\) translate by the preceding action mean,
+respectively \(\mu\) or \(v\). Write \(z_0\) for the translated
+switch, \(x=z_0+(X-X_0)\) and \(m=m_0(X_0)\). The alternative sends one action
+\(d\), chosen as an affine function of the log mass ratio between
+the preceding group and the remaining ray. The key is to use a
+common point \(K=d+1\) in the two lower estimates of
+Lemma~\ref{lem:suffix-branch}. Under the bounds in
+\emph{Localization}, Section~3.1, the two costs of avoiding the
+intended component satisfy
+\[
+ A(x)\ge p/4+\alpha_1(K-x)_+^2,\qquad
+ C(x)\ge\alpha_2(K-x)_+^2,\qquad
+ \alpha_1^{-1}=25+1/\lambda,\quad\alpha_2^{-1}=25+1/.47+3 .
+\]
+Here \(p,\lambda\) are \((.17,.118)\) and
+\((.155,.13375)\), respectively. The cost of the trial is at most
+\(a(d-x)^2+U_{\rm loc}\), with
+\(U_{\rm loc}=.1465,.16465\) and \(b=d-z_0\) in
+\([3.73,4.09],[4,4.36]\). Use \(m\in[.73,.755],[.59,.606]\).
+The smaller lower bound minus this upper bound is concave in
+\(K-x\), because both quadratic coefficients are below \(a\).
+Thus in both tests the excess may be replaced by \(mZ\),
+where \(Z\) has the exponential distribution of mean one.
+Put \(z=b+1,\ \delta_*=\alpha_2-\alpha_1>0\) and
+\(s=\sqrt{p/(4\delta_*)}\). Take \(\eta=3/4\) in Lemma~\ref{lem:suffix-branch}.
+Under the exponential comparison the minimum of the two lower
+bounds at \(r=z-mZ\) equals
+\(\alpha_2 r_+^2-\delta_*(r_+^2-s^2)_+\).
+Since \(z>s>2m\), integrating gives the following lower bound
+on \(\mathcal M(d)\) and hence on \(\E_+\mathcal C\), where \(L_m(t)=t^2-2mt+2m^2\),
+\[
+ \frac p4+\alpha_1 L_m(z)-aL_m(b)-U_{\rm loc}
+ -2\alpha_2 m^2e^{-z/m}-2\delta_*m(s-m)e^{-(z-s)/m}.
+\]
+Both subtracted exponential terms increase with \(m\). The polynomial part
+decreases since \(b<2m+\lambda/a\). By concavity in \(b\) only
+its two endpoints at the upper \(m\) are needed. Bounding each
+\(e^{-x}\) above by \(1/\sum_{i=0}^8 x^i/i!\) gives lower bounds
+\(.00475,.00182\), respectively (\texttt{Continue.py}).
+Dividing by \(1-\eta=1/4\) in Lemma~\ref{lem:suffix-branch} shows
+that the conditional mass times the risk shortfall at the minimum
+exceeds \(.019\) and \(.00728\), respectively. The shortfall is at
+most \(p\) and the mass is at most one. Thus
+\[
+ \begin{array}{c|c|c|c}
+ \text{group}&\text{minimum}&\text{conditional mass}&\text{risk}\\\midrule
+ 5&5.70<n-\mu<8.79&>.019/.17>.1117&e_g(n)<.151\\
+ 6&7.54<m_6-v<9.439&>.00728/.155>.0469&e_g(m_6)<.14772
+ \end{array}
+\]
+Attachment also requires the bound on every other contact at
+the switch, including unused ties.
+
+\subsubsection{The switch out of group 4}
+
+On either wing let \(Q=Q_4(\theta)\) be the outward trial boundary
+into group 5, with \(\theta=b\) on the right and \(-b\) on the
+left. Let \(\mu=u_4\) and \(M\) be the mean action and mass of the retained fourth group. Put \(z=T-\mu,\ P_T=H(T)-az^2\). In both comparisons
+of the switch use the same constants
+\[
+ \zeta=4.1464,\qquad L=9.0255,\qquad p=.0185,
+ \qquad c=.08,\quad\tau=.219 .
+\]
+Express the endpoint and log mass ratio relative to \(x_0=\mu+\zeta\). Put
+\[
+ s=T-x_0=z-\zeta,\quad Y=x_0-Q,\quad
+ B_0=\log(M/q(x_0))-L,\quad J_0=P_T-p+c\tau s .
+\]
+Before resolving the endpoint we have
+\[
+ |Y|<.005,\qquad |B_0|<.028,\qquad |J_0|<.0017 .
+\]
+In addition \(27.75<\mu<27.90\), \(31.66<T<32.52\),
+\(3.946<z<4.611\). Also \(8.99<\log(M/q(\mu+4.15))<9.07\). The centered fourth support is in
+\([-.030,.24]\). In millionths its centered moments of orders
+two through four lie in \([808,850],[40,48],[0,8]\), respectively.
+The joint check gives \(.00824<P_T<.025,\ e_g(\mu)<.079\), all
+earlier actions below \(\mu-7.3105\) and the switch into group 4 in \((24.10,24.25)\).
+
+For \(Y\) subtract the trial boundary from the reference mean
+plus \(\zeta\) before ranging over \(\beta\).
+For the mass keep the distance to the preceding switch,
+\(\Delta=\mu-t_3=d_3/2-k_3\). The joint enclosure gives
+\(3.653<\Delta<3.661\). Write
+\begin{equation}\label{eq:fourth-odds}
+ B_0=A(\mu,\Delta)-\log(1+q(T)/M),\qquad
+ A(u,h)=\log\frac{q(u-h)}{q(u+\zeta)}-L .
+\end{equation}
+By increasing hazard \(A\) increases in both arguments.
+The two opposite corners give \(|A|<.027\).
+Since \(s>3.946-\zeta\) and the hazard is below \(1.34\),
+\[
+ \log(q(t_3)/q(T))>L-.027+1.34(3.946-\zeta).
+\]
+Thus \(q(T)/M<.00017\), proving the bound on \(B_0\).
+Replacing \(x_0\) by \(\mu+4.15\) in the log ratio adds
+between \(0\) and \(1.34(4.15-\zeta)\).
+
+\paragraph{One endpoint cost estimate at two stages.}
+For groups 3 and 4 use the normalized force \(H_3\)
+of Appendix~\ref{app:alignment}.
+Let \(v_0\) be the risk at \(\mu\) for the MMSE estimator based on
+group 4 and its following ray alone. Adding group 3 increases
+this risk by \(H_3\rho_0\). At \(T\), the inward
+limit improves on \(\mu\) by \(a\sigma_0(T-\bar x)^2\) at the
+full estimator, where \(\bar x\) is the mean state in group 4.
+On each wing the enclosure gives
+\[
+\begin{gathered}
+ .2152<H_3<.2164,\qquad .3586<\rho_0<.3605,\\
+ .03112<\sigma_0<.03212,\qquad 0\le v_0<.00042 .
+\end{gathered}
+\]
+Write \(N_0=c(q(T)/M)\E[S-X\mid X>T]\) up to \(2\cdot10^{-7}\).
+The sender bound of Supplement L gives
+\(|N_0|\le c(6.35)(.00017)+2\cdot10^{-7}<.000087\).
+The force and gain identities of Supplement L, Section~1.3, use only the
+inward contact at the endpoint. With \(|\epsilon_0|\le10^{-7}\)
+they give \(e_g(\mu)=H_3\rho_0+v_0+\epsilon_0<.079\) and
+\begin{equation}\label{eq:shared-fourth-price}
+\begin{aligned}
+ J_0&=P_T-p+c\tau(z-\zeta)\\
+ &=H_3\rho_0+v_0+\epsilon_0-p+c\tau(z-\zeta)
+       -a\sigma_0[z+(H_3-N_0)/c]^2 .
+\end{aligned}
+\end{equation}
+The right side increases in \(H_3\) since
+\(\rho_0>\sigma_0[z+(H_3-N_0)/c]\).
+It increases in \(\rho_0,v_0,\epsilon_0,N_0\) and decreases
+in \(\sigma_0\). At the lower corner take the smaller endpoint
+value on the allowed interval \(I\) of \(z\), by concavity. At
+the upper corner use the nearest point of \(I\) to the vertex
+\[
+ z_\star=\tau/\sigma_0-(H_3-N_0)/c .
+\]
+Indeed the loss from the unconstrained maximum is exactly
+\(a\sigma_0\operatorname{dist}(z_\star,I)^2\). With
+\(I=[3.946,4.611]\) this gives \(|J_0|<.0017\) and
+\(.00824<P_T<.025\).
+
+\paragraph{The fourth endpoint is a switch.}
+Write \(y\) for the fourth fixed point and \(e=e_g\).
+If \(T\ge\mu+4.39\), then
+\[
+ H(T)=P_T+az^2>.00824+a(4.39)^2>a(4.40)^2 .
+\]
+The persistence test at \(T\) in Appendix~\ref{sec:pass} excludes
+this even if \(T\) is a provisional endpoint. Thus \(T<\mu+4.39\).
+
+To rule out a stop at \(y+4.40\), use order. The fourth support
+has width at most \(.27\), and \(y\ge\mu-.03>27.72\).
+Since \(S(X)\le y\) for \(X\le y\) and
+\(M\ge q(24.25)-q(31.66)>6\cdot10^{-7}\), we have
+\[
+ \mu-y\le .27\,q(y)/M
+ \le .27\,e^{-3.6}/(1-e^{-8})<.008 .
+\]
+Here we integrated the lower hazard \(x/25\) from \(24.25\) to
+\(27.719\) and \(31.66\), using \(M\ge q(24.25)-q(31.66)\).
+Hence \(T<\mu+4.39<y+4.40\). This proves that \(T\) is a true
+departure and \(z<4.39\).
+
+\paragraph{The entering action on group 5.}
+The hazard estimate of \emph{Localization}, Section~3.1,
+gives \(8.71664<\log(M/q(T))<9.3916\).
+Every far contact \(\mu+t\) at \(T\) satisfies \(t>3.13\)
+by Theorem~3 of Supplement I, since \(y\ge\mu-.03\).
+The row for \(T\) in \emph{Localization}, Section~4.1, gives
+\(t>6.64\), even at unused ties, using \(P_T<.025,\ z<4.39\).
+
+Use row 5 in \emph{Localization}, Section~3.1, with the complete
+fourth group and suffix mass \(q(T)\). The new risk minimizer satisfies
+\(5.70<n-\mu<8.79,\ e(n)<.151\). Lemma~\ref{lem:b-occupation}
+gives attachment with opposing action \(\mu\) since \(e(\mu)<.079\).
+Write \(R\) for the first departure after \(n\), possibly
+infinite. Retain the branch up to
+\begin{equation}\label{eq:exact-fifth-cut}
+ R_0=\min\{R,n+4.65,T+8.65\}
+\end{equation}
+and write \(v\) for the mean action on \((T,R_0)\). The upper bound on
+\(n-T\) from \eqref{eq:entry-cost} precedes this choice. In
+particular both caps exceed \(n+3.75\).
+Since \(H(T)>.007+.04(3.946)^2>.6298\), the common entry
+argument in \emph{Localization}, Section~4.3, gives
+\[
+ 3.44<n-T<4.57,\quad n>S(T+)>\mu+7.31,\quad
+ R_0>n+3.75,\quad .018<S'<.03866 .
+\]
+Any departure through the caps has outgoing action above
+\(n+3.16\). We still need to prove that \(R_0=R\).
+
+\subsubsection{First bounds on the fifth mean and the entry switch}
+
+For either outer group we need to pass from the mean in the
+switch equations to the fixed point that determines the length.
+
+\begin{lem}[From the conditional mean to the fixed point]\label{lem:measured-centre}
+On a retained interval \((A,B)\) let \(A<n<B,\ S(n)=n\),
+and suppose all secant slopes of \(S\) lie in
+\([l,p]\) with \(0\le l\le p<1\).
+With conditional means \(v=\E S,\ m=\E(X-A)\),
+put \(x=v-A,\ j=\E[(X-n)_+]\). Then
+\[
+ \frac{l(x-m)-(p-l)j}{1-l}
+ \le n-v\le
+ \frac{p(x-m)+(p-l)j}{1-p}.
+\]
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{lem:two-prefixes} at \(t=n\) with
+\(R_n=j\) and \(L_n=n-v+x-m+j\), and solve for \(n-v\).
+\end{proof}
+This works also at a censored endpoint. In both applications
+\(31.66\le A\le41,\ n-A>3.39,\ B-A>4\).
+By \eqref{eq:prefix-constants}, \(.55<m<.79\) and
+\(j\le(25/A)e^{-A(n-A)/25}<.016\).
+Thus with \(l=.018,\ p=.039\),
+\begin{equation}\label{eq:measured-centre}
+ 3.88<v-A<4.27\quad\Longrightarrow\quad .056<n-v<.152 .
+\end{equation}
+
+Put \(d=v-\mu,\ N=q(T)-q(R_0),\ r=q(R_0)/N,\ \ell=\log(M/N)\)
+and \(m=\E[X-T\mid T<X<R_0]\). The bounds just proved give
+\(R_0>38.81,\ r<.000035\) and \(7.31<d<8.83\).
+Indeed \(0<v-S(T+)\le .03866(25/31.66)<.0313\), and the
+ray bound uses the same increasing hazard estimate as the final
+slope. Also \(8.66<\ell<9.45\) since
+\(\ell=\log(M/q(T))+\log(1+r)\).
+Since \(R_0-T\le8.65\), the fifth width is below \(.34\).
+The variance is below \(.546(.03866)^2<.000817\) by the
+quantile comparison in Lemma~\ref{lem:outer-quantile}.
+
+Use \(U=S-\mu\) on group 4 and \(V=v-S\) on \((T,R_0)\).
+The moments of \(U\) were given at the switch out of group 4.
+For \(-V\), Lemma~\ref{lem:outer-quantile}
+at scale \(25(.03866)/31.66\) gives
+\(\E|V|^3<.000094,\ \E V^4<.000009\). Also
+\(V\le.0313\), so \(\E V^3<.000008\). Indeed any centered
+\(W\le h\) satisfies \(\E W^3\le h^3/4\) by averaging
+\((h-W)(W+h/2)^2\).
+
+\paragraph{Risk at the conditional mean.}
+Compute the MMSE estimator for the retained branch and its
+following ray together, even at a cutoff. The branch has radius at most \(.37\) and variance at
+most \(.000817\). The ray is ordered above the mean and
+\(r\le.000035\), so Section~7 of the entry supplement gives
+\begin{equation}\label{eq:ordered-error}
+ e_{\rm out}<.000002+3r<.000004+3r_* .
+\end{equation}
+
+\paragraph{The three switch comparisons.}
+We use one reduction for the two estimates at \(T\) and the final
+estimate at \(R\). At each switch we need a complete group on the inside.
+On the outside a retained prefix suffices. This permits both
+tests at \(T\) before we know where group 5 ends. For the
+binary terms we use the same two evaluations that established
+occupation. The derivative bounds of Appendix~\ref{sec:bracket}
+bound the force and risk at the nearby
+tests (\emph{Localization}, Section~3.3).
+
+\begin{lem}\label{lem:measured-switch}
+At a switch \(A\) let the completed inner group have mean \(u_0\)
+and mass \(M\). Retain the entering branch on \((A,B)\) as in
+Lemma~\ref{lem:measured-force}, with mean \(u_1>A+m_0(A)\),
+mass \(N\), \(r=q(B)/N\) and \(m=\E[X-A\mid A<X<B]\).
+Put \(d=u_1-u_0,\ z=A-u_0\) and
+write \(H(A)-az^2=B_*(z)+J\). Assume the corresponding spacing,
+log mass, support, moment and earlier action bounds of Section~8
+of the entry supplement for \(S-u_0,u_1-S\) on these groups.
+Then the physical point solves
+\begin{equation}\label{eq:fifth-tests}
+\begin{aligned}
+ 0=D&=.08(d-z-m_0(A))-\alpha F(d,\ell)-\rho,\\
+ 0=C&=ad(d-2z)+\eta E(d,\ell)+\nu-B_*(z),\quad
+ \ell=\log(M(1+r)/q(A)).
+\end{aligned}
+\end{equation}
+Here \(F,E\) are as in Lemma~\ref{lem:binary-motion}.
+In the chosen row assume \(r\le r_*,\ |J|\le j\) and the
+indicated upper bound on \(B-A\). Require \(M\ge M_0\) and
+all earlier actions below \(u_0-g_*\), with
+\((g_*,M_0)=(7.25,6\cdot10^{-7})\) in rows 1 and 2,
+\((7.80,6.5\cdot10^{-11})\) in row 3.
+Use the secant slope and moment bounds below.
+Then the multipliers lie in the indicated intervals.
+\begin{equation}\label{eq:fifth-test-errors}
+\begin{array}{c|r|cc|r|r}
+ &10^6 r_*&\alpha&\eta&|J|\le j& B-A\le\\\midrule
+ 1&35 &[.999,1.008]&[.999,1.008]&.0017&8.65\\
+ 2&15 &[1.0023,1.0048]&[1.0019,1.0041]&.0013&8.65\\
+ 3&1.4&[.9985,1.009]&[.9978,1.0072]&0&9.50
+\end{array}
+\end{equation}
+In rows 1 and 2 assume \(.018\le S'\le.03866\) and
+\(.73<m<.76\).
+Then \(-1.2r_*\le\rho\le10^{-11}\) and
+\(-j-.00090\le\nu\le j+.000004+3r_*-.00037\).
+In row 3 use \(S'\le.03854,\ m<.61\), giving
+\(-.0000017\le\rho\le10^{-11}\) and \(-.00061\le\nu\le.000009\).
+In all rows require the numerical remainder hypotheses of
+\eqref{eq:force-range}, radius on the retained interval at most \(.37\)
+about \(u_1\) and variance at most \(.000817\).
+\end{lem}
+\begin{proof}
+Testing zero gives \(|S|\le2|X|+\sqrt{e_g(0)/a}\), so the tails
+have all moments. Section~8 of the entry supplement gives
+\[
+ N^{-1}\int_{X<A}e_g'(S)\,dG=\alpha F+\delta_F,\quad
+ e_g(u_1)=\eta E+e_{\rm out}+\delta_E .
+\]
+The ray after \(B\) is ordered above \(u_1\) even at a cutoff.
+It changes each multiplier by at most \(10r\). The contribution of earlier actions satisfies \(|\delta_F|,|\delta_E|\le10^{-11}\)
+(\texttt{CompactPrice.py}). Here \(e_{\rm out}\) uses the MMSE estimator
+for \(X>A\) alone and is below \(.000004+3r_*\)
+by the argument of \eqref{eq:ordered-error} with the indicated \(r_*\).
+Subtract the ray remainder \(\mathcal R\) in
+Lemma~\ref{lem:measured-force} and the entry cost
+\(D(A)\) in \eqref{eq:entry-area}. This gives \eqref{eq:fifth-tests}
+with \(\rho=\delta_F-\mathcal R\) and
+\(\nu=e_{\rm out}+\delta_E-D(A)-J\).
+Use \(0\le\mathcal R<1.191r\) from \eqref{eq:force-range} and
+\(am^2\inf S'\le D(A)\le am^2\sup S'\) to obtain the bounds.
+\end{proof}
+
+In Corollary~\ref{cor:corners} take \(m=m_0(A)\), \(u=d-z\) and
+\(\mathcal H(z)=az^2+B_*(z)\), holding the full estimator fixed.
+For \(31\le A\le41\) the hazard is below \(2\),
+\(-1<m_0'<0\) and \(m_0>.55\). Take lower endpoints of
+\(\omega,\alpha,\eta,\rho,\nu\) at the lower test, upper
+endpoints at the upper test. At the physical point
+\(cu=\alpha F+cm_0+\rho>4\eta F/5\) since
+\(cm_0+\rho>0\) and \(5\alpha>4\eta\).
+At each lower test we verify the stronger bound
+\(cu-6\eta F/7>.08\). Thus \eqref{eq:price-ray} applies with
+positive linear coefficient at both points.
+
+\paragraph{The two comparisons at \(T\).}
+Take \((A,B,u_0,u_1)=(T,R_0,\mu,v)\) and
+\((y,t,\omega,\xi)=(d,z,0,\mu)\). Then \(B_*(z)=p-c\tau s\),
+so \(\mathcal H\) increases for \(z>\tau\).
+Here \(J=J_0\) and \(\ell=L+B_0+\log(1+r)+\log(q(x_0)/q(T))\).
+The earlier actions lie below \(\mu-7.3105\) and
+\(M\ge q(24.25)-q(31.66)>6\cdot10^{-7}\).
+Also \(v-T>7.31-4.39>m_0(T)\) and truncation gives
+\(0\le m_0(T)-m=r[R_0-T+m_0(R_0)-m_0(T)]<9r\).
+At \(31.66\le T\le32.52\) this gives \(.73<m<.76\).
+
+Use the following tests \((d_-,s=-h),(d_+,s=h)\).
+The last column bounds \(10^6\min\{-D_-,C_-,D_+,-C_+\}\)
+from below (\emph{Localization}, Section~3.3).
+\[
+\begin{array}{c|rrr|rr|c|r}
+ &d_-&d_+&h&|B_0|<&|\ell-L|<&m_0(x_0)&\text{margin}\\\midrule
+ 1&8.054&8.094&.013&.028&.046&[.745,.751]&300\\
+ 2&8.0707&8.0770&.004&.002&.0075&[.7476,.7478]&10
+\end{array}
+\]
+Indeed \(|\ell-L|\le |B_0|+r_*+h\sup(-q'/q)\) at the tests,
+with hazard bounds \(1.34,1.31\), respectively. At the lower
+test \(m_0(T)>m_0(x_0)\), so use the lower endpoints for the
+mean excess, log ratio and errors as in Appendix~\ref{sec:bracket}.
+Reverse the choices at the upper test.
+Thus whenever the row applies, Corollary~\ref{cor:corners} gives
+\(d_-<d<d_+\) and \(|s|<h\).
+
+In row 1, \(31.89<x_0<32.05\), so at the physical point and
+both tests \(31.66\le T\le32.52,\ z>3.73,\ d>7.2\) and
+\(0<\ell<10<d^2/4\). Only the physical point needs the
+tighter bounds of Section~8, verified above. We obtain
+\(8.054<d<8.094\) and \(|T-Q_4|\le |Y|+|s|<.005+.013=.018\).
+Since \(v-T=d-\zeta-s\), we have \(3.88<v-T<3.976\).
+By \eqref{eq:measured-centre} we obtain \(.056<n-v<.152\),
+hence \(7.68<R_0-T\le8.65\). Also
+\[
+ |v-(Q_4-\zeta+8.074)|<.005+.020=.025 .
+\]
+Evaluating the trial at the two phase endpoints gives
+\(31.86<T<32.08,\ 40.29<W<40.46,\ v>35.80\)
+and \(.070<C_5-v<.14\), with \(W\) the trial endpoint.
+Thus the fifth branch extends through \(39.60\), since
+\(R_0>n+3.75>35.80+.056+3.75>39.60\).
+Increasing hazard and the Gaussian tail bounds give
+\[
+ \frac{r}{1+r}=\frac{q(R_0)}{q(T)}
+ \le\frac{q(39.54)}{q(31.86)}
+ \le\frac{31.86+25/31.86}{39.54}e^{-7.68(71.4)/50}
+ <.83e^{-10.96},
+ \qquad r<.000015 ,
+\]
+using \(e^3>20,\ e^{1.96}>6.95\) by the exponential series.
+
+\paragraph{The eleven retained groups.}
+Both entries \(T\) have errors below \(.018\), so all internal
+boundaries have modulus below \(32.11\). The eleven-group row
+of Appendix~\ref{app:alignment} gives relative errors below \(.031\).
+Continue constantly from \(39.50\) to \(W\),
+dropping the remaining ray. The original and continued intervals
+both have length above 7, and \(39.50-T<7.65\). Lemma~\ref{lem:two-prefixes} bounds the deviation from \(C_5\) by
+\(\max\{.14+.032,.039(7.65-.55)-.070\}<.21\).
+Both boundaries after group 4 remain at the original switches.
+
+\subsection{From the eleven-panel cost bound to thirteen occupied branches}\label{app:budget}
+
+\paragraph{The cost of stopping early.}
+We can bound the cost on eleven groups before finding the next departure.
+On each wing keep the action at \(t=39.50\) constant up to the
+trial endpoint \(40.29<W<40.46\). The original branch is known
+through \(s=39.60\). In \eqref{eq:branch-debit} take \(b=s\),
+\(p=.04\) and \(\ell=0\). The first term is at most \(.04q(t)\)
+since \(W-t<1\).
+
+For the second term let \(h=W-s\le.86\). The hazard on
+\([s,W]\) is at most \(x/25+1/x<5/3\). Integration by parts gives
+\[
+ r=\int_s^W\left(\frac{q(x)}{q(W)}-1\right)dx
+ \le .6(e^{5h/3}-1)-h<1.1,\qquad c<h+25/W<1.5 .
+\]
+Here \(e^{1.44}<4.25\). The product \(q(W)r=\int_s^W(x-s)\,dG\)
+increases in \(W\), so it is below \(1.1q(40.46)\).
+By the Gaussian tail bound \(q(x)<(2/x)e^{-x^2/50}\),
+\(q(39.50)<2\cdot10^{-15}\) and \(q(40.46)<3.25\cdot10^{-16}\)
+using \(e^3>20,\ e^{2.74}>15\).
+Thus both continuations together cost at most
+\[
+ 2a\{.04q(39.50)+4(1.1)(2.6)q(40.46)\}<.31\cdot10^{-15}.
+\]
+Keep the original estimator on both wings and recompute the conditional mean afterwards.
+Since \(U-.16692231009554017384<.48\cdot10^{-15}\),
+the eleven-panel chord and \eqref{eq:uniform} give
+\eqref{eq:ordinary-first}. We can now discard the continued sender.
+
+\subsubsection{Refining the switch into group 5}\label{app:project}
+By \eqref{eq:ordinary-first}, \(|b|<.000107\), hence
+\(0\le\beta\le(|b|+.00025)/1.00493<.00042\).
+Keep the original interval \((T,R_0)\), its following ray and
+the first bounds \(8.054<d<8.094,\ |s|<.013\).
+The speed bound gives \(|T-Q_4(0)|<.018+1.238(.000107)<.01814\).
+In \texttt{two\_boxes.py} impose this restriction and
+\(0\le\beta<.00042\). Make one comparison with the existing
+profiles. On each wing it gives
+\[
+ 27.824<\mu<27.828,\qquad 3.6555<\Delta<3.658,\qquad |Y|<.0023 .
+\]
+The same two corners in \eqref{eq:fourth-odds}, with the same
+allowance \(.00017\), now give \(|B_0|<.002\).
+For the terminal pair we now have
+\[
+ .2156<H_3<.2160,\qquad .359<\rho_0<.36002,\qquad 0\le v_0<.00035 .
+\]
+Keep the earlier bounds on \(\sigma_0,N_0\).
+Apply the same rule to \eqref{eq:shared-fourth-price} on
+\(I=[\zeta-.013,\zeta+.013]\). At the upper corner
+\(z_\star>4.33\), so the maximum is at \(\zeta+.013\).
+The two endpoints give \(|J_0|<.0013\).
+
+For row 2 of Lemma~\ref{lem:measured-switch} the support and
+moments are unchanged, \(R_0-T\le8.65\) and \(r<.000015\).
+On \(8.054\le d\le8.094,\ |s|\le.013\) the hazard is below
+\(1.31\), \(4.121<z<4.172\), \(8.990<\ell<9.061\) and
+\(.747<m<.749\), using \(m_0(T)-m\le8.65r\) at the actual switch.
+The two tests therefore give \(8.0707<d<8.0770,\ |s|<.004\).
+In particular \(|T-Q_4|<.0023+.004<.0064\) and
+\(|\ell-L|<.0075\). Substitution in \(T=\mu+\zeta+s,\ v=\mu+d\)
+gives \(31.966<T<31.979,\ 35.8947<v<35.905\).
+The two switch tests and the bounds on \(e_g(v)\) from
+\emph{Localization}, Section~3.3, prove \eqref{eq:fifthwindow}.
+Moreover \(v-T=d-\zeta-s\) gives
+\(3.92<v-T<3.935\) on this same interval.
+
+Retain \(.056<n-v<.152\) from \eqref{eq:measured-centre}.
+The range of the action remains below \(.34\).
+The variance on this interval stays below \(.546(.03866)^2<.000817\).
+Actions before group 5 lie more than \(8.070-.24>7.80\)
+below \(v\), those through group 3 more than
+\(8.070+7.3105>15.1\) below \(v\).
+
+\subsubsection{The switch into group 6 and the final endpoint}
+\label{sec:continuation}\label{app:next}
+
+\begin{prop}[Coverage from the refined switch]\label{prop:coverage}
+On each wing the bounds at \(T\) give \(R_0=R\) and
+\eqref{eq:window13}. In particular the sixth branch extends
+past \(48.78\) in outward coordinates.
+\end{prop}
+\begin{proof}
+Keep \(u=v-T\). The refined window gives all the bounds
+\(31.883<T<32.06,\ 3.911<u<3.947,\ .084<e_g(v)<.092\)
+used in the next two tests. The retained interval need not end at a switch
+for any of these estimates.
+
+\emph{Completing the fifth branch.}
+Put \(j=R_0-v\). Lemma~\ref{lem:endpoint-cost}, the conditional
+mean excess in \((.73,.76)\) and \(7.68<R_0-T\le8.65\) give
+\begin{equation}\label{eq:fifth-envelope}
+ .084-a(.03866)(8.65-.73)^2
+ <H(R_0)-aj^2<.092-a(.018)(7.68-.76)^2<.058 .
+\end{equation}
+The entrance coefficient has weight below \(.013\) in the exit
+coefficient. If \(j\ge4.70\), then \(H(R_0)>a(4.66)^2\),
+contrary to the second persistence test in Appendix~\ref{sec:pass}.
+The required mass and moment bounds hold on \((T,R_0)\), and
+earlier actions are below \(v-(8.054-.24)<v-7.80\).
+Both caps exceed \(v+4.70\) since \(n-v>.056\) and \(u<3.935\).
+Hence \(R_0=R\), with the same mean \(v\) and mass \(N\).
+
+Since \(n>v\), \(j>3.75\) and every far contact exceeds \(v+3.16\).
+Rows 3 and 4 in the likelihood table in \emph{Localization}, Section~4.1, now apply with
+\(H(R)-aj^2<.058\) and completed length \(u+j\). They give \(j>4.29\)
+and every far contact above \(v+7.55\). In particular
+\(40.09<R<40.71\) by \(v>35.894\) and \(R\le T+8.65\).
+Also \(H(R)>.67314\) by \eqref{eq:fifth-envelope}.
+
+\emph{Attaching the sixth branch.}
+The mass \(q(T)-q(R)>q(32.06)-q(40.09)>6.5\cdot10^{-11}\).
+The second trial of Appendix~\ref{sec:outer-occupation} applies
+at \(R\). Its log ratio is \(L_0=\log(q(T)/q(R)-1)\).
+Lemma~\ref{lem:b-occupation} applies with opposing action \(v\),
+\(t_0=v+7.54\) and \(W=v+9.439\). The new risk minimizer satisfies
+\(m_6<W,\ e_g(m_6)<.14772\). Retain the branch up to the first departure or
+\(m_6+4.40\), whichever comes first. Write \(P\) for this endpoint
+and \(w\) for the mean. \emph{Localization}, Section~4.3, gives
+\begin{equation}\label{eq:sixoccupied}
+\begin{gathered}
+ 3.59<m_6-R<5.10,\qquad m_6>S(R+)>v+8.10,\\
+ m_6+4.15<P\le m_6+4.40,\quad .018<S'<.03854,\quad
+ r_6=q(P)/(q(R)-q(P))<1.4\cdot10^{-6}.
+\end{gathered}
+\end{equation}
+
+\emph{Two tests at \(R\).}
+We can now use the completed fifth group and just the retained
+part of the sixth. For groups 4 and 5, \eqref{eq:fifthwindow}
+gives spacing in \((8.070,8.079023)\) and log mass ratio in
+\((9.0149,9.0360)\). For the next pair put
+\(M=q(T)-q(R),\ N=q(R)-q(P),\ L=\log(M/N)\),
+\(d=w-v\) and \(z=R-v\).
+By Lemma~\ref{lem:outer-quantile},
+\(0\le w-S(R+)<.03854(25/R)<.0241\). Thus
+\(8.10<d<9.439+.0241\), \(P>47.91\) and \(P-R<9.50\).
+The same lemma bounds the absolute centered moments of orders
+three and four by \(.000045,.0000031\), and the variance by
+\(.357(.03854)^2<.000531\). From the log odds of the completed
+fifth group and \(r_6\) in \eqref{eq:sixoccupied} we have
+\(11.70<L=L_0+\log(1+r_6)<13.20\).
+Use \(U=S-v\) on group 5 and \(V=w-S\) on group 6.
+The third moments in millionths lie in \([-8,94]\) and
+\([-45,4]\), respectively, by the one-sided cubic bound above.
+The action range on this interval is below \(.367\) and the completed fifth
+variance below \(.00084\). Apply row 3 of
+Lemma~\ref{lem:measured-switch} with \((A,B,u_0,u_1)=(R,P,v,w)\),
+\(r=q(P)/N\) and \(J=0\). Indeed \(w-R>8.07-4.87>m_0(R)\),
+\(m\le m_0(R)<.61\), \(P-R<9.50\) and \(r\le1.4\cdot10^{-6}\).
+Also \(6.5\cdot10^{-11}<q(31.979)-q(40.09)<M<q(31.966)\),
+\(N>10^{-17}\), and actions before \(T\) lie below \(v-7.80\).
+For the cost on the inner branch we also have actions through group 3 below
+\(v-15.1\), all actions after \(R\) above \(v+8.09\), and
+\(q(R)/M<.000009\). Keep \(v,g,M,r\) fixed and take
+\(L=\log(M(1+r)/q(R))\). The inward limit relative to \(v\)
+lies in \([0,.34]\). Thus for
+\[
+ \mathcal H(z)=\min_{0\le h\le.34}\{e_g(v+h)+a(z-h)^2\},
+ \quad B_*(z)=B(z)=\mathcal H(z)-az^2,
+\]
+\(\mathcal H\) increases on \(z>.34\) and equals \(H(R)\) at the
+actual switch. Use Corollary~\ref{cor:corners} with
+\((y,t,\omega,\xi)=(w,R,v,0)\) there. At the tests below
+take \(\omega=35.8947,35.905\), respectively, leaving the
+physical \(v,g\) in \(\mathcal H\) unchanged. Use the corresponding
+bounds on \(L\) from the limits on \(M,r\).
+All three points have \(z>4.18,\ d>8.07\) and
+\(11.70<L<13.20<d^2/4\). The two required bounds on \(B\) are
+\[
+ B(40.3597-35.8947)=B(4.465)<.01988,\qquad
+ B(40.385-35.905)=B(4.48)>.0165 .
+\]
+Both follow from Theorem~1 in Section~8 of the entry supplement.
+Use its excess risk bound at a displaced action for the completed groups 4 and 5, with
+the centered moments above, the fourth mass and earlier actions
+from Appendix~\ref{app:attach}, and the entire ray after \(R\).
+For the force and cost residuals \(D,C\) in
+Corollary~\ref{cor:corners}, use the binary evaluation from
+occupation at \(R\). Section~3.3 of \emph{Localization} gives the
+following lower bounds in millionths.
+\[
+\begin{array}{rr|rrrr}
+ w&R&-D&C&D&-C\\\midrule
+ 44.5947&40.3597&50&137&&\\
+ 44.625&40.385&&&91&52
+\end{array}
+\]
+Thus the two tests bracket \(w,R\) simultaneously.
+They yield \(3.88<44.5947-40.385<w-R<44.625-40.3597<4.27\).
+Apply \eqref{eq:measured-centre} to the original interval
+\((R,P)\), obtaining \(.056<m_6-w<.152\). Therefore
+\[
+ 48.80<44.5947+.056+4.15<P
+ <44.625+.152+4.40<49.18 .
+\]
+This and \(q(48.80)/(q(40.386)-q(48.80))<2.56\cdot10^{-7}\)
+give \eqref{eq:window13}. Reflection gives the other wing.
+\end{proof}
+
+Thus the retained interval \([-48.78,48.78]\) ends inside the two
+sixth branches. The four central switches have not moved in the
+continuation, so the same \(b\) yields \(\Pi=0\) for the thirteen
+groups. Together with the band and mass checks in
+Section~\ref{sec:thirteen}, this gives the hypotheses of the final
+comparison at the original Gaussian ranks.

@@ -1,0 +1,139 @@
+\thispagestyle{plain}
+\makeatletter
+\begin{center}
+{\LARGE\bfseries\color{ink}Signaling Structure and Scalar Reduction\\[3pt]
+in Witsenhausen's Counterexample\par}
+\vspace{8pt}
+\@author\quad\(\cdot\)\quad\@date
+\end{center}
+\makeatother
+
+\begin{abstract}
+In Witsenhausen's counterexample the first controller moves a state
+and thereby changes what the second controller can infer from a noisy
+observation. We ask how tightly the cost determines both decisions.
+With the receiver using the conditional mean, we give a condition
+for strict convexity of the cost in group probabilities and
+mass-weighted action profiles at a fixed value of one statistic.
+For the Gaussian benchmark with \(k=1/5\) and \(\sigma=5\), this
+statistic is the negative mean of an action label. It records the
+combined displacement of four switching thresholds.
+A computer-assisted proof places an explicit policy within
+\(1.425\cdot10^{-22}\) of the unrestricted minimum.
+For every pair of controllers meeting the certified upper bound,
+the statistic selects a policy with mean absolute error below
+\(10^{-8}\) for each decision on the whole line, even if the first
+controller randomizes.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A controller can make a state easier for another controller to estimate by moving it. In Witsenhausen's counterexample~\cite{wit},
+the first controller can bring nearby states close to a common
+signal and leave gaps between signals. Moving the boundary
+between two groups may change the actions of only a few states.
+Yet those actions can jump across a gap, changing the best estimate
+at every observation. Given a candidate policy, how much could any
+pair of controllers save, and how tightly does a small gap to the
+optimum constrain their decisions?
+
+\paragraph{The two decisions.}
+The sender observes a real state \(X\) of finite second moment and
+chooses a real action \(V\), possibly using private randomness. In the original
+control notation the first input is \(V-X\) and the new state is
+\(V\). Given \((X,V)\), the receiver observes \(Y\) with density
+\(k_V(y)\) and uses \(g(Y)\) to estimate \(V\). For \(a>0\) write
+\[
+ J(V,g)=\E\big[a(V-X)^2+(V-g(Y))^2\big],\qquad
+ g_V(y)=\E[V\mid Y=y].
+\]
+The conditional mean \(g_V\) is the minimum mean square error
+(MMSE) estimator for the given sender. Write
+\(J(V)=J(V,g_V)\) and \(J_*=\inf_V J(V)\) over measurable policies
+of finite cost. For \(V=S(X)\) we also write \(J(S,g)\) and \(J(S)\).
+In the Gaussian channel \(Y=V+Z\), the standard normal noise \(Z\)
+is independent of \((X,V)\). Write \(G\) for the source distribution
+function and \(\gamma\) for its density when it exists. The source
+rank of \(x\) is \(G(x)\). We denote the standard normal distribution
+function and density by \(\Phi\) and \(\phi\), respectively.
+
+\paragraph{Equal costs can hide different decisions.}
+Take \(X\sim N(0,25)\) and \(a=k^2=1/25\). For an affine sender,
+Gaussian regression gives the identity
+\[
+ J(sX+c)-\frac{24}{25}
+ =\frac{c^2}{25}+\frac{(25s^2-25s+1)^2}{25(1+25s^2)}.
+\]
+Thus \(s_\pm=(5\pm\sqrt{21})/10\) with \(c=0\) both attain the
+best affine cost, \(.96\). At either slope \(s=s_\pm\) the MMSE estimator is \(g(y)=s y\).
+Minimizing \(a(v-x)^2+(1-s)^2v^2+s^2\) returns \(v=sx\).
+Both pairs are mutual best responses, yet
+\(\E|s_+X-s_-X|=\sqrt{42/\pi}>3.65\).
+Here neither controller can save anything alone. Changing both
+controllers can reduce the cost substantially.
+
+\paragraph{From numerical policies to global bounds.}
+Witsenhausen showed how nonlinear signaling can outperform every
+affine law~\cite{wit}. Recent work characterizes the parameters for
+which linear policies are optimal~\cite{lu-li}. In the nonlinear
+benchmark above, deterministic annealing gives a sloping staircase
+with reported cost \(.16692291\)~\cite[Table~II]{anneal}.
+Local optimality of related quantizers holds in certain parameter
+regimes~\cite{ajor}. A global comparison must also allow policies
+with different numbers and locations of switches.
+
+For an atomless source, increasing rearrangement minimizes movement
+at fixed action law without changing the estimation problem~\cite{wu,mhl}.
+Quantization with finite constellations then gives values approaching
+the unrestricted infimum~\cite{zhu-transport}. Information-theoretic
+lower bounds place lattice strategies within a constant factor of
+the optimum across parameters and dimensions~\cite{grover}. For
+the scalar benchmark, giving the receiver additional information
+yields a reported lower bound of \(.151612\)~\cite{mergen}.
+To bound how far the decisions can vary, we retain the extra
+cost of using one estimator for signals from different groups.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.96\linewidth]{sections/central-label.pdf}
+\caption{Five central branches of the explicit sender \(A\) and the
+action label used for recovery. Read across at a fixed action.
+Each shaded band receives a constant label. Linear interpolation
+makes the label continuous between bands. The dashed lines mark
+the four switching thresholds.}\label{fig:central-label}
+\end{figure}
+
+\paragraph{One statistic for both questions.}
+Label the five central groups \(-2,-1,0,1,2\), extending the
+extreme labels to the tails. For an ordered policy in the bands of
+Figure~\ref{fig:central-label}, the label \(\ell(V)\) starts at \(-2\)
+and increases by one at each switch \(x_j\). Thus
+\[
+ r(V)=-\E\ell(V)=\sum_{j=1}^4G(x_j)-2 .
+\]
+We call \(r(V)\) the displacement. Moving two thresholds in opposite
+directions can preserve the displacement while changing the MMSE
+estimator. We first compute the cost change at the original estimator,
+then bound the saving from updating it. This gives a lower bound
+by the tangent plus a positive quadratic remainder, less a penalty
+proportional to the squared change in \(r\). The penalty vanishes
+at equal displacement.
+
+Sections~\ref{sec:projection} and~\ref{sec:branches} locate the groups.
+If the bound holds for every pair in an ordered class,
+Section~\ref{sec:rank} reduces minimization to one variable.
+For the unrestricted value it suffices to compare minimizers with
+trials at the same displacement. In Section~\ref{sec:benchmark} a dynamic
+program and two tail comparisons locate thirteen consecutive groups
+of any minimizer without assuming symmetry or a bound on the number
+of switches. The matched comparison then gives Theorem~\ref{thm:ordinary-full}.
+The stronger comparison between all policies in the localized class
+gives uniqueness on the retained interval (Theorem~\ref{thm:measured}).
+Uniqueness on the whole line remains open.
+
+Even for a randomized sender, the action law determines \(r\) and
+thereby selects a trial (Section~\ref{sec:recovery}). For every pair
+costing at most the upper bound in Theorem~\ref{thm:ordinary-full},
+the mean absolute errors of the trial are below \(6.05\cdot10^{-9}\)
+for the sender and \(9.67\cdot10^{-9}\) for the receiver, using the
+same state and noise on the whole line (Theorem~\ref{thm:reader}).

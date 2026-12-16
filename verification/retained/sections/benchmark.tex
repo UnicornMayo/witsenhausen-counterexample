@@ -1,0 +1,45 @@
+\section{Application to Witsenhausen's counterexample}\label{sec:benchmark}
+
+Take \(X\sim N(0,25)\), independent standard Gaussian noise and
+\(a=k^2=.04\). Throughout this section \(q=1-G\) and every
+decimal in a bound is an exact rational. We first give the value
+bound and then determine what it implies for the two controllers.
+
+\begin{thm}[Gaussian value, computer-assisted]\label{thm:ordinary-full}
+For the unrestricted Gaussian problem the explicit sender \(A\) of Section~\ref{sec:thirteen} satisfies
+\begin{equation}\label{eq:main}
+ \begin{aligned}
+ L&=.16692231009554064768247581,\\
+ U&=.166922310095540647682618268095951,\\[-2pt]
+ &\hspace{5pt} L<J_*\le J(A)<U .
+ \end{aligned}
+\end{equation}
+In particular \(J(A)-J_*<1.42458095951\cdot10^{-22}\).
+\end{thm}
+
+Appendix~\ref{sec:register} identifies the numerical steps.
+Both bounds include the Gaussian tails. For comparison,
+Table~I of~\cite{tseng} reports \(.166897\). For our feasible pair
+alone, restricting the movement integral to \(|X|\le25\) and
+the estimation integral to \(|X|\le25,\ |Z|\le5\) gives a value
+between \(.16689720\) and \(.16689732\) with the same estimator
+(\path{proof/Gaussian-tails.md}). This illustrates the effect of
+truncation without assuming how the reported value was computed.
+
+\paragraph{How the comparison works.}
+The feasible sender gives \(U\) independently of the lower bound.
+To bound the value from below we first locate an unrestricted
+minimizer. The dynamic program constrains its central signals.
+Farther out, a small cost divided by a tiny tail probability need
+not be small. We use the population comparison of
+Section~\ref{sec:projection} to establish occupation there.
+
+The same four central ranks determine the displacement each time
+we enlarge the retained interval. We use one inequality,
+Proposition~\ref{prop:unified}, on successively larger populations.
+Nine groups exclude large displacements. The eleven-group comparison
+then sharpens the displacement bound while the two outer branches
+are still only partly observed. This lets us locate the next switches
+and prove that thirteen groups cover the final interval. Only the
+last application contributes to the lower bound. Its remainder will locate the
+optimizing restrictions in the class of Theorem~\ref{thm:measured}.

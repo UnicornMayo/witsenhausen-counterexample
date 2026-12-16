@@ -1,0 +1,14 @@
+PASS SHA-256 for 176 computational files
+Python 3.12.16 darwin target uniform
+python-flint 0.9.0
+
+Checking verification/methods/Uniform.py
+9aebf020aaea69f6fb8a60a45a3970b4b21e1e130766a97e41349f9c15bcd5bb 0.9.0
+centered upper bounds by panel [0.0228682 +/- 8.10e-9] [0.0399071 +/- 3.21e-8] [0.0560602 +/- 2.48e-8] [0.0647321 +/- 1.85e-8] [0.0635042 +/- 1.90e-8] [0.0617634 +/- 3.39e-8] [0.0481392 +/- 2.19e-9] [0.0314359 +/- 3.18e-8] [0.0176246 +/- 2.73e-9]
+panels 9 degree 8 centered [0.06473208161 +/- 1.46e-12] squared relative radius [0.64451733 +/- 4.15e-9] least pivot [0.102548627820 +/- 1.33e-13]
+centered upper bounds by panel [0.0105511 +/- 1.45e-8] [0.0177778 +/- 3.69e-8] [0.0292331 +/- 3.93e-8] [0.0439424 +/- 4.77e-8] [0.0546111 +/- 3.88e-8] [0.0542914 +/- 1.48e-8] [0.0545564 +/- 4.58e-8] [0.0438112 +/- 2.06e-9] [0.0291066 +/- 1.03e-8] [0.0176956 +/- 2.86e-9] [0.0105058 +/- 4.84e-8]
+panels 11 degree 8 centered [0.05461113875 +/- 6.98e-13] squared relative radius [0.00039090649 +/- 1.84e-12] least pivot [0.0964728610360 +/- 4.71e-14]
+centered upper bounds by panel [0.00663165 +/- 1.02e-9] [0.0108397 +/- 2.42e-8] [0.0176742 +/- 3.02e-8] [0.0290649 +/- 3.66e-8] [0.0437335 +/- 3.42e-8] [0.0544200 +/- 2.45e-8] [0.0541337 +/- 1.94e-9] [0.0544198 +/- 9.64e-10] [0.0437329 +/- 2.63e-8] [0.0290644 +/- 1.77e-8] [0.0176739 +/- 6.89e-9] [0.0108395 +/- 3.30e-8] [0.00663216 +/- 2.72e-9]
+panels 13 degree 8 centered [0.05442002447 +/- 8.61e-13] squared relative radius [1.7843620e-6 +/- 2.37e-14] least pivot [0.0290494803233 +/- 3.14e-14]
+PASS full phase ranges, three matrices, no adjacent observation quadrature
+PASS target uniform

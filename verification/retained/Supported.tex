@@ -1,0 +1,1972 @@
+\documentclass[10pt]{article}
+\input{sections/preamble}
+\hypersetup{pdftitle={Recovering a signaling policy from a cost bound}}
+\fancyhead[L]{\small\color{ink}Stability below a cost ceiling}
+\fancyhead[R]{\small\color{ink}Gaussian signaling}
+\title{Recovering a signaling policy from a cost bound}
+\author{Stability of both controllers under Gaussian observations}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+A nearly optimal sender can have isolated spikes or extra jumps.
+If such a sender were far from
+the reference policy, a bounded linear test would detect that
+distance. We select a policy by charging a penalty if the test falls short.
+The selected policy has a contact equation at a slightly displaced
+state. A cutoff in the test leaves the last groups exactly
+Gaussian. We return to the original Gaussian ranks to price the policy.
+A second test then reads one common displacement from the actions
+on either side of the jumps. It works even if the sender randomizes. Finally we
+use the affinity of the observation laws to compare the
+two fitted receivers.
+
+References to Appendix E follow the article. For details of the
+first departures see Section~1 of \path{Localization.pdf}.
+The selected policy requires the additional estimates below
+because the contact state can differ from its source rank.
+
+\section{Transferring an estimate from selected policies to all policies}
+
+Let \(X\) be a square-integrable real source. The sender may
+randomize and chooses an action \(V\). A given downstream rule
+\(g\) incurs loss \(e_g(V)\). The experiment depends only on
+the action, with randomness conditionally independent of the
+source. Write
+\[
+ J(V,g)=\E[a(V-X)^2+e_g(V)],\qquad J(V)=\inf_g J(V,g),\qquad a>0 .
+\]
+Assume finite-cost action laws have fitted rules, their frozen
+losses are continuous and nonnegative, and fitted cost is lower
+semicontinuous for weak convergence with a fixed source marginal
+and bounded second moments. In the Gaussian experiment the three
+moments \(p_j(y)=\int s^j\phi(y-s)\,d\nu(s)\), \(j=0,1,2\), of
+a signal law \(\nu\) converge pointwise under weak convergence and
+\(p_0>0\). Apply Fatou to \(p_2-p_1^2/p_0\). A fitted report has
+at most linear growth by posterior Jensen, so its loss is continuous.
+
+Fix a square-integrable reference \(A(X)\), a set \(C\) of source
+states, and \(0<\rho<1\). A sign \(H\) is zero outside \(C\),
+is \(\pm1\) on \(C\), and satisfies \(|\E[H\mid X]|\le\rho\).
+Write \(r(S)=\E[H(S-A(X))]\).
+Given a threshold \(h\ge0\) and price \(\tau>0\), select a
+minimizer over joint laws with the prescribed \((X,H)\) marginal of
+\begin{equation}\label{eq:cap-objective}
+                      J(S)+\tau(h-r(S))_+ .
+\end{equation}
+A finite infimum is attained. The movement cost
+bounds the second moments along a minimizing sequence. On a
+weakly converging subsequence, \(\E[HS]\) converges by uniform
+integrability and \(\E[HA(X)]\) stays fixed.
+
+\begin{lem}[The selected sender]\label{thm:selection}
+Every finite-cost selected minimizer is a sender best response to its own
+fitted report at a state \(X'=X+\ell H/(2a)\), for some common
+\(\ell\in[0,\tau]\). With \(J'\) measuring movement from \(X'\),
+any change of sender on this probability space satisfies
+\begin{equation}\label{eq:cap-ray}
+ J'(S)-J'(V)\le\tau\E[\ind_C|S-V|].
+\end{equation}
+Both reports may be refitted in this estimate.
+\end{lem}
+\begin{proof}
+Fix the fitted report \(g\) at the selected minimizer. The law
+still minimizes the penalized objective with that report held
+fixed. We show that it minimizes \(J(S,g)-\ell r(S)\) at some
+\(\ell\in[0,\tau]\). Mix its joint law with any finite-cost competitor of
+the same \((X,H)\) marginal at the fixed report. Both coordinates
+\((r,J(\cdot,g))\) are affine along the mixture. For \(r(S)<h\)
+the right derivative gives the assertion with \(\ell=\tau\),
+and for \(r(S)>h\) with \(\ell=0\). At equality every secant
+slope toward smaller \(r\) is at most \(\tau\) and every slope
+toward larger \(r\) is at least zero. Each left slope is at most
+each right slope, by mixing the two competitors to reach \(h\).
+Choose \(\ell\) separating the slopes in \([0,\tau]\).
+Competitors at the same \(r\) cannot improve the cost.
+
+Since \(a(s-X)^2-\ell Hs=a(s-X')^2+a(X^2-X'^2)\), the selected
+action thus minimizes \(a(s-X')^2+e_g(s)\) almost surely.
+Otherwise a rational action would improve it on a set of positive
+probability. Finally write \(P(r)=\tau(h-r)_+\). By optimality
+with refitting, \(J'(S)-J'(V)\) is at most
+\(P(r(V))-P(r(S))-\ell(r(S)-r(V))\). The slopes of \(P\)
+lie in \([-\tau,0]\), which proves \eqref{eq:cap-ray}.
+\end{proof}
+
+\subsection{A simultaneous comparison with a family of senders}
+\label{sec:mixture}
+
+Write \(\|W\|_{1,C}=\E[\ind_C|W|]\). For \(B\ge0\) put
+\[
+ \Phi_B(d)=\sup_{0\le s\le\bar\tau}
+                  \{sd-Bs^2/4\},\qquad d\ge0 .
+\]
+The same distribution of comparison senders can serve for every
+bounded linear test of a given policy. This lets us charge motion
+along a family separately from the error in approximating it.
+
+\begin{thm}[Simultaneous comparison]\label{thm:mixture}
+Let \(L\le\inf J\le U\) and \(\bar\tau>0\). Let \(\Theta\)
+be a compact metric space. Suppose that
+\(\theta\mapsto (Y_\theta,c_\theta)\) is continuous into
+\(L^1(C,\mathcal L(X))\times[0,\infty)\), with \((A,0)\) among
+its values. Suppose that whenever the minimum of
+\eqref{eq:cap-objective} is at most \(U\), for the allowed signs,
+\(h\ge0\) and \(0<\tau\le\bar\tau\), some minimizer \(S\)
+and some \(\theta\) satisfy
+\begin{equation}\label{eq:comparison-input}
+ c_\theta\le J(S)-L,\qquad
+ \|S-Y_\theta(X)\|_{1,C}^2\le B(J(S)-L-c_\theta).
+\end{equation}
+For each \(V\) with \(J(V)\le U\) there is a Borel probability
+\(\pi\) on \(\Theta\) such that
+\begin{equation}\label{eq:mixture}
+ \int c_\theta\,d\pi+
+ \Phi_B\!\left(\rho\left\|V-\int Y_\theta(X)\,d\pi\right\|_{1,C}\right)
+ \le J(V)-L .
+\end{equation}
+If the hypothesis holds along \(\rho\uparrow1\) with the same
+data, the conclusion holds with \(\rho=1\).
+\end{thm}
+\begin{proof}
+Fix the joint law of \((X,V)\) and put \(q=J(V)-L\).
+For any bounded measurable \(w=w(X,V)\) vanishing off \(C\),
+with \(s=\|w\|_\infty\le\bar\tau\), we claim that
+\[
+ \min_\theta
+ \{c_\theta+\rho\E[w(V-Y_\theta(X))]-Bs^2/4\}\le q .
+\]
+If \(\E[w(V-A)]\le0\), use \((A,0)\). Otherwise \(s>0\).
+On \(C\) draw a sign with conditional mean \(\rho w/s\)
+given \((X,V)\), and off \(C\) set it to zero. Use its
+\((X,H)\) marginal with \(\tau=s\) and \(h=r(V)>0\).
+The penalty vanishes at \(V\), so \eqref{eq:comparison-input}
+applies. Write \(z=J(S)-L-c_\theta\). Then
+\[
+ q\ge J(S)-L+s(r(V)-r(S))
+ \ge c_\theta+\rho\E[w(V-Y_\theta(X))]+z-s\sqrt{Bz}.
+\]
+Here \(\E[HY_\theta(X)]\) depends only on the prescribed marginal,
+and \(Y_\theta\) can be extended by zero off \(C\).
+Since \(z-s\sqrt{Bz}\ge-Bs^2/4\), this proves the claim
+without coupling \(S\) to \(V\) or choosing
+minimizers measurably in \(w\).
+
+For each test require the displayed minimum inequality with
+the minimum replaced by integration against \(\pi\).
+These are closed conditions on the compact space of probabilities
+on \(\Theta\) with the weak topology. If finitely many were
+incompatible, the compact convex set of their left-side vectors
+would be disjoint from the orthant of vectors with coordinates
+at most \(q\). Strict separation gives nonnegative weights summing
+to one with weighted left side greater than \(q\) for every \(\pi\).
+The left side at the weighted average test is at least this large
+by convexity of the squared supremum norm. Point masses now
+contradict the claim. Thus one \(\pi\) works for all tests. When
+\(\rho\uparrow1\), one can pass to a weak limit along a subsequence
+before selecting the final test. Each fixed test has a continuous
+left side in \((\pi,\rho)\).
+
+The integral of the profiles is the Bochner integral in \(L^1(C)\),
+which exists by continuity and compactness. Use a measurable
+representative at \(X\). Taking tests equal on \(C\) to a constant
+in \([0,\bar\tau]\) times the sign of the resulting discrepancy
+proves \eqref{eq:mixture}.
+\end{proof}
+
+
+In particular if \(B>0\) and \(U-L\le B\bar\tau^2/4\), the
+quadratic expression \(\Phi_B(d)=d^2/B\) applies throughout
+\eqref{eq:mixture}, since this holds until \(d=B\bar\tau/2\).
+The comparison extends to vector signals with a random unit
+test vector on \(C\), using inner products and taking its
+conditional mean to be \(\rho w/s\) in the proof.
+For a single reference this bounds the distance of the
+original policy directly. For a family we must still explain
+when one member can replace the average.
+
+\subsection{Recovering several moving boundaries from actions}
+\label{sec:registration}
+
+Averages can obscure the feature one wants to identify. For
+example the average of translated steps can be a continuous ramp.
+Here is a way to identify where the steps are. It applies to
+families with any finite number of parameters.
+
+Let the source have positive continuous density \(\gamma\) and
+distribution function \(G\). Take finitely many intervals \(W_i\)
+of positive masses \(m_i\). For \(b\) in a compact Euclidean
+parameter set \(\Theta\), let \(T_b\) have jumps of size at least
+\(a_i>0\) at \(Q_i(b)\in W_i\) with each \(Q_i\) continuous.
+Adjoin on each side the immediately neighboring interval of the
+same mass, denoted \(W_i^-,W_i^+\). Call them the two guards.
+Assume the triples are disjoint up to endpoints, contained in \(C\),
+and that \(\gamma\ge l_i>0\) on triple \(i\).
+Suppose each \(T_b\) is nondecreasing on each triple.
+Write \(E\) for the rest of \(C\).
+
+\paragraph{A reading from the sender.}
+On \(W_i\) label an action right if \(V\) is at least the midpoint
+of its conditional means on the two guards, and left otherwise.
+For any labeling define \(t_i\in W_i\), allowing the endpoints, from
+\[
+  G(t_i)-\inf_{x\in W_i}G(x)=\Prob(X\in W_i,\ \text{label left}).
+\]
+This definition uses the original joint law even if \(V\) randomizes.
+
+\begin{thm}[Reading the moving boundaries]\label{thm:read}
+Let \(V,T(X)\) be integrable on \(C\). Suppose \(\pi\)
+is a probability under which \(b\mapsto T_b\) is Bochner integrable
+with
+\(\overline T=\int T_b\,d\pi\) in \(L^1(C)\).
+Assume \(V\) admits a comparison \(T(X)\) with
+\(\|V-T\|_{1,C}\le r\). On each triple let \(T\) be
+\(L_i\)-Lipschitz except for at most one jump, with the bound
+holding separately on either side. Write
+\[
+ d=\|V-\overline T\|_{1,C},\qquad
+ \varepsilon=r+2\sum_i L_i m_i^2/l_i .
+\]
+Then for the readings from the sender,
+\begin{equation}\label{eq:read}
+ \sum_i a_i\int |G(t_i)-G(Q_i(b))|\,d\pi
+ \le\|V-\overline T\|_{1,C\setminus E}+\varepsilon .
+\end{equation}
+If the rank distance of \(Q_i(b)\) from both ends of \(W_i\)
+is uniformly greater than \((d+\varepsilon)/a_i\), the
+comparison \(T\) must have its jump inside \(W_i\). Its jump
+location may then replace \(t_i\) in \eqref{eq:read}, independently
+at each such boundary.
+
+Suppose a parameter \(\theta\in\Theta\) can be recovered with
+\[
+              \|b-\theta\|\le\kappa\sum_i a_i l_i|t_i-Q_i(b)|
+                      \qquad(b\in\Theta).
+\]
+Then \(\int\|b-\theta\|\,d\pi\le\kappa(d+\varepsilon)\). If
+\(b\mapsto T_b\) is \(M\)-Lipschitz in \(L^1(C)\), then
+\begin{equation}\label{eq:recover-distance}
+ \|V-T_\theta\|_{1,C}\le d+M\kappa(d+\varepsilon).
+\end{equation}
+\end{thm}
+\begin{proof}
+For any labeling on \(W_i\) let \(p_i^-,p_i^+\) be the conditional
+fractions labeled left and right. Set \(w=-1,+1\) on the two
+labels, \(w=p_i^-\) on \(W_i^-\), \(w=-p_i^+\) on \(W_i^+\),
+and zero elsewhere. For any integrable action \(D\) with guard
+means \(D_i^\pm\) we have
+\[
+ \E[wD]=\sum_i\E\left[
+  \ind_{\{X\in W_i,\,\text{left}\}}(D_i^--D)
+ +\ind_{\{X\in W_i,\,\text{right}\}}(D-D_i^+)\right].
+\]
+Thus the sender labels maximize \(\E[wV]\) separately on each
+triple. For \(D=T_b(X)\) both terms are nonpositive by order.
+A label disagreeing with the side of \(Q_i(b)\) costs at least
+the full jump. Hence
+\[
+ -\E[wT_b(X)]\ge\sum_i a_i
+ \Prob(X\in W_i,\ \text{wrong side at }Q_i(b))
+ \ge\sum_i a_i|G(t_i)-G(Q_i(b))| .
+\]
+
+For a second labeling use the sides of the jump of \(T\) if
+inside \(W_i\). Otherwise use a single label whose guard is on
+the same branch as \(W_i\). A point and its active guard are
+at most \(2m_i/l_i\) apart in source distance. Therefore
+\(\E[wT]\ge-2\sum_i L_i m_i^2/l_i\), giving
+\(\E[wV]\ge-\varepsilon\). This lower bound holds also if any
+subset of the triples uses the maximizing labels. Integrating
+the preceding display proves \eqref{eq:read} for all these
+labelings. A single label puts \(t_i\) at an endpoint, which
+proves the assertion on jump locations. The density lower bound
+now gives the parameter estimate. Use the triangle inequality
+for \eqref{eq:recover-distance}.
+\end{proof}
+
+\paragraph{What the test measures.}
+The guard test has an observable interpretation. On one triple
+put \(c_D=(D^-+D^+)/2\) and
+\(\mathcal A(D)=m(D^+-D^-)/2-\E[\ind_{\{X\in W\}}|D-c_D|]\).
+Then \(\mathcal A(D)=-\max_w\E[wD]\) over the labeling tests. Hence \(\mathcal A\)
+is 1-Lipschitz in mean absolute error on the triple. For a
+mixture of steps with locations \(Q(b)\in W\) and measurable heights \(a_b>0\),
+\[
+ \mathcal A(\overline T)=\min_{t\in W}\int a_b|G(t)-G(Q(b))|\,d\pi .
+\]
+Indeed the midpoint labels of the increasing mixture form a
+threshold and each step charges exactly its height on the
+disagreement interval. Thus the test measures the absolute deviations
+in rank from a median, weighted by the jump heights.
+
+\paragraph{When the locations determine the parameter.}
+Suppose \(Q(b)=u+Pb\) on a closed convex Euclidean parameter set,
+with a left inverse \(F\) of \(P\). Project \(F(t-u)\) onto
+the set. Nonexpansiveness gives the stated recovery inequality
+with \(\kappa=\max_i\|F_{\cdot i}\|/(a_i l_i)\).
+If a nonlinear map has an inverse Lipschitz with constant \(K\)
+in the weighted distance \(\sum_i a_i l_i|\Delta Q_i|\), any
+closest point in its image works with \(\kappa=2K\).
+
+\section{Application to the Gaussian value comparison}
+
+\begin{thm}[The two controllers at the Gaussian ceiling]\label{thm:team}
+Let \(X\sim N(0,25)\) and \(Z\sim N(0,1)\). The sender chooses
+\(V\) using \(X\) and optional private randomness.
+Assume \(Z\) is independent of \((X,V)\). The receiver sees only \(V+Z\). Suppose
+\[
+ \E[.04(V-X)^2+(V-g(V+Z))^2]\le
+ U=.166922310095540647682618268095951.
+\]
+Between the outer centers in Proposition~\ref{prop:core},
+the best response to the fitted receiver of \(V\) has nine
+consecutive analytic branches of slope below \(.222\). Each of the eight switches has
+exactly two contacts. From the original sender one can read
+a single displacement \(|\theta|\le4\cdot10^{-8}\), as in
+Proposition~\ref{prop:one-phase}. Let \(T_b\) be the thirteen-panel
+trial on \(I=[-48.78,48.78]\), extended by the explicit sender
+\(A\) elsewhere, and \(g_b\) its full fitted report. Thus \(T_0=A\).
+Using the same state and noise on the whole line, we have
+\[
+\begin{array}{c|cc}
+ b&\E|V-T_b(X)|&\E|g(V+Z)-g_b(T_b(X)+Z)|\\\midrule
+ 0 & <7.42\cdot10^{-8}&<1.7\cdot10^{-7}\\
+ \theta &<6.30\cdot10^{-9}&<1.03\cdot10^{-8}
+\end{array}
+\]
+No branch structure is required of \(V\).
+\end{thm}
+
+For a general estimate in terms of the cost decrease in a
+single round of responses, see Theorem~\ref{thm:round}.
+Its proof uses neither the value interval nor the numerical
+localization.
+
+We first reduce the sender bounds to a localization statement
+for the selected policy. Sections~3--5 verify the statement using
+the article's computer-assisted comparison with explicit
+perturbation allowances. Only the selected policy needs the full thirteen-group localization. The last step compares receiver outputs. The quadratic estimate \eqref{eq:observable}
+also charges rank and action errors together at the single measured
+displacement. These conclusions leave uniqueness open.
+
+Use the selection argument with
+\[
+ \begin{aligned}
+ C&=[-31.5,31.5],&0&<\rho<1,\\
+ \bar\tau&=8\cdot10^{-13},& U-L&<\Delta=1.425\cdot10^{-22}.
+ \end{aligned}
+\]
+Here \(L,U\) are the endpoints in Theorem~6.1 of the article.
+Fix a selected minimizer of penalized cost at most \(U\). Write
+\(X'=X+\delta H\) with \(0\le\delta\le10^{-11}\).
+Let \(\mu\) denote its law. On \(C\) each sign is assigned
+conditional probability at least \((1-\rho)/2>0\). The two
+translates and the untouched exterior therefore give a positive
+density almost everywhere. With \(G\) the Gaussian source
+distribution and \(F_\mu\) the distribution of \(X'\), define
+\(\chi=F_\mu^{-1}\circ G\). This increasing homeomorphism satisfies
+\[
+ |\chi(x)-x|\le\delta,\qquad
+ \chi(x)=x\ \text{for } |x|\ge31.5+\delta.
+\]
+Indeed the original coupling has \(|X'-X|\le\delta\).
+Let \(S_*\) be the monotone contact map at the selected report,
+unique except at countably many ties. The selected action is
+\(S=S_*(X')\). Its increasing rearrangement at the original
+Gaussian source is \(Y=S_*(\chi(X))\). Thus \(Y\) uses exactly
+the same receiver and \(J(Y)\le J(S)\le U\).
+
+\paragraph{The localization used below.}
+For each selected minimizer of penalized cost at most \(U\),
+require that \(Y\) on \(I=[-48.78,48.78]\) have thirteen ordered
+groups with the band, mass and common-displacement conditions of
+Proposition~6.3 of the article for \(|b|\le.000247\).
+We use the common measured bound with relative mass
+tolerance \(.032\), band radius \(.21\), and zero measurement of
+the cut errors on the four central switches with unit weights.
+
+\begin{prop}\label{prop:conditional}
+Under the localization property, for every sender of fitted cost
+\(J(V)\le U\) there exists a probability \(\pi\) on
+\([-4\cdot10^{-8},4\cdot10^{-8}]\) for which, writing
+\(\overline T=\int T_b\,d\pi\),
+\begin{equation}\label{eq:two-charges}
+ \lambda\int b^2\,d\pi+\frac{\|V-\overline T(X)\|_{1,C}^2}{K_\perp}
+ \le J(V)-L,\qquad
+ \lambda=1.08459\cdot10^{-7},\quad K_\perp<4888 .
+\end{equation}
+One can require \(\pi\) to be supported on
+\(|b|\le4\cdot10^{-8}\sqrt{(J(V)-L)/\Delta}\). In particular
+\[
+ \|V-\overline T(X)\|_{1,C}<8.346\cdot10^{-10},\quad
+ \|V-A(X)\|_{1,C}^2\le 35\,003\,000(J(V)-L).
+\]
+\end{prop}
+\begin{proof}
+For a selected policy \(S\), the localization of its rearrangement
+\(Y\) and Proposition~6.3 of the article give
+\[
+ J(Y)\ge J_I(Y)\ge\underline J_{13}(b)>L+\lambda b^2.
+\]
+Thus \(|b|<4\cdot10^{-8}\). Apply Corollary~6.4 of the article
+to compare \(Y\) with \(T_b\) on \(I\). The reordering estimate
+in Proposition~2.2 of the article charges only the cost saved by
+reordering. Since \(C\subset I\) and \(2(7.044)/(5a)=70.44\),
+Cauchy--Schwarz gives
+\[
+ \begin{aligned}
+ \|S-T_b(X)\|_{1,C}
+ &\le\sqrt{70.44[J(S)-J(Y)]}+\sqrt{K_I[J(Y)-L-\lambda b^2]}\\
+ &\le\sqrt{K_\perp[J(S)-L-\lambda b^2]},\\
+ K_\perp&=70.44+K_I,\qquad K_I=4000+\frac{16}{.08\,a\,6.12}.
+ \end{aligned}
+\]
+
+The family \(T_b\) contains \(A|_C\) at zero, and is \(1.948\)-Lipschitz
+in mean absolute distance by the speed bound of Corollary~6.4.
+In Theorem~\ref{thm:mixture} we can lower the ceiling to
+\(J(V)\) itself. Every selected candidate with penalized cost at
+most that ceiling has \(J(S)\le J(V)\). Thus we may restrict the
+trial interval to \(|b|\le4\cdot10^{-8}\sqrt{(J(V)-L)/\Delta}\),
+by \(\lambda b^2<J(Y)-L\). Use \(Y_b=T_b\) on \(C\),
+\(c_b=\lambda b^2\), coefficient \(K_\perp\), and let \(\rho\uparrow1\).
+Since \(K_\perp\bar\tau^2/4>\Delta\), only the quadratic range
+of \(\Phi_{K_\perp}\) can occur. This proves \eqref{eq:two-charges}.
+To compare to \(A\), add \(1.948\int |b|\,d\pi\) to
+\(\|V-\overline T(X)\|_{1,C}\) and use Cauchy--Schwarz with
+\(K_\perp+1.948^2/\lambda<35\,003\,000\).
+In particular \(\|V-A(X)\|_{1,C}<7.063\cdot10^{-8}\).
+\end{proof}
+
+\subsection{How an integral estimate locates the contacts}
+\label{sec:anchors}
+
+In this subsection \(g\) denotes the fitted report of \(V\). Let \(T\) be the best
+response to this fixed report, and put
+\[
+ H(x)=\min_u\{a(u-x)^2+e_g(u)\}.
+\]
+There is no assumption that \(g\) is fitted to \(T\).
+We locate a minimum of \(e_g\) from a bound on the integral of
+the response. The estimate uses only a fixed report and action order.
+
+\begin{lem}[Recovery of a center]\label{lem:well}
+Suppose a comparison \(R\) satisfies \(\|T-R\|_{1,C}\le d\).
+Let \(P'(x)=2(x-A(x))\) almost everywhere with \(P\) absolutely continuous.
+On any \([x,y]\subset C\) with source density at least
+\(\gamma_0>0\),
+\[
+ \left|\frac{H(y)-H(x)}a-P(y)+P(x)\right|
+ \le 2d/\gamma_0+2\int_x^y|R-A|\,du .
+\]
+Suppose \(H(m)<p\) and \(e_g''\ge\kappa>0\) on \(\{e_g\le p\}\).
+If each side of \(m\) contains a set in \(C\) of probability
+at least \(M>0\) on which \(|R-m|\le D\), then \(e_g\) has a
+local minimum \(n\) with
+\[
+ e_g(n)\le H(m),\qquad |n-m|\le (1+2a/\kappa)(D+d/M).
+\]
+\end{lem}
+\begin{proof}
+The first assertion follows by integrating
+\(H'=2a(x-T(x))\) from Appendix D and inserting \(R\).
+For any contact \(u\) at \(m\), order gives
+\(|u-m|\le D+d/M\) by testing the set to the right if
+\(u>m\) and the one to the left otherwise. Now \(e_g(u)\le H(m)<p\).
+The component of \(\{e_g\le p\}\) containing \(u\) is bounded
+by the uniform curvature bound. Both endpoints have value
+\(p>e_g(u)\), so the unique minimum \(n\) satisfies
+\(\kappa|n-u|\le |e_g'(u)|=2a|m-u|\).
+\end{proof}
+
+More generally take strictly convex movement \(c(x-u)\) with
+\(c(0)=c'(0)=0\) and \(c'\) Lipschitz of constant \(K\).
+Contacts are ordered by strict convexity. On compact sets of states
+they are bounded by coercivity, so \(H\) is locally Lipschitz.
+At differentiability points touching gives \(H'=c'(x-T)\).
+With \(P'=c'(x-A)\) the first bound now reads
+\[
+ |H(y)-H(x)-P(y)+P(x)|
+       \le K\left(d/\gamma_0+\int_x^y|R-A|\,du\right).
+\]
+The second holds with \(K\) in place of \(2a\), by stationarity.
+
+% Optional independent substitute for Appendix E.1.1 in this application.
+% Here e=e_g, a=.04, and contacts minimize a(u-x)^2+e(u).
+\begin{lem}[Two low stationary actions]\label{lem:two-low}
+Let \(Z\sim N(0,1)\), \(g\) be measurable of at most linear growth,
+and \(e(u)=\E[(u-g(u+Z))^2]\). Take contacts for \(a(u-x)^2+e(u)\)
+with \(a=.04\). Let \(n_0<n_1\) be stationary points of \(e\), each of risk
+at most \(p=.095\), with \(D=n_1-n_0\le8.1\).
+On \([n_0,n_1]\) there is one switch, with just two contacts
+there. Each branch stays within \(.5\) of its center, is analytic through its traces and has slope
+below \(.222\).
+\end{lem}
+\begin{proof}
+Use the binary bounds and separation lemma at the start of Appendix E throughout. Separation gives \(D>3.60\).
+Each center is its own unique contact, since any competitor
+costing at most \(p\) lies within \(\sqrt{p/a}<3.60\) and
+strict convexity applies. By order all intermediate contacts
+lie in the gap. Write \(F(y)\) for the risk at distance \(y\)
+from the nearer center, measured toward the other one. Testing
+the endpoints with weights \(1-y/D,y/D\), and testing the other
+endpoint alone using stationarity, give at a contact
+\[
+ F(y)\le p+ay(D-y),\qquad
+ F'(y)\le a(D-y)+(p-F(y))/(D-y).
+\]
+For \(1.50\le y\le2\) and \(2\le y\le3.2\) the two risks
+\(F(0)+F(y)\) are thus at most \(.678,.8172\), respectively,
+below the binary bounds \(.696,.82\).
+For \(y\ge3.2\) both distances \(r=y,D-y\) satisfy
+\(\mathcal B_1(r)>1.972-.36r\).
+The three risks would sum to more than
+\(3.944-.36D>3p+aD^2/4\), again impossible.
+
+It remains to exclude \(.5\le y\le1.5\).
+Appendix E gives \(F''+3F>1.031\) and \(F''+4F>1.24\).
+Solve the first inequality with zero initial slope and
+differentiate its integral formula. On \([.5,.9]\) its cosine
+kernel is positive, so
+\[
+ F'(y)>(1.031-3p)\sin(\sqrt3\,y)/\sqrt3
+ \ge (1.031-3p)(7/16)>.32 .
+\]
+But \(2.7<D-y\le7.6\), so the endpoint test gives
+\(F'(y)\le .04(7.6)+p/7.6<.32\).
+On \([.9,1.5]\) the second inequality has positive sine kernel
+and \(\cos(2y)<0\), giving
+\[
+ F(y)>.31-(.31-p)\cos(2y)>p+ay(8.1-y).
+\]
+The difference is concave since \(4(.31-p)(.22)>2a\)
+and positive at both ends,
+using \(\cos(1.8)<-.22\) and \(\cos(3)<-.97\).
+The degree-eight cosine upper bound and the cubic sine lower
+bound suffice in these tests.
+
+Thus \(y<.5\) and \(F(y)<.25\). Strict convexity gives
+\(F\le.25\) on the segment to the center. There is at most
+one contact per side at any state, by inverting
+\(u\mapsto u+e'(u)/.08\), with slope at most
+\(.08/(.08+1.031-3(.25))<.222\).
+The two closed sets of states with a contact on each respective
+side are ordered, cover the interval and contain their own ends.
+They meet at a single state, with both traces. Analyticity follows
+from Gaussian convolution and local inversion.
+\end{proof}
+
+\begin{prop}[Nine branches after one response]\label{prop:core}
+Assume the localization property of Proposition~\ref{prop:conditional}
+and \(J(V)\le U\). Write \(m_i\) for the constant Legendre coefficient
+on panel \(i\) of \(A\), with the middle panel indexed by zero.
+For \(-4\le i\le4\) there are centers \(n_i\) with
+\[
+ |n_i-m_i|<.26,\qquad e_g(n_i)<.095 .
+\]
+Between consecutive centers the response \(T\) switches exactly
+once, with exactly two contacts at the switch. On \([n_{-4},n_4]\) the nine branches
+are analytic up to their traces and have slope below \(.222\).
+\end{prop}
+
+\begin{proof}
+Write
+\[
+ P(x)=x^2-2\int_0^x A(u)\,du,\qquad q_2=9.96361\ldots
+\]
+where \(q_2\) is the second positive trial cut. We use the
+following data of the explicit trial. On the nine panels
+\(|m_i|<27.92\) and consecutive \(m_i\) differ by between \(6.56\)
+and \(7.54\). Each interval \([m_i-1,m_i+1]\) stays on the same
+panel of every trial with \(|b|\le4\cdot10^{-8}\), and
+\[
+ \begin{gathered}
+ |T_b(m_i)-m_i|<.01,\qquad 0<T_b'<.04,\qquad P(m_i)<1.13,\\
+ \int_{-q_2}^{q_2}P\,dG>3.30,\qquad
+ \left|\int_0^x |T_b-A|\,du\right|<10^{-4}\quad (|x|\le27.92).
+ \end{gathered}
+\]
+These bounds follow from \path{checks/Primitive.py}.
+Use \(1,k(k+1)/2\) for the absolute Legendre polynomial of degree
+\(k\) and its derivative, retaining the linear term for positivity.
+At fixed state off the jumps the absolute phase speed is below \(2\),
+by adding the absolute coefficient speeds to the slope bound times
+the larger cut speed. At most four jumps, each below \(9\), move
+along either path at speed below \(2\). Hence the last integral
+is at most \((2\cdot27.92+4\cdot9\cdot2)|b|\).
+
+Reflection handles the negative panels.
+Retain the affine Legendre terms of \(A\) to form the primitive
+\(\widehat P\) normalized at zero. On a panel \(I\) the discarded
+terms have uniform mean zero and standard deviation
+\(s_I\le.45\sum_{k\ge2}|c_k|\), since the squared norms of the
+Legendre polynomials under the uniform law are \(1/(2k+1)\).
+Their integral on any subinterval has magnitude at most
+\(|I|s_I/2\) by Cauchy--Schwarz against a centered indicator.
+Only partial panels contribute, so for \(|x|\le27.92\)
+\[
+ |P(x)-\widehat P(x)|\le |I_0|s_{I_0}+|I_x|s_{I_x}<.007
+\]
+where \(I_u\) contains \(u\). Match the quadratics at cuts.
+Using \(M_0=G(r)-G(l)\), \(M_1=25(\gamma(l)-\gamma(r))\) and
+\(M_2=25(M_0+l\gamma(l)-r\gamma(r))\) on each integration interval,
+we obtain \(\int_{-q_2}^{q_2}\widehat P\,dG>3.34\)
+and \(\widehat P(m_i)<1.118\).
+
+Since \(J(T)\le J(T,g)=\E H(X)\le J(V)\),
+Proposition~\ref{prop:conditional} applies also to \(T\).
+Use the resulting average \(R\) of the trials for
+\(T\), with \(d=8.346\cdot10^{-10}\). The probability used here
+can differ from that for \(V\). From Lemma~\ref{lem:well},
+\[
+ \left|\frac{H(x)-H(0)}a-P(x)\right|
+ \le 2d/\gamma(|x|)+.0002
+ <\begin{cases}
+ .001,& |x|\le q_2,\\
+ .22,& |x|\le27.92 .
+ \end{cases}
+\]
+Integrate the first bound on \([-q_2,q_2]\), of probability above
+\(.95\). Nonnegativity outside and \(\E H\le U\) yield
+\(H(0)/a<.93\). Hence \(H(m_i)/a<.93+1.13+.22=2.28\).
+
+For each \(m=m_i\), either adjacent unit interval has probability
+at least \(G(28.92)-G(27.92)>8\cdot10^{-9}\) and \(|R-m|\le.05\)
+throughout. By the curvature bounds at the start of Appendix E, \(e_g''\ge .731\) on \(\{e_g\le.10\}\).
+Thus Lemma~\ref{lem:well} gives a local minimum \(n_i\) of risk
+below \(.10\) with
+\[
+ |n_i-m_i|\le (1+.08/.731)(.05+d/(8\cdot10^{-9}))<.26.
+\]
+In fact \(e_g(n_i)\le H(m_i)<.0912<.095\). The consecutive
+gaps lie in \((6,8.1)\), so Lemma~\ref{lem:two-low} applies to
+each pair with the same report.
+\end{proof}
+
+\subsection{Reading one displacement from eight switches}
+\label{sec:single}
+
+An average of translated jumps can be a continuous ramp.
+We show how to recover a single displacement. The test below
+uses mean actions on two neighboring intervals to decide which
+side of a jump each action belongs to. It needs no estimate
+of the two levels of the response.
+
+Index the eight trial cuts between the nine panels by \(i\).
+Write \(Q_i(b)=x_i+v_i b\), with \(v_i>0\). For \(0<s\le1\)
+define \(W_i\) by its endpoints in Gaussian rank,
+\[
+  G(Q_i(-4\cdot10^{-8}s))-3\cdot10^{-10}s,\qquad
+  G(Q_i(4\cdot10^{-8}s))+3\cdot10^{-10}s .
+\]
+Adjoin on either side an interval \(W_i^-,W_i^+\) of the same
+mass as \(W_i\). We call them the two guards. Let \(l_i,\Gamma_i\)
+be the minimum and maximum of \(\gamma\) on
+\([x_i-.01,x_i+.01]\). The bounds
+\[
+ \begin{aligned}
+ h_i&=4\cdot10^{-8}v_i\Gamma_i+3\cdot10^{-10},&
+ 3h_i/l_i&<.002,\\
+ 6.12\sum_i l_i v_i&>.934,&
+ 8(.222)\sum_i h_i^2/l_i&<6\cdot10^{-13}
+ \end{aligned}
+\]
+use only the tabulated cuts and velocities (\path{checks/selection.py}).
+Each interval has mass at most \(2h_i s\) and each triple stays
+within \(.002\) of \(x_i\), by comparing the required mass on
+each side with the density lower bound. These triples are disjoint
+and lie between the corresponding centers, by the trial endpoint
+distances and Proposition~\ref{prop:core}.
+
+\begin{prop}[One displacement for the original sender]\label{prop:one-phase}
+Under the preceding localization hypothesis suppose \(J(V)\le U\).
+Take any \(\sqrt{(J(V)-L)/\Delta}\le s\le1\). Here \(s>0\)
+by \(J_*>L\). Read \(t_i\) from the conditional guard means
+and the left mass as in Section~\ref{sec:registration}.
+Project \(\sum_i l_i(t_i-x_i)/\sum_i l_i v_i\) onto
+\([-4\cdot10^{-8}s,4\cdot10^{-8}s]\) to obtain \(\theta\).
+Then
+\begin{equation}\label{eq:one-trial}
+                  \|V-T_\theta(X)\|_{1,C}<2.79\cdot10^{-9}s .
+\end{equation}
+The response \(T\) has its eight switches in the interiors of
+the respective \(W_i\). These switch locations can also be used
+for the \(t_i\). Taking \(s=1\) requires no evaluation of \(J(V)\).
+\end{prop}
+\begin{proof}
+Use the probability in \eqref{eq:two-charges} supported on
+\(|b|\le4\cdot10^{-8}s\). Apply Theorem~\ref{thm:read} with
+jump bounds \(a_i=6.12\), triple slope bounds \(.222\), and
+\(T\) from Proposition~\ref{prop:core}. There is at most one
+switch on each triple. The preceding mass estimates and
+Proposition~2.2 of the article give
+\[
+ d<8.346\cdot10^{-10}s,\qquad
+ \varepsilon\le1.01\cdot10^{-10}s+6\cdot10^{-13}s^2
+ <1.02\cdot10^{-10}s .
+\]
+Here we used the actual cost saving bound \(J(V)-L\le s^2\Delta\)
+for the distance to the response. Each trial cut stays at least
+\(3\cdot10^{-10}s>(d+\varepsilon)/6.12\) in rank from either end
+of its interval. Thus all eight switches are identified. The stated
+formula for \(\theta\) uses the left inverse with entries
+\(l_i/\sum_j l_jv_j\). In Theorem~\ref{thm:read} we have
+\(\kappa<1/.934\). Consequently
+\(\int|b-\theta|\,d\pi\le(d+\varepsilon)/.934\), and the speed
+bound \(M=1.948\) gives \eqref{eq:one-trial}.
+
+\paragraph{Agreement of the two readings.}
+The probability that \(X\) lies in one of the eight intervals
+and the sender and response labels disagree is below
+\(4.06\cdot10^{-11}s\).
+Indeed, write \(w_V,w_T\) for their tests. Each of the eight response jumps
+exceeds \(6-2(.5)=5\), by Proposition~\ref{prop:core}
+and Lemma~\ref{lem:two-low}. Apply the wrong-side estimate in
+the proof of \eqref{eq:read} to the response itself with this jump
+bound. With \(p\) the probability of disagreement this gives
+\[
+ 5p\le-\E[w_V T(X)]
+ \le-\E[w_T T(X)]+2\E|V-T(X)|
+ <6\cdot10^{-13}s^2+2.02\cdot10^{-10}s ,
+\]
+where the middle comparison uses \(\E[w_VV]\ge\E[w_TV]\).
+Thus \(\sum_i|G(t_i^V)-G(t_i^T)|\le p\), and the two projected
+displacements differ by at most \(6.12p/.934<2.67\cdot10^{-10}s\).
+\end{proof}
+
+\paragraph{A quadratic bound at the observed displacement.}
+Write \(U_i=W_i^-\cup W_i\cup W_i^+\) and
+\(E=C\setminus\bigcup_i U_i\). For \(D=V,T\), use the sender
+labels and the response labels, respectively. Let \(p_i^D(t)\)
+be the probability of lying in \(W_i\) with a label on the wrong
+side of the cut \(t\). In particular
+\(p_i^D(t)\ge |G(t_i^D)-G(t)|\) for \(t\in W_i\), where \(t_i^D\)
+is the corresponding reading. For either observed displacement put
+\[
+ \mathcal R_\theta=\|V-T_\theta(X)\|_{1,E}
+   +\sum_i\max\left\{\|V-T_\theta(X)\|_{1,U_i},
+          6.12\max_{D\in\{V,T\}}p_i^D(Q_i(\theta))\right\}.
+\]
+With \(q=s^2\Delta\), in particular with \(q=J(V)-L\) if that
+cost is used to choose \(s\), we have
+\begin{equation}\label{eq:observable}
+      10^{-7}\theta^2+\frac{\mathcal R_\theta^2}{200\,000}\le q .
+\end{equation}
+To see this, set \(d_0=\|V-\overline T(X)\|_{1,C}\) and
+\(h=\int|b-\theta|\,d\pi\). The preceding proof gives
+\(h\le(d_0+\varepsilon)/.934\).
+Retain the test only on triples where the label error realizes
+the maximum, choosing its worse labeling there. The same proof
+gives \(\E[wV]\ge-\varepsilon\) on this subset. Apply the wrong-side bound in the proof of \eqref{eq:read} on these triples directly to \(T_\theta\).
+Their contribution is at most
+\(\E[w(V-T_\theta(X))]+\varepsilon\). Thus
+\[
+ \mathcal R_\theta\le\|V-T_\theta(X)\|_{1,C}+\varepsilon
+            \le d_0+\varepsilon+1.948h .
+\]
+
+Finally set
+\(x=d_0/\sqrt{K_\perp q}\), \(z=(\lambda\int b^2\,d\pi/q)^{1/2}\).
+By \eqref{eq:two-charges}, \(x^2+z^2\le1\). The error bound
+above and \(|\theta|\le(\int b^2\,d\pi)^{1/2}+h\) yield
+\[
+ \frac{\mathcal R_\theta}{\sqrt q}\le380x+28,\qquad
+ \frac{\sqrt\lambda|\theta|}{\sqrt q}\le z+.044x+.004 ,
+\]
+using \(\varepsilon/\sqrt q<8.55\).
+Apply Cauchy--Schwarz to both squares. After dividing the left side
+of \eqref{eq:observable} by \(q\) this gives at most
+\[
+   \frac{450(380x^2+11.2)}{200\,000}
+   +.923(1.048)(z^2+.044x^2+.004)<1 .
+\]
+
+A square-root law relative to the exact optimum cannot in general
+be improved by allowing the trial to change. Exchange equal
+rank lengths \(t\) on the two sides of a jump of height \(D\)
+of an optimal sender at \(x_0\) as in Section~2.3 of the article.
+The cost increase is \(2aDt^2/\gamma(x_0)+o(t^2)\). At each pair
+of exchanged ranks the sum of the two absolute errors against
+\emph{any} increasing comparison is at least the reversed action
+difference. Integration gives a lower bound \(Dt+o(t)\),
+simultaneously for the entire increasing trial family on \(C\)
+when the jump lies in its interior. This concerns the rate against
+\(J_*\), separately from the certified interval width.
+
+\subsection{Returning to the whole line}
+\label{sec:whole}
+
+We use the same fitted experiment for the unmeasured states.
+Let \(B\) be \(V\) or \(A(X)\), and take \(g\) to be its own fitted
+report. In either orientation take \(m\) to be the outermost
+positive constant coefficient among the nine in
+Proposition~\ref{prop:core}. Its proof gives
+\(m>27.91\) and \(H(m)/a<2.28<1.51^2\).
+The function \(\sqrt{H/a}\) is 1-Lipschitz as an infimum of
+distances to fixed points in the plane. For
+\(z=a(B-X)^2+e_g(B)-H(X)\) we have \(z\ge0\) and \(\E z\le\Delta\).
+On \(|X|>31.5\) this gives
+\[
+ |B-X|\le |X|-27.91+1.51+\sqrt{z/a}.
+\]
+Writing \(P_0=\Pr\{|X|>31.5\}\), summing the two estimates gives
+\[
+ \E[\ind_{C^c}|V-A(X)|]\le
+ 2\big(10\phi(6.3)-26.4P_0+\sqrt{P_0\Delta/a}\big)<3.5\cdot10^{-9}.
+\]
+In particular the mean absolute discrepancy on the whole line
+is below \(7.42\cdot10^{-8}\).
+
+Extend the same trial \(T_\theta\) from \(I\) to the whole line
+by using \(A\) outside \(I\). Thus \(T_0=A\).
+On \(I\setminus C\) the mean absolute change from \(A\) is
+below \(2\cdot10^{-15}\). Indeed the smooth speed is below two
+and the cut speeds are below two by the bounds in
+\path{Stability.py} and the sums of absolute velocity
+coefficients below two in \path{checks/selection.py}. Each of the at most twelve jumps has size
+below nine, and the density there is below \(2\cdot10^{-10}\).
+Multiply \(2P_0+12(9)(2)(2\cdot10^{-10})\) by \(4\cdot10^{-8}\).
+Equation~\eqref{eq:one-trial} therefore gives
+\[
+                    \E|V-T_\theta(X)|<6.30\cdot10^{-9}.
+\]
+This last comparison asserts a distance. The feasible policy
+used to certify the value remains \(A\).
+
+\section{Entry and the first two departures for the selected law}
+\label{sec:cap-entry}
+
+Keep the selected action \(S=S_*(X')\) and its full posterior \(g\)
+from Lemma~\ref{thm:selection}, with penalized cost at most \(U\).
+Work in either outward orientation, reflecting the entire population
+when changing sides. Use \(G,\gamma,q=1-G\) for the Gaussian source,
+\(\phi,Q\) for the standard normal density and survival, and
+\(\mu,F_\mu\) for the law and distribution function of \(X'\).
+Throughout the verification we use
+\[
+       |X'-X|\le D=10^{-11},\qquad \tau\le8\cdot10^{-13}.
+\]
+Here \(\tau\) bounds the penalty slope.
+The density of \(\mu\) is positive almost everywhere. We will not
+need continuity or a pointwise approximation to \(\gamma\).
+
+The distinction between the two coordinates matters. The Gaussian
+rearrangement \(Y\) preserves the report and gives the bound on
+the entry price. Contacts, switch positions and derivatives of
+the sender will be taken at \(X'\). A further use of Gaussian
+ranks below concerns integrals in a comparison with a changed sender.
+
+\begin{lem}[Conditioning at fixed endpoints]\label{lem:cap-interval}
+Let \(I\) be an interval of positive length, possibly a ray.
+At equal conditional rank in \(I\), write \(X'_I,X_I\) for the
+two quantiles under \(\mu,G\), respectively. Then
+\[
+ |X'_I-X_I|\le2D.
+\]
+For length at least one with every finite endpoint in \([-38,38]\),
+\(\left|\log(\mu(I)/G(I))\right|\le5D\).
+For \(1\le |I|\le10\), \(\Var X'_I\le |I|^2/12\).
+\end{lem}
+\begin{proof}
+The map \(G^{-1}F_\mu\) moves every point by at most \(D\).
+It takes the conditional ranks of \(\mu\) to the Gaussian ranks
+on the image interval. Move its endpoints \(l,r\) linearly back
+to the original ones. At fixed conditional rank \(p\) the Gaussian
+quantile \(x\) satisfies
+\[
+ \gamma(x)\dot x=(1-p)\gamma(l)\dot l+p\gamma(r)\dot r .
+\]
+The density profile \(\gamma\circ G^{-1}\) is concave, with derivative
+\(-G^{-1}/25\), so \(|\dot x|\le D\), also on rays by a limit.
+For the mass estimate divide each moving endpoint density by the
+current Gaussian mass. On the nearest length \(.99\) the absolute
+log density derivative is below \(1.6\), so the quotient is at most
+\(1.6/(1-e^{-1.6\cdot.99})<2.1\). Integrating the logarithmic
+mass derivative proves the claim.
+
+For length \(L\) and midpoint \(m\), the distance \(d\) between
+two independent Gaussian samples conditioned on \(I\) has density
+proportional to
+\[
+ e^{-d^2/100}\int_0^{(L-d)/2}e^{-u^2/25}\cosh(2mu/25)\diff u .
+\]
+Its ratio to the centered case decreases in \(d\), by averaging
+the increasing hyperbolic cosine over a shrinking interval. Thus
+the variance is largest at \(m=0\). There let \(T=R^2\) for \(R\)
+uniform on \([-L/2,L/2]\). Using independent copies in the covariance
+gives
+\[
+ \frac{L^2}{12}-\Var X_I
+ =\frac{-\Cov(T,e^{-T/50})}{\E e^{-T/50}}
+ \ge e^{-L^2/200}\frac{\Var T}{50}
+ = e^{-L^2/200}\frac{L^4}{9000}>6\cdot10^{-5}.
+\]
+The conditional rank bound changes half the expected squared
+distance by at most \(4LD\), proving the last assertion.
+\end{proof}
+
+\begin{prop}[Early measurements]\label{prop:cap-early}
+In the contact coordinate \(X'\), the center and attachment
+conclusions of Appendix E.1 of the article hold.
+At each of the first two exterior departures on either side,
+the next component has conditional mass above \(.005\) and
+minimum risk below \(.1686\). The eight- or nine-group
+measurements of H63, \emph{Measured wings}, Section~5 satisfy
+the stated bounds for action means, cuts, slopes, masses,
+mass ratios and terminal pressures, with all probabilities and
+conditional expectations taken under \(\mu\).
+\end{prop}
+
+\begin{proof}
+We give the changes to the proof in the article. We use the
+supplement numbers in Appendix E and the order in H63,
+\texttt{Inputs.md}. In particular the occupation estimate
+used here is that of \emph{One trial for occupation and spacing}.
+
+\paragraph{The entry test and the central switches.}
+With \(e=e_g\) and \(F(x)=\inf_s\{a(s-x)^2+e(s)\}\),
+the Gaussian entry price is bounded by
+\(\int F\diff G\le J(Y)\le U\). All observations for Appendix E.1
+therefore have the required common report. The bound on the
+cost of a failing path after deductions still exceeds \(.16693410>U\).
+This gives the four consecutive-center rows and strict span.
+
+At \(X'\), contact is exact. Order at distinct states is strict
+by \(x'=s+e'(s)/.08\), and full support gives both extreme traces
+at a tie. The short-contact inequalities of E.1.1 and the movement
+test of the entry supplement, Section~6, use only the observation
+noise, fixed report and contact comparisons. Thus Supplement I,
+Section~5.3 gives exactly two contacts at each initial switch,
+the same radii and gaps above \(5.03\). For all separated slope
+tests in Supplement I, Theorem~4, the only source variance
+hypothesis holds by Lemma~\ref{lem:cap-interval}, since the tested
+lengths are between one and ten. The complete interior slopes are
+below \(.039573\), giving the first exterior center
+\(7.50<m\le15.20\) with incoming gap above \(5.08\).
+For the lower derivative test of Supplement I, Section~6.3,
+multiply both Gaussian tail-to-unit-interval bounds by \(e^{10D}\).
+The ratios of the allowable upper bounds to the original estimates
+exceed \(1.33\) for \(M=24,32\), in both signs.
+
+\paragraph{Savings on the actual label space.}
+At a center \(y\) of error at most \(.17\), consider a replacement
+by \(d_0\) on \(X'>T\) with
+\(T\ge10.25,\ 0<T-y\le4.40,\ |d_0-y|<10\).
+Write \(N'=\mu((T,\infty))\) and let \(\Delta'\) be the saving
+with movement from \(X'\), refitting after the change.
+The trial \(y\) gives \(|S-d_0|\le2(X'-y)+\sqrt{.17/a}+10\)
+on this ray. Its mean excess above \(T\) is at most \(25/T+2D\)
+by Gaussian hazard and Lemma~\ref{lem:cap-interval}. Hence
+\begin{equation}\label{eq:cap-early-saving}
+ \Delta'/N'\le \tau\E[|S-d_0|\mid X'>T]<5\cdot10^{-11}
+\end{equation}
+by \eqref{eq:cap-ray}, since the conditional mean is below \(28\).
+This uses only the specific trials below, even when a trial cut
+differs from a true switch.
+
+\paragraph{Persistence.}
+Use H62, \emph{A fixed replacement forces departure}, with
+\(H=4,4.15,4.40\) in its three rows, \(b=H-.25,\ T=y+b\)
+and \(d_0=y+d\). If the branch persists through \(H\), its
+inward trace still supplies the price at equality.
+The old lower less new movement, as a function of \(h=X'-y>b\),
+is
+\[
+ D_0(h)=
+ \begin{cases}
+   .038h^2,&h\le H,\\
+   a((1+\sqrt{.95})H-h)_+^2,&h>H
+ \end{cases}
+ -a(d-h)^2.
+\]
+It is continuous, with absolute derivative at most \(1+.08h\)
+on each piece. The conditional expectation differs from the
+Gaussian one by at most \(2D[1+.08(b+25/T+2D)]<5\cdot10^{-11}\)
+by the rank coupling. Use the H62 endpoint test for that
+Gaussian expectation.
+
+For the additional fitted loss divide all densities by \(N'\),
+then multiply the normalized retained densities by \(e^{-12D}\)
+in the comparison, keeping the new unit mass fixed. In H62 (2)
+the retained branch needs an upper bound for its weighted mass
+with weight \(\exp(5.70Lh_+)\) and for its unweighted positive
+part. Before the extra scaling the weighted mass divided by \(N'\)
+is at most \(e^{(10+2\cdot5.70L)D}\) times the Gaussian counterpart,
+by Lemma~\ref{lem:cap-interval} on the branch and ray. Here
+\(L\le.135\) is the displacement factor. For the positive part use
+the factor \(e^{10D}\) on \(0<h<b\), and for earlier ranks use
+\(1/N'\le e^{5D}/q(T)\). Thus after scaling, all upper inputs to
+H62 (2)--(3) hold. The displacements satisfy the same pointwise
+tests at the actual \(h\). Restoring the retained densities leaves
+their own reports unchanged and costs at most a factor \(e^{12D}\)
+by monotonicity and homogeneity of \(uv/(u+v)\).
+The Gaussian price upper is below \(.125\). Thus the total debit
+is below \(10^{-10}\) against gains above
+\(.00424379,.01423108,.01470274\), contradicting
+\eqref{eq:cap-early-saving} in every row.
+
+\paragraph{Earlier signals at a true departure.}
+We use all ten rows in Section~5 of the entry supplement and
+both far-contact rows in E.1.2. Write \(m\) for the departing
+center, \(T=m+r\), \(s=m+t\) for a tested contact, and
+\(F_s(z)=s-g(s-z)\). Use \(t\le6.40\), since the upper comparison
+alone excludes larger \(t\) in the numbered rows. For the signed
+integral the original negative-part bound applies, as
+\(\mu((m-1,m))>10^{-11}\) even at the adverse Gaussian endpoint
+\(31.86\) with factor \(e^{-5D}\). These signals are within
+\(7.6\) of \(s\).
+
+Take \(I=(m-c,T)\) with the incoming length used in the row.
+Pair \(X'_I\) with \(X_I=m+h\). Clip \(S_*(X'_I)-m\) to the
+segment between \(0\) and \(Lh\), where \(L\) is the row's
+displacement factor. This changes it by at most \(2LD\le.27D\),
+since the actual displacement lies between \(0\) and \(L(X'_I-m)\).
+Both are bounded in magnitude by \(.60\).
+The Gaussian earlier-signal estimates of the entry supplement
+apply to the clipped displacement on this interval alone.
+Indeed the density lower retains just this interval and the
+signed numerator for its report uses only the sign and
+displacement bounds there. Its report is nondecreasing in the
+observation by the posterior variance identity.
+
+At the tested observations \(0\le t-z\le6.40\), paired
+log likelihoods differ by at most \(7(.27)D<2D\).
+Normalized posterior weights are then within factors \(e^{\pm4D}\),
+so the change of report is at most
+\(.27D+1.20(e^{4D}-1)<6D\). By the mass estimate the physical
+likelihood divided by \(N'\) is at least \(e^{-12D}\) times the
+Gaussian lower. Restoring all earlier actions outside \(I\) can
+only improve both comparisons by order.
+
+Use \(p_-,g_-\) for the full earlier population's observation
+density and report. Write \(u\) for the original report
+separation and \(w\) for the original admitted level, either
+\(W(z)\) of the entry supplement or \(\alpha\) of E.1.2. Thus
+\[
+ p_-\ge N'\phi(z)e^{-12D}\frac{w}{1-w},\qquad
+ s-g_-\ge u-6D,\qquad zuw\ge1.
+\]
+We keep \(uw\) unchanged in the last test, including at equality.
+Even for an unused tie all later actions equal \(s+j\) with
+\(j\ge0\), so \((uw+j)e^{-zj-j^2/2}\le uw\).
+For the full density \(p\) at \(s-z\) we obtain
+\[
+ p(F_s-uw)\ge p_-[u(1-w)-6D]-N'\phi(z)uw
+ \ge-p_-[6D+u(1-w)(e^{12D}-1)] .
+\]
+Since \(p_-\le p\),
+\[
+ F_s\ge uw-\epsilon_0,\qquad
+ \epsilon_0=6D+6.40(e^{12D}-1)<10^{-9}.
+\]
+With \(\theta=0,.20\) in the signed comparison, the quadratic
+\((1+\theta z)F_s^2-2\theta F_s\) is increasing from this lower
+bound onward, since \(uw\ge.2(3.16-.22)\).
+The loss in its integrated lower is at most
+\(2(1+.20\cdot6.40)6.40\epsilon_0<3\cdot10^{-8}\).
+Use the original level integration before this single debit.
+For the unsigned projection in E.1.2 take the supremum of
+admitted levels \(w\) at each \(z\), zero if none. Then
+\((F_s)_+^2\ge(u\sup w)^2-2u\epsilon_0\), so the same debit
+suffices.
+
+In the ten rows the corner gains exceed \(.00259\)
+(\texttt{Departure.py}). Separate concavity of the gain divided
+by \(u\) gives the uniform lower
+\(.00259(3.16-.22)/6.40>.001\).
+In E.1.2 the margins of \(P(p_*)\) above \(.2077,.219\)
+exceed \(.000228,.000547\) respectively, and the other
+projection margin exceeds \(.058\) (\texttt{Far.py}).
+These margins exceed the debit. Thus the exclusions apply whenever their
+geometric hypotheses have been reached.
+
+\paragraph{The occupation and spacing test.}
+Follow H63, \emph{One trial for occupation and spacing}, with
+\(y\) the departing center, \(T=y+r\), and \(I=(y-c,T)\) now
+the entire old branch. Put
+\[
+ M'=\mu(I),\qquad M=G(I),\qquad N=q(T),\qquad
+ \widetilde N=M'N/M .
+\]
+The purpose of \(\widetilde N\) is to keep the Gaussian prior
+odds exactly. We have \(|\log(\widetilde N/N')|\le10D\).
+For the actual branch density \(p_I\) including mass and its
+own report \(g_I\), solve
+\[
+ g_I(b+u)=b,\qquad p_I(b+u)=\widetilde N e^\ell\phi(u),
+ \qquad u=3.03+.19\ell.
+\]
+The contraction and entropy estimates in H63 use only width
+\(.386\) and \(\log(M'/\widetilde N)=\Lambda=\log(M/N)\).
+They give the same match with
+\(\Lambda-E(\Lambda)\le\ell\le\Lambda\),
+\(E(L)=.386^2((3.416+.19L)^2+1)/8\), and the two unchanged
+ranges \([1.25,5.63]\), \([1.25,8.53]\).
+
+Since \(b\) belongs to the action range, \(b-y\ge-.201\).
+Compare \(S_*(X'_I)\) and \(S_*(X_I)\) on the same
+\(.047\)-Lipschitz branch at observation \(b+u\). The action
+difference is at most \(.094D\), so the paired log likelihoods
+differ by at most \((3.416+.19\ell_+).094D<.5D\).
+The posterior means differ by at most
+\(.094D+.386(e^D-1)<D\). For the Gaussian comparison the H63
+log derivative bound on the density of \(h=X_I-y\) at this
+observation is still \(-(x_0+h)/25\), where
+\(x_0=y_- -25(.047)(3.416+.19\ell_+)\) and \(y_-,\ell_+\)
+are the row endpoints. This only needs \(b\) in the action range.
+Consequently
+\[
+ b-y\le D+.047\,
+ \frac{\int_0^{R_*}h\gamma(x_0+h)\diff h}
+      {\int_{-2.08}^{R_*}\gamma(x_0+h)\diff h}
+ <.055 ,
+\]
+since the second term is below \(.050556,.028477\) in order.
+The translated suffix actions exceed \(4.40\), and actions
+strictly before the branch lie below \(b-4.92\).
+
+\paragraph{Binary prices.}
+Use the H63 notation \(f,B_\alpha\) with the full prefix
+normalized by \(N'\). Write \(\rho_0\) for its actual discrepancy.
+Square completion gives \(\rho_0+\alpha e(b+t)\ge B_\alpha(t)\).
+Normalizing the prefix instead by \(\widetilde N\) leaves its
+report unchanged and changes the harmonic kernel by factors
+in \([e^{-10D},e^{10D}]\). With this normalization H63 applies
+at the matched mean and likelihood. Its two relative losses
+are below \(.01372,.01403\), respectively.
+Thus even after the factor \(e^{-10D}\),
+\[
+\begin{aligned}
+ B_\alpha(t)&\ge .986\alpha f(t,\ell-\log\alpha)
+   &&(4.40\le t\le9.12,\ e^{-.90}\le\alpha\le1),\\
+ B_1(t)&\ge .984 f(t,\ell)
+   &&(4.40\le t\le9.60).
+\end{aligned}
+\]
+
+Take \(d_0=b+d\), with \(d=\mathcal P(T-b+m_G(T),\ell)\)
+and \(m_G(T)=\E[X-T\mid X>T]\) Gaussian. The H63 trial checks
+therefore apply. Split the prefix upper by Jensen as in H63.
+For the branch with denominator \(\widetilde N\), the H63 proof
+gives a coefficient below \(1.0086\) on \(f(d,\ell)\),
+still below \(1.009\) after multiplication by \(e^{10D}\).
+All earlier signals together have normalized mass at most
+\[
+ \frac{1-N'}{N'}\le\frac{e^{5D}}{N}-1<\frac1N ,
+ \qquad e^{5D}-1<q(27.70)\le N .
+\]
+Thus \(B_1(d)\le 1.009 f(d,\ell)+U_{\rm earlier}\)
+with exactly the earlier fee of H63.
+
+\paragraph{Interpolation at fixed action ranks.}
+At common upper conditional rank \(0<p<1\) of the two rays put
+\[
+ x'(p)=F_\mu^{-1}(1-pN')-b,\quad
+ t(p)=S_*(b+x'(p))-b,\quad x(p)=G^{-1}(1-pN)-b .
+\]
+Then \(t\) is nonincreasing and square-integrable, and
+\(|x-x'|\le2D\). In the exact identity
+\[
+ \Delta'/N'=\rho_0+
+ \int_0^1[a(t-x')^2+e(b+t)-a(d-x')^2]\diff p-B_1(d)
+\]
+replace both movement arguments \(x'\) by \(x\). This costs
+at most \(4aD\int_0^1|t-d|\diff p<5\cdot10^{-11}\),
+by the estimate before \eqref{eq:cap-early-saving}.
+
+The Gaussian excess \(x(p)-(T-b)\) now enters the H63
+interpolation, with the same actual \(t(p)\) and report
+at every node. The mean and odds comparison uses precisely
+\(\Lambda\) above. Each occupation allocation
+\(\eta_{ki}\rho_0/\alpha_{ki}\) integrates to \(\rho_0\),
+and averaging the node weights at each rank gives the actual
+charge. Spacing uses \(\rho_0\) in a separate comparison.
+Thus \texttt{SuccessorEarly.py} gives
+\[
+ \Delta'/N'+\E[(1-\eta)(.17-e(S))_+\ind_{\mathcal G}(S)
+                     \mid X'>T]>.00099-5\cdot10^{-11}
+\]
+for the first outward component \(\mathcal G\), with conditional
+mean of \(\eta\) above \(e^{-.90}\). Failed spacing would give
+\(\Delta'/N'>.00401-5\cdot10^{-11}\).
+By \eqref{eq:cap-early-saving} the latter is impossible and the
+charge alone exceeds \(.00085\). Thus the conditional mass
+with error below \(.17\) in this component exceeds \(.005\).
+Its minimum error is below \(.1686\) since
+\(.0014(1-e^{-.90})<.00085\).
+
+\paragraph{Order and attachment.}
+At the first exterior center apply persistence, then the
+unprimed rows, first separated slope test, primed rows A--C
+when applicable, second slope test and radius tests in H63's
+order. This supplies the hypotheses of the preceding occupation
+and spacing comparison at the true cut. In particular, the
+earlier price needs only the incoming gap. The new center
+\(n\) has its unique contact at state \(n\), whence \(n>T\)
+by the old inward trace and branch.
+Now use the first far-contact row of E.1.2 and its diagonal
+attachment. All far offsets exceed \(5.10\).
+Only now improve the row A slope to below \(.039573\).
+The gap exceeds \(4.92\), \(12.60<n_1<23.26\) and the new
+incoming length is in \((2.08,4.36)\).
+Repeat at \(n_1\), keeping the spacing cap \(8.06\) if
+\(n_1\le15.20\). The second far-contact row gives all offsets
+above \(5.45\), gap above \(5.27\), \(18.05<n_2<31.86\)
+and incoming length in \((2.28,4.61)\).
+Both true cuts lie in \((10.25,27.66)\).
+
+\paragraph{The terminal interval.}
+At \(y=n_2\) count equality at radius \(4.40\) as a real
+departure. In the absence of a departure through the cap,
+\(y>23.26\) by H63, \emph{Measured wings}, Section~4, using
+the stronger spacing and the persistence test. The later ray
+is retained even if it abuts the measured image. For incoming
+length \(c\) and \(M'=\mu((y-c,y+4.40))\), we have
+\[
+ \frac{\mu((y+4.40,\infty))}{M'}<.00117e^{-.746(c-2.28)},
+ \qquad \frac{\mu((y,\infty))}{M'}<.122.
+\]
+Indeed the Gaussian ratios at \(y=23.26,c=2.28\) times
+\(e^{10D}\) are below \(.00116675,.121145\), respectively.
+Use Gaussian hazard and retain the decay in \(c\) from the
+Gaussian denominator's log derivative
+\(>(y-c)/25>.746\) before applying
+Lemma~\ref{lem:cap-interval}.
+The excess above \(y\) on the ray is dominated by an exponential
+of mean \(25/y\) plus \(2D\). Its first two moments are below
+\(1.075,2(1.075)^2\). On the measured interval the conditional
+standard deviation is at most \(25/(y-c)+2D<1.341\) by H60's
+Gaussian bound and the rank coupling in \(L^2\).
+These are all the source inputs of H60, \emph{Curvature at a
+censored endpoint}, Section~3. Keeping both one-sided terms as
+in Appendix E gives slope below \(.0405\), inward slope below
+\(.0401\) and width below \(.356\).
+
+\paragraph{The measured inputs.}
+Use the middle branch once as in H63, \emph{Measured wings},
+Section~5. Sums of the corresponding radii give nonterminal
+lengths in \((4.83,8.76)\) and terminal lengths in \((5.13,9.01)\).
+For the four mass-ratio rows use the same adverse Gaussian
+corners with the log bounds enlarged by \(10D\). The smallest
+remaining slack exceeds \(6.84\cdot10^{-6}\) in row 1.
+The mass floors \(.00005,8\cdot10^{-9}\) hold after a factor
+\(e^{-5D}\). At the terminal endpoint \(z\) the ratio \(R\)
+of ray mass to measured mass stays below \(.020\), and below
+\(.00117\) at an artificial end. Also
+\(\E[X'-y\mid X'>z]\le4.40+25/20.90+2D<5.60\).
+Thus the same action comparison yields
+\[
+ -.001024<.08R\,\E[S-X'\mid X'>z]<.01016 .
+\]
+All lengths above concern the contact state. A boundary \(t\)
+moves by at most \(D\) when expressed at its Gaussian rank
+\(G^{-1}F_\mu(t)\), preserving the measured mass and conditional
+action law. The slope bounds have only been used at \(X'\).
+\end{proof}
+
+\begin{cor}[Repeating the second departure test]\label{cor:cap-extension}
+Suppose the terminal center \(y\) on the shorter wing satisfies
+\(20.804<y<22.876\) with incoming distance \(3.054<c<3.876\)
+in the contact coordinate. Then it has a true departure
+\(23.654<T<27.276\). The next center \(y'\) lies in
+\((26.254,31.476)\), with minimum error below \(.1686\),
+gap above \(5.27\), incoming distance in \((2.28,4.61)\)
+and the same terminal alternatives.
+\end{cor}
+\begin{proof}
+With incoming gap above \(5.27\), H62 row 3 excludes persistence.
+Row D and radius row 3 give \(2.85<T-y<4.40\), far offsets
+above \(4.96\) and slope below \(.039609\). Thus width is below
+\(.328\) and inward displacement below \(.154\).
+Use the second occupation and spacing comparison above with
+\((R_*,D_*)=(4.40,8.60)\), then the second far-contact row
+and diagonal attachment. This gives \(5.45<y'-y<8.60\) and
+the asserted gap and incoming distance. Since \(y'<31.86\),
+the same terminal bounds apply there. The former terminal
+measurement already ended at this true cut, so its conditional
+mean and mass are unchanged.
+\end{proof}
+
+\section{The common displacement in Gaussian ranks}
+For the rest of the localization proof write \(S(x)=Y(x)\)
+for the rearranged map. Its law is the actual selected signal
+law. We use the displacement allowance of Section~3
+and write \(c=2a\). All costs with the original source refer to
+this Gaussian rank, including costs of completed trials.
+
+\subsection{The two wings under a bounded change of state}
+\label{sec:tilted-wings}
+
+Let \(X\sim N(0,25)\), \(a=.04\), \(c=2a\), and
+\(\delta=10^{-11}\). Suppose the increasing homeomorphism
+\(\chi\) of \(\R\) satisfies
+\[
+ |\chi(x)-x|\le\delta,\qquad
+ \chi(x)=x\quad (|x|\ge31.5+\delta).
+\]
+Write \(S(x)=S_*(\chi(x))\). The full report is fitted to the law
+of \(S(X)\), and \(S_*\) realizes contact at its own state for
+this report. Thus the contact condition uses \(\chi(x)\)
+whereas the source cost of \(S\) uses \(x\).
+
+\begin{prop}\label{prop:tilted-wings}
+Suppose \(J(S)\le U\). Assume the incoming measured chains of
+Supplement L, Section 1.2, with the orientations, contact slopes,
+supports and fixed points in contact-state coordinates. Use the
+lengths from the endpoint distances in H, namely
+\([4.76,8.76]\) off the terminals and \([5.13,9.01]\) there.
+Use the actual conditional action means. Assume also the persistence,
+spacing and attachment implications of Appendix E.1 and E.3.1 for the short
+extension in E.2. Then the nine-panel exclusion and the four-cut matching
+in E.2 hold for \(S\). Use the Gaussian coordinates
+\(\chi^{-1}(t)\) of the contact states \(t\) in this measurement.
+Both provisional fourth endpoints exceed \(31.66\).
+The fourth-group data for the first switch test and, under the
+return hypotheses of E.4.1, the refined fourth-group data there
+retain their stated bounds.
+\end{prop}
+
+\begin{proof}
+For the selected law these hypotheses follow from
+Proposition~\ref{prop:cap-early} and Corollary~\ref{cor:cap-extension}.
+Our \(S\) here is its Gaussian rearrangement \(Y\).
+On either wing use outward coordinates, reflecting the change of
+state to \(x\mapsto-\chi(-x)\) when needed. Write \(t\) for the
+Gaussian cut and \(\chi(t)\) for the contact cut. All masses are
+then the original Gaussian integrals at the \(t\)'s, including the
+shared middle mass. In the incoming table of L add \(10^{-10}\)
+at each end of the ranges for \(t,t-u,v-t\) and the final endpoint.
+The spacing and action mean ranges are unchanged. Nonterminal
+lengths remain in \([4.75,8.77]\) and terminal lengths in
+\([5.12,9.02]\), by the two endpoint distances in H and the
+allowance \(2\delta\). The Gaussian mass, log ratio and tail
+ratio bounds still hold by the same corner tests, enlarging
+the cut ranges by \(10^{-9}\) for these tests.
+
+The first-neighbor tests at \(7.50\) cost at most
+\(.039675\delta\) in the mean. In the nearer-center estimate
+replace the pointwise slope deviation \(.01\) by \(.009701\)
+using \(.0203\le S_*'\le .039675\). Replacing both conditional
+state means by Gaussian ones now costs at most \(.06\delta\)
+in the numerator. The constant \(.088\) suffices since
+\(2(.009701)(4.40)+.06\delta<.088\).
+
+\paragraph{The branch equations.}
+On a measured group let \(W=X-\E_i X\) and
+\(W_*=\chi(X)-\E_i\chi(X)\). With \(Y=S-u\) the exact equation
+in E.2 is \(H(Y)=B+sW_*\). Each distance from a conditional
+source mean to an endpoint changes by at most \(2\delta\).
+Since both centered states are bounded in absolute value by ten,
+\[
+ |\E_i W_*^j-\E_i W^j|\le 2\delta j\,10^{j-1}.
+\]
+In the branch update enlarge the two distances by \(3\cdot10^{-11}\).
+For orders \(2,3,4,6\) use respectively
+\(5\cdot10^{-10},7\cdot10^{-9},9\cdot10^{-8},1.3\cdot10^{-5}\)
+as moment allowances. Only the upper bound is needed at order six.
+The centered quantile comparison for an increasing Lipschitz
+function in L applies directly to the conditional law of
+\(\chi(X)\). In particular the upper action moments use the
+enlarged source moments, and the lower variance uses the reduced
+source variance. The six initial moment rows of L still pass with
+their original caps. Thus their compact pair multiplier bounds
+are unchanged. Pair, ray and remote integrals concerning only
+the action law still use its full posterior.
+
+\paragraph{Endpoint gains.}
+One cannot infer a decreasing mean residual life for the changed
+state. We apply that property only to the Gaussian coordinate.
+Orient the tested endpoint \(x\) to the right. Let
+\[
+ Y=x-X,\quad Y_*=\chi(x)-\chi(X),\quad
+ D(v)=S_*(\chi(x))-S_*(\chi(x)-v)
+\]
+on the measured contact interval, extending \(D\) linearly through
+distance ten with slope between the branch slope bounds \(l,L\).
+Let \(D_*\) denote the gain at the contact endpoint from using
+its trace instead of the mean action. Integrating stationarity gives
+\[
+ \frac{D_*}{c}
+ =\max_{0\le w\le10}\left\{
+      w\E_i D(Y_*)-\int_0^w D(v)\,dv\right\}.
+\]
+Indeed a maximizing \(w\) solves \(D(w)=\E_iD(Y_*)\), and the
+gain divided by \(c\) is \(\int_0^w vD'(v)\,dv\).
+Replacing \(Y_*\) by \(Y\) changes the gain by at most
+\(\kappa=20cL\delta<7\cdot10^{-13}\).
+For \(h=\E_i Y\) the resulting gain lies in
+\([alh^2,aLh^2]\) by the endpoint kernel in L, Appendix
+\emph{Measurements on one source interval}. Its proof uses
+only the bounds on \(D'\) and the Gaussian conditional law of
+\(Y\). Thus there is a coefficient \(\sigma\in[l,L]\) with
+\[
+ |D_*-a\sigma h^2|\le\kappa.
+\]
+Both \(h,h_*=\E_iY_*\) exceed \(1/2\). Indeed the Gaussian log
+density on the interval has absolute derivative below \(1.5\),
+so the distance dominates an exponential of rate \(1.5\)
+truncated at \(4.75\), whose mean exceeds \(.66\).
+Consequently
+\[
+ \left|\frac{D_*}{ah_*^2}-\sigma\right|
+ \le\frac{\kappa}{a h_*^2}
+ +L\frac{2\delta}{h_*}\left(2+\frac{2\delta}{h_*}\right)
+ <10^{-10}.
+\]
+The trace calculation at the changed distance gives the first
+quotient. Enlarge it by \(10^{-10}\) before intersecting
+with the slope interval. For a terminal group the actual upper
+slope is below \(.04240\). We may take the exact
+\(\sigma=D_* /(ah^2)\) there, since the computation uses
+\([0,.04330]\) and the same \(10^{-10}\) allowance suffices.
+
+\paragraph{The pressure and price equations.}
+Use \(k_i=t_i-u_i-d_i/2\), and keep the Gaussian mean distances
+\(g_i,w_i\) in the equations of L. The extra term in the pressure
+row is \(-c\E_{i+1}(\chi(X)-X)\), with magnitude at most
+\(c\delta\). The final sender term now uses \(S-\chi(X)\)
+on the entire remaining ray. Its conditional mean still lies
+in \([-5.60,6.35]\) at an artificial end and \([-.80,6.35]\)
+at a real departure. Indeed the conditional mean distance from
+the last fixed point is at most
+\(4.40+25/(20.90-\delta)+2\delta<5.60\).
+Apply the contact comparison to that fixed point and use the
+outgoing trace bound of L. At an artificial end the Gaussian
+distance to the measured mean still exceeds \(4.209\).
+
+With \(P_i=e_g(u_i)\), the price equation becomes
+\[
+ cd_i k_i=P_{i+1}-P_i+
+ a(\sigma_i^+ w_i^2-\sigma_{i+1}^-g_{i+1}^2)+r_i,
+ \qquad |r_i|\le c(8.98)\delta+2\kappa<9\cdot10^{-12}.
+\]
+To keep the same price differences in the solver, feed it
+\(\widetilde P_i=P_i+10^{-10}+\sum_{j<i}r_j\) on each wing.
+The middle price is shared. The sum has at most four terms,
+hence modulus below \(3.6\cdot10^{-11}\).
+All adjusted prices remain positive
+and below \(.21\), since \(P_i\le .17+a(.04330)(4.61)^2\).
+The remote error bounds of L are \(6.69\cdot10^{-5}\) initially
+and \(1.91\cdot10^{-8}\) after the first contractions. Twice
+either bound plus \(c\delta\) fits the respective pressure
+allowance \(.00018\) or \(2\cdot10^{-7}\). The bound itself
+plus \(2\cdot10^{-10}\) fits the respective site allowance
+\(.00008\) or \(10^{-7}\). Freeze these errors at the
+physical law. In the first left edge test of E.2 include the
+pressure error in the successor interval. In the reference
+comparison the additive error in each backward pressure cancels
+in its difference. Its value still enters the reference residual
+and the endpoint logarithmic means. The panel masses and mean
+distances in these equations are Gaussian, so the translation
+derivative in the compact note applies without differentiating
+\(\chi\).
+
+For the harmonic lower test at a terminal cut the computed
+upper price of the terminal mean exceeds its true price by at
+least \(10^{-10}\), by the remote bound even with the cap \(.21\).
+This covers \(c(9.30)\delta\) in testing a trace of displacement
+at most \(9.30\). Above that displacement the crude lower
+\(9.30/2-.27/(c\,9.30)-\delta>4.19\) suffices. Each successive
+odds bound is evaluated at the Gaussian cuts. This justifies all
+five iterations of the terminal lower test.
+
+\paragraph{Alignment and completion.}
+The common reconstruction in \path{verification/Phase.py} keeps the
+coefficients and partitions of \texttt{two\_boxes.py}. It applies the
+interval allowances of \path{checks/shifted.py} to five programs on
+a temporary copy. Every allowance also covers the identity map, so
+the same run verifies the original source.
+On the short extension the seven initial scalar bounds hold
+after adding \(10^{-10}\) on either side, so they hold at the
+contact cut too. The next contact and attachment inputs of E.1 and E.3.1
+therefore give the same extension as in E.2. The old and new
+panel lengths and the new third-row cut distances fit the
+Gaussian ranges after the two endpoint changes.
+All 61 branch updates pass and give the projected error bounds
+of E.2 in Gaussian coordinates. The two density comparisons there therefore
+bracket the displacement with the same four central cuts.
+The action radius is below \(.208\), long coverage exceeds
+\(.2503\), and the relative mass error is below \(.032\).
+The central bracket retains all eight inner cut bounds.
+
+For the short wing take \(t=\min(z,r)\), where \(z\) is the
+Gaussian measurement endpoint and \(r\) the last internal trial cut.
+The inward trace is a contact at \(\chi(t)\) with
+\(|\chi(t)-t|\le10^{-11}\). Section~2.3 of \emph{Localization}
+therefore applies with \(N=q(r)\). The original cost dominates
+the minimum at each Gaussian state, as required in (B.1).
+The discarded tail saves more than \(.43aN\), so the completed
+cost increase is below \((.49+.52+.002-.43a)N<1.05\cdot10^{-7}\).
+This proves the nine-panel exclusion with \(J(S)\) in place of
+the minimum.
+
+\paragraph{The fourth group.}
+Both Gaussian endpoints exceed \(31.66\), so the terminal states
+and all states farther out are unchanged. In the shared fourth
+price formula use the true \(P_n\) and the exact terminal
+coefficient above. The additional pressure residual is already
+included in \(N_0\), so \(z+(H_3-N_0)/c\) is the Gaussian
+endpoint distance exactly. The fourth moments, support,
+incoming distance and pressure data pass the same tests.
+In excluding an artificial end, order gives \(S(x)\le y\)
+for \(x\le y-\delta\) at the fixed point \(y\). The resulting
+bound \(.27q(27.719)/(q(24.25)-q(31.66))<.008\) suffices.
+The initial price residual satisfies \(|J_0|<.001696\).
+On return with \(\beta<.00042\) and
+\(|T-Q_4(0)|<.01814\), the extra comparison verifies the
+original refined fourth-mean and pressure bounds. On the
+corresponding interval \(|s|<.013\) it gives
+\(|J_0|<.001292\). These checks use the incoming hypotheses
+of the two switch tests separately.
+\end{proof}
+
+\section{From the measured wings to the price}\label{sec:last-transfer}
+
+\paragraph{The exact balance at an endpoint.}
+The posterior of \(S_*(X')\) is fitted to its whole distribution.
+In particular
+\[
+ \E e_g'(S_*(X'))=0,\qquad \E S_*(X')=\E X' .
+\]
+Indeed \(d\mapsto \E e_g(S_*(X')+d)\) has a minimum at zero.
+The optimized estimation cost is invariant under translation.
+Differentiation at fixed report is justified since Gaussian
+convolution and linear growth of the posterior bound the difference
+quotients for \(|d|\le1\) by a constant times \(1+|S_*|^2\).
+Now apply the contact equation at \(X'\). In the force balance
+for an interval starting at \(A>31.66\), the integral of \(e_g'\)
+below \(A\) is therefore \(2a\int_{X'>A}(S_*(X')-X')\).
+This is an ordinary Gaussian ray integral. It holds even though
+the law before \(A\) was changed.
+
+To see the pressure correction explicitly put
+\(b_4=\E[\chi(X)-X\mid t_3<X<T]\), \(\bar x=\E[X\mid t_3<X<T]\)
+and write \(H_3+\eta_F=M^{-1}\int_{X<t_3}e_g'(S)\,dG\).
+Thus
+\[
+ H_3+\eta_F=c(\mu-\bar x-b_4)+N_{\rm tail},\qquad
+ N_{\rm tail}=cM^{-1}\int_{X>T}(S-X)\,dG .
+\]
+Taking \(N_0=N_{\rm tail}-cb_4-\eta_F\) gives
+\(z+(H_3-N_0)/c=T-\bar x\) exactly. The inward contact uses
+\(P_4=e_g(\mu)\) and
+\(a\sigma_0(T-\bar x)^2=P_4+az^2-H(T)\).
+
+\paragraph{The two tests at the fourth departure.}
+The joint enclosure uses the incoming Gaussian cut for the fourth
+group in its mass \(M\). The stored mean, support, moments and
+pressure in Section~\ref{sec:tilted-wings} refer to the actual
+signals. The two-corner bounds on \(B_0\) and the endpoint
+bounds on \(J_0\) in Appendix E thus apply to the same measurement.
+The provisional endpoint \(T>31.66\), the reference cut
+\(\mu+\zeta\) and the two comparison cuts about \(\mu+\zeta\) are
+in the unperturbed region. Here \(\mu\) denotes the fourth mean,
+in the notation of Appendix E. The bound on the tail at the
+fourth fixed point is as in Section~\ref{sec:tilted-wings}.
+
+The persistence and occupation trials at \(T\) and later are
+exactly admissible. Every change on \(X'>31.66\) leaves the
+selection penalty unchanged by \eqref{eq:cap-ray}. It changes
+no action of the opposite wing. The lower prices still account
+for all signals in the fitted report. In particular the prefix
+tests in E.3.2 use only the fourth mass, support, separation and
+centered moment bounds already established. The binary integrals,
+including their outer observation tails, stay unchanged as
+functions of these data.
+
+\paragraph{Continuation on the unchanged rays.}
+Measure the fifth branch on \((T,R_0)\) with
+\(R_0=\min(R,n+4.65,T+8.65)\). Both coordinates coincide there.
+The first test at \(T\) gives
+\(R_0>39.60\). On each ray the action at \(39.50\) is a contact
+and the original branch continues through \(39.60\). The bound
+of Appendix B.1 only uses the unchanged states on these rays.
+Thus the two continuations together cost less than
+\(.31\cdot10^{-15}\), as in Appendix E.4. Apply the eleven-group
+comparison to \(Y\) at the original Gaussian ranks with upper
+endpoint \(U\). We obtain \(|b|<.000107\), \(\beta<.00042\)
+and \(|T-Q_4(0)|<.01814\).
+
+Return to the original measurement through \(R_0\).
+The second test at \(T\) uses the refined fourth-group bounds and
+permits either artificial endpoint. The endpoint price and the
+admissible suffix trial then force \(R_0=R\).
+The next occupation test uses this completed group and the
+unchanged suffix. The slope and contact estimates of Section~4
+of the localization supplement apply on the sixth branch. At \(R\)
+use the actual prefix in the force identity above. The two tests
+of Appendix E.4.2 locate the switch and give coverage past \(48.78\).
+Reflection gives the other wing of the same law. The four central
+rank errors are unchanged, and the relative mass bounds and action
+bands follow as in Section~6.5 of the article.
+This proves the localization property of
+Proposition~\ref{prop:conditional} for the selected pair.
+
+References to Appendix E follow the article. For details of the
+first departures see Section~1 of \path{Localization.pdf}.
+The selected policy requires the additional estimates below
+because the contact state can differ from its source rank.
+
+\section{Transferring a signal estimate to the receiver}
+\label{sec:overlap}
+
+A small population can account for most observations in a distant
+region. A bound on changes of posterior means must allow for this
+possibility. The next comparison uses the estimation error of
+each receiver at its own signals. It gives a linear bound if
+those errors are uniformly bounded. Without that condition the
+sharp general modulus has a logarithmic factor
+(\path{Stability.pdf}, Section~10).
+
+\begin{thm}[Overlap of two experiments]\label{thm:overlap}
+Let \(U,B\) be integrable real actions and let a standard Gaussian
+\(Z\) be independent of the pair. Write \(k_u(y)=\phi(y-u)\),
+\(d=|U-B|\) and \(m(d)=\sqrt{1-e^{-d^2/4}}\le\min(1,d/2)\).
+Write \(e_f(u)=\int k_u(y)(u-f(y))^2\diff y\) for a report \(f\).
+For an action \(S\) put \(g_S(y)=\E[S\mid S+Z=y]\) and
+\(\sigma_S=\sqrt{e_{g_S}}\). For \(f=g_U,\ g=g_B\),
+\[
+ \E|f(U+Z)-g(B+Z)|
+ \le \E d+2\E[m(d)(\sqrt{e_f(U)}+\sqrt{e_g(B)})].
+\]
+If \(f=g\) is any common nondecreasing report of at most
+linear growth, replace the factor two by one and \(\E d\) by \(\E[m(d)^2d]\).
+\end{thm}
+\begin{proof}
+The residual \(S-g_S(S+Z)=\E[Z\mid S+Z]-Z\) has second moment
+at most one even for integrable inputs. Work conditionally at \(U=u,B=b\), with \(p=k_u,\ q=k_b\),
+\(r=\int\sqrt{pq}=e^{-d^2/8}\) and \(w=r\sqrt{pq}\).
+Both reports are nondecreasing, since fitted reports have
+derivative equal to the posterior variance. The conditional
+mean absolute difference therefore equals
+\(\int p\,l(f)-\int q\,l(g)\) for a 1-Lipschitz \(l\)
+depending on this pair. Indeed at each level the upper events
+in the common noise are nested. Integrate the absolute difference
+of their probabilities over levels, taking \(l(0)=0\) and
+\(l'\) equal to the sign of that difference.
+
+Split off \(w\) in both integrals. This is an algebraic
+identity. The weight need not be dominated by either density. In the signed remainders
+subtract \(l(u),l(b)\), respectively. Their masses are
+\(1-r^2\), so the result is at most
+\[
+ (1-r^2)d+E_{u,b}+\int w|f-g|,\qquad
+ E_{u,b}=\int[|p-w||u-f|+|q-w||b-g|].
+\]
+Since \(\int(p-w)^2/p=\int(\sqrt p-r\sqrt q)^2=1-r^2\)
+and likewise for \(q\), we have
+\(E_{u,b}\le m(d)(\sqrt{e_f(u)}+\sqrt{e_g(b)})\).
+This proves the common report case.
+
+For the two fits, average the last integral over the pair first.
+Since \(\E[p(U-f)]=\E[q(B-g)]=0\) at each observation,
+\[
+ \int\E[w]|f-g|\le\E[r^2d+E_{U,B}].
+\]
+Adding proves the claim. The bound no longer contains \(l\)
+when we average over the pair.
+\end{proof}
+For general observation densities, take \(m=\sqrt{1-r^2}\)
+using their conditional affinity. Omit a zero remainder on a
+zero set of its density, giving an inequality in the squared
+norm. For scalar outputs and square-integrable errors use the
+minimum over couplings of the two conditional output laws,
+attained at common quantile ranks.
+
+\subsection{The cost decrease controls a full round of responses}
+\label{sec:round}
+
+Here is an application that requires no localization and no estimate
+of the optimum. The sender responds to the current fitted report.
+Only after that response does the receiver fit the new signals.
+
+\begin{thm}[Stability of a response round]\label{thm:round}
+Let \(X\sim N(0,\sigma^2)\), \(a,\sigma>0\) and let the noise be
+independent standard Gaussian. Start with any pair \(V,g\) of cost
+at most \(J_0<\infty\), allowing private sender randomness.
+Fit \(f=g_V\), take a sender best response \(T(X)\) to \(f\),
+and fit \(g_T\). Write \(\eta=J(V,g)-J(T,g_T)\), and set
+\[
+ \begin{aligned}
+ R&=\sigma+\sqrt{J_0/a}, & M&=(1+\sqrt{J_0})^2,\\
+ K&=(8aM+M^2/\sigma^2)^{1/2},&
+ C_0&=1+\tfrac12\sqrt{J_0/a}+\sqrt{2RK/a}.
+ \end{aligned}
+\]
+Then at the same source and noise,
+\[
+ \E|V-T(X)|\le\sqrt{2R/(a\sigma)}\,\sqrt\eta,\qquad
+ \E|g(V+Z)-g_T(T(X)+Z)|\le\sqrt{C_0^2+2}\,\sqrt\eta .
+\]
+If an optimal sender has a jump, the exponent in both bounds
+is sharp on any cost range with \(J_0>J_*\).
+\end{thm}
+\begin{proof}
+Let \(\alpha=\|(g-f)(V+Z)\|_2\) and
+\(\beta=\|(f-g_T)(T+Z)\|_2\).
+For \(H(x)=\min_s\{a(s-x)^2+e_f(s)\}\) put
+\(z=a(V-X)^2+e_f(V)-H(X)\), \(h=\E z\).
+Orthogonality gives
+\[
+             \eta=\alpha^2+h+\beta^2 .
+\]
+The supporting slope estimate of Section~1 of \path{Stability.pdf}
+applies to \(V,T\) with \(\epsilon=h/(2a)\) and equal mixture
+standard deviation at most \(R\). Indeed the potential
+\(\sup_u\{xu-u^2/2-e_f(u)/(2a)\}\) has supporting slope \(T\)
+and slack at most \(z/(2a)\) at \(V\). This gives the first assertion.
+
+For \(V=u,T=v\), \(d=|u-v|\), the common report case of
+Theorem~\ref{thm:overlap} bounds the conditional mean absolute
+change at \(f\) by
+\[
+ d+\min(1,d/2)\big(\sqrt{e_f(u)}+\sqrt{e_f(v)}\big).
+\]
+Since $e_f(V)\le H(X)+z$ and $e_f(T)\le H(X)$, the total
+mean report change, including both fits, is at most
+\[
+ \alpha+\beta+\sqrt h+\E[w(X)|V-T|],
+ \qquad w=1+\sqrt H.
+\]
+The weight has Lipschitz constant $l=\sqrt a$ by the distance
+formula for $\sqrt H$, and $\E w^2\le M$.
+
+For completeness, let \(Q\) be the source quantile, \(\gamma\)
+its density, and \(P=(w^2\gamma)\circ Q\). This function vanishes
+at both ends. Gaussian integration by parts gives
+\[
+ \|P'\|_2^2
+ =\E[(2ww'-Xw^2/\sigma^2)^2]
+ =4\E[w^2(w')^2]+\E[w^4]/\sigma^2
+ \le 8l^2M+M^2/\sigma^2=K^2 .
+\]
+The last step uses \(\Var(w^2)\le\sigma^2\E[((w^2)')^2]\).
+Indeed, for smooth \(F\) differentiate
+\(\E[F(X)F(tX+\sqrt{1-t^2}X')]\) with \(X'\) an independent
+copy. Integration by parts gives \(\sigma^2\) times the same
+expectation with \(F'\) replacing \(F\). Integrate from zero
+to one and use Cauchy--Schwarz. Approximate \(w\) by smoothing
+with the same Lipschitz bound. Polynomial growth and the Gaussian
+density justify the limits and absolute continuity of \(P\).
+
+Corollary~1.3 of \path{Stability.pdf} now bounds the weighted
+term by \(l\epsilon+2\sqrt{\epsilon KR}\).
+Using \(h\le J_0\) gives a total at most
+\(\alpha+\beta+C_0\sqrt h\), proving the second assertion.
+
+For sharpness, exchange two adjacent equal rank intervals of
+length \(t\) across an optimal jump as in Section~2.3 of the article.
+The fitted report stays fixed and the response restores the
+original map almost surely. The cost decrease is of order \(t^2\).
+The change in each output has mean absolute value of order \(t\).
+With traces \(u_-<u_+\), the report change is asymptotic to
+\(2t\,\E[f(u_++Z)-f(u_-+Z)]\) by continuity and linear growth.
+The expectation is positive since a nonconstant input gives a
+strictly increasing posterior mean.
+\end{proof}
+
+Consequently the sum of the squares of the mean absolute changes
+at successive rounds is bounded for each controller by the
+corresponding squared constant times the total cost decrease.
+The smallest sum of these two mean changes among the first
+\(n\) rounds is thus \(O(n^{-1/2})\).
+This conclusion does not imply convergence to a global optimum.
+For the parameters of the article with \(J_0=.167\), \(M<1.99\),
+\(K<.90\), and \(\sqrt{C_0^2+2}<20\).
+Thus at the ceiling \(U\) the two mean changes in a round are
+below \(1.01\cdot10^{-10}\) and \(2.4\cdot10^{-10}\), respectively.
+
+\begin{cor}[All moments through order two]
+Under the hypotheses of Theorem~\ref{thm:round}, for $1\le p\le2$,
+\[
+ \E\big[|V-T|^p+|g(V+Z)-g_T(T+Z)|^p\big]
+ \le C(a,\sigma,J_0)\sqrt\eta.
+\]
+In particular both root mean square changes are $O(\eta^{1/4})$.
+The power $1/(2p)$ in either $L^p$ norm is sharp under the same
+jump hypothesis when \(J_0>J_*\).
+\end{cor}
+\begin{proof}
+Use \(h,z,R,\epsilon\) from the preceding proof and write
+\(d=|V-T|\). First,
+$\E[d(1+X^2)]=O(\sqrt h)$. To see this, in the proof of
+Corollary~1.3 of \path{Stability.pdf} write \(D_y\) for a disagreement across action level \(y\)
+and \(q=Q(m)\) for the source quantile at the average of
+the two lower rank masses. Ignore levels with \(\Pr(D_y)=0\),
+so \(q\) is finite. The contribution of $(1+q^2)\Pr(D_y)$
+integrated over $y$ is $O(\sqrt\epsilon)$ by the same
+Cauchy--Schwarz step, since $((1+Q^2)^2(\gamma\circ Q))'$
+is a polynomial in $Q$. For the remainder use
+\((X^2-q^2)_+\le\min(X^2,2|X||X-q|)\le\sqrt{2|X|^3|X-q|}\). Its integral on the
+crossings is at most
+$\sqrt{2\epsilon\,\E[d|X|^3]}$ by Cauchy--Schwarz, since
+$\int\E[\ind_{D_y}|X-q|]\,dy\le\epsilon$ and
+$\|d\|_2\le2R$.
+
+The posterior bound \(|f(y)|\le 2|y|+R\) follows since
+weighting by \(e^{-(y-V)^2/2}\) decreases the mean of
+\((y-V)^2\), and \(\|V\|_2\le R\).
+Set $F=f|f|$. Monotonicity and
+$|r-s|^2\le2|r|r-2|s|s$ for $r\ge s$ give
+\[
+ \E_Z|f(u+Z)-f(v+Z)|^2
+ \le2\left|\int (k_u-k_v)F\right|
+ \le C\min(1,|u-v|)(1+u^2+v^2).
+\]
+For the last step integrate directly or differentiate the Gaussian
+convolution along the segment. The same upper bound holds for
+$|u-v|^2$. At $u=V,v=T$, $1+u^2+v^2\le C(1+X^2+z)$ by
+the definition of $z$ and the Lipschitz bound on $\sqrt H$,
+with $\sqrt{H(0)}\le\sqrt{J_0}+\sqrt a\,\sigma$.
+Averaging and adding both fit changes gives the assertion for
+$p=2$. For intermediate powers use $|r|^p\le |r|+|r|^2$.
+The same exchange of adjacent intervals has both absolute
+$p$th moments of order $t$ for a saving of order $t^2$.
+\end{proof}
+
+\subsection{Moving a family of fitted signals}
+
+\begin{lem}[Change of conditional errors]\label{lem:reflection}
+Let \(i\) be a label of positive density \(f_b(i)\) relative to
+a fixed measure. Give it action \(s_b(i)\) and unit Gaussian
+observation noise. Suppose for almost every label the densities and actions vary smoothly
+with \(b\) on an interval about zero, with
+\[
+ |\partial_b s_b|\le M,\qquad |\partial_b\log f_b|\le N
+\]
+and finite second moment at zero. Write \(\sigma_b(i)\) for
+the conditional root mean square error at this label with the
+current fitted receiver. Then
+\[
+ \|\sqrt{f_b}\,\sigma_b-\sqrt{f_0}\,\sigma_0\|_2
+ \le |b|\{(1+\sqrt3)M+N/2\}.
+\]
+\end{lem}
+\begin{proof}
+Write \(p=f_b(i)\phi(y-s_b(i))\), \(s=s_b(i)\) and let
+\(\Pi\) be conditional expectation given \(y\) under \(p\).
+Write \(e=s-\Pi s\) and
+\(\xi=\partial_b\log p=\partial_b\log f_b+(y-s)\dot s\).
+Differentiating the posterior quotient gives
+\(\partial_b(\Pi s)=\Pi(\dot s+e\xi)\), hence
+\[
+ \partial_b(e\sqrt p)=\sqrt p
+ \left[(I-\Pi)\dot s+\tfrac12(I-2\Pi)(e\xi)\right].
+\]
+The first operator is a projection and the second, \(I-2\Pi\),
+a reflection in the joint \(L^2\) space. Since \(e=\Pi Z-Z\),
+we have \(\|e\|_2\le1\) and
+\(\|eZ\|_2\le\|e\|_4\|Z\|_4\le2\sqrt3\).
+Thus \(\|e\xi\|_2\le N+2\sqrt3 M\). The bounded speeds
+permit differentiation at fixed \(y\) by Gaussian domination
+and bounded density ratios on compact parameter intervals.
+Integrate the derivative using Minkowski, then take the
+\(L^2(dy)\) norm at each label. This last operation cannot
+increase the distance.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:team}]
+Propositions~\ref{prop:cap-early} and \ref{prop:tilted-wings},
+Corollary~\ref{cor:cap-extension} and the preceding endpoint
+argument give all the hypotheses of
+Proposition~\ref{prop:conditional}. Propositions~\ref{prop:core}
+and \ref{prop:one-phase} and Section~\ref{sec:whole} establish
+the branch and sender assertions. The fitted report \(g_V\) satisfies
+\(\E|g(V+Z)-g_V(V+Z)|^2=J(V,g)-J(V)<\Delta\) by orthogonality
+and rearrangement. It remains to compare the two fitted reports.
+
+Let \(B=T_b(X)\), \(d=|V-B|\). For \(S=V,A(X)\) let
+\(H_S\) be its fitted envelope and \(z_S\) its regret as in
+Section~\ref{sec:whole}. Then \(\E z_S<\Delta\) and
+\[
+ \sigma_S(S)^2=H_S(X)-a(S-X)^2+z_S .
+\]
+On \(|X|\le31.51\), the distance \(r\) to the nearest of
+the nine centers of Proposition~\ref{prop:core} for \(S\)
+is below \(4.05\), by \(7.54/2+.26<4.05\) and
+\(31.51-27.91+.26<4.05\). Also \(T_b(X)\) is within \(.40\) of
+one of those centers. Only the central nine panels occur. The sum of absolute nonconstant Legendre coefficients in each
+at zero is below \(.13\) by \path{base.json}, and the phase
+change at fixed panel coordinate is at most \(2|b|\).
+Now use \(|m_i-n_i|<.26\).
+Thus \(H_S(X)\le.095+ar^2\) and
+\(|S-X|\ge(r-.40-|S-B|)_+\). Since
+\(r^2-(r-c)_+^2\) increases with \(r\ge0\) for \(c\ge0\), write
+\[
+ \mathcal G(d)=\sqrt{.095+a[4.05^2-(4.05-.40-d)_+^2]} .
+\]
+We get \(\sigma_V(V)\le \mathcal G(d)+\sqrt{z_V}\). With \(S=A(X)\)
+and \(b=0\) in this argument,
+\(\sigma_A(A(X))\le \mathcal G(0)+\sqrt{z_A}\).
+The nondecreasing concave function \(\mathcal G\) satisfies
+\(\mathcal G(0)<.47,\ \mathcal G(2)<.81\), hence
+\(m(d)\mathcal G(d)\le.81d/2\) by considering \(d\le2\)
+and \(d>2\) separately.
+
+Map each trial panel at zero affinely to its position at \(b\).
+Denote this map of the source by \(\psi_b\) and use the identity
+outside \(I\).
+Ignore the finitely many endpoints of measure zero. Use the original position \(x\) as label with density
+\(f_b(x)=\gamma(\psi_b(x))\partial_x\psi_b(x)\) and action
+\(T_b(\psi_b(x))\). The source speed and the action speed at fixed
+label are at most two by the cut velocities and sums of absolute
+coefficient velocities in \path{checks/selection.py}.
+The end-panel restriction changes only the constant term in
+\(b\). Each moving panel has length above six. Thus the log density
+speed is at most \(2(48.78)/25+4/6<5\).
+Lemma~\ref{lem:reflection} gives a bound \(8|b|\).
+Replacing \(\sqrt{f_0}\) by \(\sqrt{f_b}\) in its second term
+costs at most \(3|b|\), since \(e^{5|b|/2}-1\le3|b|\)
+and the fitted root mean square error at zero is at most one
+by reporting the observation. Thus for \(x=\psi_b^{-1}(X)\) with label
+density \(f_b\),
+\[
+ \eta=|\sigma_B(B)-\sigma_A(A(x))|,\qquad
+ \|\eta\|_2\le11|b|,\qquad \|\sqrt{z_A(x)}\|_2\le2\sqrt\Delta ,
+\]
+using \(f_b/f_0<2\). No value estimate is needed at \(B\).
+
+Write \(W=d+2m(d)[\sigma_V(V)+\sigma_B(B)]\).
+On \(C\) we have \(|x|\le31.51\), so the preceding bounds give
+\[
+ W\le2.28d+2m(d)(\eta+\sqrt{z_V}+\sqrt{z_A(x)}) .
+\]
+On \(C^c\) put \(F=(|X|-26.4)/5\).
+Section~\ref{sec:whole} gives \(\sqrt{H_S(X)}\le F\) and
+\(\E[\ind_{C^c}F]<3.5\cdot10^{-10}\).
+In particular \(P_0<4\cdot10^{-10}\) since \(F>1\).
+We have \(\sqrt{H_A(x)}\le F+.4|b|\) by the envelope Lipschitz
+bound, and \(|B-X|\le |A(x)-x|+4|b|\).
+Since \(|u|+2v\le\sqrt{29}\sqrt{au^2+v^2}\), we get
+\[
+ W\le 2m(d)\eta+4|b|
+   +\sqrt{29}\,[2F+.4|b|+\sqrt{z_V}+\sqrt{z_A(x)}] .
+\]
+On this tail the terms after \(2m(d)\eta\) integrate to less
+than \(3.8\cdot10^{-9}\), using \(P_0^{1/2}<2\cdot10^{-5}\).
+
+Set \(D=\E d\), \(D_C=\|V-B\|_{1,C}\).
+Theorem~\ref{thm:overlap}, \(m(d)^2\le d/2\)
+and Cauchy--Schwarz now bound the report discrepancy by
+\[
+ \sqrt\Delta+2.28D_C+3.8\cdot10^{-9}
+       +2(11|b|+3\sqrt\Delta)\sqrt{D/2}.
+\]
+Use the respective whole-line bounds for \(D\) and the bounds
+\(7.063\cdot10^{-8},2.79\cdot10^{-9}\) on \(D_C\) at
+\(b=0,\theta\). With \(\sqrt{D/2}<.0002,.000065\), respectively, the results
+are below \(1.7\cdot10^{-7}\) and \(1.03\cdot10^{-8}\).
+\end{proof}
+
+\paragraph{Reproduction.}
+The target
+\texttt{--shifted} verifies the primitive and switch estimates, the scalar allowances in the selection
+and final estimates, and the early measurements.
+Use \path{verification/Phase.py} for the coupled wings and
+\path{verification/Applications.py} for the four-rank reading. The score modulus in \path{Stability.pdf} is independent
+of this final transfer. The shifted checks reuse the force, moment and price bounds of the
+article. Supplement letters in this note refer to the proof
+files indexed in Appendix E. The calculations certify finite
+inequalities. The transfer between the physical law, the
+selected law and its Gaussian rearrangement is proved above.
+\end{document}

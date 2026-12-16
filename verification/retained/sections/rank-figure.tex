@@ -1,0 +1,37 @@
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(410,90)
+ \small
+ \put(0,77){\makebox(93,10)[l]{Action label}}
+ \put(102,75){\color{pale!32!white}\rule{292pt}{14pt}}
+ \put(152,75){\color{sea!14!white}\rule{65pt}{14pt}}
+ \put(279,75){\color{sea!14!white}\rule{65pt}{14pt}}
+ \put(102,77){\makebox(50,10){\(-2\)}}
+ \put(152,77){\makebox(65,10){\(-1\)}}
+ \put(217,77){\makebox(62,10){\(0\)}}
+ \put(279,77){\makebox(65,10){\(1\)}}
+ \put(344,77){\makebox(50,10){\(2\)}}
+ \put(0,53){\makebox(93,10)[l]{Source rank}}
+ \put(102,57){\color{ink}\rule{292pt}{.45pt}}
+ \multiput(152,7)(192,0){2}{\color{pale}\rule{.5pt}{68pt}}
+ \multiput(217,7)(62,0){2}{\color{pale}\rule{.5pt}{68pt}}
+ \multiput(152,57)(192,0){2}{\color{ink}\makebox(0,0){\(\bullet\)}}
+ \multiput(217,57)(62,0){2}{\color{ink}\makebox(0,0){\(\bullet\)}}
+ \put(0,29){\makebox(94,11)[l]{\(\Delta r_2=4h\)}}
+ \put(0,6){\makebox(94,11)[l]{\(\Delta r_2=0\)}}
+ \linethickness{.9pt}
+ {\color{sea}
+ \multiput(152,35)(192,0){2}{\makebox(18,0)[l]{\large\(\longrightarrow\)}}
+ \multiput(217,35)(62,0){2}{\makebox(18,0)[l]{\large\(\longrightarrow\)}}}
+ {\color{umber}
+ \put(217,12){\makebox(0,0)[r]{\large\(\longleftarrow\)}}
+ \put(279,12){\makebox(18,0)[l]{\large\(\longrightarrow\)}}
+ \multiput(152,12)(192,0){2}{\makebox(0,0){\(\bullet\)}}}
+\end{picture}
+\caption{Two changes in the probabilities of five consecutive labels.
+Each arrow has length \(h\) in source rank. Moving all four boundaries
+to the right increases the displacement by \(4h\). Moving the inner
+boundaries apart adds \(2h\) to the middle probability at fixed displacement.}
+\label{fig:ranks}
+\end{figure}

@@ -1,0 +1,5 @@
+Retained deficit, after first pass, after second pass 1.42458095951E-22 1.38526951E-25 9.1702951E-26
+Rounded lower margin, displayed gap 3.93E-28 9.2095951E-26
+Conditional independent floor and gap 0.166922310095540647682618181066465 8.7029486E-26
+Gap with current proof 0.000010902095540647682618268095951
+PASS exact endpoint arithmetic given the numerical bounds

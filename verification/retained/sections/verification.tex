@@ -1,0 +1,73 @@
+\clearpage
+\section{Verification of the Gaussian application}\label{sec:register}
+
+The comparison with a specified trial gives both a lower bound on
+the cost and a bound on the distance to the trial. We use it for
+the value and for recovery. Uniqueness requires a further comparison
+between arbitrary members of the measured class.
+
+\subsection{The unrestricted value}
+For Theorem~\ref{thm:ordinary-full}, the feasible policy gives \(U\)
+independently of localization. The remaining rows give \(L\) in
+the order used in the proof.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.19\linewidth}p{.44\linewidth}p{.295\linewidth}@{}}
+\toprule
+Step & Estimate & Supporting calculation\\
+\midrule
+Feasible policy &
+\raggedright Cost on seventeen panels and both tail bounds &
+\raggedright I67, Section~5 and \texttt{upper67.py}\tabularnewline[4pt]
+Ordering &
+\raggedright Least cost of a path failing any test, with rounding allowances &
+\raggedright I62, \texttt{Entry.pdf}, \texttt{table.py} and \texttt{flag.cpp}\tabularnewline[4pt]
+Reconstruction &
+\raggedright Joint bounds on both wings and a common displacement from four ranks &
+\raggedright H63, L63, \texttt{Localization.pdf} and \texttt{Phase.py}\tabularnewline[4pt]
+Continuation &
+\raggedright Two occupation estimates, three switch comparisons and the last endpoint &
+\raggedright \texttt{Entry.pdf}, \texttt{Localization.pdf} and \texttt{Continue.py}\tabularnewline[4pt]
+Trial comparison &
+\raggedright Pair estimates and positivity after adding the square of the measured displacement error &
+\raggedright \texttt{Gaussian.pdf} and \texttt{Run.py} in \path{verification/central}\tabularnewline[4pt]
+Trial cost &
+\raggedright Three lower bounds in \(b^2\), with interpolation errors and nested trials &
+\raggedright I67, \texttt{phase.py} and \texttt{nested.py}\tabularnewline
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ordering calculation reflects the part of the path beyond a gap
+containing zero. For the trial comparison, the two longer trials
+agree on the inner eleven groups. Bounding the two outer pairs
+before restriction gives one matrix test for both trials. The
+nine-group trial needs three more.
+
+\subsection{Recovery on the whole line}
+The 61 updates in \texttt{Phase.py} allow the source perturbation
+of \path{Supported.pdf}, including zero. Thus the same bounds apply
+to an unrestricted minimizer and to the selected policies used for
+Theorem~\ref{thm:reader}. The latter also require the selection
+and receiver estimates in that supplement, the trial speed and the
+label bounds in \texttt{Matrices.py} and \texttt{Applications.py}.
+
+The eight thirteen-panel samples in Appendix~\ref{sec:phase-price-D}
+give both the corrected cost and the residual subtracted from the
+trial cost. The routine \texttt{phase\_debit.py} checks this residual and
+trial membership. If \(W\) lies on the same slice as the trial and
+costs no more, the residual bounds \(J_I(W)-\underline J_{13}(\widehat b)\).
+Thus \eqref{eq:matched-distance} gives the errors in
+Corollary~\ref{cor:read-slice} without requiring uniqueness.
+
+\subsection{Uniqueness and quadratic growth on the retained interval}
+For Theorem~\ref{thm:measured}, \texttt{Matrices.py} checks the
+separate curvature bound of \path{Stability.pdf}, Sections~5--6.
+For the remaining direction, \path{Scalar.pdf}, Sections~2--4,
+uses the same eight samples to bound the derivatives along the
+trial and transfers the bounds to chords between slice minimizers.
+
+For the supplements, notation and numerical inputs see
+\path{verification/Guide.md}. Commands and recorded outputs are in
+\path{README.md} and \path{verification/Results.md}.

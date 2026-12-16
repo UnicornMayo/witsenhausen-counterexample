@@ -1,0 +1,405 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\newcommand{\E}{\mathbb E}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\he}{\operatorname{He}}
+\newcommand{\ct}{\mathcal T}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\begin{document}
+\section*{Six Gaussian moments for the compact comparisons}
+
+This note gives a common estimate for the compact calculations in Appendix E.
+The branch and ray assumptions are those of Supplement L.
+Here \(X,Y\) are dimensionless observation coordinates
+and derivatives of the likelihood are scaled by powers of \(1/d\).
+All masses enter before the binary comparison is normalized. For the signed comparisons at both chain lengths use
+only degree five in the displacement, for both the price and all five
+derivatives. In the coarse calculation use degree seven.
+
+\paragraph{A moment bound under tilting.}
+Suppose \(v\) has density proportional to \(e^{-Dv^2/2}h(v)\)
+with \(D>0\) and \(h>0\) smooth and log concave.
+The following also holds under every linear exponential tilt.
+Writing \(\mu=\E v,\ M_j=\E|v|^j\), we have
+\[
+ D M_{2j}=(2j-1)M_{2j-2}+\E[v^{2j-1}(\log h)']
+ \le (2j-1)M_{2j-2}+D|\mu|\sqrt{M_{2j}M_{2j-2}}.
+\]
+Indeed integrate by parts and use opposite monotonicity and
+\(\E(\log h)'=D\mu\), absorbing the tilt into \(h\).
+The Gaussian factor dominates every linear exponential, and the
+monotone logarithmic derivative gives absolute integrability by parts
+on the tails. Hence \(M_{2j}\le M_{2j-2}\) whenever
+\(D\ge D|\mu|+2j-1\). Odd absolute moments between these two
+orders satisfy the same upper bound by Cauchy--Schwarz.
+Integration by parts with \(v-\mu\) gives
+\(\operatorname{Var}v\le1/D\).
+
+For two sites \(0,d\) with masses \(M,N\), write \(L=\log(M/N)\),
+\(x\) for the observation, \(w=d-x\), \(u=1/d\), and
+\[
+ X=x/d=1/2+v,\quad Y=w/d=1/2-v,\quad
+ \alpha=\frac{N\phi(w)}{M\phi(x)+N\phi(w)},\quad\beta=1-\alpha .
+\]
+Use angle brackets for the probability measure proportional to
+\(M\phi(x)\alpha\,dx\). In \(v\) this has \(D=d^2\) and
+\(h(v)=1/\cosh((d^2v-L)/2)\).
+Pairing at \(0,L\) in \(d^2v\) gives \(d^2|\mu|\le |L|\).
+Under a tilt by \(\lambda x\) or \(\lambda w\) the variance bound
+gives \(d^2|\mu_\lambda|\le |L|+d|\lambda|\). Thus
+\[
+\begin{array}{ll}
+ d^2>|L|+23 &\Longrightarrow M_j\le M_6\quad(6\le j\le24),\\
+ d^2>|L|+2d+3 &\Longrightarrow \E_\lambda v^{2k}\le1
+          \quad(0\le k\le2,\ |\lambda|\le2).
+\end{array}
+\]
+The first line holds throughout the signed boxes. The same proof with
+\(15\) in place of \(23\) gives orders through 16 for the coarse
+rectangles. The second line holds on both domains.
+For each polynomial \(P\), evaluate its signed mean with the first
+six moments from Section~8 of the Gaussian supplement. Beyond these
+use \([0,M_6]\) for even powers and \([-M_6,M_6]\) for odd powers.
+For polynomials of degrees at most 12 in the signed boxes write
+\[
+ B(P_1,\ldots,P_r)=\sum_i\max_j|[v^i]P_j|
+                      \sqrt{M_{\min(2i,6)}}.
+\]
+The \(L^2\) norm of any pointwise convex combination is bounded
+by \(B\), by the triangle inequality. No polynomial need be squared.
+
+\paragraph{An angular remainder estimate.}
+Let \(y=x\) or \(w\), \(0\le\av{y}\le m,\ m>0\). Let \(T\) have
+\(|T|\le h<1\), \(\E|T|^p\le m_p\). In the tilt
+\(\E e^{yT-T^2/2}\) retain displacement powers through \(K\),
+with \(K+1\ge p\). For the discarded terms \(R\), uniformly for
+\(0\le i,j\le2,\ K\ge2\), we have
+\[
+ \|v^i\partial_y^j R\|_2\le
+ G(m,h,m_p,K)=
+ \frac{m_p h^{K+1-p}}{1-h}\ e^{m+1/2}\sqrt{\frac{\pi}{8m}}.
+\]
+Indeed the variance bound under all tilts gives
+\(\av{e^{\lambda y}}\le e^{\lambda\av{y}+\lambda^2/2}\).
+For \(z=e^{\mathrm i\theta}\), apply this with \(\lambda=2\Re z\)
+and use the second line above. Then
+\(\|v^i z^j e^{zy-z^2/2}\|_2\le e^{\av{y}\cos\theta+1/2}\).
+Cauchy's coefficient formula bounds every Taylor coefficient in
+this norm by the angular mean. This mean increases with the
+nonnegative argument by pairing opposite angles. Moreover
+\[
+ \frac1\pi\int_0^\pi e^{m\cos\theta}\,d\theta
+ =\frac{2e^m}\pi\int_0^{\pi/2}e^{-2m\sin^2 s}\,ds
+ \le e^m\int_0^\infty e^{-2m t^2}\,dt
+\]
+by \(\sin s\ge2s/\pi\). Summing the geometric tail proves the claim.
+
+\paragraph{Mass and pressure factors.}
+For the actual populations \(A,B\) of masses \(M,N\), write
+\[
+ T=\int e'_{A+B}(s)\,dA(s),\quad
+ E_L=e_{A+B}(0)-e_A(0),\qquad E_R=e_{A+B}(d)-e_B(d).
+\]
+Let \(Z=\int M\phi(x)\alpha\,dx\). The pressure and two site
+kernels below give \(T/(d^3 Z),\, M E_L/(d^2 Z),\, N E_R/(d^2 Z)\).
+Indeed at a tested site \(s\) and a posterior draw \(W\) the error
+kernel is \((W-s)(W-x)\) by Gaussian integration by parts.
+At zero a cross draw has conditional increment
+\[
+ d^2[(1-Q_0)(Y-Q_0)-P_0(P_0-X)],\qquad
+ P_0=U/d,\quad Q_0=V/d.
+\]
+At \(d\) interchange the groups and reflect. Multiplying the
+conditional difference by the probability of the other group and
+the test density gives \(d^2 Z/M\) or \(d^2 Z/N\) outside the
+normalized average. Under the pressure integral the within-group
+term cancels by antisymmetry of the derivative kernel. The cross
+term is \(d^3(1-P_0-Q_0)[(X-P_0)(Y-Q_0)-u^2]\).
+Average each expression with the two likelihood factors and the
+posterior denominators given below. With point masses the three
+averages are \(\av{D_0},\av Y,\av X\). Thus the code returns
+one plus each correction divided by this average. The coarse
+numerator intervals contain zero, so dividing by positive lower
+endpoints there is sufficient.
+
+For the site derivatives let the tested group be first.
+The factor used in \texttt{LowDegree.py} is
+\[
+ W_0=\frac{d^2Z}{M}
+ =\frac{d e^{-d^2/8-L/2}}{\sqrt{2\pi}}
+   \int_{\mathbb R}\frac{e^{-s^2/(2d^2)}}{2\cosh((s-L)/2)}\,ds .
+\]
+This follows by \(s=d^2v\), so the integral is precisely the
+unscaled mass from the two half integrals.
+It lies in \([\pi e^{-(L^2+\pi^2)/(2d^2)},\pi]\) by Jensen,
+since the centered density proportional to \(1/(2\cosh(s/2))\)
+has integral before normalization \(\pi\) and variance \(\pi^2\).
+Indeed substitution \(x=e^s\) gives its unnormalized transform
+\(\int_0^\infty x^{t-1/2}/(1+x)\,dx=\pi/\cos(\pi t)\) for
+\(|t|<1/2\) by the beta integral.
+The supplied point pressure \(\Pi\) is the binary force divided
+by the outer mass, obtained by dividing the measured pressure by
+its full correction including the ray allowance. Hence also
+\[
+ W_0=\frac{\Pi}{d\av{D_0}}
+ \begin{cases}
+ e^{-L},&\text{tested group inside},\\
+ 1,&\text{tested group outside}.
+ \end{cases}
+\]
+Intersect these bounds whenever the pressure interval is positive.
+This second formula uses only quantities enclosed at the same
+physical solution.
+
+\paragraph{Force and site algebra.}
+The actual compact actions are \(U,d-V\) with centered \(U,V\).
+Put \(a=\E e^{xU-U^2/2}-1,\ b=u a',\ c=u^2a''\), and
+\(f,k,q\) analogously for \(w,V\). The primes here differentiate
+the corresponding observation argument.
+Set
+\[
+\begin{gathered}
+ \Delta=f-a,\quad \rho=\beta a+\alpha f,\quad
+ D_0=XY-u^2,\quad I=Xb-c,\quad O=(1+Y)k-q,\quad J=Yk-q,\\
+ P=(u^2-Y(1+X))b+Yc,\quad Q=(u^2-X(1+Y))k+Xq,\\
+ F_T=D_0(\alpha a+\beta f)+P+Q,\quad
+ F_L=I-O+\beta Y\Delta,\quad F_R=J-(1+X)b+c-\alpha X\Delta .
+\end{gathered}
+\]
+Relative to the binary pressure and the two site increments, the
+compact corrections are the means of \(F_i+Q_i/(1+\rho)\)
+divided respectively by \(\av{D_0},\av{Y},\av{X}\), where
+\[
+\begin{aligned}
+ Q_T&=2bk-ck-bq+\Delta(\beta P-\alpha Q)
+                          -\alpha\beta D_0\Delta^2,\\
+ Q_L&=I\Delta/(1+a)-\rho F_L,\qquad
+ Q_R=-J\Delta/(1+f)-\rho F_R .
+\end{aligned}
+\]
+These follow by expanding the two-draw kernels of the supplement.
+Indeed the pressure numerator before division by \(1+\rho\)
+is \(D_0(1+a)(1+f)+P(1+f)+Q(1+a)+2bk-ck-bq\).
+The left site numerator before division by \((1+a)(1+\rho)\)
+is \(Y(1+a)(1+f)+I(1+f)-O(1+a)\). Reflect for the right site.
+The exact identities are checked in \texttt{Identity.py} and
+the existing \texttt{L63/kernel.py}.
+
+For any polynomial or smooth function of at most exponential growth
+with the same derivative bound put
+\(\ca R=YR+u^2R'\) and \(\cb R=XR-u^2R'\), now differentiating in \(v\).
+The logarithmic derivative of the density is \(d^2(Y-\alpha)\).
+Thus
+\[
+ \av{\alpha R}=\av{\ca R},\qquad \av{\beta R}=\av{\cb R},\qquad
+ \av{\alpha\beta R}=\tfrac12\av{\ca\cb R}.
+\]
+The last identity follows by differentiating \(\alpha\), with
+\(\alpha'=d^2\alpha\beta\).
+This eliminates all mixed moment tables.
+In particular the left contributions to the linear means for
+pressure and the left site are the means of
+\(X(Y^2-u^2)a-Yb+Yc\) and \(-(XY+u^2)a+b-c\).
+Add the reflected contribution to pressure and subtract it at the
+left site. Negate the latter for the right site.
+
+\paragraph{Degree five.}
+Use \(K=5,p=6\), with each group's own support and sixth moment
+bound and \(m\) the upper bound for the corresponding \(d(1/2\pm\mu)\).
+Write \(g,h_1\) for the two bounds \(G\).
+For \(H_j=u^j\he_j(x)\), the term of order \(j\) of \((a,b,c)\)
+is
+\[
+ \frac{d^j\E U^j}{j!}
+ (H_j,\ ju^2H_{j-1},\ j(j-1)u^4H_{j-2}).
+\]
+Use the reflected sign on odd powers of the outward action to
+obtain the moments of \(V\). For the linear means substitute these
+terms in the preceding expressions and use
+\(H_{j+1}=XH_j-ju^2H_{j-1}\).
+The omitted means cost at most
+\(g[B(X(Y^2-u^2))+(u+u^2)B(Y)]\) and
+\(g[B(XY+u^2)+u+u^2]\), and likewise under reflection.
+
+For clarity the following error rules specify all products.
+Hats denote the degree-five fields. Bound the norms of their
+errors, including the allowed powers of \(v\), by \(g,ug,u^2g\)
+on the first side and \(h_1,uh_1,u^2h_1\) on the second.
+Use \(e_\Delta=g+h_1\), \(e_\rho=\sqrt{g^2+h_1^2}\) by convexity,
+\(e_I=(3u/2+u^2)g\), \(e_O=(5u/2+u^2)h_1\).
+For \(\beta P-\alpha Q\) use
+\((3u+3u^2/2)e_\rho\) by expanding in \(v\) and using convexity.
+For two fields write
+\([A,B]=\|\widehat A\|_2 e_B+\|\widehat B\|_2 e_A+e_Ae_B\).
+This bounds the mean absolute product error. Every norm of a
+polynomial or convex combination may be replaced by \(B(\cdot)\).
+
+Jensen gives the reciprocal bound \(C=e^{.005}\) for all
+three denominators \(1+a,1+f,1+\rho\).
+If \(\av{|Q_*-\widehat Q_*|}\le e\), then for any \(r_0>-1\)
+\[
+ \left|\av{Q_* /(1+\rho)}
+       -\frac{\av{\widehat Q_*}}{1+r_0}\right|
+ \le C\left(e+\frac{\|\widehat Q_*\|_2
+       (\|\widehat\rho-r_0\|_2+e_\rho)}{1+r_0}\right).
+\]
+This is subtraction followed by Cauchy--Schwarz. Use the midpoint
+of \((\widehat a(0)+\widehat f(0))/2\) in the \(v\) coordinate.
+For pressure sum the product errors in \(Q_T\), charging its last
+term by \([\Delta,\Delta]/16+[v\Delta,v\Delta]/4\).
+For the left price, use \([\rho,F_L]\), with
+\(e_{F_L}=3e_\Delta/2+e_I+e_O\), and
+\[
+ C[I,\Delta]+\frac{C}{1+a_0}\|\widehat I\widehat\Delta\|_2
+                 (\|\widehat a-a_0\|_2+g)
+\]
+for \(I\Delta/(1+a)\), using the midpoint of \(\widehat a(0)\)
+for \(a_0\). Reflect for the right. To apply the mean and norm rules
+write \(F_i=\beta F_{i0}+\alpha F_{i1}\). Then
+\(\rho F_i=\beta a F_{i0}+\alpha f F_{i1}
++\alpha\beta\Delta(F_{i0}-F_{i1})\).
+In both price terms this last product has coefficient \(Y\Delta^2\)
+or \(X\Delta^2\). Use \(\alpha\beta\le1/4\) for the norm.
+
+\paragraph{Derivatives.}
+At the first site put \(p=\he_j(x)/(j-1)!\),
+\(t=ju\he_{j-1}(x)/(j-1)!\) for \(2\le j\le6\).
+For \(j\) derivatives in the tested action, differentiate the
+error kernel times \(\phi(x-s)\) at fixed \(x,W\).
+This gives \((W-s)[(W-x)\he_j(x-s)-j\he_{j-1}(x-s)]\)
+plus a term independent of \(W\) after removing the Gaussian factor.
+The latter cancels between populations. Thus the increment in
+\(e^{(j)}(0)/(j-1)!\) is \(W_0\) times the mean of
+\[
+ U_0+\frac{L_0+\beta Z_0+(pI+tb)\Delta/(1+a)}{1+\rho},
+ \qquad U_0=Yp-t,\quad Z_0=U_0\Delta,\quad
+ L_0=p(I-O)+t(k+b).
+\]
+Indeed multiply the left site numerator by \(p\) and subtract
+\(t[(1+a)(1+f)-b(1+f)-k(1+a)]\) before division.
+Keep only \(\widehat L_0+\beta\widehat Z_0\) in the numerator
+of the fraction. Its mean uses
+\(\widehat L_0+\cb\widehat Z_0\). In the reciprocal rule take
+\[
+\begin{aligned}
+ e={}& B(U_0)e_\Delta+B(p)(e_I+e_O)+B(t)u e_\Delta\\
+ &+u h[B(pX)+u h B(p)+B(t)]e_\Delta\\
+ &+C[B(p\widehat\Delta)(B(\widehat I)+e_I)
+           +B(t\widehat\Delta)(B(\widehat b)+ug)] .
+\end{aligned}
+\]
+Here \(h\) bounds \(|U|\). For the discarded product first
+replace \(\Delta\) by its polynomial, using
+\(|b|/(1+a)\le uh\) and
+\(|I|/(1+a)\le uh(|X|+uh)\). Then apply Cauchy--Schwarz.
+For the opposite direction multiply the resulting increment
+by \((-1)^j\). Use the same \(W_0\) for the existing bound
+on the remaining ray. Each norm input has degree at most 12 and each mean input degree
+at most 14. The code checks these degrees.
+
+\paragraph{Using the common scale.}
+In the three intervals of Appendix E.2 move the common
+factor \(d^j/(j-1)!\) from \(p,t\) to \(W_0\). This replaces
+\(p,t\) by \(H_j,ju^2 H_{j-1}\). All the displayed derivative
+terms and their error bounds are homogeneous in \(p,t\).
+In the two formulas for the rescaled \(W_0\) the elementary factors
+are now \(d^{j+1}e^{-d^2/8}\) and \(d^{j-1}\), respectively.
+The first decreases since \(d^2>4(j+1)\). Intersect their bounds
+as before and retain the original \(W_0\) for the ray.
+
+\paragraph{Pressure comparison on a whole interval.}
+Write \(c_0=.08,\ r_i=d_i/2+k_i,\ b_i=d_i/2-k_i\).
+At an edge in outward coordinates put
+\(t=u_i+r_i,\ M=b_{i-1}+r_i,\ N=b_i+r_{i+1}\).
+Use the opposite first \(r\) for \(b_{-1}\), and the terminal
+distance for the last \(r\). The panels touch at \(t\) and have
+lengths \(M,N\). For a panel \((x,x+s)\) let \(A,B\) be the
+endpoint densities divided by its mass, \(g,w\) the distances
+from its conditional mean to the endpoints, and \(\nu\) its
+variance divided by 25. Translation tilts the density and increasing
+length moves the upper endpoint. Hence
+\[
+ dg=-\nu\,dx+wB\,ds,\quad gA+wB+\nu=1,\quad
+ d\ell=z\,dt+A_{\rm in}\,dM-B_{\rm out}\,dN,\quad
+ z=(w_{\rm in}+g_{\rm out})/25 ,
+\]
+where \(\ell\) is the log mass ratio at the edge. For the last
+identity translate both panels together, then vary their lengths.
+
+Write \(F\) for point pressure per outer mass and
+\((-\kappa,p)=\nabla\log F\) in \((d,\ell)\).
+For \(m_j=\av{v^j}\), differentiate at fixed \(d^2v-\ell\) to get
+\[
+ \partial_d m_j=d(m_{j+2}-m_jm_2)-2jm_j/d,\quad
+ \partial_\ell m_j=jm_{j-1}/d^2-m_{j+1}+m_jm_1
+ \quad(j=1,2).
+\]
+These give the derivatives of both point ratios below.
+For the extra scalar test at the first left edge keep the
+successor pressure per inner mass in an interval \(V\) enlarged
+by \(.00018\) for the additive error.
+Put \(\Psi=\tau F-c_0(b_i-g_{\rm out})-V\).
+One checks \(\kappa,p>0,\ 2\kappa>p(z+A_{\rm in}-B_{\rm out})\)
+and \(c_0 w_{\rm out}>\tau Fp\). Thus \(\Psi\) decreases in \(d_i\)
+and increases in \(k_i,b_{i-1},\tau,r_{i+1}\). For the last variable
+the derivative is \(B_{\rm out}(c_0w_{\rm out}-\tau Fp)\).
+Test a spacing at the appropriate endpoints of these four variables
+and \(V\). For \(u_i\) use the midpoint and add the single derivative
+interval \([\tau Fp z-c_0\nu_{\rm out}]\) times its deviation.
+A positive lower test gives a lower bound on the root and a negative
+upper test gives an upper bound. Use six bisections per side.
+Point pressures can always be bounded at opposite corners in \(d,\ell\)
+after checking the two signs.
+
+For the reference comparison let \(\Delta\) mean physical minus
+reference at fixed middle mean and corrections. Average each
+gradient on the segment joining its own endpoint arguments,
+in particular \((d,\ell)\) for the point ratios. Denote backward pressure per outer mass by \(H\)
+and put \(U=e^{-\ell}H\). Bars are logarithmic means of the two
+positive endpoint values. Write \(f_i=\log(\tau_iF_i/H_i)\)
+at the reference. The pressure and price differences satisfy
+\[
+\begin{aligned}
+ D_i&=\Delta H_i=c_0(\Delta b_i-\Delta g_{\rm out})+\Delta U_{i+1},\\
+ D_i+\bar H_i(\kappa_i\Delta d_i-p_i\Delta\ell_i)
+    &=\bar H_i f_i,\quad
+ \Delta U=(\bar U/\bar H)(D-\bar H\Delta\ell),\\
+ \Delta L&=(\bar L/\bar U)(\Delta U+\bar U\Delta\log\varphi),\quad
+ \Delta R=(\bar R/\bar H)(D+\bar H\Delta\log\psi).
+\end{aligned}
+\]
+The terminal contribution is fixed, so \(\Delta U_n=0\).
+Here \(L,R\) are the inner and outer site
+increments. Thus \(L/U,R/H\) are the point ratios
+\(\varphi=\av Y/(d\av{D_0}),\ \psi=\av X/(d\av{D_0})\)
+times the frozen ratios of multipliers. The identities follow
+from \(\Delta a=\bar a\,\Delta\log a\). Each ratio
+\(\bar a/\bar b\) lies between the two ratios \(a/b\) since
+\(\bar a=\int_0^1 a_0^{1-s}a_1^s\,ds\).
+In the tie differences use arithmetic product rules, collecting
+the coefficient of \(D\) in \(\Delta L-\Delta R\). The middle
+site also includes the opposite wing's first \(L\).
+
+Thus in \(Av=Tr\) of Appendix E.2 the row factors in \(T\)
+start at \(-\bar H_i\) for pressures and \(1\) for ties.
+Divide the whole pressure row by its own spacing coefficient and
+the tie by its own offset coefficient. Both are checked positive.
+Keep \(\bar H_i\) as one factor until after division.
+Every normalized pressure entry is fractional linear in this
+factor. Thus it suffices to use the geometric and arithmetic
+means as endpoints, since the denominator stays positive.
+
+\paragraph{Coarse comparisons.}
+Use \(K=7,p=4\) in the same angular estimate and in the
+original coarse sum of norms. Its highest squared polynomial
+has degree 16. In the bounds for \(\Delta,v\Delta,Y\Delta\)
+use the other group's variance cap divided by two for each
+additive offset. Indeed if \(a\ge f\) and \(\E V^2\le V_*\),
+then \(0\le a-f\le a+V_*/2\) by Jensen. In the other order
+exchange the groups. Squaring and adding both candidate bounds
+therefore suffices, also after multiplication by any common factor.
+All coarse rectangles, posterior kernels, corrections for the
+remaining signals and final comparisons are unchanged.
+\end{document}

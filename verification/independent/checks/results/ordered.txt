@@ -1,0 +1,3 @@
+All directed edges 406010880
+Allowance 26884416800000
+Minimum and least violation in 1e-18: 166454620607747342 166934107857570737

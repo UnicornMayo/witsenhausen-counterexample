@@ -1,0 +1,33 @@
+\subsection{The cost of changing the sender}\label{sec:round}
+
+The action law determines the estimation problem. Rearranging
+the actions in increasing order keeps that law fixed, whereas a
+best response can change it. In either case we can bound the distance
+moved at the original source states by the saving in cost. We will
+need this estimate in Section~\ref{sec:read-benchmark} because a
+sender of nearly minimal cost need not be ordered.
+
+\begin{prop}[Movement of the sender]\label{prop:stability-sender}
+Let \(X\sim N(0,\sigma^2)\), \(\sigma>0\), and let \(V,g\)
+have finite cost under the additive Gaussian channel. Take
+\(T(X)\) to be the increasing rearrangement of \(V\) or a sender
+best response to \(g\). Put \(h=J(V,g)-J(T,g)\). If \(M\) has
+law \((5\mathcal L(T(X))+\mathcal L(V))/6\), then
+\[
+ (\E|V-T(X)|)^2\le\frac{2h}{a\sigma}\operatorname{sd}(M).
+\]
+The same bound holds with \(J(T)\) in place of \(J(T,g)\) in
+the definition of \(h\), since optimizing the estimator can only
+increase the saving.
+\end{prop}
+The proof in Appendix~\ref{sec:crossings} integrates the cost
+of crossing an action level. For a prescribed mass of crossing
+states, those nearest the threshold in source rank have the
+smallest cost. This cost is quadratic in the crossing mass.
+
+
+For a jump of height \(d\) at \(x_0\), exchanging two adjacent
+rank intervals of length \(t\) across the jump changes the sender
+by \(2dt+o(t)\) in mean absolute error. Its movement cost rises
+by \(2adt^2/\gamma(x_0)+o(t^2)\), while its action law is unchanged.
+This accounts for the square root in the resulting distance bound.

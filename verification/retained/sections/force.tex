@@ -1,0 +1,66 @@
+\section{Force balance and reconstruction}\label{sec:force}
+
+\subsection{What the observation reveals about a group}
+For a finite population \(P\) with square-integrable action \(S\),
+write \(p,g\) for the density of \(Y=S+Z\) at original mass and the
+MMSE estimator, with \(Z\) independent standard Gaussian noise.
+For a bounded weight \(w\) chosen before the noise, differentiation
+gives \(h'=\Cov(S,w\mid Y=y)\) for \(h(y)=\E[w\mid Y=y]\).
+If \(w\ge0\) has positive mean, reweighting gives density \(ph\)
+and estimator \(g+h'/h\). Thus updating the estimator saves
+\(\int p(h')^2/h\,dy\) in Section~\ref{sec:rank}. The same derivative gives
+\[
+ \int w e'_g(S)\,dP=2\int p(1-g')h'\,dy .
+\]
+Indeed, differentiate \(e_g(s)=\E(s-g(s+Z))^2\) with \(g\) fixed,
+then condition on \(Y\). Here \(g'=\Var(S\mid Y)\)~\cite{dytso},
+so \(g'(y)+(g(y)-y)^2\le\E(S-y)^2\) under the normalized law by
+Section~\ref{sec:concentrations}. This justifies differentiation at
+fixed \(s\). At the joint law \(g'(Y)=\Var(Z\mid Y)\) and
+\(S-g(Y)=\E[Z\mid Y]-Z\) have moments of all orders.
+
+Split \(P\) into groups of positive mass with action measures \(P_\pm\),
+observation densities \(p_\pm\) and MMSE estimators \(g_\pm\). Take \(w=\ind_+\).
+Then \(h=p_+/p\) and \(h'=h(1-h)(g_+-g_-)\).
+The extra cost of a common estimator in \eqref{eq:parallel} is
+\(\int p(h')^2/[h(1-h)]\,dy\), and the force is
+\begin{equation}\label{eq:press}
+ \int e'_g\,dP_-=-\int e'_g\,dP_+
+ =2\int\frac{p_-p_+}{p_-+p_+}(g'-1)(g_+-g_-)\,dy .
+\end{equation}
+At a stationary pair \(e'_g(S)=2a(X-S)\), so
+\(a\E[(S-X)w]=\E[(g'(Y)-1)h'(Y)]\).
+Taking \(w=1\) gives zero mean movement. If \(\Pr(X=t)=0\), the force
+in \eqref{eq:press} for the split at \(t\) is \(2a\int_{X>t}(S-X)\,dG\).
+
+\subsection{Recovering a boundary without estimating every spacing}
+Combine the rows of \(Av=d\) in Section~\ref{sec:reconstruct-rows}
+before bounding errors. Write \(h_K(u)=\sup_{x\in K}u^\top x\).
+
+\begin{lem}[A bound for one linear functional]\label{lem:signed-row}
+For \(v\in K,\ Av\in P\) and any vectors \(\ell,s\),
+\[
+ \ell^\top v\le h_P(s)+h_K(\ell-A^\top s).
+\]
+For fixed \(A\) and compact convex \(K,P\) with a feasible point,
+the infimum over \(s\) equals \(\max\{\ell^\top v:v\in K,\ Av\in P\}\).
+\end{lem}
+\begin{proof}
+Use \(\ell^\top v=s^\top Av+(\ell-A^\top s)^\top v\).
+For sharpness let \(b\) be the maximum. For every \(\epsilon>0\)
+strictly separate \((0,b+\epsilon)\) from the compact convex set
+\(\{(Av-d,\ell^\top v):v\in K,d\in P\}\).
+Since \((0,b)\) belongs to it, the separating normal can be scaled
+to \((-s,1)\). Taking the supremum gives
+\(h_P(s)+h_K(\ell-A^\top s)<b+\epsilon\).
+\end{proof}
+
+Write the equations for spacing errors \(\delta\) and offset errors
+\(z\) as \(A_1\delta-Cz=\theta,\ Bz-D\delta=r\). Let \((u,w)\) be
+the row giving the boundary error in Section~\ref{sec:reconstruct-rows}.
+Testing the two equations with \(s,t\) leaves the residual row
+\((u-A_1^\top s+D^\top t,w+C^\top s-B^\top t)\).
+If \(B\) is invertible, \(t=B^{-\top}(w+C^\top s)\) cancels the
+offsets. A joint bound \((\theta,r)\in P\) preserves their shared
+dependence on the data. The inequality holds for each admissible
+matrix in an interval calculation.

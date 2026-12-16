@@ -1,0 +1,7 @@
+13 panels, unpriced form on central vector at zero [-5.10136894840 +/- 2.01e-12]
+price .48, full signed interval, boxes, min pivot, depth 1 [0.002529790568 +/- 1.31e-13] 0
+11 panels, unpriced form on central vector at zero [-5.10136894840 +/- 2.01e-12]
+price .48, full signed interval, boxes, min pivot, depth 64 [0.04617097986 +/- 2.94e-12] 6
+9 panels, unpriced form on central vector at zero [-5.10136895114 +/- 2.87e-12]
+price .48, full signed interval, boxes, min pivot, depth 128 [0.003752110646 +/- 4.83e-14] 7
+PASS uniform positivity for four-rank comparison

@@ -1,0 +1,5 @@
+PASS trial coefficients, lengths, speeds and jumps
+PASS Gaussian derivatives and Hermite moments
+PASS real derivatives of trial cost and gradients
+PASS |K(e,v)| < 3.6e-7 ||v|| on |b| <= 4e-8
+PASS K(e,e) > 1.075e-7 on |b| <= 4e-8 and > 1.0843e-7 on |b| <= 1e-10

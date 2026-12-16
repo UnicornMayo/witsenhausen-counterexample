@@ -1,0 +1,28 @@
+SHA256 first observed ZIP (full run) a4d6ef61f2a3b5f47d2b07ec77465d09a863bf80e18be21f647bdd80702b82dd
+SHA256 first manifest 2e6588b975dbdc7096983280143c96c0ca3321678329695d5c7c6225cb45c69b
+SHA256 later ZIP (integrity recheck) 88934f943bb9e463d70d83d10fc10cfda77ca33d4e983e570d37bccf7b289d83
+SHA256 later manifest 194845f6e3aab39dd3eeabaad9cd3122fa048cd072f3ee63b33552d9bbab7ff1
+SHA256 standalone Tail-Bound and both copies of Proof.pdf b2d7b5c2ac0f8ab2c331737df2bd73a0ba084fdb929e3c4a59e89820f89a22d1
+Files including manifest 406 407
+Unchanged files 404
+Changed or added files ['PRECISION.md', 'README.md', 'SHA256SUMS']
+New extraction integrity replay
+PASS 406 files in SHA256SUMS
+PASS 176 files in retained/verification/manifest.sha256
+PASS 169 files in retained/verification/additional.sha256
+
+logs/Alternate.log matched block in full run
+logs/Applications.py.log matched block in full run
+logs/Central.log matched block in full run
+logs/Continue.py.log matched block in full run
+logs/KappaAudit.log exact separate match
+logs/NearAudit.log exact separate match
+logs/Phase.py.log matched block in full run
+logs/Rays.log matched block in full run
+logs/Residual.log matched block in full run
+logs/Run.py.log matched block in full run
+logs/Witness.log exact separate match
+logs/v13.log matched block in full run
+Identical trial data copies base.json 0f66de84872ae953d39bd2d0ff34b88b4ffa8d18539c36ee36cc926b1b189d41
+Identical trial data copies motion.json b4d0be2174cc3c697201f24ac529511b2177810fc0c1529c473d6625d5171bcc
+The above comparison checks extraction contents, not authorship or Git provenance.

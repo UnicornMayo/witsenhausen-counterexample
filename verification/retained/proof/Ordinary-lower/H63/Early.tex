@@ -1,0 +1,808 @@
+% Uses the paper preamble. The matching and price estimates are proved below.
+\section{One trial for occupation and spacing}\label{sec:h63trial}
+A constant action on the whole ray can test two obstructions to
+optimality. If the next component carries little mass, the old
+sender pays for avoiding it. If it is too far away, the old
+sender pays to reach it. In both comparisons the proposed action,
+the cut and the refitted report are identical. Only the lower
+bound on the old cost changes. Theorem~\ref{thm:rank} allows us
+to move the cut in this comparison while keeping every action
+at its original conditional source rank.
+
+Take \(X\sim N(0,25)\), independent noise \(Z\sim N(0,1)\), a
+nondecreasing square-integrable sender \(S=S(X)\), its full
+posterior mean \(g\) given \(S+Z\), and
+\(e_g(s)=\E[(g(s+Z)-s)^2]\). Write \(a=.04\) and
+\(J(S)=\E[a(S-X)^2+e_g(S)]\). Use standard normal density
+\(\phi\), survival \(Q\), and \(q(x)=Q(x/5)\).
+Work in either outward coordinate, reflecting the whole law together.
+A center minimizes \(e_g\) on a component of \(\{e_g\le.34\}\).
+Write \(\mathcal G\) for the first component beyond that of
+a center \(y\) with \(e_g(y)\le.17\), or the empty set.
+
+Let \(T=y+r\). Use \(2.08\le c\le4.36\),
+\(2.75\le r\le R_*\) and the H63 geometry
+\[
+\begin{array}{c|rrr}
+ y & R_* & D_* & \ell_+\\\midrule
+ (7.50,15.20]&4.15&8.06&5.63\\
+ (15.20,23.30]&4.40&8.60&8.53
+\end{array}
+\]
+Suppose the sender on \(I=(y-c,T)\) has a Lipschitz representative
+through \((y,y)\), of constant at most \(.047\), width at most
+\(.386\) and infimum \(s_-\ge y-.201\). Require almost surely
+\[
+ S\le s_--4.92\quad(X<y-c),\qquad S\ge y+4.53\quad(X>T).
+\]
+No upper bound on the suffix actions is required.
+
+Write \(N=q(T)\), and let \(\E_T\) condition on \(X>T\).
+Let \(p_I\) be the observation density of \(I\) including its
+mass and \(g_I\) its own conditional report. Take the match
+of H63, \emph{Measured wings}, Section 2,
+\[
+ g_I(b+u)=b,\qquad p_I(b+u)=N e^\ell\phi(u),\qquad
+ u=3.03+.19\ell,\quad 1.25\le\ell\le\ell_+ .
+\]
+Translate by \(b\) and put \(z=T-b,\ v=X-T,\ x=z+v,\ t=S-b\)
+and \(e(t)=e_g(b+t)\).
+
+\begin{prop}\label{prop:h63common}
+For \(m=\E_T v\), set
+\[
+ \mathcal P(x,L)=6.94+\frac{h}{5}+.24w-\frac{w^2}{200}
+                      +\frac{(h-w/4)^2}{50},
+ \quad h=x-4,\quad w=L-4.5 .
+\]
+Let \(d=\mathcal P(z+m,\ell)\), and let \(\Delta\) be old cost
+minus cost after sending \(b+d\) on the whole suffix and refitting
+the receiver. There is a function \(0\le\eta\le1\) of the upper
+conditional source rank with \(\E_T\eta>e^{-.90}\) such that
+\[
+ \Delta/N+\E_T\!\left[(1-\eta)(.17-e_g(S))_+
+            \ind_{\mathcal G}(S)\right]>.00085 .
+\]
+If every outward center is at distance at least \(D_*\)
+from \(y\), then \(\Delta/N>.00400\).
+\end{prop}
+
+Even with \(\Delta/N\le.00025439\), the expected charge exceeds
+\(.00085-.00025439=.00059561\). Thus the conditional mass of
+\(\{S\in\mathcal G,\ e_g(S)<.17\}\) exceeds \(.0035\).
+The center of \(\mathcal G\) has error below \(.1690\)
+since \(.0010(1-e^{-.90})<.00059561\). At a minimum
+\(\Delta\le0\), giving mass above \(.005\) and error below
+\(.1686\). The spacing test puts this first center within
+\(D_*\). The saving bound is used only at a true cut where it is
+available. These conclusions concern the original full report.
+An unused component counts for spacing, whereas an unused
+action alone contributes no mass to the charge.
+
+\begin{proof}
+At \(u=3.03+.19L\) the contraction \(g_I'\le .386^2/4\)
+gives a continuous choice \(b=g_I(b+u)\) in the action range.
+Then \(V=S-b\) has mean zero under the branch posterior
+\(\E_\star\) at \(b+u\). With \(\Lambda=\log(q(y-c)/q(T)-1)\),
+undoing the posterior weight gives
+\[
+ 0\le\Lambda-\log\frac{p_I(b+u)}{N\phi(u)}
+ =\log\E_\star e^{-uV+V^2/2}
+ \le E(L)=.386^2((u+.386)^2+1)/8 .
+\]
+Indeed the exponent has mean in \([0,.386^2/8]\) and
+oscillation at most \(.386(u+.386)\). The second derivative
+of its log moment generating function is a tilted variance,
+at most a quarter of the squared oscillation.
+Increasing hazard and the row endpoints give
+\(1.25+E(1.25)<\Lambda<\ell_+\). Continuity supplies a match
+and \(\Lambda-E(\Lambda)\le\ell\le\Lambda\).
+
+We use
+\[
+ -.201\le b-y\le .055,\quad
+ t\ge4.40\text{ on the suffix},\quad
+ W=D_*-(b-y)=z+D_*-r.
+\]
+For the improved upper on \(b-y\), write \(h=X-y\).
+At the matched observation the log density of \(h\) has
+derivative at most \(-(x_0+h)/25\), where
+\(x_0=y_- -25(.047)(3.416+.19\ell_+)\) and \(y_-\)
+is the lower endpoint of the row. This follows by differentiating
+the likelihood of the branch, using the width bound. Comparison
+by a decreasing density ratio, removal of \(h<-2.08\), and
+extension of the comparison interval to \(R_*\) bound \(b-y\)
+by
+\[
+ .047\,\frac{\int_0^{R_*} h\phi((x_0+h)/5)\,dh}
+                  {\int_{-2.08}^{R_*}\phi((x_0+h)/5)\,dh}
+ <.055 .
+\]
+Here \(S-y\le .047 h_+\) on the branch.
+The old far bound \(S\ge y+4.53\) gives the stated suffix
+restriction. If the spacing fails, all outward centers have
+translated location at least \(W\), since \(b-y=r-z\).
+
+Let \(p_0\) be the observation density of all \(X\le T\)
+divided by \(N\), and let \(g_0\) be its own report, both
+in physical coordinates. Define \(k_t(h)=\phi(h-b-t)\) and
+\[
+ \rho=\int p_0(g-g_0)^2,\qquad
+ B_\alpha(t)=\int\frac{p_0\alpha k_t}{p_0+\alpha k_t}(b+t-g_0)^2 .
+\]
+Thus \(B_\alpha(t)/\alpha=I_\alpha(t)\) in H63. For any virtual \(t\),
+\(\rho+\alpha e(t)\ge B_\alpha(t)\) by square completion, and
+\[
+ \Delta/N=\rho+\E_T\big[a(t-x)^2+e(t)-a(d-x)^2\big]-B_1(d).
+\]
+\paragraph{Prices for the matched branch.}
+For \(U=t(h-t/2)-L\) the harmonic kernel \(H(u,v)=uv/(u+v)\) gives
+\[
+ f(t,L)=t^2\int H(e^L\phi(h),\phi(h-t))\diff h
+       =\pi t\phi(t/2)e^{L/2}\E_0 e^{-(L+U)^2/(2t^2)} .
+\]
+Here \(\E_0\) uses density \(1/(2\pi\cosh(U/2))\), with
+second moment \(\pi^2\) since its moment generating function is
+\(\sec(\pi v)\) for \(|v|<1/2\) by the substitution \(e^U=x\).
+Write \(\E_{t,L}\) for expectation after weighting by
+\(e^{-(L+U)^2/(2t^2)}\) and normalizing.
+
+Put \(R(x)=\E_\star e^{xV}\), \(\mu=(\log R)'\). At \(b+h\)
+the branch density divided by \(N\) is \(e^\ell\phi(h)R(h-u)\)
+and its report is \(b+\mu(h-u)\). We have \(R\ge1,\ \mu(0)=0\),
+\(0\le\mu'\le .386^2/4<\nu=.0375\). Earlier signals only raise
+the density and lower the report. In \(B_\alpha\) reduce the
+density to \(e^\ell\phi(h)\), then bound the square below by
+\(t^2-2t\nu(h-u)_+\). For \(L=\ell-\log\alpha\ge0\),
+\(\E_{t,L}U_+\le\E_0 U_+\le4/\pi\) by dropping the decreasing
+linear tilt, then the symmetric damping and using the density
+bound \(e^{-|U|/2}/\pi\). Hence the relative loss from
+\(\alpha f(t,L)\) is at most
+\[
+ 2\nu[(1/2-u/t+L/t^2)_++4/(\pi t^2)]<
+ \begin{cases}
+ .01372<.014 & (4.40\le t\le9.12,\ e^{-.90}\le\alpha\le1),\\
+ .01403<.016 & (4.40\le t\le9.60,\ \alpha=1)
+ \end{cases}
+\]
+by separate convexity in \(1/t,\ell\) and the corner values.
+
+For the trial split the prefix into the branch and all earlier
+signals, including the opposite wing. For densities \(p_i\)
+divided by \(N\), reports \(g_i\) and \(k=k_d\),
+Jensen's inequality and \(p_0=\sum_i p_i\) give
+\[
+ B_1(d)\le\sum_i\int \frac{p_i k}{p_i+k}(b+d-g_i)^2 .
+\]
+Use \(d\ge d_0=6.10,\ \ell/d^2\le.153,\)
+\(0\le A=d/2+\ell/d-u\le .52\), checked below.
+With \(x=A+U/d\) and \(p=(1+e^{-U})^{-1}\),
+the branch summand divided by \(f(d,\ell)\) is
+\[
+ \E_{d,\ell}\frac{R(x)(1-\mu(x)/d)^2}{p+(1-p)R(x)}
+ \le\E_{d,\ell} e^{p\log R(x)-2\mu(x)/d}
+ \le\E_{d,\ell} e^{\nu H_A},
+ \quad H_A=\frac{p x_-^2}{2}+\frac{2x_-}d+\frac{(x-2/d)_+^2}{2}.
+\]
+Here \(x_-=(-x)_+\). Use weighted arithmetic-geometric means
+and \(\mu(x)\le .386<d\).
+For \(x\ge0\) integrate \([p(x-v)-2/d]\mu'(v)\) on \([0,x]\),
+retaining only its positive part. For \(x<0\) use
+\(\log R(x)\le\nu x^2/2\) and \(|\mu(x)|\le\nu|x|\).
+
+By convexity in \(A\) test only \(0,.52\).
+Set \(s=2\nu/d_0^2,\ \lambda=.347\). Since \(p\le e^U\),
+\(\nu p x_-^2/2\le s e^{-2}\) by maximizing \(w^2 e^{-w}\)
+for \(w=-U\ge0\). The other two terms
+have disjoint supports, so their exponential increments above
+one can be added. Since \(2\nu x_-/d\le s(-U-Ad)_+\), use
+\[
+ \E_{d,\ell}\big[e^{s(-U-Ad)_+}-1\big]
+ \le\frac{s e^{-\lambda A d_0}}{\pi\lambda(\lambda-s)} .
+\]
+Dropping \(e^{-U^2/(2d^2)}\) increases this expectation since
+the conditional probability of a negative sign increases with
+\(|U|\). The remaining tilt \(e^{-\ell U/d^2}\) has normalizer
+at least one, leaving a density bounded by \(e^{-\lambda |U|}/\pi\)
+on the negative ray.
+
+For \(Z_A=(A+(U-2)/d)_+^2\) drop the decreasing linear tilt.
+Use \(e^v-1\le ve^v\) for \(v\ge0\),
+\(\nu Z_A-(U/d)^2\le\nu(.52)^2/(1-\nu)\) by completing
+the square, and \(\E_0 e^{-U^2/(2d^2)}\ge e^{-\pi^2/(2d_0^2)}\).
+Thus
+\[
+ \E_{d,\ell}[e^{\nu Z_A/2}-1]\le C\E_0 Z_A,\qquad
+ C=\frac{\nu}{2}\exp\left(\frac{\pi^2}{2d_0^2}
+                   +\frac{\nu(.52)^2}{2(1-\nu)}\right).
+\]
+Use \(\E_0 Z_A\le b_A\), with \(b_0=\pi^2/(2d_0^2)\) by symmetry
+and \(b_{.52}=.303\) since \((.52-2/d)^2+\pi^2/d^2<.303\)
+by convexity in \(1/d\). At both endpoints
+\[
+ e^{s e^{-2}}\left(1+\frac{s e^{-\lambda A d_0}}
+ {\pi\lambda(\lambda-s)}+C b_A\right)<1.0086 .
+\]
+Hence \(B_1(d)\le1.009 f(d,\ell)+U_{\rm earlier}\) with the
+following fee for the remaining summand, whose actions are
+at most \(b-4.92\) since \(b\ge s_-\).
+For the earlier group set \(j=d+4.92\), \(C_0=1/q(T)\).
+At noise \(\zeta\) directed towards it, its integrand divided by \(k\)
+is at most
+\[
+ \frac{\E[s^2e^{-s^2/2+s\zeta}]}{1/C_0+\E[e^{-s^2/2+s\zeta}]}
+ \le \sup_{s\ge j}\frac{s^2}{1+e^{s^2/2-s\zeta}/C_0}.
+\]
+Indeed \(s=b+d-S\) has the conditional law on this group
+of mass at most \(C_0N\). The first bound uses Jensen in the
+conditional law given the observation. The second bounds a ratio
+of two integrals by the supremum of the ratio.
+With \(h_0=j/2-\log(C_0)/j\), integration as in H63 gives
+\[
+ U_{\rm earlier}
+ =j^2 C_0 Q(j-h_0)+((j-2h_0)^2+4)Q(h_0)+4(j-h_0)\phi(h_0).
+\]
+A smaller distance and larger mass bound may be used before
+the likelihood supremum, provided \(h_0,j-h_0>3\). They also
+increase this formula. Indeed write the last two terms as
+\(\int_{h_0}^\infty(j+2(v-h_0))^2\phi(v)\diff v\).
+The moving-boundary terms cancel by
+\(C_0\phi(j-h_0)=\phi(h_0)\). The derivative in \(C_0\)
+is positive. The derivative in \(j\) is negative by
+\(2Q(j-h_0)<j\phi(j-h_0)\) and \(j-2h_0=2\log(C_0)/j\).
+This covers both earlier geometries.
+
+\paragraph{Supporting lines.}
+The binary cost \(f(t,L)\) is jointly log concave for \(t>0\).
+Indeed the harmonic integrand is the reciprocal of a sum of
+exponentials of convex functions of the observation, \(t,L\).
+Multiplication by \(t^2\) preserves log concavity, as does
+integration by the Pr\'ekopa theorem.
+At \(s>0\) put \(M=\E_{s,L}(L+U)^2\).
+Jensen's inequality gives
+\[
+ \frac{f(t,L)}{f(s,L)}
+ \ge F(t):=\frac{t}{s}
+  \exp\left\{\frac{s^2-t^2}8+\frac{M}{2}(s^{-2}-t^{-2})\right\}.
+\]
+The values and first derivatives agree at \(s\). The exponential
+tilt decreases the mean square, so \(M\le L^2+\pi^2<L^2+10\).
+
+For \(1.25\le L\le9.43\) put
+\(K(L)=6.355+.312(L-4.5)-.014(L-4.5)^2\).
+For \(K(L)\le s\le8.80\) we use
+\begin{equation}\label{eq:h63support}
+ f(t,L)\ge f(s,L)[1+k(s-t)],\qquad
+ k=s/4-1/s-M/s^3,\qquad t\ge l=4.40 .
+\end{equation}
+Indeed \(5.18<K(L)<7.56\). For \(2.695\le z\le4.601\)
+and \(u=L-4.5\), the proposal satisfies \(\mathcal P(z,L)<8.80\)
+and \(\mathcal P(z,L)-K(L)\ge.324-.072u+.009u^2>0\).
+Also
+\[
+ M<L^2+10<.24(7.2)^2(3K(L)-14.4)\le.24s^3 .
+\]
+The middle inequality holds at both endpoints and the difference
+is concave. The last bound uses the tangent to the cube at \(7.2\).
+Thus \(k>s/4-.44\) and \(.34k>.08(s-2.695)\).
+
+Where the proposed line is positive set
+\(\Gamma(t)=\log F(t)-\log(1+k(s-t))\).
+Then \(\Gamma(s)=\Gamma'(s)=0\) and
+\[
+ \Gamma'''(t)=2/t^3+12M/t^5+2k^3/(1+k(s-t))^3>0 .
+\]
+Hence \(\Gamma(t)/(t-s)^2=\int_0^1(1-v)\Gamma''(s+v(t-s))\,dv\)
+increases with \(t\). It suffices to check the left endpoint.
+Put \(b_1=s-l,\ x=kb_1\). The trapezoidal upper bound on
+\(\int_l^s dt/t\) and Jensen's inequality with density \(2v\) give
+\[
+\begin{aligned}
+ x-\log F(l)
+ &\le\frac{b_1^2}2\left(\frac14+\frac1{ls}
+                     +\frac{.24(s+2l)}{l^2}\right)<\frac{b_1^2}4,\\
+ x-\log(1+x)
+ &=x^2\int_0^1\frac{v\,dv}{1+xv}
+ \ge\frac{x^2}{2(1+2x/3)}>\frac{b_1^2}4 .
+\end{aligned}
+\]
+In the first line the bracket is convex in \(s\). In the second,
+\(2k^2-1-2kb_1/3\) increases for \(k\ge s/4-.44\) and is concave
+in \(s\) at that lower value. Both checks therefore use only
+\(s=5.18,8.80\). This proves \(\Gamma(l)>0\), as required.
+
+\paragraph{Interpolation in the excess mean.}
+Fix \(z,\ell\) and allow the cut \(T\) to vary over an enclosing
+interval. Only explicit bounds on costs will be interpolated.
+The sender, its report and the allocation of \(\rho\) always
+belong to the actual law.
+
+The excess \(v\) has density proportional to
+\(e^{-Tv/25-v^2/50}\) on the positive ray, so \(m'(T)=-\Var_T(v)/25<0\).
+For any exponential tilt of a positive density on an interval,
+the expectation of a fixed concave function is concave in the
+mean, provided the integrals exist. Indeed mix the two endpoint
+laws to give the intermediate mean. The ratio of this mixture
+density to the intermediate density is a strictly convex sum
+of two exponentials. Equal mass and mean force the signs
+\(+,-,+\) for the difference of the densities. Subtract the
+secant of the concave function through the two crossings and
+integrate. This proves the assertion. In particular
+\(\alpha=\E_T\eta\) is convex in \(m\) and decreases by
+likelihood ratio order.
+
+\paragraph{Occupation.}
+For now let \(R>2\) be any radius such that
+\(\eta=(1-v/R)_+\) satisfies \(\alpha=\E_T\eta>e^{-.90}\).
+This freedom concerns only the lower bound on the old cost.
+The trial action is fixed. Take \(p=.17,\ D=\ell-\log\alpha\).
+On \(4.40\le t<Y=9.12\) every action with \(e(t)<p\)
+lies in the translated marked component. Indeed
+\(3.60<b+t-y<9.20\). A point of a skipped component would
+give three actions with gaps \(r_1,r_2>3.60\), total risk
+below \(.68\) and \(r_1+r_2=b+t-y\). But the two projections
+of the report and the second line of (E.1) of the
+article give total risk above \((94-8(r_1+r_2))/30>.68\),
+even for unused actions.
+Allocate \(\eta\rho/\alpha\) at each rank. After adding the
+charge the estimation contribution is at least
+\((1-\eta)p+.986\eta f(t,D)\).
+Define the minimum at \(v=0\) and the scaled excess over the
+reference price by
+\[
+ I_0(\alpha)=
+ \inf_{4.40\le t\le Y}\{a(t-z)^2+.986 f(t,\ell-\log\alpha)\},
+ \qquad h(\alpha)=\alpha[I_0(\alpha)-p-aR^2].
+\]
+The function \(h\) is concave. Indeed \(\alpha f(t,\ell-\log\alpha)\)
+uses the function \(H\) with arguments \(e^\ell\phi\) and
+\(\alpha\phi(\cdot-t)\) inside its integral. It is concave in
+\(\alpha\), and taking the infimum preserves concavity.
+
+For \(v\le R\), interpolate movement at \(z\) and \(z+R\)
+with weights \(\eta,1-\eta\). The difference from movement
+at \(z+v\) is \(aR^2\eta(1-\eta)\). Discarding movement at the
+second endpoint gives the following lower bound including
+estimation and charge on the near range.
+\[
+ p+a(R-v)_+^2+\eta h(\alpha)/\alpha .
+\]
+For \(v>R\) use just \(p\). This step reduces the entire
+near range to the intercept at \(v=0\).
+
+Write \(T_0>T_1\) for the two cut endpoints. Let \(m_i\)
+and \(\alpha_i=\E_{T_i}\eta\) be their respective means and
+weights, so \(m_0<m_1\). The endpoint checks
+give \(R>2\) and \(\alpha_1>e^{-.90}\), which suffice on the
+whole interval by monotonicity. At each \(i\) put \(L=\ell-\log\alpha_i\),
+\(s=\mathcal P(z,L)\), \(F_0=.986f(s,L)\)
+and \(\lambda=F_0 k\) in \eqref{eq:h63support}.
+Completing the square gives
+\[
+ h_i=\alpha_i\left[F_0+\lambda(s-z)-\frac{\lambda^2}{4a}
+                  -p-aR^2\right]\le h(\alpha_i).
+\]
+Replace \(h_0\) by \(\min(h_0,h_1)\). The line \(h_*(\alpha)\)
+through \((\alpha_i,h_i)\) is nonincreasing since
+\(\alpha_0>\alpha_1\). It lies below \(h\), and
+\(h_*(\alpha)\le .092\alpha\) by the two endpoint tests.
+For \(t\ge Y\) use movement alone, at least \(a(Y-x)_+^2\).
+The charged gain is therefore at least
+\begin{equation}\label{eq:h63occ}
+ \E_T\!\left[\min\{p+a(R-v)_+^2,\ a(Y-x)_+^2-.092\eta\}
+            -a(d-x)^2\right]+h_*(\alpha)
+       -1.009f(d,\ell)-U_{\rm earlier}.
+\end{equation}
+Indeed we may add \(\eta h_*(\alpha)/\alpha\) on either
+alternative before integration. The term \(-.092\eta\) pays
+for it on the far one. The allocation integrates to exactly
+\(\rho\). Since \(h_*\) is nonincreasing, \(h_*(\alpha(m))\) is
+concave in \(m\). Subtracting \(av^2\) makes both entries of
+the minimum concave in \(v\).
+
+\paragraph{Spacing.}
+Now suppose every outward center is at distance at least \(D_*\).
+With \(W_0=D_*-.055,\ K=K(\ell)\), use
+\[
+ A=A_0-G(W-W_0),\quad B=.03655 .
+\]
+Here \(A_0=.984 f(W_0,\ell)\) and \(G=A_0(W_0/4-1/W_0)\)
+are fixed as \(z\) varies at fixed \(\ell\).
+For both ranges of the error we add the movement bound
+\(a(t-x)^2\ge\lambda(t-x)-\lambda^2/(4a)\).
+If \(e(t)\ge.34\), take \(\lambda=2a(K-x)_+\).
+Then \(\rho+e(t)\ge.34+\lambda(K-t)\), immediately for \(t\ge K\). For \(t\le K\)
+this follows from \eqref{eq:h63support} at \(s=K\), since
+\(\lambda\le.08(K-2.695)<.34k\) and
+\[
+ .984 f(K(L),L)>.3446\qquad(1.25\le L\le8.53).
+\]
+All degree-sixteen Bernstein lower coefficients exceed this
+constant, including the uniform error in the half moments
+(\texttt{check\_levels} in \texttt{SuccessorEarly.py}).
+The cost including movement and \(\rho\) is thus at least
+\(H(x)=.34+a(K-x)_+^2\).
+
+For \(e(t)<.34\) its component has an outward center \(j\)
+in translated coordinates, by the diameter bound \(1.50\).
+Hence \(j\ge W\ge W_0\). The Jensen bound at reference \((W_0,\ell)\) with
+the nonnegative exponent \(M(W_0^{-2}-j^{-2})/2\) discarded
+and the tangent to \(j\exp(-j^2/8)\) give
+\[
+ \rho+e(j)\ge A_j:=A_0-G(j-W_0)=A-G(j-W).
+\]
+Indeed \(7.98\le W_0\le W\le8.81\), and for \(j>9.60\) the right
+side is negative. In both rows \(A\le A_0<.053,\ 0<G<.111\).
+
+One cosine suffices for the cost estimate. Write
+\(\delta=|t-j|\). The usual inequality \(e''+3e>1.031\)
+gives \(\delta<\pi/(2\sqrt3)<.91\) by integration from \(j\).
+For \(q_0=3.30\), completing the square in the Gaussian
+derivative identity gives, with \(b_0=\sqrt{q_0-1}\),
+\[
+ e''+q_0e\ge -2+4b_0 Q(b_0)/\phi(b_0)>q_0(.335).
+\]
+Integrate with the positive sine kernel from the stationary center.
+While the cosine is positive, use the lower \(A_j\) multiplied
+by that cosine and \(\rho\ge0\). Once the cosine is nonpositive,
+the error is at least \(.335\) by the same comparison if
+\(e(j)\le.335\), and by minimality otherwise. Thus
+\[
+ \rho+e(t)\ge A_j+L_0(\delta),\quad
+ L_0(\delta)=.282\big(1-\max(0,\cos(\sqrt{q_0}\delta))\big).
+\]
+Set \(c_*=(1/B-1/a)^{-1}\) and \(h=2B(5.85)=.427635\).
+For \(0\le\lambda\le h\) we have
+\[
+ L_0(\delta)\ge\lambda\delta-\lambda^2/(4c_*).
+\]
+Indeed, up to \(.55\) the ratio \(L_0(\delta)/\delta^2\) decreases
+to a value above \(.42785>c_*\). At \(.55\) the derivative of
+\(L_0\) exceeds \(.43082>h\), so convexity extends the inequality
+up to the first cosine zero. Thereafter use
+\(.282>h(.91)-h^2/(4c_*)\), since \(h<2c_*(.91)\).
+
+For \(G\le\lambda\le h\), add the movement bound and use
+\(\delta\ge j-t\). The cost including \(\rho\) is at least
+\[
+ A+\lambda(W-x)-\lambda^2/(4B)+(\lambda-G)(j-W).
+\]
+Drop the last term and take \(\lambda=\max(G,2B(W-x))\),
+which is allowed since \(W-x\le D_*-r\le5.85\). This gives
+\[
+ P(x)=A+B(W-x)^2-B(x-W+G/(2B))_+^2 .
+\]
+The same trial therefore has gain at least
+\begin{equation}\label{eq:h63space}
+ \E_T\big[\min\{H(x),P(x)\}-a(d-x)^2\big]
+                   -1.009 f(d,\ell)-U_{\rm earlier}.
+\end{equation}
+This time the prefix allocation is constant. The two estimates
+are separate lower bounds for a single comparison.
+Since \(B<a\), both \(H(z+v)-av^2\) and \(P(z+v)-av^2\)
+are concave. Thus the same interpolation applies.
+
+\paragraph{Interpolation between adjacent radii.}
+Write \(S_0(T)=\E[X\mid X>T]=T+m(T)\) and let \(Y_0,Y_1\)
+be the upper and lower row endpoints in \(y\). Use the three radii
+\[
+ r_-=2.75,\qquad r_k=r_-+kd_r,\qquad d_r=(R_*-r_-)/2,\qquad k=0,1,2 .
+\]
+Take either adjacent pair \(r_{k_*},r_{k_*+1}\) bracketing \(r\).
+Since \(S_0\) increases, a random index \(K\) with probabilities
+\(1-u,u\) on this pair can be chosen to satisfy
+\[
+ \E S_0(y+r_K)=S_0(y+r),\qquad 0\le u\le1.
+\]
+We use this mean identity and check both pairs over the entire
+interval of weights. No inversion of \(S_0\) is needed.
+Independently choose \(i=0,1\) with probabilities
+\(1-\theta,\theta\) so that \(e_i=-.055+.256i\)
+has mean \(y-b\). Use
+\[
+ T_k=y+r_k,\quad z_{ki}=r_k+e_i,\quad W_i=D_*+e_i.
+\]
+In the comparison \(z_{ki}+v_{T_k}\) has overall mean
+\(z+m(T)\), where \(m(T)=\E_T v\). The random choices
+interpolate estimates for the one physical intervention.
+
+The charge needed for occupation is linear in \(1-\eta\).
+We can therefore choose its weight by averaging at each rank.
+For upper conditional rank \(0<p<1\) put
+\[
+ v_T(p)=q^{-1}(p q(T))-T,\qquad
+ t(p)=S(T+v_T(p))-b .
+\]
+For every auxiliary radius and offset take
+\[
+ R_{ki}=1.02\big(\mathcal P(z_{ki},\ell+.50)-z_{ki}\big),
+ \qquad \eta_{ki}(p)=\left(1-\frac{v_{T_k}(p)}{R_{ki}}\right)_+,
+ \qquad \eta(p)=\E_{K,i}\eta_{Ki}(p).
+\]
+We check that each \(R_{ki}>2\), and each \(\alpha_{ki}=\int_0^1\eta_{ki}(p)\,dp\)
+exceeds \(.408>e^{-.90}\) by evaluation at \(Y_1\)
+and likelihood ratio order. This gives the same lower bound on the
+mean of \(\eta\) for the actual cut.
+
+Keep \(t(p)\) and the original report in every comparison.
+Allocate \(\eta_{ki}\rho/\alpha_{ki}\) at a node and then average,
+so the total allocation is exactly \(\rho\).
+The marked loss \((.17-e(t(p)))_+\ind_{\mathcal G}(b+t(p))\)
+is the same at each node. Its average charge therefore uses
+exactly \(1-\eta(p)\). By Theorem~\ref{thm:rank} the movement
+cost less \(ax^2\) dominates the corresponding average since
+\(t(p)\) is nonincreasing. This proves the occupation bound from
+the average of the old prices in \eqref{eq:h63occ}, after subtracting
+the common quadratic at each node. The trial price will be
+controlled separately.
+
+For spacing first apply \eqref{eq:h63space} at the true center
+threshold \(W\). Vary the offset at fixed \(r\).
+Since \(W-z=D_*-r\), the expression \(P(z+v)\) is affine
+in the offset. The minimum of the two old prices less
+\(a(z+v)^2\) is concave in the offset and, with \(W_i\)
+fixed, concave in the translated state. Take the offset chord
+and then apply the concave comparison of Theorem~\ref{thm:rank}
+at each offset. No center hypothesis is imposed at an auxiliary
+node.
+
+\paragraph{Mean and odds.}
+At radius \(r_k\) use the two mean endpoints
+\(m_{kj}=m(Y_j+r_k)\). Put
+\[
+ w_k=\frac{m(T_k)-m_{k0}}{m_{k1}-m_{k0}},
+ \qquad v_y=\frac{Y_0-y}{Y_0-Y_1}.
+\]
+By convexity of \(m\), \(0\le w_k\le v_y\).
+The preceding excess-mean argument gives the old price chord
+with weights \(1-w_k,w_k\). In particular use the same auxiliary
+radius for both mean endpoints.
+
+Let \(\Lambda_-,\Lambda_+\) denote the values at the respective
+lower and upper triples of \(y,r,c\). On both rows use
+\[
+ L_-=\Lambda_--E(\Lambda_-),\quad L_+=\Lambda_+,\quad
+ \xi=\frac{\ell-L_-}{L_+-L_-}\in[0,1] .
+\]
+Write \(\psi=-\log q\), \(F(y,r)=\psi(y+r)-\psi(y-4.36)\)
+and \(\mathcal L(L)=\log(1+e^L)\).
+Then \(\mathcal L(\ell)\le F(y,r)\) and
+\(\mathcal L(L_+)=F(Y_0,R_*)\). At fixed \(y\), the derivative
+of \(F\) in \(S_0(y+r)\) is \(1/m(y+r)\), increasing.
+Thus \(F(y,r)\le\E F(y,r_K)\).
+At each radius, convexity in \(y\) gives the center chord at
+\(v_y\), since \(\lambda=S_0/25\) is convex. Thus
+\(\mathcal L(\ell)\) is at most the bilinear interpolation of
+\(F(Y_j,r_{k_*+i})\) in \((u,v_y)\). Since \(\mathcal L'<1\),
+\[
+ 1-\xi\ge D(u,v_y),\qquad
+ D(i,j)=\frac{F(Y_0,R_*)-F(Y_j,r_{k_*+i})}{L_+-L_-}
+ \quad (i,j=0,1),
+\]
+where \(D\) denotes the bilinear interpolant.
+The weight \(u\) interpolates conditional locations.
+
+\paragraph{The trial price and its curvature.}
+For \(x=z+v\) and \(s=\E_Tx\), cancellation of movement gives
+\(\E_T[a x^2-a(d-x)^2]=2asd-ad^2\).
+We keep the exact binary price in
+\[
+ J(s)=2asd-ad^2-1.009 f(d,\ell),\qquad d=\mathcal P(s,\ell).
+\]
+Here \(s=z+m(T)\), and at the nodes
+\(s_{kij}=z_{ki}+m_{kj}\). All these arguments lie between
+\(s_{\rm lo}=r_- -.055+m(Y_0+r_-)\) and
+\(s_{\rm hi}=R_*+.201+m(Y_1+R_*)\)
+by monotonicity of \(S_0\) and \(m\).
+At these two endpoints write \(d_-,d_+\) for \(\mathcal P(s,\ell)\) and \(h_-,h_+\) for \(h=d'\). We check \(0<h_-\le h_+<1\).
+The trial restrictions hold between these ends since
+\(\ell/d_-^2<.153\) and \(d/2+\ell/d\) increases.
+
+Put \(\kappa=-\partial_d\log f(d,\ell)\).
+The touching Jensen bound used in \eqref{eq:h63support}
+gives by second differentiation at contact
+\[
+ f_{dd}/f\ge\kappa^2-Q_*,\qquad
+ Q_*=\frac14+d_-^{-2}+3(\ell^2+10)d_-^{-4}.
+\]
+By log concavity, \(\kappa\ge\kappa_-=\kappa(d_-,\ell)>0\).
+Since \(d''=a\), \(q_d=d-s-(h^2-2h)/(2a)\) is constant.
+Direct differentiation gives
+\[
+ J''\le6ah-3ah^2-2a^2 q_d+
+ 1.009 f(d,\ell)\,[a\kappa-h^2(\kappa^2-Q_*)].
+\]
+The bracket decreases in \(\kappa\), by the check
+\(2h_-^2\kappa_->a\). Replace \(\kappa\) there by \(\kappa_-\).
+The expression is affine in the price, so take the two prices
+at \(d_\pm\). At each price bound the quadratic in \(h\) by
+its three Bernstein coefficients on \([h_-,h_+]\).
+The middle coefficient replaces \(h,h^2\) by
+\((h_-+h_+)/2,h_-h_+\). These six tests give \(J''\le C\)
+with \(C=.035,.030\) in the two rows.
+
+For the earlier signals take \(j=d_-+4.92\).
+The bound \(Q(x)\le\phi(x)/x\) in \(U_{\rm earlier}\) gives
+\[
+ U(V)=\phi(b_0)\left(\frac{j^2+4}{b_0}+
+                  \frac{j^2}{j-b_0}\right),
+ \qquad b_0=j/2-V/j,\qquad V=\psi(T).
+\]
+Both denominators exceed three. This expression is increasing
+convex in \(V\). Indeed the two factors
+\(\phi(b_0)/b_0,\phi(b_0)/(j-b_0)\) are decreasing convex in
+\(b_0\), as is seen by two differentiations.
+As in the odds bound, \(\psi(T)\le\E\psi(T_K)\).
+It therefore suffices to charge \(U(\psi(Y_0+r_k))\) at node \(k\).
+
+\paragraph{One log-odds calculation.}
+Let \(g_{kij}\) be the lower bound at a node for either comparison,
+including its trial price and earlier fee.
+The indices \(k,i,j\) use the two radius weights \(p_{k_*}=1-u\),
+\(p_{k_*+1}=u\), the offset probabilities and
+conditional mean weights \(1-w_k,w_k\), respectively.
+The variable \(s_{kij}\) has mean \(s\), with variance at most
+\[
+ M_s^2 d_r^2 u(1-u)+.256^2\theta(1-\theta)
+       +\E[(m_{K1}-m_{K0})^2w_K(1-w_K)] .
+\]
+This follows by conditioning first on \(K\), then using that
+\(S_0\) has derivative at most
+\(M_s=S_0'(Y_0+R_*)\) on this range. Concavity of \(J(s)-Cs^2/2\) shows
+that the weighted node bound less \(C/2\) times this variance
+bound suffices for the physical trial.
+
+For each \(g_{kij}\) take lower Bernstein coefficients
+\(b_0,\ldots,b_m\) in \(\xi\) on the whole odds interval.
+The line with endpoint values
+\[
+ l=\min_{j<m}\frac{m b_j-j b_m}{m-j},\qquad h=b_m
+\]
+is a lower bound by comparison of coefficients. For a minimum
+take the lesser of the lower ordinates at each end.
+Decrease \(h\) to \(\min(l,h)\).
+
+At each fixed \(k,i\) and odds endpoint let \(f_0,f_1\)
+be these two mean ordinates. Form the triple
+\[
+ f_0,\qquad
+ \tfrac12(f_0+f_1-C(m_{k1}-m_{k0})^2/2),\qquad f_1 .
+\]
+These are the quadratic Bernstein coefficients in \(w_k\)
+after its variance charge. Replace each by the least of itself
+and all previous entries. The resulting polynomial is nonincreasing in its
+argument, hence evaluation at \(v_y\ge w_k\) gives a lower
+bound. Denote these polynomials by \(L_{ki}\) and \(H_{ki}\)
+for the lower and upper odds endpoints. Since taking running
+minima preserves order, \(L_{ki}\ge H_{ki}\).
+Put
+\[
+ Q_i=\sum_{k=k_*}^{k_*+1} p_k
+       [H_{ki}(v_y)+(L_{ki}(v_y)-H_{ki}(v_y))D(u,v_y)]
+           -\frac C2 M_s^2 d_r^2 u(1-u).
+\]
+It remains to take the three offset coefficients
+\[
+ Q_0,\qquad (Q_0+Q_1-C\, .256^2/2)/2,\qquad Q_1 .
+\]
+For each, take the four cubic Bernstein coefficients in \(v_y\).
+Each of these twelve polynomials is quadratic or lower in \(u\).
+For coefficients \(A,B,C\) in the quadratic Bernstein basis its
+minimum on \([0,1]\) is
+\[
+ \begin{cases}
+ \min(A,C),& B\ge\min(A,C),\\
+ (AC-B^2)/(A+C-2B),& B<\min(A,C).
+ \end{cases}
+\]
+Indeed the second case has its vertex in the interval, and in
+the first case every coefficient is at least the smaller endpoint.
+This leaves only the one-variable price enclosures in log odds.
+
+\paragraph{Evaluation.}
+All moment integrals at the corners reduce to
+\(J_i(q_0)=\E_T(v-q_0)_+^i\), \(i=1,2\), at nonnegative knots.
+For \eqref{eq:h63occ} let \(R\) denote the auxiliary radius in
+use. Set \(C=.092/R\), \(Z_0=Y-z,\ d_0=Z_0-R>0\),
+\(g_0=p-ad_0^2,\ k_0=2ad_0-C>0\). Start with the first
+entry of the minimum and subtract the positive part of
+\[
+ g_0+k_0 h+C h_+-ah_+^2+a(v-Z_0)_+^2,\qquad h=v-R .
+\]
+An upper bound on this debit after integration is
+\[
+ k_0 J_1(R-g_0/k_0)+C J_1(R)-aJ_2(R)+aJ_2(Z_0).
+\]
+Indeed this takes the positive part only on the linear
+term. It is exact for \(g_0\ge0\). For \(g_0<0\) the
+only possible shortfall is on
+\(0<h<\delta=d_0-\sqrt{p/a}\), where the proposed integrand
+is at least \(Ch-ah^2\) and the true debit is zero.
+All initial integrals of \(Ch-ah^2\) up to \(\delta\)
+are nonnegative since \(2aR\delta<3(.092)\).
+Here \(\delta<1.02\) and \(R+\delta<4.364\) by the corner
+bounds, so \(R\delta<1.02(4.364-1.02)\).
+The excess density decreases, so integration by parts against
+it preserves the nonnegative initial integrals.
+
+For \eqref{eq:h63space} put
+\[
+ c_0=.34+a(K-z)^2-A-B(W-z)^2,\qquad
+ c_1=2B(W-z)-2a(K-z)>0 .
+\]
+From \(P\) subtract \((-c_0-c_1v-(a-B)v^2)_+\).
+Up to \(x=K\) this overestimates the debit since the negative
+square in \(P\) can be dropped when bounding \(P-H\) from
+above. Beyond \(K\), \(P(x)\le.34\) by monotonicity and
+\(A+B(W-K)^2<.34\). In this debit alone use
+\(\widetilde c_0=c_0-(10^{-6}+(\sup c_0)_+)\xi^2\),
+using any upper bound on \(c_0\) over the whole row.
+This can only raise the debit. The coefficient checks give
+\(\widetilde c_0<0\), so a single positive crossing suffices,
+\[
+ \nu=\frac{-2\widetilde c_0}
+  {c_1+\sqrt{c_1^2-4(a-B)\widetilde c_0}} .
+\]
+
+The calculation in \texttt{SuccessorEarly.py} uses one
+degree-sixteen enclosure in \(\xi\) for each price over the
+full log odds range of its row. The verification note gives
+the error bounds. Minimizing the twelve quadratics on each
+adjacent pair gives the following strict lower bounds.
+\[
+\begin{array}{c|cc}
+ y & \text{occupation} & \text{spacing}\\\midrule
+ (7.50,15.20] &.00131&.00432\\
+ (15.20,23.30]&.00099&.00401
+\end{array}
+\]
+Both rows give the two assertions.
+\end{proof}
+
+\section{Interpolation at common source ranks}\label{sec:rank}
+
+Let a square-integrable source have survival \(q\) with positive
+smooth density on a right half-line. For cuts \(T\) there put
+\[
+ \lambda=-(\log q)',\qquad m(T)=\E[X-T\mid X>T],\qquad
+ S_0(T)=T+m(T),\qquad X_T(p)=q^{-1}(p q(T)).
+\]
+The largest states have the smallest ranks \(0<p<1\).
+We have \(S_0'=\lambda m>0\).
+
+\begin{thm}[A common rank comparison]\label{thm:rank}
+Suppose \(m\) is convex. Let \((T_K,z_K)\) have finite support
+with \(\E S_0(T_K)=S_0(T)\) and \(\E[z_K+m(T_K)]=z+m(T)\).
+For \(x=z+X_T-T,\ x_K=z_K+X_{T_K}-T_K\) we have
+\[
+ \int_0^1[F(x)-2tx]\,dp\ge\E\int_0^1[F(x_K)-2tx_K]\,dp
+\]
+whenever \(t(p)\) is nonincreasing and square-integrable and
+\(F\) is concave on \(\R\) with at most quadratic growth.
+\end{thm}
+\begin{proof}
+The integral \(\int_0^p X_T(s)\,ds=pS_0(X_T(p))\) has derivative
+\(p\,m(X_T(p))/m(T)\) in \(S_0(T)\), since
+\(\partial_T X_T=\lambda(T)/\lambda(X_T)\).
+This derivative increases, for
+\[
+ \frac{d}{dT}\log\frac{m(X_T)}{m(T)}
+ =\lambda(T)\big[1/S_0'(T)-1/S_0'(X_T)\big]\ge0 .
+\]
+Thus \(D=\E x_K-x\) has nonnegative integral on every initial
+interval by convexity, and zero integral on \((0,1)\) by the
+mean condition. The difference of the right side and left side
+is at most \(\int_0^1 [F'_+(x)-2t]D\,dp\). The multiplier is
+nondecreasing and in \(L^2\), since secants over lengths
+\(1+|x|\) bound the derivative by \(O(1+|x|)\).
+The integral is therefore nonpositive, first for nondecreasing
+step functions and then by \(L^2\) approximation.
+\end{proof}
+
+Take \(F=0\) for movement after subtracting the common square
+and \(t=0\) for spacing. In the Gaussian case \(S_0=25\lambda\),
+\(m'=-\Var_T(v)/25<0\), and \(S_0'=S_0m/25\in(0,1)\).
+Increasing hazard makes the excess survival \(U\) satisfy
+\(U(w+v)\le U(w)U(v)\) for \(w,v\ge0\). Integration gives
+\(\E_T v^2/2\le m^2\), whence
+\(S_0''=S_0(m^2-\Var_T(v))/625\ge0\). Thus \(m\) is convex.

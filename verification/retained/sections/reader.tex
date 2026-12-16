@@ -1,0 +1,122 @@
+\paragraph{Recovering the displacement from the action law.}\label{sec:read-benchmark}
+
+Set \(\ell(v)=i\) on \([c_i-.76,c_i+.76]\) for \(-2\le i\le2\).
+Interpolate linearly in the gaps, which exceed \(5.02\), and extend
+constantly on the rays. For any action \(V\) put \(r(V)=-\E\ell(V)\).
+On \(\mathcal V\) this agrees with \eqref{eq:clipped}. Extend these
+profiles and \(T_b\) by \(A\) outside \(I\). The two tails cancel
+and the trial has the same labels for \(|b|\le b_0=4\cdot10^{-8}\).
+Thus by Section~8 of \path{Stability.pdf},
+\[
+ R(b)=r(T_b(X))=\sum_{j=5}^8G(Q_j(b))-2,\qquad R'(b)>\nu=.15237 .
+\]
+
+\begin{thm}[Recovery from the action distribution]\label{thm:reader}
+Let \(Z\) be independent of \((X,V)\) and \(J(V,g)\le U\).
+Then \(R(\widehat b)=r(V)\) has a unique solution in
+\([-b_0,b_0]\), with \(|\widehat b|<3.63\cdot10^{-8}\).
+Write \(\widehat T=T_{\widehat b}\) and let \(g_{\widehat T}\)
+be its MMSE estimator on the whole line. Using the same source
+and noise for both policies gives
+\[
+ \E|V-\widehat T(X)|<6.05\cdot10^{-9},\qquad
+ \E|g(V+Z)-g_{\widehat T}(\widehat T(X)+Z)|<9.67\cdot10^{-9}.
+\]
+\end{thm}
+
+\begin{proof}
+Let \(T(X)\) be a sender best response to the MMSE estimator of \(V\).
+Put \(u=\E|V-T(X)|\), \(C=[-31.5,31.5]\),
+\(\lambda=1.08459\cdot10^{-7}\) and \(\Delta=1.425\cdot10^{-22}\).
+Both signals have root mean square at most \(5+\sqrt{U/a}<7.044\).
+By Proposition~\ref{prop:stability-sender},
+\(J(V)-J(T)\ge u^2/70.44\). Proposition~2.2 of \path{Supported.pdf}
+bounds \(J(T)-L\) below by the next two terms. Adding gives,
+for some probability \(\pi\) on \([-b_0,b_0]\),
+\[
+ \frac{u^2}{70.44}+\frac{d^2}{4888}+\lambda\int b^2\,d\pi
+ \le\Delta,\qquad
+ d=\left\|T(X)-\int T_b(X)\,d\pi\right\|_{1,C}.
+\]
+
+Lemma~2.4 and Proposition~2.5 of that supplement, with the
+localization in Sections~3--5 there, give five local risk minimizers
+\(n_i\) within \(.26\) of \(c_i\). Between \(n_{-2}\) and \(n_2\),
+branch \(i\) stays within \(.5\) of \(n_i\), hence within
+\(.5+.26=.76\) of \(c_i\). Beyond this interval monotonicity
+keeps the labels at their extreme values. Hence \(r(T(X))=\sum_{j=5}^8G(\xi_j)-2\)
+at the four response switches \(\xi_j\).
+
+Use the four corresponding triples of \path{Supported.pdf},
+Section~2.2, at scale one.
+Each middle interval extends \(3\cdot10^{-10}\) in rank beyond
+each extreme position of the trial boundary. There is at most one response switch per
+triple, and the sum of squared middle masses times the respective
+rank slope bounds is below \(\varepsilon=6\cdot10^{-13}\).
+The four trial jumps exceed \(6.33\) by endpoint evaluation at
+zero and an allowance \(4b_0\) for motion.
+Since \((d+\varepsilon)/6.33<3\cdot10^{-10}\),
+Lemma~\ref{lem:neighbor} locates all four switches and bounds
+the integrated sum of absolute rank errors by \((d+\varepsilon)/6.33\).
+
+Initially project \(r(V)\) onto the range of \(R\) before inverting.
+By Lemma~\ref{lem:read-action},
+\[
+ \int|\widehat b-b|\,d\pi\le
+ w=\frac{1}{\nu}\left(\frac{u}{5.02}+\frac{d+\varepsilon}{6.33}\right).
+\]
+Use the trial speed of Corollary~\ref{cor:policy} and apply
+Cauchy--Schwarz with the three cost terms above to obtain
+\begin{align*}
+ |\widehat b|&\le\int |b|\,d\pi+w<3.63\cdot10^{-8},\\
+ D_C=\|V-\widehat T(X)\|_{1,C}&\le u+d+1.948w<2.547\cdot10^{-9}.
+\end{align*}
+The first bound makes the projection inactive. Section~2.3 of
+\path{Supported.pdf} adds at most \(3.5\cdot10^{-9}+2\cdot10^{-15}\)
+outside \(C\). The final estimate in Section~6 there bounds the mean absolute difference
+between the two estimates by
+\[
+ \sqrt\Delta+2.28D_C+3.8\cdot10^{-9}
+       +2(11b_0+3\sqrt\Delta)\sqrt{\E|V-\widehat T(X)|/2}.
+\]
+Substitution proves the result (\path{verification/Applications.py}).
+\end{proof}
+
+Only the mean of \(\ell(V)\) is needed to choose the trial.
+With projection before inversion, an error \(\epsilon\) in that
+mean changes the inferred phase \(\widehat b\) by at most \(\epsilon/\nu\).
+
+\begin{cor}[Recovery on the measured slice]\label{cor:read-slice}
+Under the hypotheses of Theorem~\ref{thm:reader}, take any
+\(W\in\mathcal V\) with \(r(W)=r(V)\) and \(J_I(W)\le J_I(\widehat T)\).
+Extend \(W\) by \(A\) outside \(I\) and use its MMSE estimator
+\(g_W\) on the whole line. Then
+\[
+ \E|V-W(X)|<6.07\cdot10^{-9},\qquad
+ \E|g(V+Z)-g_W(W(X)+Z)|<10^{-8}.
+\]
+In particular the bounds hold for the unique minimizer on this slice.
+\end{cor}
+\begin{proof}
+By \path{Scalar.pdf}, Section~3, \(\widehat T\) belongs to the
+slice. Section~8 of \path{Stability.pdf} verifies the hypotheses of
+\eqref{eq:matched-distance} for \(W\) at \(\widehat b\). Thus the
+trial residual in Section~2 of \path{Scalar.pdf} gives
+\[
+ \frac{\|W-\widehat T\|_{1,I}^2}{K_I}
+ \le J_I(\widehat T)-\underline J_{13}(\widehat b)
+ \le 9.054\cdot10^{-28}+3.457\cdot10^{-11}\widehat b^2
+ <4.65\cdot10^{-26}.
+\]
+Hence \(\E|W(X)-\widehat T(X)|<1.50\cdot10^{-11}\).
+For either policy, the action law assigns mass above \(10^{-16}\)
+within \(.42\) of each action \(u\) on \(I\), by the group widths
+and boundary bounds. For the corresponding MMSE estimator \(f\),
+Jensen's inequality under the posterior at \(y=u+z\) gives \(|f(y)-y|^2\le(|z|+.42)^2+2\log(10^{16})\).
+Thus the conditional root mean square error is at most
+\(1+\sqrt{1.42^2+2\log(10^{16})}<10\). Since the actions coincide off \(I\), the overlap bound in
+\path{Supported.pdf}, Theorem~6.1, bounds the mean absolute change
+in the estimates by \(21\E|\widehat T(X)-W(X)|\). Adding these
+errors proves the two bounds. Feasibility of \(\widehat T\) and Theorem~\ref{thm:measured}
+give the assertion about the minimizer.
+\end{proof}

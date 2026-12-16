@@ -1,0 +1,12 @@
+# Local environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/independent-results/
+# The text logs in verification are part of the evidence.
+!verification/**/*.log

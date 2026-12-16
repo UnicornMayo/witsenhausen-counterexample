@@ -1,0 +1,215 @@
+\documentclass[10pt]{article}
+\input{Preamble}
+\hypersetup{pdftitle={Sharp constants for the binary switch comparison}}
+\fancyhead[L]{\small\color{ink}Gaussian signaling}
+\fancyhead[R]{\small\color{sea}Research extension}
+\begin{document}
+\counterwithout{thm}{section}
+\counterwithout{equation}{section}
+\section*{Sharp constants for the binary switch comparison}
+
+In the binary comparison of Appendix~D.3 of the article, equal masses
+at the smallest allowed spacing determine how quickly the log odds can
+grow. The ratio of price decrease to force approaches its supremum at
+the largest allowed log odds as the spacing tends to infinity.
+
+Take signals \(0,d\) of masses \(e^L,1\), respectively, observed with
+additive standard Gaussian noise. The minimum weighted sum of squared
+errors is \(f\). Write \(F=-f_d\) for the force and \(E=f-f_L\) for
+the risk at the outer signal. Throughout,
+\(d\ge7\) and \(0\le L\le d^2/4\).
+Under the outer signal the posterior probability of the inner signal
+has the law of \(P=(1+\exp(-L+d^2/2-dZ))^{-1}\) for \(Z\) standard normal.
+As in the proof of Lemma~D.8, put \(W=\E P\), \(V=2\E[P^2(1-P)]\).
+The posterior mean formula and Gaussian integration by parts give
+\[
+ f=d^2W,\quad E=d^2\E P^2,\quad W_d=-dV,\quad
+ F=d^3V-2dW,\quad E_L=d^2V,\quad E_d=F_L-F .
+\]
+
+Put \(\delta=d^{-2}\) and \(x=\delta L\). The change of variable
+\(s=d^2/2-L-dZ\) gives, for \(K=W,V\),
+\begin{equation}\label{eq:kernels}
+ K=\frac{e^{L/2-d^2/8-\delta L^2/2}}{\sqrt{2\pi}\,d\,2^{(j+1)/2}}
+ \int_{\R} e^{-\delta s^2/2-xs}\cosh^{-j}(s/2)\,ds,
+ \quad j=1\ (W),\quad j=3\ (V).
+\end{equation}
+Use \(\E_K,\Var_K\) for the normalized integral. Differentiating
+\eqref{eq:kernels} gives
+\[
+ p_K=\frac{K_L}{K}=\frac12-x-\delta\E_Ks,\quad
+ b_K=-\frac{K_d}{dK}=p_K(1-p_K)+\delta-\delta^2\Var_K(s).
+\]
+We use \(b_W=V/W\) and the estimates from the proof of Lemma~D.8
+\[
+ \tfrac14\le p_V\le p_W\le\tfrac12,\quad
+ p_K(1-p_K)\le b_K\le\tfrac14+\delta,\quad \Var_V(s)<\tfrac72 .
+\]
+It follows that \(F=df(b_W-2\delta)>0\).
+
+\begin{prop}[The price derivative]\label{prop:price}
+The price satisfies the sharp bounds
+\[
+ \tfrac14\le\tfrac12-L/d^2\le F_L/F\le\tfrac12,
+ \quad\text{and hence}\quad -\tfrac34 F\le E_d\le-\tfrac12 F .
+\]
+\end{prop}
+\begin{proof}
+Differentiating \(F\) in \(L\) gives
+\(F_L/F=(b_Wp_V-2\delta p_W)/(b_W-2\delta)\le p_W\),
+with equality at \(L=0\), where \(p_W=p_V=1/2\).
+The common exponential in \eqref{eq:kernels} contributes \(1/2-x\)
+to \(F_L/F\). Pairing opposite \(s\)'s in the remaining derivatives gives
+\(F_L-(1/2-x)F\) the sign of \(J_3-4\delta J_1\), where
+\[
+ J_j(x,\delta)=\int_0^\infty r\sinh(xr)\cosh^{-j}(r/2)e^{-\delta r^2/2}\,dr .
+\]
+For \(x>0\), \(J_3/J_1\) is the mean of \(\cosh^{-2}(r/2)\) under
+the normalized \(J_1\) integrand. This favors larger \(r\) as \(x\) grows,
+since \(r\coth(xr)\) increases in \(r\). Thus it suffices to take \(x=1/4\).
+
+For \(|x|<1/2\) put
+\(I(x)=\int_0^\infty\cosh(xr)\cosh^{-3}(r/2)\,dr
+=(1/2-2x^2)\pi\sec(\pi x)\).
+To obtain the formula, integrate \(e^{xr}\cosh^{-3}(r/2)/2\) on
+the line, set \(v=e^r\) and apply the beta integral and reflection
+formula. At \(x=1/4\), using \(e^{-w}\ge1-w\) gives
+\[
+ J_3\ge I'(1/4)-\tfrac{\delta}{2} I'''(1/4)
+ > .79-7/98>.71 .
+\]
+Here \(I'(1/4)=\pi\sqrt2(3\pi/8-1)\) and
+\(I'''(1/4)=\pi\sqrt2(33\pi^3/8-9\pi^2-12\pi)\).
+For \(J_1\) use
+\(\sinh(r/4)/\cosh(r/2)\le e^{-r/4}-e^{-3r/4}\) and
+\(r^2/2\ge6r-18\) to obtain
+\[
+ 4\delta J_1\le 4\delta e^{18\delta}
+ \big[(1/4+6\delta)^{-2}-(3/4+6\delta)^{-2}\big]<.70 .
+\]
+The bound increases up to \(\delta=1/49\), since the derivative
+of \(\delta/(a+6\delta)^2\) decreases in \(a\ge1/4>12\delta\).
+Here \(e^{18/49}<1.45\). Finally, at \(x=1/4\), the normalized
+integrals for \(W,V\) have bounded first moments as \(\delta\downarrow0\)
+by exponential decay. Hence both \(p_K\) tend to \(1/4\) and
+\(F_L/F\to1/4\), proving sharpness.
+\end{proof}
+
+\begin{prop}[Growth of the log odds]
+The largest \(\beta\) for which \(f,F,E\) strictly decrease with \(d\)
+at fixed \(L-\beta d^2\) is
+\[
+ \beta_*=-\frac{F_d(7,0)}{14F_L(7,0)}\quad\text{with}\quad
+ \frac15<\beta_*<\frac5{24}.
+\]
+\end{prop}
+\begin{proof}
+The directional derivative of \(F\) vanishes at \((7,0)\) for
+\(\beta=\beta_*\). By Proposition~\ref{prop:price}, \(F_L>0\).
+Any larger coefficient therefore makes \(F\) increase along
+\(L=\beta(d^2-49)\) just to the right of \(7\). To show that the
+bound suffices everywhere, write
+\begin{equation}\label{eq:direction}
+ g(\delta,x)=-\frac{F_d+2\beta dF_L}{d^4V}
+ =b_V-2\beta p_V-5\delta+\frac{2\delta(\delta+2\beta p_W)}{b_W}.
+\end{equation}
+We first vary the spacing with equal masses, then vary the odds
+at fixed spacing. Write \(\Var_x,\E_x\) for the \(V\) integral at
+the specified \(x\) and \(B=b_W|_{x=0}\).
+
+\paragraph{Equal masses.}
+When \(x=0\), both \(p_K\) equal \(1/2\), so
+\[
+ g(\delta,0)=\tfrac14-\beta-4\delta-\delta^2\Var_0(s)
+             +2\delta(\delta+\beta)/B .
+\]
+At \(\delta=1/49\) this is positive for \(\beta=1/5\) by the force
+estimate in the proof of Lemma~D.8, and negative for \(5/24\) by
+\(B\ge1/4\). Hence the asserted bounds on \(\beta_*\) hold.
+
+Take \(\beta=\beta_*\). By \eqref{eq:kernels},
+\(B=\E_W[\cosh^{-2}(s/2)]/2\) at \(x=0\). This increases with
+\(\delta\) since the Gaussian factor favors smaller \(|s|\).
+Also \(\delta^2\Var_0(s)\) increases. Indeed it is the second moment
+of \(w=\delta|s|\), whose density is proportional to
+\(e^{-w^2/(2\delta)}\cosh^{-3}(w/(2\delta))\).
+Its log derivative in \(w\) is
+\(-[w+(3/2)\tanh(w/(2\delta))]/\delta\), increasing in \(\delta\).
+Hence the density ratio for a larger \(\delta\) against a smaller
+one increases in \(w\). Consequently
+\(\partial_\delta g(\delta,0)\le-4+8(2\delta+\beta)<0\), so
+\(g(\delta,0)\ge g(1/49,0)=0\).
+
+\paragraph{Unequal masses.}
+Put \(r=1/2-p_V=x+\delta\E_xs\). Then
+\(\partial_x r=1-\delta\Var_x(s)\ge13/14\), so
+\(13x/14\le r\le1/4\).
+The density of \(|s|\) under \(V\), divided by
+\(\tfrac12\cosh^{-2}(w/2)\) at \(w>0\), is proportional to
+\(e^{-\delta w^2/2}\cosh(xw)/\cosh(w/2)\), which decreases.
+This comparison density is bounded by \(2e^{-w}\), so
+\(\E_x|s|^3\le12\). Since \(\E_xs\le0\),
+\[
+ \partial_x\E_x[s^2]=-\E_x[s^3]+\E_x[s^2]\E_xs\le12,\quad
+ \Var_x(s)-\Var_0(s)\le12x .
+\]
+Moreover \(\partial_L b_W=b_W(p_V-p_W)\le0\), so \(b_W\le B\).
+Use this and \(p_W\ge p_V\) in \eqref{eq:direction} to obtain
+\[
+ g(\delta,x)-g(\delta,0)
+ \ge r\big[2\beta(1-2\delta/B)-r\big]-12\delta^2x>0
+ \quad(x>0),
+\]
+where the last inequality follows from
+\((2/5)(1-8/49)-1/4>12(14/13)/49^2\).
+Thus the force derivative is strictly negative except at the
+single point \((7,0)\).
+
+\paragraph{The loss and the price.}
+For \(p=p_W\), use \(b_W\ge p(1-p)\) and \(F_L/F\le p\) to get
+\[
+ \begin{aligned}
+ -\frac{f_d+2\beta d f_L}{df}&\ge p(1-2\beta-p)-2\delta,\\
+ -\frac{E_d+2\beta d E_L}{df}&\ge(1-p)\big[p(1-2\beta-p)-2\delta\big].
+ \end{aligned}
+\]
+Both are positive since \(p(1-2\beta-p)\ge1/24>2/49\) on
+\(1/4\le p\le1/2\). This proves the simultaneous comparison.
+\end{proof}
+Numerical integration at \(d=7,\ L=0\) gives
+\(\beta_*\approx0.20150442\). Thus the simpler coefficient \(1/5\)
+in the article is close to optimal.
+
+\section*{Accuracy with the receiver and corrections fixed}
+Use the notation of Appendix D.3 of the article. In particular
+\(c=2a\), \(y=t+u\) and \(b=cu-4\eta F/5\). We give a bound on
+the error in a computed switch from its force and price residuals.
+
+Take \(t_1<t_2\) under Proposition D.9 of the article. Let \(h\ge0\)
+be a lower slope of \(\mathcal H\). Translating the first point at
+fixed \(u_1\) lowers its price by at least \(k(t_2-t_1)\) with \(k=h\).
+If \(L\) is \(2\)-Lipschitz we may take \(k=h+\eta F_{\min}/8\)
+for any positive lower bound \(F_{\min}\) along the translation.
+Indeed \(dE_L=F+2f/d<9F/7\) by the proof of Lemma D.8 there, so
+\(E_d+L'E_L\le(-1/2+18/49)F<-F/8\) almost everywhere.
+
+The same translation gives \(D_2(u_1)\ge D_1\). For \(b_2\ge0\)
+and \(u_2\le U\), the comparison of two tests in Appendix~D.3 yields
+\[
+ k(t_2-t_1)+a(u_1-u_2)^2 \le C_1-C_2+U(D_2-D_1)_+ .
+\]
+Indeed \(0\le u_2\le U\) and \(c(u_2-u_1)_+\le(D_2-D_1)_+\).
+One may replace \(h(t_2-t_1)\) by \(\mathcal H(z_2)-\mathcal H(z_1)\).
+
+Thus for a point \((t,y)\) and a joint root \((t_*,y_*)\), with
+\(b_i\ge0\) and \(u_i\le U\) at both points and \(k>0\),
+\begin{equation}\label{eq:switch-residual}
+ |t-t_*|\le\frac{|C|+U|D|}{k},\quad
+ |y-y_*|\le |t-t_*|+\frac{|D|}{c}.
+\end{equation}
+Here \(D,C\) are evaluated at \(u=y-t\). For equal cuts use \(D_u\ge c\).
+If the mean rises by more than the cut, use \(D_2-D_1\ge c(u_2-u_1)\).
+If the mean falls, \(D_1-D_2\ge c(y_1-y_2)\) since \(t+m(t)\) and
+\(L(t)\) do not decrease.
+
+\end{document}

@@ -1,0 +1,471 @@
+PASS SHA-256 for 176 computational files
+Python 3.12.16 darwin target value
+python-flint 0.9.0
+
+Checking verification/audit_inputs.py
+trial.json 2 copies 5425cd2805ecec3e75eb87275de2a422700f8df27d400f37f03a3c489c24fa67
+basis.json 1 copies 16d54a323ba8e51a8f60b12f7334a8622e02b6024a1f0666393c03df010d2db9
+base.json 3 copies 0f66de84872ae953d39bd2d0ff34b88b4ffa8d18539c36ee36cc926b1b189d41
+motion.json 3 copies b4d0be2174cc3c697201f24ac529511b2177810fc0c1529c473d6625d5171bcc
+L63 two domains, 56 cells, 21 disjoint, 35 retained, both probes [(-372970, 915906346), (915484799, 3256971091)]
+cover62 two domains, 56 cells, 21 disjoint, 35 retained, both probes [(-373352, 915906755), (915484322, 3257284366)]
+PASS cross-input consistency
+
+Checking checks/moments.py
+weight [8, -1] first 7 second 133 reciprocal bound 7/19 risk threshold 6/19
+weight [960, -270, 30, -1] first 765 second 1549125 reciprocal bound 17/45 risk threshold 46/135
+Ordered graph table 34205 7e6b3b6f46af79f92cf9482d8adf5c738ba0634b6b79531f60d56519b2abbba0 PASS full integer input regeneration
+short transitions 40043520 + 7152640 = 47196160 charge 26884416800000
+minimum 166454620607747342 least violation 166934107857570737 in 1e-18
+
+Checking checks/SuccessorEarly.py
+SuccessorEarly.py 797bf77c20995f80f0a64f56a42773f83622b7286292ed55eed762554daa24ac flint 0.9.0 bits 208
+odds degree 16 Taylor terms 16 reciprocal terms 8 half terms 8
+PASS gap, movement, width and short-side arithmetic given H63 and extension inputs
+matched offset and price multiplier 0 [1.008488811 +/- 1.21e-10]
+matched offset and price multiplier [0.5200000000 +/- 3e-15] [1.008579084 +/- 3.32e-11]
+PASS three-action distances, relative losses and differential comparisons
+cosine ratio, slope and cap margin [0.4278581298 +/- 3.74e-12] [0.4308249851 +/- 2.12e-11] [0.0007364423438 +/- 5.01e-14]
+height on full interval [0.3446599289 +/- 3.23e-11]
+row 1 L [1.493355524 +/- 3.36e-10] [5.620776768 +/- 6.31e-11] s [3.926804399 +/- 5.69e-11] [6.043564812 +/- 2.69e-12]
+C [0.03478787199 +/- 1.26e-12]
+upper derivative of conditional location mean [0.9509231598 +/- 3.56e-11]
+node taper lower [0.4083096558 +/- 3.54e-12]
+occupation adjacent radii 2 [0.001313738236 +/- 4.13e-13]
+spacing adjacent radii 2 [0.004322827085 +/- 7.05e-14]
+row 2 L [2.908973863 +/- 3.93e-10] [8.521144615 +/- 2.80e-10] s [3.594344042 +/- 2.98e-10] [5.747994669 +/- 3.85e-10]
+C [0.02933795488 +/- 4.57e-12]
+upper derivative of conditional location mean [0.9724799529 +/- 4.55e-11]
+node taper lower [0.5556525121 +/- 1.83e-11]
+occupation adjacent radii 2 [0.0009904411172 +/- 1.88e-14]
+spacing adjacent radii 2 [0.004012459096 +/- 3.72e-13]
+PASS 3 radius nodes, charged > .00099, spacing failure > .00401
+PASS mass > .0035 and center error < .1690 with allowance, > .005 and < .1686 at a minimum
+
+Checking verification/entry/replay.py
+Checking I62/continuous/profiles 
+PASS high cap by a single equal-weight estimate and common reach four
+PASS single masked tangent, value at 4.80 and slope [0.66718058311 +/- 1.83e-12] [-0.25688859826 +/- 2.96e-12]
+PASS stationary tangent on the whole interval 4
+PASS stationary tangent on the whole interval 7/2
+PASS stationary tangent on the whole interval 3
+PASS stationary tangent on the whole interval 3
+PASS contact transition and source prices
+Checking I62/transfer 
+PASS geometric implications
+Checking I62/contacts/ranks 
+PASS
+Checking H63/early63/arithmetic 
+PASS
+Checking H63/check_persistence 
+row 7.50000000000 [10.4000000000 +/- 3e-15] 4.00000000000 [7.20000000000 +/- 3e-16] [4.19000000000 +/- 1e-16] [0.100000000000 +/- 1e-17]
+row [10.4000000000 +/- 3e-15] [15.2000000000 +/- 3e-15] [4.15000000000 +/- 1e-16] 7.50000000000 [4.36000000000 +/- 1e-16] [0.135000000000 +/- 3e-17]
+row [15.2000000000 +/- 3e-15] [23.3000000000 +/- 3e-15] [4.40000000000 +/- 1e-16] [8.05000000000 +/- 1e-15] [4.36000000000 +/- 1e-16] [0.135000000000 +/- 3e-17]
+PASS
+Checking H63/check_terminal_chords 
+PASS
+Checking H63/early63/geometry 
+PASS geometry order
+PASS both counts, all five location columns
+PASS log ratios, masses, ray pressure
+Checking L63/kernel 
+PASS exact compact force, both sites, derivative at all orders and coarse reflected fields
+Checking L63/physical/entry 
+PASS compact
+Checking L63/physical/entrance61 
+PASS launch constants
+Checking L63/ray_rational 
+PASS rational continuation checks
+PASS entry calculations
+
+Checking verification/methods/Tilt.py
+Central coefficients at 2 and 4, scaled absolute tail from 6 [0.81610489645 +/- 4.16e-13] [-0.92468080976 +/- 1.28e-12] [0.58121952307 +/- 3.86e-12]
+Total covariance error coefficient [0.0029028220336 +/- 9.02e-15]
+delta 3 least of 21 scalar coefficients [0.0015372771254 +/- 3.83e-14] > .00150
+Total covariance error coefficient [0.0042770192911 +/- 4.07e-15]
+delta 2 least of 21 scalar coefficients [0.013144999962 +/- 4.96e-13] > .0131
+PASS entire displacement intervals, original mask bands, both complete tails
+
+Checking verification/methods/Moments.py
+row 1 degree 15 Mills 3789/10000 terms 106 remainder below 19402 billionths
+Mills input 3789/10000 row .528 0 floor in millionths 318
+Mills input 3789/10000 row .5855 -.165 floor in millionths 254
+row 2 degree 5 Mills 3789/10000 terms 84 remainder below 75216 billionths
+Mills input 3789/10000 row 0 0 floor in millionths 1799
+row 1 degree 15 Mills 379/1000 terms 106 remainder below 30136 billionths
+Mills input 379/1000 row .528 0 floor in millionths 824
+Mills input 379/1000 row .5855 -.165 floor in millionths 760
+row 2 degree 5 Mills 379/1000 terms 84 remainder below 75215 billionths
+Mills input 379/1000 row 0 0 floor in millionths 2240
+PASS exact rational coefficients, full-line remainder < 0.0001 and contact consequences
+
+Checking verification/methods/Separation.py
+uniform localization, tail mean, error floor, shift cap [3.183553895 +/- 3.33e-10] [0.3188908539 +/- 2.41e-11] [0.5950981298 +/- 1.77e-11]
+broad 3.9 cut [0.1273959296 +/- 1.86e-11]
+  all negative [-0.4017038024 +/- 2.12e-11]
+broad 3.9 signed endpoints ['[-0.006227766160 +/- 2.04e-13]', '[-0.02814004849 +/- 1.36e-13]', '[-0.4017123942 +/- 1.77e-11]'] one, both [-0.1173750336 +/- 6.81e-12] [-0.1236027998 +/- 3.30e-11]
+broad 4.1 cut [0.004879439087 +/- 3.91e-13]
+broad 4.1 signed endpoints ['[-0.002912949876 +/- 8.53e-14]', '[-0.01416343627 +/- 3.50e-12]', '[-0.2268317167 +/- 4.93e-11]'] one, both [-0.003914322061 +/- 1.01e-13] [-0.006827271937 +/- 1.86e-13]
+broad 5.27 cut [0.2603955767 +/- 7.48e-13]
+broad 5.27 signed endpoints ['[-1.517534542e-5 +/- 2.84e-15]', '[-0.0001154862790 +/- 1.53e-14]', '[-0.004231613921 +/- 9.05e-14]'] one, both [-1.525495210e-5 +/- 4.77e-15] [-3.043029752e-5 +/- 1.93e-15]
+thin 4.52 0.45 cut [0.02536504896 +/- 1.65e-12]
+thin 4.52 0.45 debits ['[0.0007113666073 +/- 4.63e-14]', '[0.02540530852 +/- 3.74e-12]'] sum [0.02611667512 +/- 3.62e-12]
+thin 4.52 0.35 cut [0.1399557646 +/- 9.59e-12]
+thin 4.52 0.35 debits ['[0.0006778267615 +/- 4.34e-16]', '[0.01148631226 +/- 1.70e-12]'] sum [0.01216413902 +/- 1.97e-13]
+thin 4.72 0.4 cut [0.2167348486 +/- 4.81e-11]
+thin 4.72 0.4 debits ['[0.0003233305588 +/- 3.30e-14]', '[0.008000952834 +/- 3.10e-13]'] sum [0.008324283393 +/- 1.43e-13]
+thin 4.72 0.37 cut [0.2526455502 +/- 4.57e-12]
+thin 4.72 0.37 debits ['[0.0003161973491 +/- 4.13e-14]', '[0.006256526859 +/- 4.48e-13]'] sum [0.006572724209 +/- 4.94e-13]
+thin 5.27 0.55 cut [0.4359038637 +/- 2.34e-11]
+thin 5.27 0.55 debits ['[6.662422602e-5 +/- 1.59e-15]', '[0.003145060165 +/- 3.97e-14]'] sum [0.003211684391 +/- 6.13e-14]
+PASS one- and two-sided separated comparisons
+slope 0.85 3.9 8.4 0.053 crude [0.1803381641 +/- 3.76e-11] [0.03690625000 +/- 1e-16] refined ['[0.02995610163 +/- 2.50e-12]']
+slope 1.2 4.1 9.3 0.053 crude [0.002640000000 +/- 3e-17] [0.03640625000 +/- 3e-16] refined ['[0.09180222337 +/- 2.36e-12]']
+slope 1.2 4.1 8.4 0.04619 crude [0.07464000000 +/- 3e-15] [0.1084062500 +/- 1e-15] refined ['[0.004309743502 +/- 4.61e-13]']
+slope 1.2 4.52 8.68 0.039573 crude [0.05224000000 +/- 3e-16] [0.08600625000 +/- 1e-15] refined ['[0.0003061386351 +/- 4.46e-14]', '[0.007278477128 +/- 2.29e-13]', '[0.07847613782 +/- 8.89e-13]']
+slope 1.2 4.72 9.3 0.039609 crude [0.002640000000 +/- 3e-17] [0.03640625000 +/- 3e-16] refined ['[0.0002084390113 +/- 4.88e-14]', '[0.002608737528 +/- 1.64e-14]', '[0.05105040552 +/- 3.13e-12]', '[0.02887613782 +/- 8.87e-13]']
+PASS direct slope exclusions
+lower secant, modulus, upper curvature, lower derivative 24 [3.714895006 +/- 9.50e-11] [0.02108095214 +/- 4.98e-14]
+lower secant, modulus, upper curvature, lower derivative 32 [3.813557022 +/- 3.49e-11] [0.02054676471 +/- 4.30e-12]
+PASS lower slopes
+PASS stated incoming, preliminary and terminal handoffs
+
+Checking verification/methods/Departure.py
+signed remainder upper [0.0421908949906 +/- 4.78e-14]
+row A curvature slack [0.0951765273043 +/- 3.10e-14] corner gains [0.411716411753 +/- 2.60e-13] [0.195711177428 +/- 3.39e-14] [0.183259826353 +/- 2.58e-13] [0.0322939253932 +/- 2.63e-14]
+row A' curvature slack [0.0536317943156 +/- 2.96e-14] corner gains [0.337862537208 +/- 4.47e-13] [0.143135485368 +/- 3.90e-14] [0.226505148500 +/- 1.19e-13] [0.0226830049099 +/- 1.43e-14]
+row B curvature slack [0.111038576191 +/- 1.92e-14] corner gains [0.511723458553 +/- 1.66e-13] [0.130932531638 +/- 3.43e-13] [0.181442548564 +/- 1.09e-13] [0.0589860265906 +/- 4.65e-14]
+row B' curvature slack [0.0655953291411 +/- 3.90e-14] corner gains [0.349720984487 +/- 1.26e-13] [0.212783829040 +/- 8.26e-14] [0.240780730527 +/- 1.76e-14] [0.100299170083 +/- 2.14e-13]
+row C curvature slack [0.160280093448 +/- 2.19e-13] corner gains [0.450437784048 +/- 3.66e-13] [0.0431442938442 +/- 9.51e-15] [0.118641233989 +/- 3.95e-13] [0.00278576391716 +/- 1.04e-15]
+row C' curvature slack [0.104876047523 +/- 1.42e-13] corner gains [0.280835647949 +/- 2.97e-13] [0.198938963820 +/- 3.98e-13] [0.197465712923 +/- 2.28e-13] [0.114604186203 +/- 3.21e-13]
+row D curvature slack [0.148749773239 +/- 3.29e-13] corner gains [0.541661124803 +/- 2.90e-14] [0.0207011248030 +/- 2.90e-14] [0.0869106302022 +/- 4.77e-15] [0.0938945032009 +/- 1.65e-14]
+row 1 curvature slack [0.112524422781 +/- 4.68e-13] corner gains [0.186665896249 +/- 1.75e-13] [0.0111070184152 +/- 2.77e-14] [0.258404775449 +/- 4.00e-13] [0.0105707545937 +/- 4.57e-15]
+row 2 curvature slack [0.171781044777 +/- 1.44e-13] corner gains [0.183087182542 +/- 4.44e-13] [0.00259302843660 +/- 3.71e-15] [0.246928088245 +/- 2.04e-13] [0.00387840495429 +/- 2.18e-15]
+row 3 curvature slack [0.172450564008 +/- 3.18e-13] corner gains [0.287315448884 +/- 1.99e-13] [0.0759864477176 +/- 3.20e-14] [0.345165684610 +/- 4.58e-13] [0.0731766912594 +/- 2.35e-14]
+PASS four corners on each of ten entire rows. Minimum gain [0.00259302843660 +/- 3.71e-15]
+
+Checking verification/methods/Pair.py
+Pair 882e1e446fbe098945b703b424711fb47dcbe7fd753dd1e188b6a8bf0e13db42 192
+two-signal price, weights 1 1 distance 1.50000000000 price [0.69668 +/- 5.64e-6]
+two-signal price, weights 1 1 distance 2.00000000000 price [0.89920 +/- 2.32e-6]
+two-signal price, weights 1 1 distance [3.60000000000 +/- 3e-16] price [0.69717 +/- 4.71e-6]
+two-signal price, weights 1 1 distance [3.23333333333 +/- 3.34e-12] price [0.82258 +/- 5.70e-6]
+two-signal price, weights 1 1 distance [3.60000000000 +/- 3e-16] price [0.69717 +/- 4.71e-6]
+two-signal price, weights 1 1 distance 4.00000000000 price [0.54878 +/- 1.53e-6]
+two-signal price, weights 1 1 distance [4.30000000000 +/- 1e-16] price [0.441713 +/- 9.43e-7]
+two-signal price, weights 1 1 distance 4.75000000000 price [0.301358 +/- 8.49e-7]
+two-signal price, weights 1 1 distance 5.00000000000 price [0.236898 +/- 4.54e-7]
+two-signal price, weights 1 1 distance 6.00000000000 price [0.074719 +/- 5.51e-7]
+two affine margins [3.23333333333 +/- 3.34e-12] [3.60000000000 +/- 3e-16] [0.00213054142997 +/- 4.58e-15] [0.0819297846857 +/- 4.08e-14]
+two affine margins [3.60000000000 +/- 3e-16] 4.00000000000 [0.00223172136263 +/- 1.79e-15] [0.0383430257631 +/- 8.37e-15]
+two affine margins 4.00000000000 [4.30000000000 +/- 1e-16] [0.00227006678900 +/- 3.10e-15] [0.0153224626054 +/- 1.66e-14]
+two affine margins [4.30000000000 +/- 1e-16] 4.75000000000 [0.00531987825331 +/- 4.97e-15] [0.00104805050786 +/- 1.51e-15]
+two affine margins 4.75000000000 5.00000000000 [0.0192434478968 +/- 8.60e-15] [0.000271574969149 +/- 1.69e-16]
+two affine margins 5.00000000000 6.00000000000 [0.0419461363350 +/- 1.59e-14] [0.00339831420647 +/- 4.09e-15]
+PASS equal-weight endpoints, two lines and three actions
+
+Checking verification/methods/Successor.py
+Successor 5
+upper b plus centered excess adjustment, slack [4.0779873200 +/- 3e-15] [0.0046500000000 +/- 3e-18] [0.0073626800000 +/- 1e-18]
+common prefix log moment and tilted-mean upper [0.021257167334 +/- 2.52e-13] [0.0076321116951 +/- 8.77e-15]
+lower mean bound incl support, tilt and price factor [5.6646280819 +/- 2.95e-12] [6.3000000000 +/- 1e-15] [0.99687630801 +/- 8.26e-13]
+single anchor f, G_d, G_L, m, M [0.145068 +/- 3.14e-7] [-1.758142 +/- 2.50e-7] [0.378480 +/- 3.58e-7] [7.9140 +/- 9.33e-6] [71.183 +/- 3.75e-4]
+log allowance, remote, small observations, trial including persistence [0.021300000000 +/- 3e-17] [3.8978366833e-12 +/- 4.76e-23] [6.8469964724e-13 +/- 2.55e-25] [0.146407 +/- 4.92e-7]
+offset, slope, curvature, left excess, coefficient [-0.37000000000 +/- 3e-16] [-0.004533 +/- 6.51e-7] [1.065467 +/- 3.39e-7] [0.12773 +/- 6.27e-6] [0.118080 +/- 4.09e-7]
+offset, slope, curvature, left excess, coefficient [0.37000000000 +/- 3e-16] [-0.031895 +/- 3.54e-7] [1.061474 +/- 3.18e-7] [0.14002 +/- 4.44e-6] [0.118195 +/- 6.58e-7]
+coefficient for B_1 at and beyond W [0.33554 +/- 4.52e-6]
+risk at the radius, growth from a capped price [0.17410737493 +/- 3.34e-12] [0.47101546667 +/- 3.34e-12]
+two quadratic coefficients and common crossing [0.029841269841 +/- 2.70e-13] [0.033192090395 +/- 4.81e-13] [3.5613846265 +/- 3.14e-11]
+cut, shifted displacement endpoint, gain [31.660000000 +/- 1e-14] [3.7300000000 +/- 3e-15] [0.0046232105825 +/- 3.19e-14]
+cut, shifted displacement endpoint, gain [31.660000000 +/- 1e-14] [4.0900000000 +/- 3e-15] [0.0042049703482 +/- 2.74e-14]
+conditional mass lower, risk upper [0.094117647059 +/- 1.77e-13] [0.15400000000 +/- 3e-16]
+Successor 6
+upper b plus centered excess adjustment, slack [4.4015846421 +/- 2.40e-11] [0.00040000000000 +/- 1e-19] [0.0030153579239 +/- 3.54e-15]
+common prefix log moment and tilted-mean upper [0.021257167334 +/- 2.52e-13] [0.0076321116951 +/- 8.77e-15]
+lower mean bound incl support, tilt and price factor [6.2925602538 +/- 4.21e-11] [6.3000000000 +/- 1e-15] [0.99753456028 +/- 1.59e-12]
+single anchor f, G_d, G_L, m, M [0.163385 +/- 4.60e-7] [-1.859319 +/- 6.88e-7] [0.3535155 +/- 8.24e-8] [11.08741 +/- 7.33e-6] [132.187 +/- 3.39e-4]
+log allowance, remote, small observations, trial including persistence [0.021300000000 +/- 3e-17] [6.5421392787e-14 +/- 2.54e-25] [6.0020975586e-15 +/- 2.10e-26] [0.164642 +/- 5.43e-7]
+offset, slope, curvature, left excess, coefficient [-0.56000000000 +/- 1e-16] [-0.099147 +/- 6.72e-7] [1.048405 +/- 3.40e-7] [0.06779 +/- 1.74e-6] [0.133799 +/- 5.28e-7]
+offset, slope, curvature, left excess, coefficient [0.56000000000 +/- 1e-16] [-0.130767 +/- 4.89e-7] [1.042436 +/- 3.63e-7] [0.07427 +/- 2.96e-6] [0.133923 +/- 6.83e-7]
+coefficient for B_1 at and beyond W [0.34446 +/- 1.77e-6]
+risk at the radius, growth from a capped price [0.17410737493 +/- 3.34e-12] [0.47101546667 +/- 3.34e-12]
+two quadratic coefficients and common crossing [0.030788716177 +/- 3.18e-13] [0.033192090395 +/- 4.81e-13] [4.0153661582 +/- 4.57e-12]
+cut, shifted displacement endpoint, gain [40.090000000 +/- 1e-14] [3.9400000000 +/- 3e-15] [0.0023273287565 +/- 1.18e-14]
+cut, shifted displacement endpoint, gain [40.090000000 +/- 1e-14] [4.4050000000 +/- 3e-15] [0.0015690000698 +/- 3.75e-14]
+conditional mass lower, risk upper [0.038709677419 +/- 3.55e-13] [0.14900000000 +/- 3e-16]
+PASS two outer occupation tests, common crossing and two expectations under one excess law per switch.
+
+Checking verification/methods/Slope.py
+3.12.16 python-flint 0.9.0
+source variance at 31.66 [0.54574731632 +/- 3.55e-12]
+source variance at 40.09 [0.35664520638 +/- 4.58e-12]
+odds at 35.10+2.20 [0.00035765362807 +/- 2.07e-15]
+odds at 35.10+3.75 [3.2432868125e-5 +/- 2.02e-16]
+odds at 43.76+2.20 [4.0873288607e-5 +/- 7.77e-17]
+odds at 43.76+4.15 [1.0088876333e-6 +/- 1.39e-17]
+signed middle integral against the shifted normal [0.0011876534715 +/- 3.15e-14]
+uniform separated side loss for gaps at least 6.40 [3.5670358930e-5 +/- 2.97e-16]
+preliminary both curvature margin at [0.04030000 +/- 3e-13] [0.026751044561 +/- 4.86e-13]
+preliminary both curvature margin at [0.1242105 +/- 2.64e-8] [0.59154030211 +/- 4.29e-12]
+preliminary both curvature margin at [0.2740000 +/- 3e-12] [0.054363776141 +/- 1.91e-13]
+fifth curvature margin at [0.03865000 +/- 1e-13] [0.00025895315126 +/- 9.55e-16]
+fifth curvature margin at [0.04030000 +/- 3e-13] [0.084247295806 +/- 2.34e-13]
+sixth curvature margin at [0.03854000 +/- 3e-13] [0.00015303052346 +/- 1.01e-15]
+sixth curvature margin at [0.04030000 +/- 3e-13] [0.090477857192 +/- 2.14e-13]
+e second derivative upper [4.2942389707 +/- 2.63e-11]
+PASS endpoint curvature tests and common .018 lower slope
+
+Checking verification/methods/Propagation.py
+Propagation 8c17051add044da1484f59c7990374a95c4b13e78d5e7ee1e2ea65002664a749 192
+fourth censoring debit [0.006651873755475 +/- 2.81e-16]
+persistence into 5 tangent slope, price, saving lower [-0.003037 +/- 2.26e-7] [0.1468000000000 +/- 1e-18] [0.02125767807253 +/- 3.08e-15]
+fifth provisional endpoint, log ratio and trial displacement upper [12.80910229143 +/- 1.75e-12] [4.064429435372 +/- 3.09e-14]
+persistence into 6 tangent slope, price, saving lower [0.000245 +/- 1.37e-7] [0.1647000000000 +/- 1e-18] [0.01174726367881 +/- 4.20e-15]
+PASS conditional scalar implications
+
+Checking verification/methods/Attachment.py
+Attachment 05092ce21329b09fc02b6b20833fff125553cc6a1e0e521590d5fd25b41c8fcb 192
+risk cap and discriminant slack [0.27000000 +/- 1e-13] [0.0007247656250 +/- 3e-18]
+risk cap and discriminant slack [0.27000000 +/- 1e-13] [0.01769912562 +/- 5.01e-12]
+risk cap and discriminant slack [0.27000000 +/- 1e-13] [2.354250000e-5 +/- 1e-19]
+risk cap and discriminant slack [0.27000000 +/- 1e-13] [0.006444468125 +/- 3e-17]
+risk cap and discriminant slack [0.20770000 +/- 1e-13] [2.357075000e-5 +/- 1e-19]
+risk cap and discriminant slack [0.21900000 +/- 1e-13] [0.001216051875 +/- 1e-17]
+PASS contact estimates and six short-contact bounds
+
+Checking verification/methods/Far.py
+Far 79397e62725d2548af973bea9bc250f176ea41869f4bfee73cebd3393d4ace20 192
+drift, retained log odds, bias [0.039868016003 +/- 1.09e-13] [1.8810605008 +/- 1.60e-11] [0.039699935683 +/- 3.48e-13]
+P(p), P(ell), derivative at ell, long-contact margin [0.207928283469 +/- 3.65e-13] [0.362308041890 +/- 4.24e-14] [-0.320871742339 +/- 5.71e-14] [0.0603640000000 +/- 1e-18]
+drift, retained log odds, bias [0.034236894328 +/- 2.05e-13] [2.7415888981 +/- 3.05e-11] [0.022843461162 +/- 3.50e-13]
+P(p), P(ell), derivative at ell, long-contact margin [0.219547757586 +/- 1.27e-14] [0.449270516137 +/- 3.78e-13] [-0.434671691233 +/- 2.60e-13] [0.0586160000000 +/- 1e-18]
+PASS both early departures including unused ties
+
+Checking verification/methods/OuterSupport.py
+OuterSupport 3a797ddc8944f90a29a17b40172ef26476589939ad30161657997879480047b9 192
+fifth log odds, derivative and tangent at 4.70 [12.3227050046 +/- 2.05e-11] [1.63783805833 +/- 2.08e-12] [12.7321645192 +/- 3.75e-11]
+initial offset, final offset, risk lower [6.64000000000 +/- 1e-16] [7.31000000000 +/- 1e-16] [0.233395035106 +/- 4.03e-13]
+initial offset, final offset, risk lower [7.55000000000 +/- 1e-16] [8.10000000000 +/- 1e-15] [0.212335937975 +/- 1.99e-13]
+length, lower log odds 3.75000000000 [10.3363382011 +/- 3.78e-11]
+length, lower log odds [4.15000000000 +/- 1e-16] [13.8066621872 +/- 8.11e-13]
+fixed likelihood derivative lower [0.0305180512821 +/- 4.88e-14]
+J, low interval margin, u, G, slope, convex margin 3.75000000000 [0.198293155336 +/- 1.93e-13] [7.69294032887 +/- 7.71e-13] [0.0295936098312 +/- 3.28e-14] [0.0653405687794 +/- 1.70e-14] [0.00290992277858 +/- 4.18e-15]
+J, low interval margin, u, G, slope, convex margin [4.15000000000 +/- 1e-16] [0.0981331553358 +/- 7.90e-15] [8.34499782798 +/- 4.74e-12] [0.0113636290833 +/- 2.60e-14] [0.0223375578272 +/- 2.59e-14] [0.00824508852281 +/- 1.25e-15]
+J, low interval margin, u, G, slope, convex margin [4.20000000000 +/- 3e-16] [0.245490324938 +/- 4.80e-13] [8.22051658055 +/- 1.62e-12] [0.00239194168092 +/- 3.12e-15] [0.0133585131406 +/- 1.98e-14] [0.00127662997263 +/- 9.75e-16]
+J, low interval margin, u, G, slope, convex margin [4.70000000000 +/- 3e-16] [0.0832903249385 +/- 2.10e-14] [7.55000000000 +/- 1e-16] [0.00417645256176 +/- 4.43e-15] [-0.874956888575 +/- 4.06e-13] [0.00417645256176 +/- 4.43e-15]
+J, low interval margin, u, G, slope, convex margin [4.39000000000 +/- 1e-16] [0.242914324938 +/- 4.80e-13] [6.64000000000 +/- 1e-16] [0.00587352593252 +/- 4.85e-15] [-0.714436423896 +/- 4.70e-13] [0.00587352593252 +/- 4.85e-15]
+terminal lower bounds at 4.70 and 4.20 [0.872755560640 +/- 3e-17] [0.694755560640 +/- 3e-17]
+width through the entire fifth measurement [0.334409000000 +/- 3e-17]
+PASS two outer entries, cut, both lengths and handoff
+
+Checking verification/methods/CompactPrice.py
+first
+linear, error, correction in millionths [1569.0720523 +/- 4.46e-8] [6273.4773295 +/- 2.88e-9] [453.78328569 +/- 4.87e-10] [1115.2887383 +/- 4.93e-8] [6727.2606544 +/- 4.95e-8]
+linear, error, correction in millionths [703.33521976 +/- 2.99e-9] [4777.2584697 +/- 2.48e-8] [412.28969412 +/- 1.52e-9] [291.04551315 +/- 3.08e-9] [5189.5481987 +/- 5.0e-11]
+with ray, corrections in millionths 750.00000000 7150.0000000 -150.00000000 5550.0000000
+refined
+linear, error, correction in millionths [2675.6874983 +/- 3.62e-8] [4407.9394071 +/- 2.29e-9] [163.83404422 +/- 1.89e-9] [2511.8534393 +/- 3.11e-8] [4571.7734833 +/- 2.37e-8]
+linear, error, correction in millionths [2335.9509385 +/- 2.50e-8] [3668.3966635 +/- 4.13e-8] [191.27058700 +/- 2.45e-10] [2144.6803360 +/- 1.47e-9] [3859.6672707 +/- 3.97e-8]
+with ray, corrections in millionths 2350.0000000 4750.0000000 1950.0000000 4050.0000000
+sixth
+linear, error, correction in millionths [-228.34161971 +/- 4.54e-9] [7206.6372286 +/- 8.70e-9] [1183.2883177 +/- 2.60e-8] [-1411.6299744 +/- 3.48e-8] [8389.9256287 +/- 3.80e-8]
+linear, error, correction in millionths [-1279.3470681 +/- 2.45e-8] [6309.2646512 +/- 1.88e-8] [711.32945212 +/- 3.16e-9] [-1990.6765518 +/- 1.89e-8] [7020.5941544 +/- 4.21e-8]
+with ray, corrections in millionths [-1464.0000000 +/- 3e-12] [8514.0000000 +/- 3e-11] [-2114.0000000 +/- 3e-12] [7114.0000000 +/- 3e-12]
+earlier actions 7.2500000000 [6.0000000000e-7 +/- 1e-22] [3.2169820037e-12 +/- 4.21e-23]
+earlier actions [7.8000000000 +/- 1e-15] [6.5000000000e-11 +/- 3e-25] [8.6579622058e-12 +/- 4.63e-23]
+PASS three compact pairs, the same ray allowance, and earlier actions
+displaced inward price at sixth switch
+linear, error, correction in millionths [2675.5435641 +/- 2.68e-8] [4448.8211127 +/- 9.82e-9] [160.73232707 +/- 7.53e-11] [2514.8112144 +/- 4.71e-8] [4609.5534706 +/- 1.16e-8]
+linear, error, correction in millionths [1793.3581270 +/- 1.17e-8] [4588.9224251 +/- 2.81e-8] [200.42026435 +/- 2.54e-9] [1592.9378510 +/- 4.79e-8] [4789.3427124 +/- 2.35e-9]
+PASS displaced row for all actions through .34, including the ray allowance
+
+Checking verification/methods/Switch.py
+PASS binary motion at fixed L-d^2/7 and physical force condition
+PASS fifth physical ranges, measured cut, moments, excess and log odds
+PASS sixth mass, log odds and interval inputs
+separate risk scale at zero and .34, two tails, remote term [0.000899889422455 +/- 2.97e-16] [0.00107789794923 +/- 2.46e-15] [1.12325654232e-7 +/- 6.78e-20] [8.64169394544e-7 +/- 1.38e-19] [2.37476784256e-5 +/- 5.73e-18]
+PASS centered and displaced ray comparison
+binary inward price, derivative, excess [0.017451 +/- 5.48e-7] [0.007627 +/- 4.08e-7] [0.043563 +/- 5.48e-7]
+binary inward price, derivative, excess [0.019136 +/- 1.09e-7] [0.004908 +/- 6.79e-7] [0.044736 +/- 4.26e-7]
+displaced price lower and upper [0.0166340000000 +/- 3e-18] [0.0197200000000 +/- 1e-18]
+PASS sixth inner price using the shifted compact correction
+PASS sixth test ranges
+center offset [0.0562973523422 +/- 4.12e-14] [0.151317377732 +/- 4.71e-13]
+final upper tail ratios [1.40187609129e-5 +/- 3.58e-17] [2.52230610379e-7 +/- 3.07e-19]
+PASS common center bounds and early 39.50 coverage
+
+Checking verification/methods/phase.py
+Groups 9
+whole ellipse 9 source and incident angles [0.7412764133 +/- 4.39e-11] [1.295611446 +/- 1.14e-10]
+net sample 9 0 [0.1669227662203860400857879249772701229111 +/- 3.95e-41]
+net sample 9 1 [0.1669227663029948878835941471754145360995 +/- 3.39e-41]
+net sample 9 2 [0.1669227664654221495794903085764089191017 +/- 4.08e-41]
+net sample 9 3 [0.1669227667020946017151700263979136159518 +/- 4.69e-43]
+net sample 9 4 [0.1669227670046717834437588610197625128491 +/- 4.21e-41]
+net sample 9 5 [0.1669227673620699800416790291930686184081 +/- 2.39e-41]
+net sample 9 6 [0.1669227677604954142612976540858246305529 +/- 1.57e-41]
+net sample 9 7 [0.1669227681834876641725841339279142406797 +/- 4.97e-41]
+net sample 9 8 [0.1669227686119745533431374203329648191560 +/- 3.38e-41]
+net sample 9 9 [0.1669227690243399669611325184100009596015 +/- 1.47e-41]
+net sample 9 10 [0.1669227693965062308850004442768669033716 +/- 4.28e-41]
+net sample 9 11 [0.1669227697020328442310625560846072858813 +/- 9.99e-42]
+net sample 9 12 [0.1669227699122334741868504994473628797614 +/- 2.26e-41]
+net sample 9 13 [0.1669227699963131981043732764949123533458 +/- 3.14e-41]
+net sample 9 14 [0.1669227699215280061706493032541709638507 +/- 2.27e-41]
+net sample 9 15 [0.1669227696533685515537103676925958113875 +/- 4.73e-41]
+net sample 9 16 [0.1669227691557700474493492009748368978115 +/- 4.65e-41]
+net sample 9 17 [0.1669227683913500557955106457450530807314 +/- 9.70e-43]
+net sample 9 18 [0.1669227673216756850555429124756106470187 +/- 5.48e-42]
+net sample 9 19 [0.1669227659075614097667495029656313844581 +/- 9.83e-42]
+net sample 9 20 [0.1669227641093983390881520149158434512951 +/- 2.70e-41]
+net sample 9 21 [0.1669227618875152934912702730204767896750 +/- 2.58e-41]
+net sample 9 22 [0.1669227592025714980356507515946177381501 +/- 1.90e-41]
+net sample 9 23 [0.1669227560159800695817244169955631808799 +/- 3.12e-42]
+net sample 9 24 [0.1669227522903607685477231213265117930152 +/- 2.33e-41]
+net sample 9 25 [0.1669227479900197109031052705038112520566 +/- 3.63e-41]
+net sample 9 26 [0.1669227430814529034464643366110500604655 +/- 1.07e-41]
+net sample 9 27 [0.1669227375338695885444545946472694536784 +/- 3.40e-41]
+net sample 9 28 [0.1669227313197304800002813429347723175598 +/- 4.12e-41]
+net sample 9 29 [0.1669227244152950591682337618105906262481 +/- 1.79e-41]
+net sample 9 30 [0.1669227168011712022246129543633932840964 +/- 7.72e-42]
+net sample 9 31 [0.1669227084628595505000798708460469073146 +/- 1.34e-41]
+net sample 9 32 [0.1669226993912842428278191031402983673320 +/- 1.30e-41]
+net sample 9 33 [0.1669226895833009302201474550993034000601 +/- 4.07e-41]
+net sample 9 34 [0.1669226790421724177815209026023159607205 +/- 3.18e-41]
+net sample 9 35 [0.1669226677780018553586795606421521461251 +/- 5.93e-42]
+net sample 9 36 [0.1669226558081131546718198316087839840608 +/- 2.60e-41]
+net sample 9 37 [0.1669226431573682720968247381385540461501 +/- 2.78e-41]
+net sample 9 38 [0.1669226298584111852346942151479748009050 +/- 4.02e-41]
+net sample 9 39 [0.1669226159518288260299312853097775819293 +/- 4.51e-41]
+net sample 9 40 [0.1669226014862199263393683116643887966894 +/- 1.92e-41]
+net sample 9 41 [0.1669225865181636901472278658873490424302 +/- 9.44e-42]
+net sample 9 42 [0.1669225711120814296720062782401987009006 +/- 2.65e-41]
+net sample 9 43 [0.1669225553399857823209283618761173858140 +/- 4.59e-41]
+net sample 9 44 [0.1669225392811138455823223210012996225275 +/- 1.11e-41]
+net sample 9 45 [0.1669225230214425029333659619169760808059 +/- 4.05e-41]
+net sample 9 46 [0.1669225066530863328576268285144498308165 +/- 2.62e-41]
+net sample 9 47 [0.1669224902735807544279533055667274556891 +/- 8.23e-42]
+net sample 9 48 [0.1669224739850554187674620227061646448951 +/- 1.62e-41]
+net sample 9 49 [0.1669224578933052520560342286459372513739 +/- 2.48e-41]
+net sample 9 50 [0.1669224421067689337607094244147810017325 +/- 2.96e-41]
+net sample 9 51 [0.1669224267354268913264013925572927057854 +/- 2.23e-41]
+net sample 9 52 [0.1669224118896330460893411229873618829974 +/- 7.21e-42]
+net sample 9 53 [0.1669223976788964915868118853809046947364 +/- 3.88e-42]
+net sample 9 54 [0.1669223842106309642142832574170365851582 +/- 7.54e-43]
+net sample 9 55 [0.1669223715888913214638520777160571787688 +/- 2.35e-41]
+net sample 9 56 [0.1669223599131172256014657646356061942629 +/- 2.78e-41]
+net sample 9 57 [0.1669223492769048000379859299456896313267 +/- 3.52e-41]
+net sample 9 58 [0.1669223397668271515335372471489671400381 +/- 1.23e-41]
+net sample 9 59 [0.1669223314613243151245805758333436662852 +/- 1.55e-41]
+net sample 9 60 [0.1669223244296823743479737613266805659415 +/- 3.31e-41]
+net sample 9 61 [0.1669223187311202443239759673568944727866 +/- 1.48e-41]
+net sample 9 62 [0.1669223144140009003717966707966450214890 +/- 2.82e-41]
+net sample 9 63 [0.1669223115151817240210898931584004976911 +/- 2.23e-41]
+net sample 9 64 [0.1669223100595161678436194223079387143699 +/- 2.68e-41]
+lattice error [8.60788179398e-17 +/- 3.15e-29]
+common nodal error [3.20227058011e-16 +/- 2.01e-28]
+uniform price error and concavity margin [1.815586419905e-12 +/- 7.51e-26] [8.613682515734e-8 +/- 4.56e-21]
+price margins at .05 and 3.38 [5.3069050112472e-11 +/- 3.70e-25] [4.5611263826217e-7 +/- 3.92e-22]
+one chord, margin above short completion [2.41050000000e-9 +/- 3e-25]
+Groups 11
+whole ellipse 11 source and incident angles [0.7470074536 +/- 4.50e-11] [1.217511866 +/- 2.53e-10]
+net sample 11 0 [0.1669223103514787057236214938078344792599 +/- 4.61e-41]
+net sample 11 1 [0.1669223103462901347009715188687155064746 +/- 2.62e-42]
+net sample 11 2 [0.1669223103351276811532602386000007591501 +/- 4.53e-41]
+net sample 11 3 [0.1669223103168671304567385514843006239493 +/- 4.04e-41]
+net sample 11 4 [0.1669223102907804847593973541005103703201 +/- 1.35e-41]
+net sample 11 5 [0.1669223102572957612339621733989059097095 +/- 3.57e-41]
+net sample 11 6 [0.1669223102184974093855496401544523138072 +/- 2.88e-41]
+net sample 11 7 [0.1669223101781569181677756088512289308844 +/- 4.88e-41]
+net sample 11 8 [0.1669223101412277999937147736980713348980 +/- 3.34e-42]
+net sample 11 9 [0.1669223101129091952798163444524489751734 +/- 4.59e-41]
+net sample 11 10 [0.1669223100975238461776640198532857566538 +/- 3.22e-41]
+lattice error [6.76862965997e-25 +/- 1.42e-37]
+common nodal error [7.82449508911e-24 +/- 3.54e-36]
+uniform price error and concavity margin [9.025476185913e-21 +/- 1.58e-34] [6.694467130073e-11 +/- 1.08e-24]
+lower at zero [0.1669223100955401738406511245398871775461 +/- 4.84e-41] slope lower [7.126842667427310e-8 +/- 4.49e-24]
+eleven-panel budget [7.9984196714356e-16 +/- 3.94e-30] single chord suffices
+Groups 13
+whole ellipse 13 source and incident angles [0.1706488825 +/- 2.38e-11] [0.1996166533 +/- 3.19e-11]
+net sample 13 0 [0.1669223100955472011108166201554340402459 +/- 2.66e-43]
+net sample 13 1 [0.1669223100955467071025394850773892838682 +/- 7.06e-43]
+net sample 13 2 [0.1669223100955457942931394170730651110491 +/- 2.14e-41]
+net sample 13 3 [0.1669223100955446016479779950155739344708 +/- 9.03e-42]
+net sample 13 4 [0.1669223100955433107353418946224987361254 +/- 1.78e-42]
+net sample 13 5 [0.1669223100955421180849778099919621168065 +/- 4.87e-41]
+net sample 13 6 [0.1669223100955412052682200660163861755747 +/- 7.71e-42]
+net sample 13 7 [0.1669223100955407112547402683652959764565 +/- 4.67e-41]
+lattice error [2.90314309058e-32 +/- 4.59e-44]
+common nodal error [5.81429679777e-32 +/- 1.78e-44]
+uniform price error and concavity margin [9.464351457406e-29 +/- 1.71e-42] [1.922653386238e-20 +/- 2.16e-33]
+lower at zero [0.1669223100955406476824758145721762116038 +/- 2.67e-41] slope lower [1.084594055548003e-7 +/- 4.37e-23]
+gap upper [1.4245352377479e-22 +/- 1.61e-36]
+Scalar corrected intercept [4.666819726178e-27 +/- 1.16e-40] derivative bound [3.308519163280e-15 +/- 2.71e-28]
+Scalar debit intercept [8.106503624691e-28 +/- 2.90e-41] derivative bound [1.054288200840e-18 +/- 2.79e-31]
+PASS scalar prices and tangent bounds from the same eight samples
+centered four slope [0.15237325 +/- 1.93e-9] min jump [6.33465575743 +/- 3.87e-12] product [0.96523209 +/- 7.61e-9]
+outer panel 0 mean [44.6086541 +/- 7.96e-8] sd [0.01695333 +/- 4.35e-9] L4 [0.02919463 +/- 5.92e-9]
+outer panel 12 mean [44.6086541 +/- 7.96e-8] sd [0.01695333 +/- 4.35e-9] L4 [0.02919463 +/- 5.92e-9]
+PASS trial membership, mass floor [3.31353953308e-16 +/- 6.26e-29] sum of cut density bounds [0.150889075813 +/- 2.62e-13]
+PASS three price lines and all price applications
+
+Checking checks/nested.py
+PASS moving fifth center and coverage at 39.50
+Two final cut intervals 31.9717913078 31.9724024737 40.3713335613 40.3719926606
+Extreme panel entrance, log modulus, log mass change 32.11 1.31817666573 0.0237271799832
+Extreme panel entrance, log modulus, log mass change 41 1.6677223565 0.026683557704
+Moving original centers, lower deviation, first continuation upper, final upper 0.172 0.2069 0.20882
+Lower endpoint of sixth measurement 48.8007
+PASS exact compatibility of restricted panels, mass and action bounds at the ten-cut phase
+
+Checking verification/price/replay.py
+PASS common trial data and shared routines
+
+Checking price/I67/fractions64.py
+E2 upper, first-anchor margin lower, K/(d^2 I) lower
+1.487098953e-05 0.01223178431 0.2102
+P and M endpoints, F upper
+0.8904014157 0.890401438 0.5354547362 0.5354547674 1.012253487
+J0 J1 left, boundary, q0 q1 right
+0.8445908535 0.7498698464 0.3313833265 0.7273129397 2.335096556
+u, within bound
+0 0.6156361569
+u, within bound
+0.1764 0.6528718117
+PASS pure rational scalar test
+
+Checking price/strict/upper67.py
+movement [0.13483541034977513593183413973142586770660262600545402505858737421 +/- 7.97e-66] remote log margin [19.0724152146741 +/- 1.44e-14]
+ALL-margins 0 [28.37289792683734012870575 +/- 1.23e-24]
+ALL-margins 1 [26.01077982265178987254831 +/- 1.89e-24]
+ALL-margins 2 [23.89613996000207404037954 +/- 2.08e-25]
+ALL-margins 3 [22.05325938097522668641739 +/- 1.54e-24]
+ALL-margins 4 [20.54398076878099288024960 +/- 5.10e-26]
+ALL-margins 5 [19.48949090700871008290319 +/- 4.80e-24]
+ALL-margins 6 [19.07241521467408562866529 +/- 1.25e-24]
+ALL-margins 7 [19.50760137089279251735540 +/- 3.46e-24]
+ALL-margins 8 [19.50760137089279251735540 +/- 3.46e-24]
+ALL-margins 9 [19.07241521467408562866529 +/- 1.25e-24]
+ALL-margins 10 [19.48949090700871008290319 +/- 4.80e-24]
+ALL-margins 11 [20.54398076878099288024960 +/- 5.10e-26]
+ALL-margins 12 [22.05325938097522668641739 +/- 1.54e-24]
+ALL-margins 13 [23.89613996000207404037954 +/- 2.08e-25]
+ALL-margins 14 [26.01077982265178987254831 +/- 1.89e-24]
+ALL-margins 15 [28.37289792683734012870575 +/- 1.23e-24]
+mesh value [0.166922310095540647682618268095949385256673567545842528204108 +/- 2.10e-61]
+observation source exterior [9.417862484323e-44 +/- 2.84e-57] [1.525289919395e-48 +/- 3.45e-61] [7.356184672815e-39 +/- 2.05e-52]
+enclosure [0.1669223100955406476826182680959493853 +/- 5.07e-38]
+PASS full modified trial
+PASS retained interfaces and feasible upper
+
+Checking checks/verify.py
+PASS eleven-panel budget below .80 in units of 1e-15
+PASS exact endpoint difference U-L = 1.42458095951e-22
+(K-1)^2*a*sigma^2 - U = 358689904459352317381731904049/1000000000000000000000000000000000
+b10 strict price margin = 457243759/1000000000000000000000000000000000
+sqrt(D13) strict price margin = 76632049/1000000000000000000000000000000000
+norm(xi13) strict price margin = 48154049/1000000000000000000000000000000000
+L1 sender discrepancy D strict price margin = 478342805041/1409000000000000000000000000000000000
+W1 action discrepancy W strict price margin = 348942805041/1409000000000000000000000000000000000
+PASS common rank charge and attachment comparison
+PASS target value

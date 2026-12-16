@@ -1,0 +1,2 @@
+subdivision 25 partitions 651 log ratios enclosed by [12.36938042 +/- 3.94e-9] [17.39976406 +/- 4.85e-9]
+subdivision 100 partitions 2601 log ratios enclosed by [12.37430450 +/- 2.71e-9] [17.40741989 +/- 1.77e-9]

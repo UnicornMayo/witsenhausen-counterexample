@@ -1,0 +1,69 @@
+Running TubeInputs
+Uniform bounds on physical knots and matched profiles [3.2111890709e-5 +/- 3.29e-16] [9.3896315196e-5 +/- 4.69e-16]
+End variance and fourth moment upper bounds [0.00059414062500 +/- 3e-19] [8.4720739746e-6 +/- 9.39e-18]
+group 0 zero profile mean and centered moments [+/- 1.80e-289] [0.0043039398015 +/- 4.69e-14] [+/- 1.73e-290] [3.4449128148e-5 +/- 2.81e-16]
+group 1 zero profile mean and centered moments [6.5370068129 +/- 4.04e-11] [0.0037475756351 +/- 4.83e-14] [0.00012987538094 +/- 4.87e-15] [3.2551835472e-5 +/- 3.21e-16]
+group 2 zero profile mean and centered moments [13.254829729 +/- 1.89e-10] [0.0025544603721 +/- 2.95e-14] [0.00014400993443 +/- 2.13e-15] [2.4246771451e-5 +/- 4.59e-16]
+group 3 zero profile mean and centered moments [20.309547400 +/- 2.58e-10] [0.0014864065541 +/- 4.59e-14] [8.9949194531e-5 +/- 6.70e-17] [1.2804315870e-5 +/- 4.81e-16]
+group 4 zero profile mean and centered moments [27.825740601 +/- 2.28e-10] [0.00082653245298 +/- 4.56e-15] [4.3548709998e-5 +/- 4.40e-16] [5.1875604911e-6 +/- 2.88e-17]
+group 5 zero profile mean and centered moments [35.899752867 +/- 2.05e-10] [0.00047501410533 +/- 3.23e-15] [2.0036674040e-5 +/- 2.35e-16] [1.9110059113e-6 +/- 2.27e-17]
+Maximum Legendre derivative bound, maximum centered radius [0.13737675830 +/- 1.14e-12] [0.34031730210 +/- 2.04e-12]
+PASS physical inputs and widened hull geometry
+Running AxisRaw
+base.json 0f66de84872ae953d39bd2d0ff34b88b4ffa8d18539c36ee36cc926b1b189d41
+motion.json b4d0be2174cc3c697201f24ac529511b2177810fc0c1529c473d6625d5171bcc
+clipping scale, shift [0.92721069547501 +/- 4.79e-16] [0.072789304524990 +/- 4.79e-16]
+clipping scale, shift [0.92721069547501 +/- 4.79e-16] [-0.072789304524990 +/- 4.79e-16]
+max band, max variation, inner five max variation [0.13878376116179 +/- 3.63e-15] [0.25969836481504 +/- 2.33e-15] [0.23538010111253 +/- 1.32e-15]
+variations of central to sixth panels [0.23391708942412 +/- 3.66e-15] [0.23396473788629 +/- 3.30e-15] [0.23538010111253 +/- 1.32e-15] [0.24006865592928 +/- 4.60e-17] [0.24844336803320 +/- 4.27e-15] [0.25969836481504 +/- 2.33e-15] [0.25187201088905 +/- 2.19e-15]
+min jump, max jump, density sum [6.3346558374351 +/- 4.00e-14] [8.4542059116510 +/- 9.39e-15] [0.15088777450394 +/- 4.93e-15]
+absolute smooth estimate, moving jump estimate [1.0454674869448 +/- 2.07e-14] [0.97319493548134 +/- 6.82e-16]
+min fixed-source derivative, signed smooth estimate, signed total [0.96399328841665 +/- 2.84e-15] [0.97370959145375 +/- 2.78e-16] [1.9469045269351 +/- 9.60e-15]
+phase bound, tail, absolute total, signed total, refined total [3.6247214198632e-8 +/- 1.70e-23] [5.3886643741037e-11 +/- 1.94e-25] [7.3287750555292e-8 +/- 3.41e-22] [7.0642247133261e-8 +/- 3.16e-22] [7.0632444498054e-8 +/- 4.14e-22]
+PASS raw Legendre restriction, band, derivative, jump, rank weights and total error
+Running Posterior
+sum of squared speed over reference mass, sum of squared mass speed over mass [1.0192636995032 +/- 8.98e-15] [0.035876723728668 +/- 4.47e-16]
+rank coefficient, squared phase factor, total H [3.4026214352839 +/- 1.60e-14] [0.26910000000000 +/- 3e-19] [1.8807052415255e-8 +/- 3.43e-22]
+exterior mass, source second moment, one signal second moment, score weight term [1.7387846548943e-22 +/- 3.59e-36] [4.2234883132505e-19 +/- 4.64e-34] [8.5182266265010e-19 +/- 9.27e-34] [3.4424961267521e-18 +/- 1.58e-32]
+full score RMS on either output [1.9819716602197e-7 +/- 1.06e-21]
+PASS full posterior RMS <2e-7 from raw trial and retained comparison
+weighted squared velocity, mass speed, phase factor [7.2869773077848 +/- 5.39e-15] [0.32922298457987 +/- 2.93e-15] [1.9331979823223 +/- 8.80e-15]
+regional weights, full score RMS on either output [8.3127526532106e-8 +/- 7.18e-23]
+PASS full posterior RMS <8.5e-8 using regional weights
+Running verify_stability
+Stability.py 125ce4db6a5585b067948f97b2df7cb24a3bf16390573f7c9820e8105192916e
+Uniform.py 9aebf020aaea69f6fb8a60a45a3970b4b21e1e130766a97e41349f9c15bcd5bb
+Common.py c79691dd6c0d19fd62a66766570d39ef1fb127a3c23650ed8d6060061c69478e
+Rows.py 237ada15ea046b8e79cb1e4b03e64f3aa1427f37a10a2a74f5a17af13246ed08
+../price/strict/matrix67.py 2cc3f5f9be6ee2905e8192966c636eb5bb1a8843dc8815986047f40dd4d82991
+../price/I67/model67.py 0e465a92086e97be38607c54d7c0ab6d515fa2452722b8a3b7059f99ef7ed156
+remote mean, energy, Hermite [7.738289790e-7 +/- 1.65e-17] [2.089849088e-7 +/- 4.41e-17] [0.3729486349 +/- 4.56e-11]
+72 independent Hermite checks passed
+independent centered bound [0.06866359955 +/- 4.89e-12]
+least pivot floor in billionths 29192123
+PASS alternative Hermite series and rational matrix elimination
+Running direct_pairs
+Stability.py 125ce4db6a5585b067948f97b2df7cb24a3bf16390573f7c9820e8105192916e
+Uniform.py 9aebf020aaea69f6fb8a60a45a3970b4b21e1e130766a97e41349f9c15bcd5bb
+Common.py c79691dd6c0d19fd62a66766570d39ef1fb127a3c23650ed8d6060061c69478e
+Rows.py 237ada15ea046b8e79cb1e4b03e64f3aa1427f37a10a2a74f5a17af13246ed08
+../price/strict/matrix67.py 2cc3f5f9be6ee2905e8192966c636eb5bb1a8843dc8815986047f40dd4d82991
+../price/I67/model67.py 0e465a92086e97be38607c54d7c0ab6d515fa2452722b8a3b7059f99ef7ed156
+remote mean, energy, Hermite [7.738289790e-7 +/- 1.65e-17] [2.089849088e-7 +/- 4.41e-17] [0.3729486349 +/- 4.56e-11]
+uniform integral error [2.253101360e-8 +/- 3.60e-18]
+edge 1 [8.9161660 +/- 2.09e-8]..[9.3334123 +/- 2.33e-8] [17.348602 +/- 3.33e-7]..[18.244664 +/- 2.94e-8] [3.3859674 +/- 4.64e-8]..[3.5602210 +/- 6.50e-9]
+edge 2 [8.1628223 +/- 1.11e-9]..[8.2626161 +/- 1.76e-8] [14.265207 +/- 4.16e-8]..[14.499992 +/- 5.13e-8] [3.1647069 +/- 2.56e-8]..[3.2259313 +/- 3.39e-8]
+edge 3 [7.4126160 +/- 9.61e-10]..[7.4970926 +/- 3.81e-8] [11.580820 +/- 1.45e-7]..[11.750963 +/- 4.54e-8] [2.9311408 +/- 2.28e-8]..[2.9827252 +/- 3.28e-8]
+edge 4 [6.8529767 +/- 3.22e-8]..[6.9267022 +/- 3.90e-8] [9.5152847 +/- 4.79e-8]..[9.6402076 +/- 8.16e-9] [2.7419757 +/- 1.53e-8]..[2.7863036 +/- 4.74e-8]
+edge 5 [6.5506518 +/- 1.31e-8]..[6.6178272 +/- 4.87e-8] [8.0219549 +/- 4.13e-8]..[8.1156625 +/- 3.09e-8] [2.6063841 +/- 2.96e-8]..[2.6453530 +/- 2.74e-8]
+edge 6 [6.5901573 +/- 1.46e-9]..[6.6559243 +/- 1.30e-8] [7.0598558 +/- 3.50e-8]..[7.1334197 +/- 3.62e-8] [2.5344277 +/- 3.09e-8]..[2.5700359 +/- 1.33e-8]
+edge 7 [7.0598558 +/- 4.01e-8]..[7.1334197 +/- 3.11e-8] [6.5901573 +/- 9.27e-9]..[6.6559243 +/- 2.11e-8] [2.5344277 +/- 3.07e-8]..[2.5700359 +/- 1.31e-8]
+edge 8 [8.0219549 +/- 4.59e-8]..[8.1156625 +/- 3.13e-8] [6.5506518 +/- 2.75e-8]..[6.6178272 +/- 3.69e-8] [2.6063841 +/- 2.75e-8]..[2.6453530 +/- 2.54e-8]
+edge 9 [9.5152848 +/- 3.70e-8]..[9.6402076 +/- 7.13e-9] [6.8529767 +/- 3.71e-8]..[6.9267022 +/- 3.41e-8] [2.7419757 +/- 1.50e-8]..[2.7863036 +/- 4.71e-8]
+edge 10 [11.580820 +/- 1.69e-7]..[11.750963 +/- 6.93e-8] [7.4126160 +/- 9.11e-9]..[7.4970926 +/- 2.99e-8] [2.9311408 +/- 2.33e-8]..[2.9827252 +/- 3.32e-8]
+edge 11 [14.265207 +/- 3.87e-9]..[14.499992 +/- 1.35e-8] [8.1628223 +/- 6.96e-9]..[8.2626161 +/- 2.56e-8] [3.1647069 +/- 2.60e-8]..[3.2259313 +/- 3.43e-8]
+edge 12 [17.348602 +/- 1.75e-7]..[18.244664 +/- 1.88e-7] [8.9161659 +/- 4.43e-8]..[9.3334124 +/- 4.19e-8] [3.3859674 +/- 3.30e-8]..[3.5602210 +/- 6.90e-9]
+independent centered bound [0.06534070186 +/- 2.92e-12]
+least pivot floor in billionths 32255780
+PASS direct adjacent integrals and rational matrix elimination
+PASS supplementary stability calculations

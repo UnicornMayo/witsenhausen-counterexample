@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newtheorem{prop}{Proposition}
+\setlength{\parskip}{.28em}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\Large\bfseries Choosing a signed Gaussian comparison}\par
+\medskip
+For the notation and hypotheses use the finite comparison theorem in \texttt{Entry.pdf}, Section~1. Write \(K\)
+for the closed set of risk vectors and \(e\) for the vector with
+a one at each value and zero at each derivative. Thus for
+\(L_t(y)=e^{ty-t^2/2}\), \(w_c(y)=c\cdot J L_\bullet(y)\) and
+\(Z\) standard Gaussian we have \(\E w_c(Z)=c\cdot e\).
+Here \(J\) takes the listed values and derivatives in \(t\).
+Normalize the tests by
+\[
+ \Sigma=\{c:w_c\ge0,\ c\cdot e=1\},\qquad
+ B(w)=\E[w''(Z)-w'(Z)^2/w(Z)] .
+\]
+The set \(\Sigma\) is compact since \(c\mapsto w_c\) is injective
+and \(\|w_c\|_{L^1(\Phi)}=1\) on \(\Sigma\).
+Write \(\Phi\) for the standard Gaussian measure.
+
+\begin{prop}
+The function \(c\mapsto B(w_c)\) is strongly concave on \(\Sigma\).
+For any proposed vector \(q\), let
+\[
+ m(q)=\min_{c\in\Sigma}\{c\cdot q-B(w_c)\}.
+\]
+Then \(m\) is concave with globally Lipschitz gradient.
+Its gradient is the unique minimizing test \(c(q)\), whose
+weight is strictly positive. Moreover
+\[
+ q-\lambda e\in K\quad\Longleftrightarrow\quad \lambda\le m(q).
+\]
+\end{prop}
+\begin{proof}
+For \(w=w_c,v=w_d\) and \(W=\alpha w+(1-\alpha)v\), \(0<\alpha<1\),
+\[
+ B(W)-\alpha B(w)-(1-\alpha)B(v)
+ =\alpha(1-\alpha)\int\frac{(w'v-v'w)^2}{wvW}\,d\Phi .
+\]
+On \([-1,1]\) the denominator is bounded above uniformly.
+For \(c\ne d\) put \(u=(w-v)/\|c-d\|\). The numerator equals
+\(\|c-d\|^2(u'v-v'u)^2\). For any unit vector \(b\perp e\)
+the functions \(w_b\) and \(v\) are linearly independent by
+normalization. Their Wronskian cannot vanish on an interval,
+by analyticity. Hence the squared Wronskian integral over
+\([-1,1]\) has positive minimum on the compact set of such
+\(b,d\). This proves the claim with some modulus \(\kappa>0\).
+The singleton case is immediate.
+
+The minimum exists since \(B\) is an infimum of linear functions.
+The equivalence follows from the half-space description.
+In particular \(q-m(q)e\) is a boundary point, so its supporting
+weight has no zeros by the pole argument in Section~1 of \texttt{Entry.pdf}.
+Strong convexity bounds the excess of the minimized objective
+at \(d\) below by \(\kappa\|d-c(q)\|^2\). Apply this twice with
+\(q,p\) and the opposite minimizers to get
+\(2\kappa\|c(q)-c(p)\|\le\|q-p\|\).
+Testing each minimizer in the other problem gives
+\[
+ c(p)\cdot(p-q)\le m(p)-m(q)\le c(q)\cdot(p-q),
+\]
+which proves the gradient assertion.
+\end{proof}
+
+\newpage
+{\Large\bfseries One test for a whole contact comparison}\par
+\medskip
+For any nonempty compact convex set \(D\) of proposed vectors,
+\[
+ \boxed{\displaystyle
+ \max_{q\in D}m(q)
+   =\min_{c\in\Sigma}\left[\max_{q\in D}c\cdot q-B(w_c)\right].}
+\]
+Indeed, take a maximizer \(q_*\) on the left.
+The first-order condition gives
+\(c(q_*)\cdot(q-q_*)\le0\) for all \(q\in D\).
+Thus \(c(q_*)\) realizes equality, and strong convexity makes
+it the unique minimizing comparison. Its weight is positive.
+
+A negative maximum excludes every report satisfying the listed
+constraints. A positive maximum gives an interior vector, realized
+by a bounded report. If the maximum is zero, attainment
+requires checking whether the vector of \(w_c'/w_c\) belongs to
+\(D\). This follows because any point in \(D\cap K\) must then
+achieve equality for the same minimizing test. These conclusions
+concern the finite constraints only.
+
+\paragraph{Application to Appendix E.1.}
+Take \(a=.04\). Here \(d\) denotes the risk derivative at the
+test action. Write \(D_0\) for the actual competitor distance
+denoted by \(d\) in Appendix E. At \(t>0\) use the four coordinates
+\[
+ (p,d_0,r,d)=(E(0),E'(0),E(t),E'(t)).
+\]
+The putative contact at state \(x\) satisfies
+\(x=t+d/(2a)\) and, by testing zero,
+\[
+       0\le p\le P,\quad d_0=0,\quad Q\le r\le p+td+at^2.
+\]
+Take \(Q=.27\) to test the short-contact risk, or \(Q=0\) to
+exclude a displacement. In case 1 impose
+\(-H\le t+d/(2a)\le H\). In case 2, testing a competitor at
+\(D_0>t\) of risk at most \(Y\) instead gives
+\[
+          r+(D_0-t)d\le Y+a(D_0-t)^2 .
+\]
+Each resulting set is a compact polytope, or empty.
+For each nonempty set the displayed minimization selects a single strongest
+normalized comparison, with three free coefficients. One need not
+assume in advance which linear combination of derivatives to use.
+
+For example, at either of the two infeasible vectors in \texttt{Obstruction.pdf}
+the second signed test of Entry, Section~6 has coefficient vector
+\[
+ c=\big((1+1.4t^2)/t^2,\ 0,\ -(1-.7t^2)/t^2,\ 1/t\big).
+\]
+Its mass is \(c\cdot e=2.1\). The unconditional square-completion
+bound for this second test and the strict violation by more than
+.002 in that note give
+\[
+ m(q)<-.002/(2.1t^2)<-.0027.
+\]
+This interprets the obstruction as a deficit in common additive
+risk. It uses the established two-site estimate. No optimization
+over the continuum of displacements is asserted here.
+\newpage
+{\Large\bfseries A polynomial choice over a whole displacement interval}\par
+\medskip
+There is also a uniform existence result. Fix \(0<l\le t\le r\)
+and the four coordinates above. Let the proposed sets \(D_t\) have
+compact graph and convex fibers, possibly empty. Suppose \(D_t\cap K_t=\varnothing\)
+for every \(t\), where \(K_t\) is the closure at \(0,t\).
+Then there are normalized test coefficients \(c(t)\) polynomial
+in \(t\) with rational coefficients, and positive \(\eta,\delta\),
+such that throughout this interval
+\[
+ w_{c(t)}(y)\ge\eta,\qquad
+ c(t)\cdot q\le B(w_{c(t)})-\delta\quad(q\in D_t).
+\]
+One can even replace \(B\) here by a lower bound using a rational
+coefficient polynomial trial in \(t,y\), decreasing \(\delta\)
+if needed.
+
+\begin{proof}
+For nonempty fibers choose a strictly separating normalized
+test by the preceding result. At an empty fiber take the constant
+weight. Compactness makes all nearby fibers empty as well. Mix in a small fraction of the normalized weight
+\[
+ \frac{1+L_t(y)+(y-t/2)(L_t(y)-1)}{2+t}.
+\]
+This preserves strict separation by concavity. The added weight
+is strictly positive since \(L_t(y)-1\) has the sign of \(y-t/2\).
+Any nonnegative weight has nonpositive coefficient on
+\(\dot L_0\) and nonnegative coefficient on \(\dot L_t\).
+Both signs are now strict.
+
+The same coefficients work on a neighborhood. Indeed, on the two
+tails the strict signs give robust lower bounds, since \(t\)
+stays away from zero. On the remaining compact rectangle use
+continuity. Thus the weights are bounded away from zero there
+and on the tails. Gaussian domination gives continuity of \(B\),
+and compactness of the graph preserves separation.
+Take a finite subcover and a continuous partition of unity.
+Concavity preserves a uniform strict margin under the resulting
+mixture. Approximate the continuous coefficients uniformly by
+rational coefficient polynomials, keeping the sum of the value
+coefficients exactly one. The strict signs and both margins persist.
+
+Choose \(\eta>0\) rational strictly below the uniform lower
+bound. With \(w=w_{c(t)}\), use
+\[
+ B(w)\ \ge\
+ \E\!\left[w''-2w'P+wP^2-\eta^{-1}(w'-wP)^2\right].
+\]
+The loss here is at most \(\eta^{-1}\E(w'-wP)^2\).
+It tends uniformly to zero with suitable polynomial trials.
+Indeed at each \(t\) polynomials are dense in \(L^2(w^2\,d\Phi)\)
+by the exponential moments and uniqueness of the Laplace transform.
+The least squared residuals are continuous in \(t\) by the positive
+definite Gram matrices, hence decrease uniformly to zero. Approximate
+the continuous optimal coefficients at one sufficient degree
+by rational coefficient polynomials in \(t\).
+\end{proof}
+
+For a short-contact risk violation, testing the center already
+keeps \(t\) away from zero when \(Q>P\) and \(d\) is bounded.
+The conclusion concerns strict separation of the closed finite
+data, which is stronger than simply excluding an attained contact.
+It gives no degree or running time bound.
+
+\newpage
+{\Large\bfseries Does strict separation hold in Appendix E?}\par
+\medskip
+Consider any one of the four rows in the two numbered cases of
+Appendix E.1. We claim that a single polynomial choice as above
+exists over \(.20\le t\le3.16\) for that entire row. A violating contact
+has either \(t\ge.59\) or \(r\ge.27\).
+These separating polynomials need not optimize the margin.
+The result uses the existing estimates without claiming a saving
+in computational effort.
+
+In all rows impose
+\[
+ 0\le p\le P,\quad d_0=0,\quad |d|\le1,\quad
+ 0\le r\le\min\{p+td+at^2,\ P+t(b-at)\},
+ \qquad t\ge.59\ \text{or}\ r\ge.27 .
+\]
+In case 1 take \(b=2aH\) and impose \(d\le2a(H-t)\).
+In case 2 take \(b=aD+(Y-P)/D\), with \(D\) the upper limit
+on the distance of the competing signal. For \(t<1.52\) impose
+also \(r+(D-t)d\le Y+a(D-t)^2\).
+These are compact convex fibers with closed graph. The last
+condition is dropped at \(1.52\) so limits from above are included.
+An empty fiber causes no difficulty, since a whole relative
+neighborhood then has empty fibers by compactness.
+
+Every failing contact is included. Indeed the bounds on \(r\)
+and the last inequality follow from the endpoint tests in
+Appendix E.1. For \(t<.20\), \(b<.38\) gives
+\(r<.17+.20(.38)<.27\). Otherwise
+\(d\ge-.17/.20-a(3.16)>-1\). In case 1 the upper derivative
+bound suffices. In case 2 the actual competitor is at distance
+at least \(.44\) from the contact, giving
+\(d\le a(9.44)+.17/.44<1\).
+
+Now intersect any fiber with the \emph{closure} of the finite
+data. For \(t<.59\), the second signed comparison of
+\texttt{Entry.pdf}, Section~6, gives
+\[
+ td\ge (1-.7t^2)r-(1+1.4t^2)p+t^2(.625+.115t^2).
+\]
+It survives the limit since it uses just these coordinates.
+The strictly negative discriminant in the first four rows of
+the near-center calculation in \texttt{Localization.pdf}, Section~1.2, rules this out.
+
+For \(.59\le t<1.52\), a point of \(K_t\) with
+\(d_0=0\) and \(p\le P\) satisfies
+\[
+ d\ge .310+2(.17-p),\qquad
+ r\ge p+(.528+3.5(.17-P))(.59)^2/2 .
+\]
+Indeed apply the first signed test at \(v\in(0,t]\) to reports
+whose four coordinates converge. Before using stationarity the
+bound on \(E'(v)\) contains the additional term
+\((1-.4v^2)^3 E'(0)\), and the coefficient of \(.17-E(0)\)
+is \(v(3.9-.6v^2)\). Keep these terms through integration and
+take limits using convergence of \(p,d_0\). The bounds of
+Section~6 then give the display. In particular no convergence
+of the intervening risks is needed.
+The upper bounds on \(d\) in either case now contradict the
+strict arithmetic comparisons beyond the short interval in
+the same section. Finally for \(1.52\le t\le3.16\) use its
+weight \(j(t)\) with affine logarithm and endpoint values \(2.25,3.61\).
+The closed inequality \(j(t)p+r\ge\mathcal B_{j(t)}(t)\) contradicts
+the upper bound on \(r\). This proves strict separation throughout.
+
+
+\newpage
+\paragraph{A terminating search when separation is strict.}
+The existence statement has a verification procedure. For the
+closed sets just used, enumerate the rational polynomial
+coefficients of the comparison and trial, a positive rational
+\(\eta\), an integer observation radius and a subdivision and
+precision level. Enumerate tuples by increasing total description
+length so a failing choice cannot block a later one.
+Check normalization identically. Check the strict signs of the
+two slope coefficients and \(w>\eta\). For the last test write
+\[
+ w(t,y)=A(t)+B(t)y+[C(t)+D(t)y]e^{ty-t^2/2},
+ \qquad B(t)<0<D(t).
+\]
+For the right tail the positive linear factor times the exponential
+eventually dominates both negative terms. On the left the first
+linear factor dominates. For example use \(|A|,|B|,|C|,|D|\le K\)
+and \(\min(-B,D)\ge\beta>0\), verified over \(l\le t\le r\),
+where \(r\) here denotes the upper endpoint.
+At any \(u\ge R\ge1\) with \(\beta R\ge2K\),
+\[
+ w(t,u)\ge u[\tfrac12\beta e^{lR-r^2/2}-2K],
+ \qquad
+ w(t,-u)\ge u[\tfrac12\beta-2K e^{-lR}].
+\]
+It suffices for both brackets to exceed \(\eta/R\).
+Check the remaining compact rectangle by intervals.
+
+The lower bound with trial \(P\) requires only integrals of
+polynomials times \(1,L_t,L_t^2\). Complete the square to obtain
+polynomials and \(e^{t^2}\) times polynomials. Check strict
+separation on a compact box containing the proposed data and
+parameter interval. Express the graph by finite unions of closed
+inequality systems, including the faces at the two thresholds. In particular an implication
+\(t<t_0\Rightarrow f\le0\) is \((t\ge t_0)\) or \((f\le0)\).
+For each sufficiently small box either a defining inequality
+excludes the box for each system, or the lower bound exceeds
+\(c(t)\cdot q\) on it. Ordinary interval extensions with
+increasing precision suffice. For rational endpoints one can
+bound exponentials by Taylor sums with their remainder.
+If no finite refinement passed for a strictly separating trial,
+a sequence of failing boxes with diameters tending to zero would
+have a limit point on the graph violating strict separation.
+The same argument applies to the sign and compact observation
+checks. Thus some finite certificate is found.
+
+This procedure gives a completeness guarantee for strict exclusion
+from the closed data of an arbitrary report. It does not recover
+a physical policy when a test fails, or guarantee an efficient
+search. The smaller explicit tests of the article are still the
+ones used in its numerical proof.
+
+
+\end{document}

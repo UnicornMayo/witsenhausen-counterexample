@@ -1,0 +1,575 @@
+\section{Transport by ranks with a measured phase error}\label{sec:matrix67}
+
+A quadratic comparison of signaling rules requires a transport cost
+between two ordered partitions of a source. For a positive log-concave
+density, convexity in the source rank gives a monotone sequence of
+upper forms for that cost. In the Gaussian example it is sufficient to
+split each source interval at its midpoint. We also allow a nonzero
+signed phase error in the final matrix inequality.
+
+\subsection{The source form}
+
+Let \(G\) be the cumulative mass of a positive continuous log-concave
+density \(\gamma\) on a compact interval \(I\). Use the original mass
+on \(I\). For trial cuts \(q_0<\cdots<q_N\) and comparison cuts
+\(q'_j\) with the same exterior endpoints write
+\[
+ m_i=G(q_i)-G(q_{i-1}),\qquad
+ f_j=G(q'_j)-G(q_j),\qquad
+ \epsilon_i=(f_i-f_{i-1})/m_i.
+\]
+Thus \(f_0=f_N=0\). Write \(\Delta(x)\) for the interpolant of the
+\(f_j\), affine in \(G\) on each trial interval. Define
+\[
+ P=\Delta/\gamma,\qquad x_s=G^{-1}(G(x)+s\Delta(x)),\qquad
+ \|P\|_i^2=\int_{q_{i-1}}^{q_i}P^2\,dG.
+\]
+The transport \(x\mapsto x_1\) preserves conditional rank.
+
+\begin{lemma}[Chord bound]\label{chord:lemma}
+For any subdivision \(t_0=q_{i-1}<t_1<\cdots<t_K=q_i\), let
+\(d_k=\mathbb E[X\mid t_{k-1}\le X\le t_k]\) for \(1\le k\le K\),
+\(d_0=t_0\), \(d_{K+1}=t_K\). Then
+\[
+ \|P\|_i^2\le
+ \mathcal U_i=\sum_{k=0}^K(d_{k+1}-d_k)
+                      \frac{\Delta(t_k)^2}{\gamma(t_k)} .
+\]
+These upper quadratic forms decrease in the positive semidefinite
+order under any refinement and converge to the exact form as the
+mesh tends to zero. For a twice differentiable log density the error
+on a subinterval \([l,r]\) is at most
+\[
+ \frac{(r-l)(G(r)-G(l))^2}{8}\,
+ \sup_{G(l)\le u\le G(r)}
+ \frac{2(\epsilon_i\alpha-z\alpha')^2
+          - z^2(\log\gamma)''(G^{-1}u)}{\alpha^3},
+\]
+where \(\alpha=\gamma\circ G^{-1}\) and \(z=\Delta\circ G^{-1}\).
+\end{lemma}
+\begin{proof}
+The function \(\alpha\) is concave because its a.e.\ derivative is
+\((\log\gamma)'\circ G^{-1}\). Hence
+\(z^2/\alpha=\sup_v(2vz-v^2\alpha)\) is convex in \(u\) on this
+trial interval. The target is the integral of \(z^2/\alpha\) evaluated
+at \(G(x)\) against \(dx\). Bound by a chord on each rank interval.
+The length integral of the left affine weight on \([l,r]\) is
+\[
+ \int_l^r\frac{G(r)-G(x)}{G(r)-G(l)}\,dx
+       =\mathbb E[X-l\mid l\le X\le r].
+\]
+The right weight gives the other mean distance. Summation proves the
+claim. Convexity and continuity give monotone convergence under
+refinement. The error formula follows from the second derivative of
+\(z^2/\alpha\), using \(z'=\epsilon_i\) and
+\(\alpha''=(\log\gamma)''\circ G^{-1}/\alpha\).
+\end{proof}
+
+\subsection{Comparison at fixed and changed masses}
+
+Take movement cost \(a(t-x)^2\), \(a>0\), and squared estimation loss
+from an observation with density \(k_t\). Define
+\[
+ e_g(t)=\int(t-g(y))^2 k_t(y)\,dy,\quad
+ C_g(x,t)=a(t-x)^2+e_g(t),\qquad
+ J_I(S)=\inf_g\int_I C_g(x,S(x))\,dG .
+\]
+Assume bounded actions and continuously differentiable frozen costs.
+The trial \(T\) is absolutely continuous with \(T'\ge l\ge0\) on each
+piece, and has jumps \(b_j=T(q_j+)-T(q_j-)>0\). Define the coordinates
+\[
+ X_j^*=f_j\sqrt{a b_j/\gamma(q_j)},\qquad
+ \mathcal D=|X^*|^2,\qquad
+ \Pi=p_*^\top X^*=\sum_j w_j f_j .
+\]
+Here \(|\cdot|\) is Euclidean length. Fix \(|\epsilon_i|\le\eta<1\)
+and set \(\rho=1-\eta,\ \tau=1+\eta,\ n_i=m_i(1+\epsilon_i)\).
+Use \(\|\cdot\|\) for the norm in \(dG\), subscript \(n\) for the
+norm in \((1+\epsilon)dG\), and \(E,C=1-E\) for conditional group
+averaging and centering. Both projections are unchanged by reweighting.
+
+For the trial actions held fixed, let \(g_s\) be the posterior mean
+with source weights \(1+s\epsilon\). At \(s=0\) write \(p\) for the
+observation density including mass, \(h=\mathbb E[\epsilon\mid y]\),
+\(U=\operatorname{Cov}(T,\epsilon\mid y)\), and \(\ell=\int pU^2\).
+Use the response and residuals
+\begin{align*}
+ D&=(e_{g_0}'(T)-e_{g_1}'(T))/2,\qquad F=2a(T-x)+e_{g_0}'(T),\\
+ B_j(x)&=C_{g_0}(x,T(x))+2a\int_{q_j}^x(T(t)-t)\,dt,\\
+ \mathfrak r^2&=\sum_j\frac{\gamma(q_j)}{a b_j}
+                (\mathbb E_j B_j-\mathbb E_{j+1}B_j)^2 .
+\end{align*}
+Write \(\zeta_i=(f_{i-1},f_i)^\top/\sqrt{m_i}\), and put
+\(A_i=\sqrt{m_i}(EP)_i=
+(\mathbb E_i X-q_{i-1},q_i-\mathbb E_i X)\zeta_i\) by the length
+identity above.
+
+\begin{theorem}[Signed comparison]\label{chord:comparison}
+Set \(\xi=S(x_1)-T(x)\). Suppose the fitted estimation cost \(R_n\)
+at the changed masses satisfies
+\[
+ R_n(T+\xi)-R_n(T)-\langle e_{g_1}'(T),\xi\rangle_n
+                        \ge c\|C\xi\|_n^2,\qquad c\ge0 .
+\]
+With \(h_j^*=\epsilon_{j+1}-\epsilon_j\), suppose
+\begin{align*}
+ \sqrt{m_i}(ED)_i&=R_i+\sum_{j\sim i}u_{ij}+r_i,\qquad
+ R_i=\sum_{j\sim i}r_{ij}h_j^*,\quad |u_{ij}|\le t_{ij}|h_j^*|,\\
+ |r|&\le\delta_m\|\epsilon\|,\quad
+ \ell\le\sum_j z_j(h_j^*)^2+\delta_e\|\epsilon\|^2,\quad
+ \|CD\|^2\le\Lambda\ell/\rho^2 .
+\end{align*}
+The sums use incident edges. For \(0<k<a\), positive \(u,v,w,b,t\),
+define
+\begin{align*}
+ A_\eta&=2(\tau\log\tau-\eta)/\eta^2,\quad
+ D_\eta=(-\log\rho-\eta)/\eta,\quad B=\tau(1+u+v+w+b),\\
+ C_0&=B/k,\qquad L=B(1+1/t)a^2/(k+c),\\
+ H&=al/\tau-C_0(aD_\eta)^2/u,\qquad
+ W=1/\rho+B(1+t)\Lambda/((k+c)\rho^2).
+\end{align*}
+Use continuous values at \(\eta=0\). Assume \(L\ge H\) and
+\begin{align}
+ \mathcal Q(X^*)={}& C_0|aA+R|^2+(2C_0/v)\sum_{ij}t_{ij}^2(h_j^*)^2
+                +W\sum_j z_j(h_j^*)^2 \notag\\
+  &+(W\delta_e+C_0\delta_m^2/w)\|\epsilon\|^2
+       +(L-H)\sum_i\mathcal U_i-L|A|^2
+             \le\beta\mathcal D+\lambda\Pi^2 .\label{chord:form}
+\end{align}
+Then for any \(p_0>0\)
+\[
+ J_I(S)-J_I(T)\ge
+ (A_\eta-\beta-p_0)\mathcal D-\lambda\Pi^2+(a-k)\|\xi\|_n^2
+          -C_0\|F\|^2/(4b)-\mathfrak r^2/(4p_0).
+\]
+\end{theorem}
+
+\begin{proof}
+Integrating \(\Delta'=\epsilon\gamma\) from either endpoint bounds
+\(|\Delta|\) by \(\eta\) times the smaller mass to the endpoints.
+Concavity of \(\gamma\circ G^{-1}\) gives
+\(1-s\eta\le\gamma(x_s)/\gamma(x)\le1+s\eta\).
+Integrating \(\dot x_s=\Delta/\gamma(x_s)\) yields
+\(|x_1-x-P|\le D_\eta |P|\).
+
+For the frozen transport cost
+\(\int C_{g_0}(x_s,T(x))(1+s\epsilon)\,dG\),
+integrate the term involving \(\epsilon\) by parts. The explicit
+source derivative cancels because
+\(\partial_x x_s=(1+s\epsilon)\gamma(x)/\gamma(x_s)\).
+At \(s=0\) the remaining derivative equals
+\[
+ \sum_j f_j[C_{g_0}(q_j,T^-)-C_{g_0}(q_j,T^+)]-\int\Delta T'F\,dx
+ =\sum_j f_j(\mathbb E_j B_j-\mathbb E_{j+1}B_j)
+ \ge-\mathfrak r\sqrt{\mathcal D}.
+\]
+The equality uses \(B_j'=T'F\) against the incident rank hats.
+At \(s\) the increase in the derivative is
+\[
+ 2a\sum_j b_j f_j(x_s(q_j)-q_j)+2a\int\Delta T'(x_s-x)\,dx.
+\]
+Its integral in \(s\) is at least \(A_\eta\mathcal D+
+(al/\tau)\|P\|^2\) since \(2\int_0^1(1-s)/(1+s\eta)\,ds=A_\eta\).
+
+Refitting saves \(\int pU^2/(1+h)\le\ell/\rho\) by
+\(g_s-g_0=sU/(1+sh)\). At the new masses the action tangent is
+\(-2\langle Y,\xi\rangle_n\), with \(Y=a(x_1-x)+D-F/2\).
+Keep \((a-k)\|\xi\|_n^2\) and complete the squares on group means
+and centered directions. The remaining charge is bounded above by
+\(\tau(\|EY\|^2/k+\|CY\|^2/(k+c))\). Split this squared norm with
+Cauchy weights \(1,u,v,w,b\) for the terms
+\[
+ aP+CD+R_i/\sqrt{m_i},\quad a(x_1-x-P),\quad
+  \sum_{j\sim i}u_{ij}/\sqrt{m_i},\quad r_i/\sqrt{m_i},\quad -F/2.
+\]
+At most two edges meet each group. Use \(1+1/t,1+t\) on the squared
+norms of \(aCP,CD\). Combining with the slope payment gives the
+source term \((L-H)\|P\|^2-L|A|^2\). Apply Lemma~\ref{chord:lemma},
+\eqref{chord:form}, and
+\(p_0\mathcal D+\mathfrak r^2/(4p_0)\ge\mathfrak r\sqrt{\mathcal D}\).
+\end{proof}
+
+\subsection{Bounds for the change of one Gaussian receiver}
+
+Now \(k_t(y)=\phi(y-t)\) with \(\phi\) standard normal. Let \(p_i\)
+be the old observation density from group \(i\), including mass, \(g_i^*\)
+its own posterior mean, and \(p'=\sum_i(1+\epsilon_i)p_i\). Given
+\(y\), draw \(s,t\) independently in the respective groups \(i,j\)
+from the conditional laws. Put
+\(K_{ij}=\mathbb E[(t-s)((y-s)(t-y)-1)\mid i,j,y]\). Then
+\begin{align}
+ \sqrt{m_i}(ED)_i
+   &=-\frac{1}{2\sqrt{m_i}}\sum_{j\ne i}\sum_{l\ne j}
+     (\epsilon_j-\epsilon_l)\int K_{ij}\frac{p_i p_j p_l}{p p'}\,dy,
+       \label{chord:response}\\
+ U&=\sum_{i<j}(g_j^*-g_i^*)(\epsilon_j-\epsilon_i)p_i p_j/p^2 .
+ \label{chord:cov}
+\end{align}
+Indeed \(\mathbb E[(t-s)(t-y)\mid y]=(g-s)(g-y)+g'\) for a fitted
+posterior. Its integral against \(\phi(y-s)\) is \(e_g(s)\) by
+Gaussian integration by parts. The \(s\)-derivative gives the kernel
+and a term \(y-s\) whose integral vanishes. Subtract the posterior
+weights at \(0,1\) and use \(K_{ii}=0\). The covariance identity
+follows by independent posterior draws.
+
+For \(j=i+1\) put \(q=p_i+p_j,\ q'=(1+\epsilon_i)p_i+(1+\epsilon_j)p_j\).
+Retain the terms of \eqref{chord:response} with repeated group, using
+\(qq'\) as denominator. At the two ends \(a'=i,j\) these coefficients
+of \(h_i^*\) are
+\[
+ -\frac1{2\sqrt{m_{a'}}}\int K_{ij}
+                      \frac{p_i p_j p_{a'}}{q q'}\,dy .
+\]
+Both signs agree by antisymmetry. Use interval midpoints and radii
+for \(r_{a'i},t_{a'i}\). For the adjacent diagonal of
+\(\ell=\int pU^2\), take the upper
+\(z_i=\int p_i^2p_j^2(g_j^*-g_i^*)^2/q^3\).
+
+\paragraph{Centered response.}
+At weights \(1+s\epsilon\), set
+\[
+ (\mathcal B_s w)(u)=\int [1+(u-g_s(y))(y-u)]w(y)\phi(y-u)\,dy .
+\]
+Then \(D=\int_0^1(\mathcal B_s\dot g_s)(T)\,ds\),
+\(\dot g_s=U/(1+sh)^2\), and
+\(\|\dot g_s\|_{L^2(p(1+sh))}^2\le\ell/(1-s\eta)^3\).
+If \(\Lambda\) bounds the squared norm of \(C\mathcal B_s\) to the
+reweighted source space, returning to old weights costs at most
+\(1/(1-s\eta)\) in square. Integrate \((1-s\eta)^{-2}\) before
+squaring to get \(\|CD\|^2\le\Lambda\ell/\rho^2\).
+
+Write \(\mu_i\) for the group mean action, \(V_i=T-\mu_i\),
+\(|V_i|\le H_i\), \(v_i=\mathbb E_i V_i^2\),
+\(m_{ij}=\mathbb E_i V_i^j\). Here \(m_{ij}\) are moments of the
+trial action. At \(z=y-\mu_i\), \(G_s=g_s(y)-\mu_i\), the kernel
+divided by \(\phi(z)\) has coefficient
+\[
+ a_{ik}=(k+1)\mathrm{He}_k(z)-G_s\mathrm{He}_{k+1}(z)
+\]
+of \(V_i^k/k!\), by the Hermite generating function. If
+\(\|a_{ik}\|_{L^2(\phi)}\le C_{ik}\), the following bound suffices,
+\begin{align}
+ \Lambda=\max_i e^{v_i/2}
+ \bigg(&\sqrt{v_i C_{i1}^2+|m_{i3}|C_{i1}C_{i2}+m_{i4}C_{i2}^2/4}
+    +\sqrt{m_{i4}}\sum_{k\ge3}H_i^{k-2} C_{ik}/k!\bigg)^2 .
+ \label{chord:center}
+\end{align}
+For a test \(w\) with zero mean on every group, the adjoint squared
+norm is at most
+\[
+ \sum_i (1+s\epsilon_i)m_i e^{v_i/2}
+ \int \phi(z)\left|\mathbb E_i\left[w
+                \sum_{k\ge1}a_{ik} V_i^k/k!\right]\right|^2 dz .
+\]
+This follows by weighted Cauchy--Schwarz with the reweighted group
+densities and Jensen's \(p_i/m_i\ge e^{-v_i/2}\phi(z)\). Apply
+Cauchy--Schwarz in the group to the first two terms together,
+then the triangle inequality and
+\(\mathbb E_i V_i^{2k}\le m_{i4}H_i^{2k-4}\) for \(k\ge3\).
+This proves \eqref{chord:center} and the factorial estimates below
+justify the expansion in norm.
+
+The cross term in \(\|a_{ik}\|^2\) is nonpositive by
+\(\int G_s\mathrm{He}_k\mathrm{He}_{k+1}\phi\ge0\).
+Integrating
+\[
+ (\phi\mathrm{He}_k^2)'=\phi(k\mathrm{He}_{k-1}
+\mathrm{He}_k-\mathrm{He}_k\mathrm{He}_{k+1})
+\]
+against \(G_s\)
+proves this inductively since \(g_s'\ge0\). Bound \(G_s^2\) by
+the posterior second moment around \(\mu_i\). For \(k=1,2,3\)
+take
+\begin{align*}
+ C_{ik}^2={}&(k+1)^2 k!+H_i^2(k+1)!+1\\
+ &+\frac{\tau}{\rho}\sum_{j:\,|j-i|=1}
+   (|\mu_j-\mu_i|+H_j)^2
+   \int \phi(z)\mathrm{He}_{k+1}(z)^2
+             \frac{p_j}{p_i+p_j}\,dy .
+\end{align*}
+The unit term covers nonneighbors below. When the trial action
+diameter is at most \(90\), take
+\(C_{ik}=\sqrt{k!}(k+1+90\sqrt{k+1})\) for \(k\ge4\).
+With \(H_i\le .24\) the successive ratios in the sum from four
+are at most \(.24(1.2)/\sqrt5<.16\). Thus its tail from four is
+bounded by \(51H_i^2\).
+
+\paragraph{Remote estimates.}
+Assume adjacent means increase by \(6.5\) to \(8.8\), absolute
+adjacent log mass ratios are at most \(1.5(d_*-.24)\) at mean gap \(d_*\), every intermediate
+mass is at least the smaller endpoint mass, \(H_i\le.24\),
+\(v_i\le.005\), and \(\eta\le.032\). On a window of \(d\ge2\)
+edges let \(a',c'\) be the two extremes, \(b'\) any interior
+group and \(m_*\) the minimum mass. Write
+\[
+ W_d=1.15 e^{-(d-1)6.26(6.26-1.50)},\qquad s_d=9d+1 .
+\]
+The integral of \(p_{a'}p_{c'}/(m_*p_{b'})\) is at most \(W_d\)
+even including two Jensen factors and \((\tau/\rho)^2\). Indeed
+let \(U,V\) be the sums of \(d_*-.24\) over the two strings
+from the respective ends to \(b'\). The ratio
+\(m_{a'}m_{c'}/(m_*m_{b'})\) is at most \(e^{1.5\max(U,V)}\). For actions \(s,t\)
+in the extreme groups,
+\[
+ \frac{\phi(y-s)\phi(y-t)}{\phi(y-\mu_{b'})}
+ =\phi(y-s-t+\mu_{b'})e^{-(\mu_{b'}-s)(t-\mu_{b'})}.
+\]
+The product in the negative exponent is at least \(UV\).
+Each sum is at least \(6.26\) times its number of edges. Therefore
+\(UV-1.5\max(U,V)\ge6.26(6.26-1.5)(d-1)\), using
+\(k(d-k)\ge d-1\) for \(1\le k<d\). The shifted center lies in
+the window. Hence \(|K_{ij}|\) within the window costs an additional
+factor at most \((s_d+2)^3\), by
+\(\mathbb E s_d((s_d+|Z|)^2+1)\) with \(Z\) standard normal.
+
+For an adjacent pair the denominator difference is exactly
+\[
+ p_i^2p_j\left(\frac1{qq'}-\frac1{pp'}\right)
+ =\sum_{l\ne i,j}\frac{p_i p_j p_l}{p q}
+ \left(\frac{p_i}{p'}+\frac{(1+\epsilon_l)p_i p}{p'q'}\right).
+\]
+The bracket costs at most \(1/\rho+\tau/\rho^2\) and both \(p,q\)
+dominate the middle density of each triple. For the other omitted
+terms of \eqref{chord:response}, use \(p'\ge\rho p\) and cancel
+the middle density. With a repeated group cancel one copy and retain
+an intervening density in the remaining denominator. The multiplier
+from the mass difference and prefactor is at most
+\(\|\epsilon\|_{[a',c']}/m_*\). For fixed offsets the sum of
+squared window norms over output groups is at most
+\((d+1)\|\epsilon\|^2\). There are at most \((d+1)^3\) offset
+triples for either contribution. In the square of \eqref{chord:cov}
+all omitted products span at least two edges. Bound two densities
+by \(p\), retaining both extremes, then use \(p\ge p_{b'}\).
+The two differences cost at most \(4\|\epsilon\|_{[a',c']}^2/m_*\)
+and there are at most \((d+1)^4\) offset quadruples.
+
+For the nonneighbor part of \(C_{ik}^2\), insert \(p_i/m_i\) by
+Jensen. The shifted center has distance at most \(8.8(d-1)+.48\)
+from \(\mu_i\). The identity \(\mathrm{He}_j(x)=
+\mathbb E(x+\mathrm i Z)^j\) and two normal eighth norms below
+\(1.8\) give the polynomial factor \((8.8(d-1)+4.1)^8\).
+Thus the mean, energy and Hermite series have respective terms
+\[
+ W_d(d+1)^{7/2}(2/\rho+\tau/\rho^2)(s_d+2)^3,\quad
+ 4 W_d(d+1)^5s_d^2,\quad 2 W_ds_d^2(8.8(d-1)+4.1)^8.
+\]
+Each ratio is at most \(2^{10}e^{-6.26(6.26-1.5)}<.001\). The first
+terms divided by \(.999\) are below \(1.81\cdot10^{-7}\),
+\(4.63\cdot10^{-8}\), \(.074\). This proves the unit allowance
+and allows \(\delta_m=\delta_e=10^{-6}\).
+
+\paragraph{Pair integrals.}
+For adjacent \(i,j\), let \(d=\mu_j-\mu_i\),
+\(a_1=d/2+\log(m_i/m_j)/d\), \(a_2=d-a_1\), and
+\(p_\circ=m_i\phi(a_1)=m_j\phi(a_2)\). For observation
+\(\mu_i+a_1+h\) put \(x=a_1+h,\ y=a_2-h\) and
+\[
+ A_k=\mathbb E_i[\mathrm{He}_k(x-V_i)e^{xV_i-V_i^2/2}],\qquad
+ B_k=\mathbb E_j[\mathrm{He}_k(y+V_j)e^{-yV_j-V_j^2/2}].
+\]
+Use \(u=e^{-dh}\), \(D_0=B_0+uA_0,\ P_0=e^{-a_1h-h^2/2}/D_0\),
+\(X=A_1B_2+A_2B_1,\ Y=A_1B_0+A_0B_1\). The needed dimensionless
+integrals \(M_i,M_j,E_*,L_{ik},L_{jk}\) have integrands
+\begin{align*}
+ &\frac{P_0 X}{2D_0}\frac{q}{q'}(uA_0,B_0),\qquad
+ P_0u(Y/D_0)^2,\qquad
+ P_0(B_0\mathrm{He}_{k+1}(x)^2,A_0\mathrm{He}_{k+1}(y)^2).
+\end{align*}
+To see this use \((v+w)(vw-1)=v(w^2-1)+w(v^2-1)\) for the two
+observation displacements and multiply by the likelihoods.
+The two endpoint coefficients are
+\(-p_\circ M_i/\sqrt{m_i},-p_\circ M_j/\sqrt{m_j}\), the energy
+coefficient is \(p_\circ E_*\), and the centered integrals are
+\(\phi(a_1)L_{ik},\phi(a_2)L_{jk}\). For \(h<0\) reflect the entire
+pair, including the centered actions, and integrate at \(-h\).
+This keeps \(u\le1\) in the numerical calculation.
+
+For real nodes, use \(q/q'\in[1/\tau,1/\rho]\).
+Taylor expansion of the integrand in \(A_k\) with respect to
+displacement at zero has derivative of order \(l\) equal to
+\(\mathrm{He}_{k+l}(x)\). Take terms through order four with
+remainder bounded by
+\[
+ m_{i4} H_i e^{|x| H_i}
+       \mathcal H_{k+5}(|x|+H_i)/120,
+ \qquad
+ \mathcal H_r(v)=\sum_{j=0}^{\lfloor r/2\rfloor}
+       \frac{r! v^{r-2j}}{2^j j!(r-2j)!}.
+\]
+Use \(A_0\ge e^{-v_i/2}\) and the corresponding bounds with
+reflected odd moments on the right.
+
+For \(1.8<a_1,a_2<5.85\), the trapezoid \(h=j/25,\ |j|\le225\)
+has absolute error below \(10^{-6}\) on every dimensionless integral.
+To verify this, fix the exact weights and use the original analytic
+integrands on \(|\Im h|\le .27\). The scaled absolute likelihood
+sums of the two groups at this complex observation are denoted by
+\(P_r,Q_r\), after division by \(p_\circ\). Both denominators
+\(q/p_\circ,q'/p_\circ\) dominate \((P_r+Q_r)/4\) and
+\(\rho(P_r+Q_r)/4\) respectively in modulus, by rotating about the
+midpoint of the two supports. Indeed \(\cos(.27\cdot9.28/2)>1/4\).
+Write \(r=|\Re h|,\ T_0=8+r\). Hermite factors of order \(k\le4\)
+are bounded by \(T_0^k\) by their polynomials. The smaller of
+\(P_r,Q_r\) is at most \(e^{.045+.24(5.85)-1.56r-r^2/2}\)
+by taking the group away from the displacement.
+
+For the means the numerator in the density representation before
+division by the two denominators is bounded by
+\(P_r Q_r(P_r+Q_r) T_0^3\). For the energy the bound before division
+by three denominators is \(4P_r^2 Q_r^2 T_0^2\). The centered term
+uses one denominator and the corresponding numerator bound is
+\(e^{.0025}P_r Q_r T_0^8\) by Jensen on the real axis. Hence the
+three multipliers on \(\min(P_r,Q_r)\) are at most
+\(16T_0^3/\rho,256T_0^2,4e^{.0025}T_0^8\). This gives a common
+envelope \(70\cdot8^8 e^{-r^2/2}\).
+Periodize at step \(1/25\), shift each nonconstant Fourier integral
+to the appropriate boundary of the strip, and bound the real lattice
+tails by decreasing integrals. The error is at most
+\[
+ 2\cdot70\cdot8^8\sqrt{2\pi}
+   \left[(e^{2\pi(.27)25}-1)^{-1}+Q(9)\right]<2.91\cdot10^{-9},
+\]
+where \(Q\) is standard normal survival. The strip proof holds
+before interval evaluation and uses the analytic continuation
+without taking absolute values inside a denominator.
+
+\subsection{One matrix for thirteen groups}
+
+Use the trial and reference centers in Section~\ref{sec:thirteen}.
+The phase column includes only the inner eight cuts. Every cut
+enters the remaining columns. Take
+\[
+ \eta=.032,\quad c=.60,\quad l=.027,\quad k=.03975,\quad
+ (u,v,w,b,t)=(.016,.022,.0002,.020,1.5)
+\]
+in Theorem~\ref{chord:comparison}. Here the weight called \(b\)
+is distinct from the phase. Take
+\[
+ \lambda=.04,\quad \Lambda=.055,\quad
+ \delta_m=\delta_e=10^{-6},\quad \beta=.975,\quad p_0=.008 .
+\]
+The single closed interval from zero to .000247 gives a lower
+.065633 on all successive scaled determinant ratios and a
+centered upper .053164. Reflecting source and action at once
+gives the negative phase half. No physical symmetry is needed.
+
+\begin{proof}[Verification]
+The coefficients satisfy the geometric conditions above. Lengths
+are between \(6\) and \(8.6\), jumps exceed \(6\), and the trials
+have radii less than .15 around the phase-dependent constant
+coefficients. Each trial endpoint is within .21 of its stated
+comparison center, and monotonicity gives the whole band. For
+neighboring comparison centers at distance \(D_c\) the tests give
+\[
+ 6.54<D_c<8.8,\qquad
+ |\log(m_i/m_{i+1})|+\log(\tau/\rho)
+          <D_c(D_c/2-2.80).
+\]
+These facts allow an independent fixed-mass estimate to be used
+on the full action segment.
+
+For reproducibility, the following details specify all scalar
+enclosures. Evaluate each polynomial at the phase midpoint and
+bound its change by the cell radius times an interval derivative
+bound. The slope test subtracts from the linear coefficient the
+absolute higher coefficients multiplied by \(j^2\) or \(j(j+1)/2\)
+for Chebyshev or Legendre, then divides by the source half-length.
+The derivatives satisfy these bounds by the cosine formula and
+telescoping \(P'_{j+1}-P'_{j-1}=(2j+1)P_j\) for the Legendre
+polynomials of modulus at most one. Thus the two endpoint traces
+enclose a panel. For endpoint density divided by mass and conditional
+mean distances use the four corners in start and length. A positive
+shift at fixed length tilts the distance from the start toward
+smaller values. Increasing length at fixed start truncates less,
+and in the distance from the far endpoint both tilts toward larger
+values and truncates less. The endpoint density ratios follow
+by integrating density relative to that endpoint. At fixed lengths
+the adjacent log mass ratio increases with the cut since its derivative
+is the difference of conditional means, right minus left, divided
+by \(25\). Mass at fixed length is maximized at the closest allowed
+start to a centered interval.
+
+On a panel parameterized by \(x=y+h_0 z\), \(-1\le z\le1\),
+let \(\alpha=yh_0/25,\ \lambda_0=h_0^2/50\). At the phase midpoint the
+conditional moments \(u_j\) of \(z\) satisfy \(u_0=1,\ u_{-1}=0\)
+and
+\[
+ 2\lambda_0 u_{j+1}=
+ h_0[(-1)^j\gamma(y-h_0)-\gamma(y+h_0)]/m_i
+                     -\alpha u_j+j u_{j-1}
+\]
+by integration by parts. Integrate the action polynomial and its
+first four centered powers this way. Let \(s\) bound
+\(2|\Delta\alpha|+|\Delta\lambda_0|\) on the phase cell using
+derivative bounds, and let \(e\) bound the corresponding sum
+of absolute changes of the nonconstant coefficients. At fixed \(z\)
+the normalized density ratio \(R\) to the midpoint law has mean one
+and \(\sup R/\inf R\le e^s\). These properties also hold on each
+fixed subinterval after conditioning. Thus
+\(\mathbb E(R-1)^2\le(\sup R-1)(1-\inf R)\le\sinh^2(s/2)\).
+With midpoint variance \(v_0\) the nonconstant action mean changes
+by at most \(e+\sqrt{v_0}\sinh(s/2)\). The centered action changes
+by at most \(d_*=2e+\sqrt{v_0}\sinh(s/2)\). The standard deviation
+lies in \(e^{\pm s/2}\sqrt{v_0}+[-e,e]\) by minimization over
+constants. The fourth root of the fourth central moment lies in
+\(e^{\pm s/4}m_4^{1/4}+[-d_*,d_*]\) by the triangle inequality,
+using midpoint fourth moment \(m_4\). Expanding a cube bounds the
+third moment change by
+\[
+ (e^s-1)\sqrt{v_0m_4}+3e^s(d_*v_0+d_*^2\sqrt{v_0})+d_*^3 .
+\]
+
+Split each panel at its physical midpoint. At any phase the
+matrix of \(\mathcal U_i\) in \(\zeta_i=(f_{i-1},f_i)^\top/\sqrt{m_i}\)
+is
+\[
+ \sum_{k=0}^2 (d_{k+1}-d_k)\frac{m_i}{\gamma(t_k)}
+             h_k h_k^\top,\qquad
+ h_k=\frac1{m_i}\binom{G(q_i)-G(t_k)}{G(t_k)-G(q_{i-1})}.
+\]
+Each component of \(h_k\) varies from its phase midpoint value by
+a factor in \([e^{-s},e^s]\) or remains zero. The same bound applies
+to \(m_i/(h_0\gamma(t_k))\), the reciprocal conditional density in
+\(z\). It also applies to \((d_{k+1}-d_k)/h_0\), a sum of conditional
+mean distances to \(t_k\) in the affine coordinate. Thus each entry
+of the displayed matrix divided by \(h_0^2\) varies by a factor in
+\([e^{-4s},e^{4s}]\). Only the two conditional means and Gaussian
+endpoint evaluations are required at the phase midpoint.
+
+For the mean and energy terms write \(E_i^*=\sqrt{m_i}\epsilon_i\),
+\(\nu=\log(m_i/m_j)\), \(j=i+1\). Then
+\[
+ v^{(1)}=e^{\nu/2}E_j^*-E_i^*,\qquad
+ v^{(2)}=E_j^*-e^{-\nu/2}E_i^*
+\]
+are \(\sqrt{m_i}h_i^*,\sqrt{m_j}h_i^*\).
+Multiply respectively by \(-\phi(a_1)M_i,-\phi(a_2)M_j\), taking
+midpoint and radius of \(M\) before multiplication. Average the two
+equivalent energy expressions \(\phi(a_l)E_* (v^{(l)})^2\).
+For the centered bound use \(e^{v_i/2}\le400/399\) in
+\eqref{chord:center}. These enclosures give the displayed centered
+bounds and the matrix \(\mathcal Q\).
+
+Finally enclose the symmetric matrix \(\beta I-\mathcal Q\) and
+column \(p_*\) entrywise as
+\((M\pm R)/L_0,\ (q\pm r)/L_0\), respectively, by rounding endpoints
+out to multiples of \(2^{-40}\) with \(L_0=2^{41}\).
+The resulting centers and radii are integers. By \(2|xy|\le x^2+y^2\)
+the first matrix dominates \((M-\operatorname{diag}(R\mathbf1))/L_0\).
+Also
+\[
+ (p_*^\top X^*)^2\ge
+     ((q^\top X^*)^2/2-|r|^2\mathcal D)/L_0^2 .
+\]
+Consequently \eqref{chord:form} holds if the integer matrix
+\[
+ 50 L_0(M-\operatorname{diag}(R\mathbf1))+qq^\top-2|r|^2 I
+\]
+is positive definite. Test all leading principal minors by
+fraction-free elimination with exact integer division. The pivot
+lower is the least ratio of successive minors divided
+by \(50 L_0^2\), rounded down to millionths. All tests pass and
+\(L>H\). Here \(A_\eta-\beta-p_0-.04(.08)^2\) exceeds
+the claimed .006 rank gain, and \(C_0/(4b)\) is below the stated charge of 345.
+Apply Theorem~\ref{chord:comparison}.
+\end{proof}

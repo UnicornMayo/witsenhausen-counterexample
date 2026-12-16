@@ -1,0 +1,5 @@
+Rays.py 589f1fd006f4d185e932f815a49b253ef29469dd0ef53a12ccb0e2aaff4240af
+drift affine chord [1.04471843171e-5 +/- 2.45e-18] [0.000647457347463 +/- 4.38e-16]
+matched both methods on 33 cells, error below [1.578598363e-15 +/- 1.39e-25]
+drift affine chord [8.25323349125e-6 +/- 2.19e-18] [0.000443179226515 +/- 2.90e-16]
+matched both methods on 33 cells, error below [1.578598363e-15 +/- 1.39e-25]

@@ -1,0 +1,1053 @@
+\section{Cost bounds along a sequence of branches}\label{app:branch-costs}
+We prove the lower bound of Section~\ref{sec:final} for a minimizing
+policy. First we use stationarity on a half-line to bound the spacing
+of consecutive group means. We then remove the dependence on the
+action distribution within each group by estimating the effect of
+refitting the estimator. This leaves two means and three switches
+for each neighboring pair. With the means fixed, the switch locations
+determine both masses. The risk coefficients depend on these masses
+only through their ratio. This gives a Hessian correction of rank at
+most two in cumulative probabilities.
+
+Keeping the positive terms in that comparison will also bound the
+spacing between means and the error in predicting the sender's action.
+The numerical checks cover the last group, neighboring pairs and
+the stability estimate. See Section~\extref{sup:costs} and
+Section~\ref{sec:stability}.
+
+\subsection{Spacing of adjacent group means}\label{sec:means-cost}
+
+\begin{cor}[Mean spacing and switch location]\label{cor:retained-spacing}
+Use the outward coordinates of Proposition~\ref{prop:retain}, reflecting
+state and action on the left. For successive group means $z,z'$ on
+$[p,q],[q,\sigma]$ with shared switch $q=x_{\mathrm{sw}}$, we have
+$d=z'-z>5.80$, $|q-z-d/2|\le0.60$, $z-p\le4.40$ and $\sigma-z'\ge2.16$.
+For $z\ge10$ we have $d>6.10+0.15(\min(z,12)-10)$.
+\end{cor}
+\begin{proof}
+Write $y,b$ for the risk centers and $m,n$ for the masses.
+By \eqref{eq:branch-means} and \eqref{eq:exterior-mean}, shifts from
+the centers have modulus below $0.16$ and exterior shifts lie in
+$(-0.16,0.035)$. The end lengths follow from the switch radii, since
+$4.19+0.16<4.40$, $2.38-0.16>2.16$ for central groups and
+$4.35+0.035<4.40$, $2.20-0.035>2.16$ outside. Whenever $d>5.80$,
+testing the opposite center at $q$ as in Section~\ref{sec:contact-slopes}
+gives $0.0384u^2\le0.17+0.04(d-u)^2$ for
+$u=q-z-0.16,z'-q-0.16$. This fails at $u=d/2+0.44$ by concavity
+and the endpoints $d=5.80,8.26$, proving the midpoint bound.
+
+Pairs from the central list have $z<10$ and site gap above $6.156$ by the averaged
+spacing test in Section~\extref{sup:spacing}. If $y<0$ then $b>0$ since the selected center has modulus
+below $3.50$, so undoing the site shifts only increases the gap.
+Otherwise it loses at most $7.50/76$. Thus \eqref{eq:branch-means} gives
+$d>6.156-0.16-\max\{0.16,7.50/76+0.045(2.095)\}>5.80$.
+Consider the first violation of the spacing assertion on either
+side. It must occur at an appended pair, with $y>7.50$, $4.90\le d\le6.40$
+and $z-p\ge5.80/2-0.60=2.30$ by the preceding switch.
+The radii and test at $u=3.64$ give $9.70\le q<z+3.80<20.80$.
+Testing $u=h-0.035$ with $h=z'-q$ gives $h<3.61$ since both shifts
+are below $0.035$.
+
+\paragraph{The fitted estimator gives a lower bound.}
+Split at $q$, writing $p_-,p_+$ for observation densities with original
+masses on $X<q,X\ge q$, and $g_-,g_+$ for their fitted estimators.
+For observation $w$ put $t=\log(p_+/p_-)$, $K(t)=(2\cosh(t/2))^{-1}$.
+By order and \eqref{eq:score}, $dt/dw=\Delta=g_+-g_-\ge d-0.75$,
+so $t$ ranges over $\R$. With $g$ the full fitted estimator,
+\eqref{eq:station}, \eqref{eq:translation-sensitivity} and conditional variance give
+\[
+ D:=\frac{0.04}{n}\int_q^\infty(S(x)-x)\,dG(x)
+ =\frac1n\int\sqrt{p_-p_+}\,K(t)(g'-1)\,dt,\qquad g'\ge K(t)^2\Delta^2.
+\]
+
+The identity compares the first variation of the control cost under translation of the whole
+outer population with the change in estimation cost. The positive
+part of the integral is large when the two conditional estimators
+are well separated. To bound their separation, use the following
+estimate for the displacement of a conditional mean under a Gaussian
+likelihood.
+
+For arbitrary $A>0,v\ge0$ and centered $U$ with $|U|\le A$,
+$\E U^2\le v$ and $x\ge0$,
+\begin{equation}\label{eq:posterior-shift}
+ \frac{\E[Ue^{xU-U^2/2}]}{\E e^{xU-U^2/2}}
+ \le J_{\rm sh}(x;A,v):=ve^{v/2}\left(\frac{e^{Ax}-1}A+\frac A2\right).
+\end{equation}
+Apply Jensen to the denominator and subtract $U$ inside the numerator, using the chord of $e^{xU}$
+for $U\ge0$ and $e^{xU-U^2/2}\ge1+xU-U^2/2$ otherwise.
+
+On the other hand, the conditional mean of the initial state beyond
+$q$ bounds $D$ from above. The preceding switch supplies a lower
+bound on the log mass ratio $L=\log(m/n)$, so these two estimates
+cannot be attained together. Specifically, Section~\extref{sup:refit}
+gives $D\ge F(d,L)>U(q,h)\ge D$ for the first violating pair.
+This proves the spacing assertion and hence the switch bound.
+\end{proof}
+
+\subsection{Risk and refitting for two adjacent groups}\label{sec:cost-refit}
+
+Translate the atoms of masses $m,n$ to $0,d$ and write
+$L=\log(m/n)$, $p(y)=m\phi(y)+n\phi(d-y)$, $r=n\phi(d-y)/p$, $s=1-r$.
+Write $H_j$ for the probabilists' Hermite polynomials, defined by
+$\exp(ty-t^2/2)=\sum_{j\ge0}H_j(y)t^j/j!$.
+Measure displacement $\delta$ inward from zero (reflect and negate $L$ at $d$).
+Since $r'=drs=-dr_L$, integration by parts gives the excess risk
+of the fitted estimator $dr$ over zero as
+\[
+ \int\phi(y-\delta)(d^2r^2-2d\delta r)\,dy
+ =d\int\phi(y-\delta)r(d-y-\delta)\,dy=\sum_{j\ge0}c_j\delta^j.
+\]
+Put $K(t)=(2\cosh(t/2))^{-1}$, $a=d/2$, $S_0=\phi(a)e^{-L/2}$.
+Then $\phi(y)r=S_0e^{-(y-a)^2/2}K(d(y-a)-L)$, so
+$V=\int\phi r=e^{-d^2/8-L/2}\E K(dZ-L)$ for standard normal $Z$.
+With $B=-\partial_L$ (in this paragraph), integration by parts gives
+$\int\phi r H_j=d^jB^j V$. Hence $yH_j=H_{j+1}+jH_{j-1}$ gives
+\begin{equation}\label{eq:price-heat}
+ c_j=d\int\phi r P_j=\frac{d^j}{j!}[d^2B^j(1-B)-2j B^{j-1}]V,\quad
+ P_j(y)=\frac{(d-y)H_j(y)-jH_{j-1}(y)}{j!},
+\end{equation}
+omitting terms with factor $j$ at zero. Section~\ref{sec:even-kernel}
+evaluates this identity for all $d>0,L\in\R$. Write $(A,\alpha,\beta)=(c_0,c_2,c_3)$.
+By Taylor's theorem there is a least $\beta_4\ge0$ making
+$\sum_{j=0}^3c_j\delta^j-\beta_4\delta^4$ a lower bound on $|\delta|\le0.39$.
+
+\begin{lem}[Fourth-order bound on the reduction from refitting]\label{lem:refit}
+For $5.80\le d\le8.5$ and arbitrary $m,n>0$, spread each atom by a displacement $\widetilde V_i$ measured inward,
+of mean zero, $|\widetilde V_i|\le0.38$, $\nu_i=\E \widetilde V_i^2\le0.011$ and $\E \widetilde V_i^4\le0.071\nu_i$.
+Writing $h=(d-7.34)_+$ and $R=m\nu_1^2+n\nu_2^2$,
+refitting saves at most $(1.234+0.15h)R$.
+\end{lem}
+\begin{proof}
+Use Section~\ref{sec:refitting} with inward coordinates $x_1=x,x_2=d-x$ and
+$1+F_i=\E e^{x_i\widetilde V_i-\widetilde V_i^2/2}$.
+Jensen gives $1+TF\ge e^{-0.0055}>0.9945$, so by
+\eqref{eq:relative-refit} it suffices to bound $\|(TF)'\|_p^2$.
+Put $b_j=H_j/j!$, $k=0.071$, $a=0.267$. Through degree four
+$F_i=\nu_i f$ with $f=b_2+t b_3+v b_4$,
+$(t,v)=\E(\widetilde V_i^3,\widetilde V_i^4)/\nu_i$ (omit zero variances).
+Since $t^2\le v\le k<a^2$, the triangle with vertices
+$(\pm a,a^2),(0,-a^2)$ contains $(t,v)$.
+For $j\ge5$ the coefficient of $b_j$ is bounded by $\nu_i k(0.38)^{j-4}$.
+Thus \eqref{eq:posterior-derivative} bounds the squared derivative norm
+of the tail by $R\omega^2$ with
+$\omega^2=k^2(0.38)^2(5+d^2/4)/(120\cdot0.97)
+\le0.0108^2+0.00003h$ (successive ratio below $0.03$).
+
+For inward polynomials $f(x),g(d-x)$ set
+$\mathcal A f=df'-f''-(1+x(d-x))f/2$ with inward derivatives,
+$e_f=\int\phi(f')^2$, and reflect for $g$. We claim
+\[
+ \|(sf+rg)'\|_p^2=me_f+ne_g-\int prs(f-g)(\mathcal A f-\mathcal A g).
+\]
+Indeed for $u=f-g$ in common coordinates the correction integrates
+$-u'^2-du(f+g)'-d(s-r)uu'+d^2rsu^2$ against $prs$.
+Integrate $-u'^2$, then $(dr-x)uu'$ by parts using $(prs)'=(ds-x)prs$.
+
+The correction to the separate derivative norms contains
+both diagonal and cross terms. For the cross term, polarization leaves a
+polynomial under a symmetric Gaussian factor. For the diagonal term,
+one more integration by parts turns the dependence on the masses into
+averaging against the probability density $r'$. Thus we can estimate
+both terms uniformly in the mass ratio.
+
+With $h$ as in the statement, Section~\extref{sup:refit} bounds the squared
+norm through degree four by $BR$ with $B=1.203+0.14h$.
+Combining this with the tail gives
+
+$(\sqrt B+\omega)^2\le1.01B+101\omega^2\le0.9945(1.234+0.15h)$.
+\end{proof}
+
+\paragraph{Fourth moments on the retained branches.}
+By Proposition~\ref{prop:retain}, $|\widetilde V|\le0.375$
+and $\nu=\E\widetilde V^2<0.0107$ under each conditional law.
+On a state interval of length $W\le8.76$ with conditional density $p$,
+put $u=\widetilde V^2-\nu$, $U'=up$, $U=0$ at both ends and $v=U/\sqrt p$.
+Integration by parts and Wirtinger give
+\[
+ -\int u'U=\int u^2p=\int(v'-xv/50)^2
+ \ge(\pi^2/W^2+1/50)\int v^2 .
+\]
+Indeed, with $s$ distance from the left end expand
+$\int(v'-(\pi/W)\cot(\pi s/W)v)^2\ge0$.
+The boundary terms vanish since $v$ is Lipschitz and zero there.
+Thus $(\pi^2/W^2+1/50)\int u^2p\le\int(u')^2p\le4(0.047)^2\nu$
+by Cauchy--Schwarz and the slope bound, so $\E \widetilde V^4\le0.071\nu$.
+
+Thus Lemma~\ref{lem:refit} applies. Write $c=1.234+0.15(d-7.34)_+$.
+By Theorem~\ref{thm:neighbors} sum adjacent fitted costs and subtract
+the isolated interior costs, each at most $\nu/(1+\nu)$ per unit
+mass by linear regression. This gives a lower bound consisting of
+$\nu$ per unit mass plus, for each neighbor, the expected excess
+risk at the two-atom estimator less $\eta\nu^2$, where
+$\eta\ge c-0.494$. Indeed $1/(2(1+\nu))>0.494$.
+For an absent neighbor take zero excess risk and $\eta=0.50$.
+
+\subsection{Gaussian mixtures and uniform risk bounds}\label{sec:risk-coefficients}
+
+Use either orientation and put $s=L/d$, $Y=a+s+t/d$, $a=d/2$.
+Let $J_\ell^K=\int K(t)^\ell e^{-(Y-a)^2/2}\,dt$ for $\ell=1,3$,
+with normalized averages $\langle\cdot\rangle_\ell$. Then
+$C=d\int\phi r=S_0J_1^K\le\pi S_0$ and $c_j=C\langle P_j\rangle_1$.
+The weight $K^3$ will control derivatives.
+
+The product $\cosh(t/2)=\prod_{j\ge0}(1+t^2/((2j+1)\pi)^2)$ follows
+by factoring $[(1+t/(2n))^n+(1-t/(2n))^n]/2$ at the imaginary roots
+of moduli $2n\tan((2j+1)\pi/(2n))$, $0\le j<\lfloor n/2\rfloor$.
+Their squared reciprocals are dominated by $1/((2j+1)\pi)^2$.
+Thus $(2K)^\ell$ averages $e^{-Ut^2/2}$, with $U$ a sum of
+independent exponentials of means $2/((2j+1)\pi)^2$, each repeated
+$\ell$ times. After normalization $K^\ell$ is a variance mixture of
+centered normals. The integrals of $K,K^3$ are $\pi,\pi/8$ and their normalized second
+moments $\pi^2,\pi^2-8$, respectively, by $K''=K/4-2K^3$ and
+$\int e^{ut}K(t)\,dt=\pi\sec(\pi u)$ for $|u|<1/2$ (Section~\ref{sec:even-kernel}).
+
+For a component of variance $V$ put $B=d^2/(d^2+V)$.
+Completing the square multiplies its weight by $\sqrt B e^{-Bs^2/2}$
+and gives $Y\sim N(x,1-B)$, $x=a+Bs$. Write $\E_\ell$ for the
+resulting mixture average. The excess risk in Section~\ref{sec:cost-refit} is thus
+$C\E_1 f(\delta)$, since the integrand under the normalized $\phi r$ law
+is $(d-Y-\delta)e^{Y\delta-\delta^2/2}$ after extracting $C$. Here
+\[
+ y=d-x,\quad c=2-B,\quad f(t)=(y-ct)e^{xt-Bt^2/2},\qquad
+ F_j=[t^j]f(t),\quad c_j=C\E_1 F_j .
+\]
+
+When $|s|\le1$ the weight increases in $B$, so the tilt decreases
+the mean of $1-B$. By Jensen applied before tilting to
+$V/(d^2+V)$ and $(1+V/d^2)^{-1/2}$, with $m_1^K=10,m_3^K=2$,
+\[
+ \E_\ell(1-B)\le\frac{m_\ell^K}{d^2+m_\ell^K},\qquad
+ \frac{e^{-s^2/2}}{\sqrt{1+m_\ell^K/d^2}}\le
+ \frac{J_\ell^K}{\int K^\ell}\le e^{-s^2/2}.
+\]
+Also $R=J_1^K/J_3^K\le8$ by pairing opposite $t$, since $K^2$ and
+$e^{-t^2/(2d^2)}\cosh(st/d)$ both decrease with $|t|$ for $|s|\le1$.
+
+\paragraph{Two inequalities for the risk coefficients.}
+For the ranges $5.8\le d\le6.4$ and $6.4\le d\le8.26$ take, respectively,
+\[
+ (a_0,b,|L|_{\max},w,k)=(2.9,0.008,4.5,0.78,0.85),
+ \quad (3.2,0.00125,6.75,1.055,0.33).
+\]
+Section~\ref{sec:three-cuts} proves the mass bounds independently.
+Write $\Gamma=b(1+e^{-L})$, so $m\Gamma=b(m+n)$.
+To control the cubic and its remainder simultaneously, we show
+\[
+ \alpha-0.936|\beta|-0.855\beta_4\ge-0.03,\qquad \beta_4\le\Gamma .
+\]
+
+For the proof, Section~\extref{sup:coefficients} bounds the fourth-order
+remainder separately for each normal component. Two allowances suffice.
+One keeps the quadratic and cubic terms together when we complete a
+square. The second is proportional to the combined mass after multiplication
+by $m$. This removes a dependence on the individual masses in the
+switch comparison.
+
+\subsection{A lower bound at a fixed action mean}\label{sec:at-mean}
+
+Fix the two neighboring means and compare the sender's action
+with a linear function of the initial state. The following completion
+of squares gives a bound for every action profile with the prescribed
+mean. Its positive remainder measures the deviation from a quadratic
+function.
+
+Under the conditional law write $\widetilde V=V-z$,
+$\E\widetilde V=0$, $\nu=\E\widetilde V^2\le v$, $|\widetilde V|\le r$.
+For nominal coefficients $\widehat\alpha_i$, reference state mean $b$
+and $0<u\le2v/3$ put $D=1.04+\sum_i\widehat\alpha_i>0$,
+$\widetilde v=0.04(X-b)/D$, $|\widetilde v|\le h$.
+Use both sides in the same coordinates by negating $\beta$ on the left.
+On each side with $\eta\ge0$ put $\chi=\Delta_\alpha-2\eta u$,
+$\Delta_\alpha=\alpha-\widehat\alpha$ and choose
+\[
+ 0<\ell\le0.52+\alpha-|\beta|(r+2h)-2\beta_4(r+h)^2-\eta(2u+8v).
+\]
+Define
+\begin{align*}
+ T&=2\chi\widetilde v+3\beta(\widetilde v^2-u),\qquad w=A+\eta u^2+S,\\
+ S&=\chi\widetilde v^2+\beta(\widetilde v^3-3u\widetilde v)
+       -2\beta_4\widetilde v^4-T^2/(4\ell).
+\end{align*}
+With $\delta=\widetilde V-\widetilde v$, $W=\E\widetilde v^2$, the
+cost per unit mass is at least $\E[0.04(X-z)^2-D\widetilde v^2]$
+plus, on each side,
+$\E[w+\ell(\delta+T/(2\ell))^2]-2\eta(W-u)^2$.
+
+Indeed centering permits $X-b$ in the mixed term and subtraction of
+$3u\beta\widetilde V$. Split $D\delta^2$ as
+$(0.52+\widehat\alpha_i)\delta^2$ per side. Expand the cubic
+with quadratic remainder $(\widetilde V+2\widetilde v)\delta^2$,
+use $\widetilde V^4\le2\widetilde v^4+2(r+h)^2\delta^2$ and
+$\nu^2=2u\nu-u^2+(\nu-u)^2$, then complete the square.
+Here $(\nu-u)^2\le2(W-u)^2+8v\E\delta^2$ by
+$(\nu-W)^2\le2(\nu+W)\E\delta^2$ if $\nu+W\le2v$.
+Otherwise $W>v\ge\nu$, and if $\nu<u$ also $W>2v-u\ge2u$.
+
+\subsection{Scalar comparison and the exterior half-lines}\label{sec:terminal-cost}
+At an interior switch we compare the two groups that meet there.
+At the last switch the exterior half-line takes the place of a
+second group. We choose a reference cost for each group so that
+these two comparisons can be added without counting any cost twice.
+
+\paragraph{Assigning costs to the two switches.}
+We keep each correction integrated over the actual group until
+we reach a terminal switch. In Proposition~\ref{prop:local}, let
+$[p,q]$ have mean action $z$ and write $z'$ for the mean on the
+right, or $\varnothing$ at the right end. Assume the reference
+identity $H_z:=\int_{\ell(z)}^{r(z)}F_z\,dG=v(z)+v(-z)$ and take
+$\eta_0=\eta_i=0$. Choosing the signed error in that proposition
+with equality gives
+\[
+ \varepsilon_{z,z'}=-\int_p^{\ell(z)}\delta_{z,z'}\,dG-a_1D_{-z}(-p).
+\]
+For $\Psi_z(p,q)=a_1[D_{-z}(-p)-D_z(q)]$ the right contribution is
+\begin{equation}\label{eq:side-cost}
+ T=v(z)+\int_{r(z)}^q F_z\,dG+\int_p^q\delta_{z,z'}\,dG
+       -a_0D_z(q)+\Psi_z(p,q).
+\end{equation}
+The transfer $\Psi$ cancels with its reflection in the same group.
+At a terminal switch we may replace the signed error by an upper
+bound when returning to the expression in Proposition~\ref{prop:local}.
+
+\paragraph{Choosing a Bellman potential.}
+Write $v(z)=H_z/2+p(z)$, where $p$ is odd since $H_{-z}=H_z$.
+Begin with $p=0$ and subtract the desired lower bounds from the
+pair and stopping costs, including any allowed errors in the costs.
+At fixed means take separate infima over the switches and any other
+free parameters. Denote the resulting bounds by $c(z,y)$ for an
+outward pair and $b(x)$ for stopping. By \eqref{eq:side-cost},
+introducing $p$ adds $p(z)-p(y)$ at a shared switch and $p(x)$
+at a terminal switch. We seek a split for which both bounds
+are nonnegative, or equivalently
+$p(y)-p(z)\le c(z,y)$ and $-p(x)\le b(x)$.
+
+\begin{prop}[Existence of a split]\label{prop:boundary-split}
+On a bounded symmetric interval suppose every edge $z\to y$
+ends at $y>0$ and advances by at least a fixed positive distance.
+Stopping is allowed only at nonnegative means. Assume the costs
+are bounded below and each nonnegative mean admits a finite path
+to a stop. Set $b=+\infty$ where stopping is forbidden. Define
+\[
+ A(x)=\min\{b(x),\inf_{x\to y}(c(x,y)+A(y))\},\qquad x\ge0.
+\]
+An odd $p$ satisfying these inequalities exists exactly when $A(0)\ge0$ and
+$A(a)+c(-a,y)+A(y)\ge0$ for every $-a\to y$ with $a>0$.
+\end{prop}
+\begin{proof}
+The recursion terminates since path lengths are bounded.
+Iteration gives $p(x)\ge-A(x)$ for $x\ge0$. Thus $A(0)\ge0$
+and $c(-a,y)\ge p(y)+p(a)\ge-A(y)-A(a)$.
+Conversely put $p(x)=-A(x)$ for $x>0$ and extend by oddness.
+The recursion covers all positive departures and stops.
+At zero use $A(0)\ge0$. The remaining inequalities are precisely
+the crossing tests.
+\end{proof}
+
+Separate infima permit successive pairs to choose different switches.
+We use the recursion to suggest a potential along a single reference
+path, then test that potential at every admissible switch.
+
+\paragraph{Reference intervals and costs.}
+Apply Proposition~\ref{prop:local} with $dG=\gamma\,dx$,
+$J_0=0.16691$, $a_0=0.005$, $a_1=0.08$ and zero errors
+$\eta_0,\eta_i$ in that proposition. Below, $\eta_i$ denotes the
+coefficient of the variance term on side $i$.
+We write $l(z)$ for the left reference switch $\ell(z)$ of that
+proposition and reserve $\ell$ for the quadratic coefficient in
+the preceding subsection. To specify a reference pair at each mean,
+first choose the switch locations. Then choose the next mean by
+matching its left switch to the current right switch.
+Take $R(z)=2.244+\sqrt{1+((z+6.8)/21.2)^2}$,
+$r(z)=z+R(z)$, $l(z)=-r(-z)$. Write $M(z),b(z)$ for the mass and
+conditional state mean on $I_z=[l(z),r(z)]$. Since $|R'|<1$,
+$l(N(z))=r(z)$ determines the next mean uniquely.
+At $(N(z)-z,\log(M(z)/M(N(z))))$ use $(c_0,c_2,c_3)$ of
+\eqref{eq:price-heat} as $(\widehat A,\widehat\alpha,\widehat\beta)$,
+defined even outside the range of the risk estimates. Put
+\[
+ D=1.04+\widehat\alpha(z)+\widehat\alpha(-z),\qquad
+ b=b(z),\quad k=0.04/D,\quad\widetilde v=k(x-b),\quad u=\E_{I_z}\widetilde v^2 .
+\]
+
+For an actual pair take $\ell=0.40$, $\eta=0.74+0.05(d-6.59)^2$,
+covering $c-0.494$ since
+$0.05(d-6.59)^2-0.15(d-7.34)=0.05(d-8.09)^2$.
+For an absent neighbor and for the nominal function $\widehat w_z$
+use $\ell=0.25$ and $(A,\alpha,\beta,\beta_4,\eta)$ equal to
+$(0,0,0,0,0.5)$ and $(\widehat A,\widehat\alpha,\widehat\beta,0,0.82)$,
+respectively. Write $\delta_{z,z'}=w_z-\widehat w_z$ on the right,
+reflecting both coordinates on the left. Always use
+$L=\log(m_{\rm own}/m_{\rm neighbor})$.
+For a group $[p,q]$ of mass $m$, put
+\[
+ F_z=0.04(x-z)^2-D\widetilde v^2+\widehat w_z(x)+\widehat w_{-z}(-x)-J_0,\quad
+ D_z(q)=\int_{r(z)}^q(x-r(z))\,dG.
+\]
+With expectation under the actual group in the second line, we require
+\begin{align}
+ H_z:=\int_{l(z)}^{r(z)} F_z\,dG &= v(z)+v(-z),\label{eq:site-certificate}\\
+ 2m\sum_i\eta_i(\E \widetilde v^2-u)^2 &\le 0.005\{D_z(q)+D_{-z}(-p)\}.\label{eq:site-mismatch}
+\end{align}
+
+The first line splits the reference cost exactly. In the second,
+$\int_{I_z}(\widetilde v^2-u)\,dG=0$ by the choice of $u$, so only
+the intervals swept out by moving the endpoints contribute.
+For each such interval of mass $m'$ and maximum density $p_*$,
+the switch penalty is at least $(m')^2/(2p_*)$ by
+\eqref{eq:initial-intervals}. Section~\extref{sup:nominal}
+uses this estimate to prove \eqref{eq:site-mismatch} and verifies
+that for $0\le z\le26$,
+\[
+ 0.08z\le z-b\le0.14z,\qquad z-b<2.91,\qquad
+ \Var(X\mid I_z)\le4.56,\qquad 0<k<0.036 .
+\]
+By reflection the corresponding bounds hold for negative means.
+In particular $u<0.00591$ and $|\widetilde v|<0.278$ on the
+retained groups, so the indicated choices of $\ell$ are admissible.
+
+Use $\Psi_z(p,q)=0.08[D_{-z}(-p)-D_z(q)]$ in \eqref{eq:side-cost}.
+At $Q=x_{\mathrm{end}}$, Section~\extref{sup:terminal} chooses $\varepsilon_{z,\varnothing}$ so that
+$\int_p^{l(z)}\delta_{z,\varnothing}\,dG+0.08D_{-z}(-p)\ge-\varepsilon_{z,\varnothing}$.
+Hence the end contributes at least
+\[
+ U=v(z)+\int_{r(z)}^Q F_z\,dG+\int_{l(z)}^Q\delta_{z,\varnothing}\,dG
+ -0.085D_z(Q)-\varepsilon_{z,\varnothing}-J_0\bar G(Q).
+\]
+
+\paragraph{A potential from three reference groups.}
+Steps in Section~\ref{sec:three-cuts} start at means at most
+$17$ and advance by at least $5.8$, suggesting three steps from
+$z\ge0$ for Proposition~\ref{prop:boundary-split}.
+On $I_y$, minimizing $\int[c h^2-0.08(x-y)h]\,dG$ over centered
+$h$ for $c>0$ gives $h=0.04(x-b(y))/c$ by completing the square.
+Take $c=D(y)$ for the predictor, but keep only the incoming
+constant and stiffness for the last group. Thus put
+\begin{gather*}
+ T_3(y)=\int_{I_y}\left[0.04(x-y)^2-J_0+\widehat A(-y)
+ -\frac{0.0016(x-b(y))^2}{1.04+\widehat\alpha(-y)}\right]dG,\\
+ V(z)=-H_{N(z)}-H_{N^2(z)}-T_3(N^3(z)),\qquad
+ V^*(z)=H_z-V(-z).
+\end{gather*}
+Use $v(z)=V(z)$ for $z>0$, $v(z)=V^*(z)$ for $z<0$ and
+$v(0)=H_0/2$. This gives \eqref{eq:site-certificate} since $H_z=H_{-z}$.
+The strict bounds below at zero hold for both limits and their average.
+Section~\extref{sup:nominal} verifies positivity of the
+denominators along the whole reference continuation.
+
+\paragraph{The overlap with the last group.}
+To use Corollary~\ref{cor:stop}, we need an affine lower bound
+on the overlap with each possible action beyond the last switch.
+We first compare this overlap with the two-point cost $f$ of
+\eqref{eq:pair-support}.
+
+\begin{lem}[Two-point lower bound for a terminal group]\label{lem:binary-end}
+Let $\mu_{\mathrm{end}}$ have mass $m>0$, normalized mean zero, variance $\nu$
+and support in $[-R,R]$, $R>0$. For $\lambda>0$, $t\ge3.8$ and
+$Rt/2\le L\le\log(m/\lambda)-\nu/2$,
+\[
+ \frac{B(\mu_{\mathrm{end}},\lambda\delta_t)}\lambda
+ \ge f(t,L)\left(1-\frac{\nu e^{\nu/2}}t
+ \left[\frac R2+\frac{e^{R(t/2+L/t)}-0.96}R\right]\right)_+^2 .
+\]
+\end{lem}
+\begin{proof}
+In \eqref{eq:parallel} reduce the group density to $\lambda e^L\phi(v)$
+by Jensen, retaining its estimator $g$. By Jensen again we obtain
+$f(t,L)(1-\E g(v)/t)^2$ under the normalized weight in
+\eqref{eq:pair-support}. With $u=t(v-t/2)-L$, $K(u)=(2\cosh(u/2))^{-1}$,
+$f(t,L)=t e^{L/2-t^2/8}\int K(u)\phi((u+L)/t)\,du$.
+Pairing opposite $u$ gives $\E e^{Ru/t}\le1$ since $|Rt-L|\le L$.
+Also $\Pr(v<0)\le\bar\Phi(t/2)<0.04$ by increasing tilt in $v$
+from $L=0$, where $K$ reduces both tails about $t/2$.
+Apply \eqref{eq:posterior-shift} at $v_+$ by monotonicity and use
+$e^{Rv_+}\le e^{Rv}+\ind_{\{v<0\}}$.
+\end{proof}
+
+\paragraph{One affine estimate for both tails.}
+Subtract the final mean $z$ from state and action to obtain $x,t$.
+Keep $\mu_{\mathrm{end}}$ at its original mass. The final group has mass $m(c)=\bar G(z-c)-\bar G(Q)$ on $[z-c,Q]$,
+$Q=z+r$. Beyond it $t\ge3.80$ by Proposition~\ref{prop:retain}.
+Here $7.30\le z\le26$, $2.16\le r\le4.81$ and, by
+Corollary~\ref{cor:retained-spacing}, $c\ge d/2-0.60\ge2.30$ for incoming spacing $d$. Put $dG_z(x)=\gamma(z+x)\,dx$.
+
+In Corollary~\ref{cor:stop} take $\alpha_{\mathrm{stop}}=A$.
+The target bound $p+A(H-t)$ may require more mass than $m(c)$.
+We first lower $H$ to an admissible $h$, then charge the difference
+to the adjacent pair. For $z<17$ use
+$(p,A)=(0.17,0.38)$, $w=0.08(H-0.03-x)_+$ and
+$\lambda=A^{-1}\int_{x\ge r}w\,dG_z$. For $z\ge17$ use
+$(p,A)=(0,0.21)$, $w=\min\{A,0.08(H-x)_+\}$ and again
+$\lambda=A^{-1}\int_{x\ge r}w\,dG_z$. In each range Section~\extref{sup:terminal}
+specifies $H=H(z,r)$ and an increasing function $L(h)$ giving the
+required log mass ratio. It verifies the weight constraints and
+the following estimates, with $M=m(3.18)$.
+\begin{equation}\label{eq:mass-stop}
+ M\ge\lambda e^{L(H)+0.0055},\qquad
+ \log(m(c)/\lambda)>2.25\ \text{or}\ 3.2055,\ \text{respectively}.
+\end{equation}
+
+Take the largest $h\le H$ in the domain of $L$ with
+$L(h)+0.0055\le\log(m(c)/\lambda)$. Such $h$ exists by
+\eqref{eq:mass-stop} since the left endpoint values of $L$ are
+$2.029$ and $3.20$, respectively.
+We claim
+\begin{equation}\label{eq:binary-support}
+ B(\mu_{\mathrm{end}},\lambda\delta_t)/\lambda
+ \ge l:=p+A(h-t),\qquad t\ge3.80 .
+\end{equation}
+Section~\extref{sup:terminal} proves \eqref{eq:binary-support}
+by applying Lemma~\ref{lem:binary-end} and interpolating at fixed
+$h-t$ using joint log concavity of $f$.
+
+Since $\int_{x\ge r}w\,dG_z\le A\lambda$, replacing $h$ by $H$ in
+\eqref{eq:stop} costs at most
+\[
+ A\lambda(H-h)\le h_{\rm end}:=
+ \frac{A\lambda[M-m(c)]_+}{\inf L'\sqrt{M m(c)}}
+\]
+since for $h<H$ we have
+$L(H)-L(h)\le\log(M/m(c))\le [M-m(c)]/\sqrt{M m(c)}$
+by \eqref{eq:mass-stop} and $s\le\sinh s$ for $s\ge0$.
+Here $\inf L'$ is taken over the domain of $L$.
+Section~\extref{sup:terminal} gives
+$h_{\rm end}\le0.014[\bar G(z-3.18)-\bar G(z-c)]_+$.
+For $z<17$ use \eqref{eq:failed-step} when the risk is below $p$.
+Completing the square in $w$ costs at most $a(0.03)^2$ per unit mass
+there from displacing the zero of the weight. Thus the discarded
+cost with its share of the excess is at least
+\begin{equation}\label{eq:ray-credit}
+ I-h_{\rm end},\qquad
+ I=\begin{cases}
+ \displaystyle\int_{x\ge r}\min\{0.17+a(H-x)_+^2,a(7.93-x)_+^2\}\,dG_z
+ -0.000036\bar G(Q),& z<17,\\
+ \displaystyle0.04\int_{x\ge r}\big[(H-x)_+^2-(H-2.625-x)_+^2\big]\,dG_z,& z\ge17 .
+ \end{cases}
+\end{equation}
+
+\paragraph{A variational comparison with a remainder.}\label{sec:variational}
+Keeping a convex remainder when predicting a switch will let us
+control its displacement from the prediction. On a
+convex set in a real Hilbert space, for differentiable $J$ and
+differentiable convex $\Phi$, fix a reference point $a$ and put
+\[
+ D_\Phi(x,y)=\Phi(x)-\Phi(y)-\langle\nabla\Phi(y),x-y\rangle,\quad
+ L(x)=\langle\nabla J(a),x-a\rangle+D_\Phi(x,a).
+\]
+
+\begin{thm}[Variational comparison]\label{thm:continuous-switch}
+Suppose $J-\Phi$ is convex and $h$ minimizes $L$ on the set. Then
+\begin{equation}\label{eq:comparison-remainder}
+ J(x)\ge J(a)+L(h)+D_\Phi(x,h).
+\end{equation}
+Suppose also that, for $D>0$, a vector $v$ and common weights
+$w_i\ge0$ summing to one,
+\[
+ J(a)/D\ge v^\top\bar M v,\qquad
+ -L(h)/D\le v^\top\bar B^\top\bar Q^{-1}\bar Bv ,
+\]
+where bars denote weighted averages, $M_i$ are symmetric and $Q_i\succ0$.
+Then
+\[
+ J(x)\ge D\sum_i w_i v^\top (M_i-B_i^\top Q_i^{-1}B_i)v
+       +D_\Phi(x,h).
+\]
+\end{thm}
+\begin{proof}
+The tangent to $J-\Phi$ at $a$ gives $J(x)\ge J(a)+L(x)$.
+By first-order optimality,
+$L(x)-L(h)=D_\Phi(x,h)+\langle\nabla L(h),x-h\rangle\ge D_\Phi(x,h)$.
+For the averaging step put $u_i=Q_i^{-1}B_i v$ and
+$u=\bar Q^{-1}\bar Bv$. The difference between the average penalty
+and the penalty of the averages is
+$\sum_i w_i(u_i-u)^\top Q_i(u_i-u)\ge0$.
+\end{proof}
+
+To combine predictions take $\lambda_i>0$,
+$\Lambda=\sum_i\lambda_i$ and $\Lambda\nabla\Phi(\bar h)=
+\sum_i\lambda_i\nabla\Phi(h_i)$ when possible. Expansion gives
+\begin{equation}\label{eq:common-prediction}
+ \sum_i\lambda_i D_\Phi(x,h_i)=
+ \Lambda D_\Phi(x,\bar h)+\sum_i\lambda_i D_\Phi(\bar h,h_i).
+\end{equation}
+This is the variance identity for $\Phi=\|\cdot\|^2$. For a switch
+$x=G(c)$ take $\Phi'=G^{-1}$ so predictions average in state coordinates.
+
+\begin{lem}[Cost under switch displacement]\label{lem:cut-motion}
+On a box of switch locations $c$ put $x_j=G(c_j)$ with continuous
+density $\gamma>0$. Suppose $\nabla_x^2 J\succeq
+\operatorname{diag}(\lambda_j/\gamma(c_j))$ with $\lambda_j>0$.
+In dimension one it suffices that $J$ be $C^1$ and piecewise $C^2$
+with this bound on each piece. At reference switches $c^*$ set
+$g=\nabla_x J(G(c^*))$ and project $c_j^*-g_j/\lambda_j$
+onto the allowed interval to obtain $h_j$. Then
+\[
+ J(G(c))\ge J(G(c^*))-\sum_j\frac{C_jg_j^2}{2\lambda_j}
+       +\sum_j\lambda_j D_G(c_j,h_j),\qquad
+ D_G(c,h)=\int_h^c(y-h)\,dG(y),
+\]
+where $C_j$ bounds the average density on every initial segment
+from $c_j^*$ towards $h_j$.
+\end{lem}
+\begin{proof}
+In Theorem~\ref{thm:continuous-switch} use
+$\Phi(x)=\sum_j\lambda_j\int^{x_j}G^{-1}(t)\,dt$.
+Then $\partial_j L=g_j+\lambda_j(c_j-c_j^*)$, so the projected
+prediction minimizes $L$. In the direction of $h_j$ the possible decrease per unit of mass
+is bounded by $(|g_j|-\lambda_j|c_j-c_j^*|)_+$. Apply \eqref{eq:initial-intervals} to bound its integral
+against $dG$ by $C_j g_j^2/(2\lambda_j)$.
+\end{proof}
+
+For Gaussian $G$ we may also use a signed estimate. Suppress the index
+and put $u=c^*g/(25\lambda)$. Extend the integral of the possible
+decrease to the unconstrained minimum. At fraction $t$ of that
+segment the density is at most $\gamma(c^*)e^{tu}$. If $u<3$, the loss
+is therefore at most
+\begin{equation}\label{eq:signed-switch-debit}
+ \frac{\gamma(c^*)g^2}{\lambda}\int_0^1(1-t)e^{tu}\,dt
+ \ \le\ \frac{\gamma(c^*)g^2}{2(\lambda-c^*g/75)} .
+\end{equation}
+Indeed $3+2u+u^2/2-(3-u)e^u$ vanishes through order two at zero
+and has third derivative $ue^u$, so is nonnegative on the real line.
+
+\paragraph{The cost of stopping.}
+For $Q=z+r$ put $J(r)=U+I$ and $j(r)=J'(r)/\gamma(Q)$.
+In millionths let $\sigma_{\rm end}$ take the following values.
+At $17$ use the interval on the right, and at other shared endpoints
+either value is valid.
+\[
+\begin{array}{c|rrrrrr}
+z &[7.30,11]&[11,14]&[14,17)&[17,18]&[18,21]&[21,26]\\ \hline
+\sigma_{\rm end}(z)&7.14&1.24&0.3434&0.0171&0.3634&0.738
+\end{array}
+\]
+Then for $2.16\le r\le4.81$,
+\begin{equation}\label{eq:bellman-terminal}
+ U+I\ge10^{-6}(\sigma_{\rm end}(z)-0.78).
+\end{equation}
+Indeed put $R=R(z)$, $q=z+R$, $j_0=j(R)$.
+Take $(\kappa,r_0)=(0.20,3.1)$ before $17$ and $(0.24,3.2)$ thereafter.
+Section~\extref{sup:terminal} proves $j'>0$ and $j'\ge\kappa$
+on $[r_0,4.2]$, with the first inequality on the full interval.
+It checks $R-j_0/\kappa\in[r_0,4.2]$, $\kappa-qj_0/75>0$ and
+\[
+ J(R)-\frac{\gamma(q)j_0^2}{2(\kappa-qj_0/75)}
+ >10^{-6}(\sigma_{\rm end}(z)-0.78).
+\]
+Thus \eqref{eq:signed-switch-debit} applies on the smaller interval,
+and monotonicity of $j$ excludes a smaller value outside it.
+The deduction $h_{\rm end}$ in \eqref{eq:ray-credit} is charged to
+the shared switch in Section~\ref{sec:three-cuts}.
+
+\subsection{Three switches and two group means}\label{sec:three-cuts}
+Write $z'=z+d$, $c=(p,q,s)$ in outward coordinates, $q=x_{\rm sw}$.
+Proposition~\ref{prop:retain} and Corollary~\ref{cor:retained-spacing} give
+$-3.75\le z\le17$, $5.8\le d\le8.26$, $z<12$ if $d\le6.4$
+(the upper bound uses $d<\max(7.70+0.32,8.06+0.160+0.035)$).
+Use $-0.96\le q\le21.81$ and
+\[
+ z-p\in[1.90,4.40],\quad s-z'\in[2.16,4.81],\quad
+ |q-z-d/2|\le0.60,\quad q-z,z'-q\in[1.90,4.81].
+\]
+Put $x_j=G(c_j)$, $(m_1,m_2)=(m,n)=(x_2-x_1,x_3-x_2)$,
+$L=\log(m/n)$. Orient toward $q$, so $(\zeta_i,p_i,q_i,L_i)$ are
+$(z,p,q,L),(-z',-s,-q,-L)$. Section~\extref{sup:curvature} gives $-0.64<L<6.75$ and $L<4.5$ if
+$d\le6.4$ from these intervals alone. Let $J_i$ be \eqref{eq:side-cost}
+with $w-\widehat w$ integrated on $[p_i,q_i]$ using
+$\Gamma_i=(1+e^{-L_i})/800$ in place of $\beta_{4,i}$.
+Use bars for group averages. Since $m_i(1+e^{-L_i})=m+n$,
+Section~\ref{sec:risk-coefficients} bounds the pair below by $J_1+J_2-\varepsilon$, where
+$\varepsilon=0.0135\,\ind_{\{d\le6.4\}}(m+n)\sum_i\overline{\widetilde v_i^4}$
+and $0.0135=2(0.008-1/800)$. Put $\Theta=0.014$. We prove
+\begin{equation}\label{eq:edges-bound}
+ \mathcal J_\theta=J_1+J_2-\theta\,[G(q)-G(z'-3.18)]\ge\varepsilon,
+ \qquad 0\le\theta\le\Theta\,\ind_{\{z'\ge7.30\}} .
+\end{equation}
+Only a last group can require a positive rate, and its mean is at least $7.30$.
+
+\paragraph{Curvature in mass coordinates.}
+Freezing $L$ gives a diagonal Hessian $D_{\rm fix}$ in $x$.
+Set $h=\nabla_xL=(-1/m,1/m+1/n,-1/n)^\top$.
+For $a=m\phi(y),b'=n\phi(y-d)$, differentiating the atomic cost
+$B=d^2\int ab'/(a+b')\,dy=\sum_i m_i A(d,L_i)$ under Gaussian domination gives
+\[
+ \partial_{m_i}B=A(d,L_i),\quad
+ \nabla_x^2 B=-\kappa hh^\top,\quad
+ \kappa=2d^2\int\frac{a^2(b')^2}{(a+b')^3}\,dy,\quad K_i=-A_{L_i}=\kappa/m_i .
+\]
+\begin{lem}[Rank-two correction for moving switches]\label{lem:rank-two}
+Suppose all dependence on the log ratio comes from $B$ and integrals
+of smooth $S_i(y,L_i)$ over the oriented groups. Differentiate in each
+group's own $L_i$ and put $e_i=S_{i,L}/K_i$,
+$f_i=(S_{i,LL}+S_{i,L})/K_i$, $v_i=e_i-\bar e_i$.
+Then $\nabla_x^2\mathcal J_\theta=D_{\rm fix}-\kappa(ht^\top+th^\top)$ with
+\[
+ t_j=h_j u_j^*,\quad u_j^*=(1-\bar f_1-\bar f_2)/2-r_{*,j},\qquad
+ r_*=\left(v_1(p),\frac{v_1(q)+e^L v_2(-q)}{1+e^L},v_2(-s)\right).
+\]
+\end{lem}
+\begin{proof}
+Along a line in $x$ let $E_i$ differentiate just the endpoints,
+so $E_2(P)=P(-s)\dot x_3-P(-q)\dot x_2$.
+Beyond the fixed terms the integral contributes
+$2\dot L_i E_i(S_{i,L})+m_i(\bar S_{i,LL}\dot L^2+\bar S_{i,L}\ddot L_i)$.
+Since $2\dot m_i\dot L_i/m_i+\ddot L_i=\dot L^2$, this is
+$\kappa\bar f_i\dot L^2+2K_i\dot L_i E_i(v_i)$.
+Sum and subtract $\kappa\dot L^2$.
+\end{proof}
+
+Use $S$ of Section~\ref{sec:at-mean} with $\beta_4=\Gamma$, $\ell=0.4$.
+For $\widehat S$ use $\chi=-1.64u$, $\beta=\widehat\beta$,
+$\beta_4=0$, $\ell=0.25$, replacing $\beta$ by $-\widehat\beta(-\zeta)$
+for $\widehat S^{\,o}$. With primes in $\widetilde v$,
+$D_{\rm fix}=\operatorname{diag}(a_j/\gamma(c_j))$ with
+\begin{align*}
+ a_1&=0.08-k_1(S_1-\widehat S_1)'(\widetilde v_1(p)),\qquad
+ a_3=0.08-k_2(S_2-\widehat S_2)'(\widetilde v_2(-s)),\\
+ a_2&=0.08d-0.17+\sum_i
+ \left[k_i(S_i+\widehat S_i^{\,o})'(\widetilde v_i(q_i))-0.08\widetilde v_i(q_i)\right].
+\end{align*}
+Here $-0.08\widetilde v_i$ comes from $-D\widetilde v_i^2$ and the transfer is affine.
+
+\paragraph{Uniform curvature.}
+Set $\Lambda=(0.015,0.04,0.015)$ and $D_j=a_j-\Lambda_j$.
+To retain at least $\Lambda_j/\gamma(c_j)$ of the curvature in each
+coordinate, we will prove $D_j>0$ and bound the loss by a fraction
+of the remaining diagonal.
+The rank-two loss is bounded by $\kappa ww^\top$ for $w=5h/8+4t/5$,
+since the difference is $\kappa(5h/8-4t/5)(5h/8-4t/5)^\top$.
+In general the largest eigenvalue of $uv^\top+vu^\top$ in
+$\R^3$ is $u^\top v+\|u\|\|v\|$, as seen by restricting to their span
+and its orthogonal complement. The square bound lets us estimate the
+three coordinates separately. Put $C=\kappa/\sqrt{mn}$, $U_i/C=1-\tfrac12\sum_j\bar f_j-e_i+\bar e_i$
+and $U_i^*=0.8U_i+0.225C$. This gives
+$Cw=(-U_1^*(p)/m,\allowbreak\sum_i U_i^*(q_i)/m_i,\allowbreak-U_2^*(-s)/n)^\top$.
+Let $R_p,R_q,R_s$ bound $\gamma(p)e^{-L/2}/m$,
+$\gamma(q)(1/m+1/n)$, $\gamma(s)e^{L/2}/n$.
+Cauchy--Schwarz at $q$ gives the first inequality below.
+We prove the second with $\rho=0.99$.
+\begin{equation}\label{eq:cut-loss}
+ C\kappa\sum_j\frac{\gamma(c_j)w_j^2}{D_j}\le
+ R_p\frac{U_1^*(p)^2}{D_1}
+ +R_q\frac{\sum_i e^{-L_i/2}U_i^*(q_i)^2}{D_2}
+ +R_s\frac{U_2^*(-s)^2}{D_3}\le\rho C .
+\end{equation}
+Thus by weighted Cauchy--Schwarz
+$\nabla_x^2\mathcal J_\theta\succeq\operatorname{diag}
+((\Lambda_j+(1-\rho)D_j)/\gamma(c_j))$,
+as required in Lemma~\ref{lem:cut-motion}.
+
+To verify this bound it suffices to control the first two derivatives
+of the risk coefficients with respect to the log mass ratio. The same
+two positive measures as in Section~\ref{sec:risk-coefficients} give
+both derivatives.
+
+In either orientation write $s=L/d$ just for the following identities.
+Since $r(1-r)=K(t)^2$, $K_i=-A_L=2dS_0J_3^K$.
+For $j=2,3$,
+\[
+ -\frac{j!c_{j,L}}{K_i}=\langle H_j\rangle_3-\frac{jR}{d^2}\langle H_j\rangle_1,\qquad
+ -\frac{c_{j,L}+c_{j,LL}}{K_i}=\frac{\langle P_j\rangle_3}d .
+\]
+For the first equality differentiate
+$j!c_j=\int\phi(d^2r^2H_j-2dj rH_{j-1})$ and integrate
+$\int\phi r'H_{j-1}=\int\phi rH_j$ by parts. For the second use
+\eqref{eq:price-heat} and $r_L+r_{LL}=-2r^2(1-r)$.
+Thus for $|s|\le1$, with $M(d,L)=\frac{\pi d}4\phi(a+s)$,
+\[
+ (1-1/d^2)M(d,L)\le K_i\le M(d,L),\qquad
+ 8/\sqrt{1+10/d^2}\le R=J_1^K/J_3^K\le8 .
+\]
+
+Starting with \exteqref{eq:physical-odds}, Section~\extref{sup:curvature} verifies $D_j>0$ and \eqref{eq:cut-loss} on six ranges by bounding
+the density factors and the derivatives separately. In particular the
+curvature holds throughout the box connecting the actual and reference
+switches. The affine term involving $\theta$ does not change it.
+
+\paragraph{Reference switches.}
+Return to $s$ as the outer switch. For $g(c)=\nabla_x\mathcal J_0(G(c))$ differentiate at fixed $L$ and
+add $h(\int S_{1,L}\,dG-\int S_{2,L}\,dG)$, since $m_iK_i=\kappa$
+cancels the atomic terms. Use
+\[
+ p^*=l(z),\quad s^*=r(z'),\quad q_0=\tfrac12(r(z)+l(z')),\quad
+ q^*=q_0-\tfrac94(P-\theta).
+\]
+Take $P$ to be the midpoint polynomial from the enclosure of
+$g_2(p^*,q_0,s^*)$. Its accuracy is immaterial since we recompute
+$g^\theta=g(c^*)-(0,\theta,0)$ at $c^*=(p^*,q^*,s^*)$.
+Put $D=\gamma(z+d/2)$, $\Delta(z)=N(z)-z$, $\delta=d-\Delta(z)$.
+Use \eqref{eq:signed-switch-debit} for $p,q$ and bound the density at
+$s$ by $\gamma(z'+2.16)$. This leaves
+\[
+ \mathcal L_\theta=\frac1D\left[\mathcal J_\theta(G(c^*))-
+ \sum_{j=1}^2\frac{\gamma(c_j^*)(g^\theta_j)^2}
+ {2(\Lambda_j-c_j^*g^\theta_j/75)}
+ -\frac{\gamma(z'+2.16)(g^\theta_3)^2}{2\Lambda_3}\right]
+\]
+and the displacement terms of Lemma~\ref{lem:cut-motion}.
+
+A cubic remainder suffices even without convexity in spacing.
+
+\begin{lem}[Comparison from a reference point]\label{lem:cubic-minorant}
+For $h\in[-L_-,L_+]$, $L_\pm>0$, suppose
+\[
+ F(h)\ge a+bh+ch^2+h^3Q(h),\qquad |Q(h)-q_0|\le r .
+\]
+For $s=\pm1$ put $U_s=a+sbL_s$, $V_s=U_s+cL_s^2$.
+Then $F>0$ if $a>0$ and, for both signs,
+\begin{equation}\label{eq:pair-matrix}
+ 4aV_s>U_s^2,\qquad V_s+L_s^3(sq_0-r)>0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+At $h=sL_s t$, $0\le t\le1$, the lower bound equals
+\[
+ (1-t)(a+U_st+V_st^2)+t^3\big[V_s+sL_s^3Q(h)\big].
+\]
+The quadratic is positive by its discriminant and the bracket is
+positive by the endpoint inequality.
+\end{proof}
+
+\begin{lem}[Comparison of neighboring groups, computer-assisted]\label{lem:pair-test}
+On $[-3.75,0]$ take $\theta=0$, and on $[0,17]$ take
+$\theta\in\{0,\Theta\}$. On each interval use its own limiting
+formula for $v$ at zero. There are admissible reference switches
+with positive denominators such that, for $u=z/17$,
+\[
+ \mathcal L_\theta>\sigma+\mu\delta^2,\qquad
+ \sigma=15\cdot10^{-6}(1-u^4),\qquad
+ \mu=0.068+0.026(1-u^2)^3 .
+\]
+\end{lem}
+\begin{proof}
+
+Subtract $\sigma+\mu\delta^2$ from the normalized comparison
+and expand about the reference spacing $\Delta(z)$. Lemma~\ref{lem:cubic-minorant}
+reduces positivity at every spacing to three strict inequalities on
+each side of this reference. Section~\extref{sup:pairs} proves the bounds
+on the full domains, including admissibility of the switches and positivity
+of the denominators, using the Gaussian expansion of Section~\ref{sec:even-kernel}.
+\end{proof}
+
+\paragraph{The quartic error at short spacings.}
+For $d\le6.4$ the quartic coefficient allowed by
+Section~\ref{sec:risk-coefficients} is larger than the one used in
+$\mathcal J_\theta$. We retain the resulting deduction $\varepsilon$.
+Section~\extref{sup:pairs} proves that
+\begin{equation}\label{eq:short-spacing-cost}
+ 0.068D\delta^2>\varepsilon+15.231\cdot10^{-6}
+ \qquad (d\le6.4).
+\end{equation}
+This is more than the available cost difference even before using
+the positive constant term in Lemma~\ref{lem:pair-test}.
+
+\paragraph{Paying for the last group.}
+For $z>0$ use the better of the two bounds at the actual switches.
+At zero average the two uncharged bounds by affinity in the potential.
+For $z\le0$, $z'\ge7.30$ and $q>z'-3.18$, the inequality
+$q\le z+d/2+0.60$ gives
+$7.30\le d<7.56$ and $-0.26<z\le0$. Thus $\mu>0.0939$ and
+$\Delta(z)<6.5385$ by the endpoint estimate in Section~\ref{sec:stability}.
+Since $z'-3.18>z+d/2>0$, the Gaussian density gives
+\[
+ \Theta[G(q)-G(z'-3.18)]\le0.014(3.78-d/2)D
+ \le0.014(0.13)D<0.0039D(7.30-6.5385)^2 .
+\]
+Thus \eqref{eq:edges-bound} covers $h_{\rm end}$ while retaining
+$0.09D\delta^2$ for $z\le0$ with the original switch predictions.
+
+\paragraph{Smooth potentials.}
+Both formulas give strict bounds at the actual switches at zero,
+including the preceding allowance for the last group.
+By compactness they persist on a common neighborhood of zero.
+Only the first argument can be there, since $z'\ge2.05$ and stopping
+starts at $7.30$. Consequently one may also use a smooth potential.
+Choose a smooth increasing cutoff $\chi$ rising from zero to one
+inside that neighborhood with $\chi(-z)=1-\chi(z)$. Then
+$\chi V+(1-\chi)V^*$ there preserves \eqref{eq:site-certificate}
+and every comparison by linearity.
+
+\subsection{Uniform spacing and stability at a minimizer}\label{sec:stability}
+On the retained interval $I$ define the piecewise quadratic predictor
+$\widehat S=z+\widetilde v-(T_1+T_2)/(2\ell_1+2\ell_2)$, where
+$T_i=2(\Delta_{\alpha,i}-2\eta_i u)\widetilde v+3\beta_i(\widetilde v^2-u)$
+uses the actual means and masses in the group's coordinates.
+Write $c_e=(p,q,s)$ outward. Use $\theta=0$ except on a last pair
+with $z>0$, $q>z'-3.18$, where $\theta=\Theta$.
+Compute $h_{ej}$ for $\mathcal J_\theta$ by Lemma~\ref{lem:cut-motion}
+with $\Lambda=(0.015,0.04,0.015)$ and the references of
+Lemma~\ref{lem:pair-test}. At $z=0$ average both predictions since
+$\partial_h^2D_G(c,h)=\gamma(h)>0$.
+
+\begin{thm}[Spacing and stability, computer-assisted]\label{cor:spacing-surplus}
+At every minimizer the successive mean actions retained by
+Proposition~\ref{prop:retain} have spacings $d>6.4$. The two
+spacings incident to the group selected in Corollary~\ref{cor:middle-centers}
+are below $6.70$. On each side whose starting mean is nonpositive the first spacing
+lies in $(6.46,6.59)$. In particular this holds on both sides at zero.
+Moreover, summing over all retained pairs,
+\begin{equation}\label{eq:joint-stability}
+ \begin{aligned}
+ J_*-0.166911408\ \ge\ &0.65\int_I(S-\widehat S)^2\,dG\\
+ &+\sum_e\left\{0.068\gamma(z+d/2)(d-\Delta(z))^2
+    +\sum_{j=1}^3\Lambda_j D_G(c_{ej},h_{ej})\right\}.
+ \end{aligned}
+\end{equation}
+\end{thm}
+\begin{proof}
+By \eqref{eq:common-prediction} the two squares
+$\ell_i(\widetilde V-\widetilde v+T_i/(2\ell_i))^2$ sum to at least $0.65(S-\widehat S)^2$.
+Integrating with the original masses and using the preliminary
+cost bound of Section~\ref{sec:final}
+gives $J_*\ge0.16690844$ plus this integral, the switch terms and
+the pair bounds $D(\sigma+\mu_*\delta^2)-\varepsilon$, where
+$\mu_*=\mu$ for $z>0$ and $0.09$ otherwise. The feasible policy
+leaves less than $15.231\cdot10^{-6}$. Estimate~\eqref{eq:short-spacing-cost}
+therefore excludes $d\le6.4$, so all $\varepsilon$ vanish.
+
+\paragraph{Three consecutive spacings.}
+Write $-b,b$ for the outward starting means, $0\le b\le3.75$.
+Since $R(z)+R(-z-d)-d$ decreases in $d$ and is convex in $z$,
+testing the endpoints gives $\Delta(-b)<6.5385$, $\Delta(b)<6.620$.
+Both incident coefficients $\mu_*$ are at least $0.09$.
+The corresponding penalties dominate
+\[
+ 0.09\gamma(d/2)(d-6.5385)_+^2,\qquad
+ 0.09\gamma(3.75+d/2)(d-6.620)_+^2 .
+\]
+These increase where positive by logarithmic differentiation on
+$d\le8.26$, exceeding the budget at $6.59,6.70$ respectively.
+Since $\Delta>6.512$, the first penalty also dominates
+$0.09\gamma(d/2)(6.512-d)_+^2$, excluding $d\le6.46$ on that side.
+
+Starting at $-b$ with spacing $d_L$, the next mean
+$y=d_L-b\in[2.71,6.59]$ has a successor since stopping requires
+$y\ge7.30$. The same endpoint test gives $\Delta(y)<6.74$.
+This third spacing is below $7$, since
+$0.068\gamma(10.72)(7-6.74)^2>15.231\cdot10^{-6}$.
+
+\paragraph{First pairs on the two sides.}
+For these pairs we may replace $\mu_*$ by $0.080$ and increase $\sigma$
+by $10^{-6}r$, with $r=0.99+1.65b$ from $-b$ and $r=4.48$ from $b$.
+At zero average these two gains on each side. The first pair from
+$-b$ cannot incur a terminal charge since its next mean is below $6.59$.
+For $|\delta|\ge0.03$ the reduction of the quadratic coefficient
+already frees at least $9\cdot10^{-6}$. For $|\delta|\le0.03$ use
+the three divisions in Section~\extref{sup:pairs} before subtracting
+$\sigma+\mu\delta^2$. Write their lower bound as
+$A+Bh+Ch^2+h^3\sum_j q_j(X)T_j(Y)$ with $\delta=wh$.
+Thus it suffices to verify
+\[
+ Q_*:=(C-0.080w^2)w-0.03\sum_j\|q_j\|>0,\qquad
+ 4(A-\sigma-10^{-6}r)Q_*-B^2w>0 .
+\]
+For each of the three formulas the program checks $w>0$ and these
+two inequalities using the same univariate sign test. On the two
+positive formulas substitute $X=(3.75/17)(X'+1)-1$ with $|X'|\le1$
+to restrict $z$ to $[0,3.75]$. This preserves the uniform error.
+
+The two midpoint moduli are at most $3.295$ and $3.35+b$.
+In millionths the combined gain exceeds $0.349$, since
+\[
+ (0.99+1.65b)\gamma(3.295)
+    +4.48\big(\gamma(3.35)-b\gamma(5)/5\big)>0.349
+\]
+by the positive slope and the value at zero. At zero both moduli
+are at most $3.295$, so averaging preserves the same lower bound.
+Henceforth $\mu_*=0.080$ for just these two pairs.
+
+\paragraph{Combining the two sides.}
+Measure the remaining costs in units of $10^{-6}$. We keep
+$0.068D\delta^2$ on every pair in \eqref{eq:joint-stability}.
+On each side the next mean is $N(z)+\delta$. We compare the
+first three pairs from $-b$ and the first two from $b$ with the
+means obtained by iterating $N$ without errors. In order of
+increasing distance from the selected group, taking the side of
+$-b$ first at each distance, their starting means lie in
+\[
+ [-3.75,0],\quad [0,3.75],\quad [2.71,6.59],\quad
+ [6.40,10.45],\quad [9.11,13.59].
+\]
+If the fourth or fifth pair is missing, its starting mean is the
+last on that side. For this comparison alone assign the missing
+pair $\delta=0$ and its reference contribution
+$F(z)=15(1-(z/17)^4)\gamma((z+N(z))/2)$.
+Indeed $z\ge7.30$ gives $F(z)\le15\gamma(10.50)<0.132$,
+while the terminal gain over $-0.78$ exceeds $1.2$ below $14$
+by Section~\extref{sup:terminal}.
+
+The midpoint moduli are at most $3.30$, $7.10$, $10.09$, $14.58$
+and $17.72$, respectively. Thus $10^6(\mu_*-0.068)D$ dominates
+the corresponding entry of $w=(700,320,160,7,0.18)$.
+Write $W=\sum_i w_i\delta_i^2$.
+The sum of the constant contributions differs from
+\[
+ H(b)=F(-b)+F(b)+F(N(-b))+F(N(b))+F(N^2(-b))
+\]
+by at most $\sum_i a_i|\delta_i|$ for
+$a=(0.31,0.31,0.12,0.073,0.015)$.
+Indeed moving a midpoint by $\delta_i/2$ at a fixed starting mean
+costs at most $0.073|\delta_i|$ since $|\gamma'|\le\gamma(5)/5$,
+and at most $0.015|\delta_5|$ for the last since its midpoint
+stays above $12.31$. Also $0<N'<1.10$ and $|F'|<0.19$ on
+$[2.71,10.45]$, $|F'|<0.04$ on $[9.11,13.59]$ by differentiation.
+The same intervals contain the reference iterates by monotonicity.
+Thus the changes in later starting means cost at most
+$0.19(|\delta_1|+|\delta_2|)+0.04(1.10|\delta_1|+|\delta_3|)$.
+
+On each half of $[0,3.75]$ the degree-six Taylor polynomial
+of $H$ at the center $c$ gives $H>2.266$. With $h=15/16$,
+subtract from $H(c)$ the absolute terms of degrees one through six
+at radius $h$ and $h^7\sup|H^{(7)}|/7!$. Interval evaluation
+of the seventh coefficient over the half gives lower bounds
+$2.2660006,2.2665265$ after subtraction.
+Completing squares costs $\sum_i a_i^2/(0.8w_i)<0.004$
+and leaves $0.8W$.
+
+It remains to see why both ends cannot use the weakest terminal
+bound at little cost. After the above assignments each end
+contributes more than $0.017$ over $-0.78$, and more than $0.34$
+outside $[17,18)$ by Section~\extref{sup:terminal}. If both means
+lie in $[17,18)$, the side of $b$ ends at the second spacing and
+the side of $-b$ at the third by the displayed intervals and
+$d>6.40$. For $b\le3.25$, $N^2(b)\le N^2(3.25)<16.74$.
+For $b\ge3.25$, $N^3(-b)\le N^3(-3.25)<16.74$, and the fifth
+starting mean is at most $6.59-3.25+7=10.34$, so we may raise
+$w_5$ to $7$. In either case a displacement above $0.26$ from
+the reference iterate requires, by Cauchy--Schwarz,
+\[
+ 0.8W>\frac{0.8(0.26)^2}{1/7+1.10^2/160+1.10^4/320}>0.34 .
+\]
+Hence the gain over $J_0$ is at least
+$2.266+0.349-0.004+0.34+0.017-2(0.78)=1.408$
+in the stated units, proving \eqref{eq:joint-stability}.
+
+\end{proof}
+
+Thus $\|S-\widehat S\|_{L^2(I,dG)}<0.00417$. On either incident pair,
+$|q-h_{e2}|<0.152$ since $q,h_{e2}\in[-7.70,7.70]$ gives
+$D_G(q,h_{e2})\ge\gamma(7.70)(q-h_{e2})^2/2$.
+
+\begin{cor}[Spacing as a function of the midpoint]\label{cor:mid-law}
+The equation $d_{\rm ref}((z+N(z))/2)=N(z)-z$ defines an even,
+strictly convex function on $\R$. For the midpoints $m_e$ of the
+successive retained mean actions at any minimizer,
+\[
+ \left(\frac{\sum_e\gamma(m_e)(d_e-d_{\rm ref}(m_e))^2}
+ {\sum_e\gamma(m_e)}\right)^{1/2}<0.039 .
+\]
+\end{cor}
+\begin{proof}
+The map $z\mapsto(z+N(z))/2$ increases onto $\R$.
+Reflection gives $N(-N(z))=-z$. Moreover $N''>0$ by strict
+positivity of $R''$, and $d_{\rm ref}'=2(N'-1)/(N'+1)$
+is strictly increasing with modulus at most $2/21.2$ since
+$N'=(1+R'(z))/(1+R'(-N))$.
+Moving the midpoint by $(d-\Delta(z))/2$ thus gives
+$|d-d_{\rm ref}(m_e)|\le(1+1/21.2)|d-\Delta(z)|$.
+For $b\le1.6$ the midpoint moduli for the first three pairs
+of the proof above are at most $3.30,4.95,10.09$, respectively.
+For $b\ge1.6$ use $1.70,7.10,8.49$.
+Thus $\sum_e\gamma(m_e)>0.123$.
+Apply \eqref{eq:joint-stability} and
+$(1+1/21.2)^2(1.0903\cdot10^{-5})/(0.068\cdot0.123)<0.039^2$.
+\end{proof}

@@ -1,0 +1,53 @@
+PASS authenticated inputs 176 23bd699c16e4e30f9c81975b71ce4d4cc432784002ff14ce72cd5988fe15f5bc
+PASS nine panels cut 0 lower bound on 3.8 times speed 191312176719693/50000000000000
+PASS nine panels cut 1 lower bound on 3.8 times speed 386415212754687/100000000000000
+PASS central trial ranges, speeds, eight cut tolerances
+PASS endpoint margin strictly greater than .00003105
+PASS endpoint margin strictly greater than .0000027
+Phase.py SHA256 2f687d1e00e72381908a710365a1cb4a6ec3eef2522bc3bc564fa437f6f8adb5
+Original checks/two_boxes.py SHA256 64abe936f5c6840f94812146c1e44d91276ecd1559260e91242fc2fe048f28c8
+source 0 [0.009094055539 +/- 1.56e-13]   [0.0008856126004 +/- 4.46e-14]   [0.0001607285303 +/- 4.13e-14]
+source 1 [0.008580354170 +/- 2.12e-13]   [0.0008868459069 +/- 4.98e-14]   [0.0001610270409 +/- 2.06e-14]
+source 2 [0.006059053076 +/- 3.10e-13]   [0.0007285364834 +/- 2.93e-14]   [0.0001243108629 +/- 4.78e-14]
+source 3 [0.004023235878 +/- 1.36e-13]   [0.0004951460598 +/- 1.08e-14]   [7.712484267e-5 +/- 8.93e-16]
+source 4 [0.003007320366 +/- 4.54e-13]   [0.0003792814735 +/- 2.63e-14]   [5.687873185e-5 +/- 4.56e-15]
+source 5 [0.004275949151 +/- 3.28e-13]   [0.0005289883750 +/- 4.60e-14]   [8.372621741e-5 +/- 1.93e-15]
+.68 < [0.688821976 +/- 4.88e-11] to [1.65000006 +/- 1.08e-9] < 1.651
+21 < [21.0344184 +/- 3.44e-8] to [22.6752613 +/- 4.59e-8] < 22.68
+17.55 < [17.5513078 +/- 1.01e-8] to [19.2317721 +/- 1.48e-8] < 19.24
+6.96 < [6.96310391 +/- 4.83e-9] to [7.33736587 +/- 8.47e-10] < 7.34
+3.47 < [3.47999336 +/- 6.05e-10] to [3.89387670 +/- 5.26e-10] < 3.90
+3.25 < [3.25635819 +/- 2.28e-9] to [3.67024153 +/- 2.83e-9] < 3.68
+4.16 < [4.16287344 +/- 3.76e-9] to [4.99247397 +/- 6.51e-10] < 5
+PASS short-chain extension inputs
+pad, movement, predecessor, earlier, q(26) [0.05760000000 +/- 3e-16] [0.4900000000 +/- 3e-15] [0.4957592109 +/- 4.10e-11] [0.001587385550 +/- 3.75e-13] [9.964426317e-8 +/- 6.68e-19]
+PASS completion under the phase and geometry premises
+chain positive spacings 4
+spacings, max z, max projection, beta upper 4 [0.0077183113 +/- 3.81e-11] [0.019855784 +/- 1.54e-10] [1.6500000 +/- 2.04e-9]
+PASS nine panels, wing length, max e0 e1 4 [0.0032338755 +/- 4.69e-11] [0.0070312465 +/- 1.51e-11]
+motion, product, action radius, coverage [0.026800991 +/- 4.24e-10] [0.66114565 +/- 3.19e-9] [0.19736520 +/- 4.38e-9] [0.33254971 +/- 4.31e-9]
+all switch errors enlarged to whole bracket [0.0092273608 +/- 3.24e-11] [0.013323904 +/- 1.95e-10] [0.018129653 +/- 3.64e-10] [0.025304279 +/- 2.15e-12] [0.0093229585 +/- 2.06e-11] [0.013213863 +/- 2.17e-10] [0.018219757 +/- 2.28e-10] [0.026800991 +/- 4.24e-10]
+all mean/action radii [0.13379135 +/- 3.29e-9] [0.13858476 +/- 1.84e-9] [0.14361600 +/- 1.92e-9] [0.15183375 +/- 4.72e-9] [0.19361175 +/- 1.80e-9] [0.13379135 +/- 3.29e-9] [0.13817748 +/- 2.43e-9] [0.14344611 +/- 3.61e-10] [0.15099813 +/- 3.79e-9] [0.19736520 +/- 4.38e-9]
+chain positive spacings 3
+coarse beta upper, first spacing lower upper, excess [3.514181 +/- 2.13e-7] [6.084945 +/- 7.71e-8] [6.901935 +/- 1.53e-7] [0.1264264 +/- 1.04e-8]
+spacings, max z, max projection, beta upper 3 [0.013041754 +/- 5.84e-12] [0.024677456 +/- 2.95e-10] [3.3143990 +/- 1.30e-8]
+short endpoint offset lower and mean discrepancy upper [3.7047325 +/- 3.86e-8] [0.11117306 +/- 5.06e-10]
+PASS nine panels, wing length, max e0 e1 3 [0.0042087620 +/- 1.73e-11] [0.0085404545 +/- 4.86e-11]
+motion, product, action radius, coverage [0.031504162 +/- 2.57e-11] [0.70296373 +/- 8.98e-10] [0.20749555 +/- 2.83e-9] [0.25037420 +/- 2.28e-9]
+all switch errors enlarged to whole bracket [0.0098906179 +/- 1.78e-11] [0.014881289 +/- 2.62e-10] [0.029334700 +/- 2.06e-10] [0.010278978 +/- 2.10e-10] [0.014720527 +/- 3.29e-10] [0.020111959 +/- 2.04e-11] [0.031504162 +/- 2.57e-11]
+all mean/action radii [0.13481955 +/- 4.79e-9] [0.14065319 +/- 4.07e-9] [0.14692254 +/- 4.04e-9] [0.20436044 +/- 1.22e-9] [0.13481955 +/- 4.79e-9] [0.13984432 +/- 3.29e-10] [0.14564713 +/- 5.94e-11] [0.15289159 +/- 2.38e-9] [0.20749555 +/- 2.83e-9]
+noncentral profile count 34
+unresolved terminal lower and upper, alpha lower and upper [31.775636 +/- 4.22e-7] [32.505722 +/- 5.36e-8] [3.9512139 +/- 3.99e-8] [4.6100000 +/- 2.43e-9]
+unresolved terminal lower and upper, alpha lower and upper [31.704689 +/- 2.73e-7] [32.437567 +/- 3.33e-7] [3.9484483 +/- 3.99e-8] [4.6100000 +/- 2.60e-9]
+signed wing 1 projected errors [[-152702, 166918], [-284527, 315098], [-448184, 481603], [-1178192, 2112343], [-252579, 9916], [-366058, 156878], [-343057, 485111], [-951556, 2143855]]
+fourth group [[-29684888, 237624609], [812438, 841464], [41176, 46274], [4135, 5716], [-334, 817], [116, 117]] pressure inputs [[215581760, 216336125], [358693629, 360311217], [31213381, 32004565], [-1, 409029]]
+arm, translated radius and mean error 1 [0.15771858 +/- 1.42e-10] [0.0042570771 +/- 4.92e-11]
+signed wing -1 projected errors [[-153433, 167510], [-286882, 317479], [-454487, 488075], [-1203764, 2157180], [-252884, 11415], [-369502, 158677], [-351298, 489416], [-981603, 2182660]]
+fourth group [[-29770937, 237611725], [816343, 846081], [41422, 46642], [4165, 5774], [-339, 826], [118, 119]] pressure inputs [[215222199, 215986419], [358732258, 360373412], [31216794, 32022812], [-1, 417526]]
+arm, translated radius and mean error -1 [0.14683132 +/- 3.09e-10] [0.0048946118 +/- 4.62e-11]
+PASS central max e0 e1 e2 e3 [0.00017099132 +/- 3.08e-13] [0.00032715429 +/- 3.13e-12] [0.00050348174 +/- 4.76e-12] [0.0021468951 +/- 3.84e-13]
+initial price residual [-0.0016957431 +/- 3.35e-12] [0.0015613546 +/- 3.26e-11]
+STOP before conditional. No budget and no resolved outer switches.
+PASS central inputs before eleven-panel budget only
+PASS direct moment and trace bounds, 61 updates
+PASS signed brackets, action radius .21, weighted mass and central inputs

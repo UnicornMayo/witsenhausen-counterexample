@@ -1,0 +1,372 @@
+\subsection{Transport at fixed conditional ranks}
+Theorem~\ref{thm:slice} requires a tangent bound at every policy
+in a class. To bound the value it suffices to prove the inequality
+at prescribed trials, provided we can match a trial to each
+competitor at the same displacement.
+
+A change in group probabilities alters both the source ranks and
+the information available to the receiver. To separate these
+effects, first redistribute mass while holding each group's action
+profile fixed. Then vary the actions at the new masses.
+
+Use the additive Gaussian channel and a source with a continuous,
+positive, log-concave density \(\gamma\) on a compact interval \(I\).
+Write \(J_I\) for the cost at the original source mass with a
+single MMSE estimator for all of \(I\). The rank
+\(u=r_I(x)=G(x)-G(\inf I)\) runs from zero to \(M=\int_I\gamma\).
+Denote the inverse of \(r_I\) by \(Q\).
+Let a bounded increasing trial \(T\) and bounded competitor \(S\)
+each partition \(I\) into \(N\) consecutive cells of positive mass.
+Each cell determines a group of states and their actions.
+We write \(T(u)\) for the trial action at rank \(u\), and similarly
+for \(S\). The competitor need not be ordered.
+
+\paragraph{Changing the masses.}
+Let \(q_j,x_j\) be the respective boundaries of the trial and
+competitor, and \(f_j=G(x_j)-G(q_j)\) their rank difference,
+with \(f_0=f_N=0\). Interpolate the \(f_j\) linearly in trial rank
+to obtain \(\Delta(u)\). Then \(v=u+\Delta(u)\)
+matches equal conditional ranks within corresponding groups. On
+group \(i\) of trial mass \(m_i\), put
+\[
+ w=v'=1+\epsilon_i,\quad
+ \epsilon_i=(f_i-f_{i-1})/m_i,\quad
+ d\mu=w\,du,\quad n_i=m_i(1+\epsilon_i),\quad
+ \xi(u)=S(v(u))-T(u).
+\]
+First let \(\widetilde T\) assign \(T(u)\) to \(Q(v(u))\), leaving
+\(\xi\) for the second step. Let \(g_0,g_1\) be the MMSE estimators of \(T\)
+under \(du,d\mu\), respectively. With \(p\) the trial observation
+density and conditional moments taken under the original trial, put
+\[
+ L(f)=\int p(y)\frac{\Cov(T,w\mid y)^2}{\E[w\mid y]}\,dy .
+\]
+By \eqref{eq:ortho}, \(L(f)\) is the reduction in cost from replacing
+\(g_0\) by \(g_1\). Indeed for
+\(h(y)=\E[w\mid y]\) the new density is \(ph\) and
+\(g_1-g_0=h'/h=\Cov(T,w\mid y)/h\) by Appendix~\ref{sec:force}.
+
+Write \(B(u)=\int_0^u Q(z)\,dz\) and
+\(D_B(v,u)=B(v)-B(u)-Q(u)(v-u)\). Define
+\[
+ \begin{aligned}
+ C_*(u)&=aT(u)^2+e_{g_0}(T(u))-2a\int_0^u Q(z)\,dT(z),\\
+ R_{\rm cut}(f)&=\int_0^M(w-1)C_*\,du,\quad
+ P_{\rm cut}(f)=2a\int_{(0,M)}D_B(v,u)\,dT(u).
+ \end{aligned}
+\]
+The first step changes the optimized cost by
+\begin{equation}\label{eq:carry}
+ J_I(\widetilde T)-J_I(T)=R_{\rm cut}(f)+P_{\rm cut}(f)-L(f).
+\end{equation}
+For a convex primitive \(\Psi\) of the trial in source coordinates,
+integration by parts gives, for almost every \(u\),
+\(\Psi^*(T(u))=Q(u)T(u)-\Psi(Q(u))=\int_0^u Q\,dT+\mathrm{const}\).
+Thus \(C_*\) is the action term of Appendix~\ref{sec:crossings}
+up to a constant. Reweighting it gives \(R_{\rm cut}\).
+By Lemma~\ref{lem:cross-count} the cost of crossing the threshold at rank
+\(u\) is \(D_B(v(u),u)\). Integrating over levels and multiplying by
+\(2a\) gives \(P_{\rm cut}\), including every jump. Updating the estimator saves \(L(f)\).
+
+Since \(m_i\epsilon_i=f_i-f_{i-1}\), the coefficient of \(f_j\) in
+\(R_{\rm cut}\) is the left group average of \(C_*\) minus the right.
+The source term \(ax^2-2a\Psi(x)\) has derivative \(2a(x-T(r_I(x)))\)
+almost everywhere. Thus at \(x=Q(u)\), \(C_*\) agrees up to a constant with
+\[
+ a(T(u)-x)^2+e_{g_0}(T(u))
+       +2a\int_{q_j}^x(T(r_I(z))-z)\,dz ,
+\]
+the expression \(B_j(x)\) for boundary \(q_j\) in Appendix~\ref{sec:phase-price-D}.
+
+For \(|w-1|\le\eta<1\) put \(d(u)=\gamma(Q(u))\).
+Since \(d'=(\log\gamma)'\circ Q\) almost everywhere is
+nonincreasing, \(d\) is concave. From
+\(|\Delta|\le\eta\min(u,M-u)\), the chords to the two endpoints
+give \(1-t\eta\le d(u+t\Delta)/d(u)\le1+t\eta\) for \(0\le t\le1\).
+Integrating \(B''=1/d\) twice gives
+\begin{equation}\label{eq:ranklower}
+ 2D_B(v,u)\ge \frac{\Delta^2}{d(u)}
+                  \,2\int_0^1\frac{1-t}{1+t\eta}\,dt .
+\end{equation}
+At a boundary \(q_j\) where the trial jumps by
+\(\Delta_j=T(r_I(q_j)^+)-T(r_I(q_j)^-)\), the lower bound on \(P_{\rm cut}\)
+therefore includes \(a\Delta_j f_j^2/\gamma(q_j)\) times the
+integral factor in \eqref{eq:ranklower}.
+
+\subsection{Stability when the receiver updates its estimator}
+Write \(\cR_\mu\) for the minimum mean squared error integrated
+against the new masses, and \(\E_i,\Var_i\) for conditional moments
+within each group. Holding the indicated estimator fixed when
+differentiating the risk, define
+\[
+ F=2a(T-Q(u))+e'_{g_0}(T),\quad
+ A=a[Q(v)-Q(u)]+\tfrac12[e'_{g_0}(T)-e'_{g_1}(T)] .
+\]
+Thus \(F-2A\) is the action gradient after the first step.
+Let \(0<k<a\) and \(c\ge0\). Set
+\[
+ \|h\|_*^2=\sum_i n_i
+ \left(\frac{(\E_i h)^2}{k}+\frac{\Var_i h}{k+c}\right).
+\]
+
+Keep the conditional rank \(t\in[0,1]\) in each group fixed and
+use the mass \(m_i\) and the function \(m_i T_i(t)\) as coordinates.
+Here \(T_i\) and \(S_i\) denote actions at the corresponding ranks.
+Writing \(V_i=n_iS_i-m_iT_i\), we have
+\(n_i\xi_i=V_i-(n_i-m_i)T_i\).
+Thus
+\[
+ \mathcal L_T=R_{\rm cut}(f)+\int F\xi\,d\mu
+\]
+is linear in the coordinate changes. It is the first variation of
+\(J_I\). Indeed on the straight segment in these coordinates the mass
+change is \(sf\) and the action change is
+\(s n_i\xi_i/[(1-s)m_i+s n_i]\). In \eqref{eq:carry} only \(R_{\rm cut}\)
+contributes at first order, and the action derivative at zero is \(F\).
+The bounded interval, positive source density there and bounded actions
+justify this differentiation.
+
+\begin{thm}[Stability under changes of mass and action]\label{thm:joint}
+Suppose the optimized estimation cost satisfies
+\[
+ \cR_\mu(T+\xi)-\cR_\mu(T)
+ \ge \int e'_{g_1}(T)\xi\,d\mu+c\sum_i n_i\Var_i\xi .
+\]
+Let \(\D\) be a positive definite quadratic form on the rank
+differences \(f\) and \(\Pi\) a linear functional on the same space. If
+\begin{equation}\label{eq:input}
+ P_{\rm cut}(f)-L(f)-\|A\|_*^2\ge \lambda\D(f)-\omega\Pi(f)^2 ,
+\end{equation}
+then
+\begin{equation}\label{eq:joint}
+ J_I(S)-J_I(T)-\mathcal L_T+\omega\Pi(f)^2
+ \ge \lambda\D(f)+(a-k)\|\xi\|_{L^2(\mu)}^2 .
+\end{equation}
+In particular, suppose \(\Pi(f)=0\) and set
+\(\rho_R=\sup_{\D(f)\le1}|R_{\rm cut}(f)|\). For \(0<\delta<\lambda\),
+\(0<\sigma<a-k\) and \(w\le\tau\),
+\begin{equation}\label{eq:finaltransfer}
+ J_I(S)\ge J_I(T)-\frac{\tau\|F\|_{L^2(du)}^2}{4\sigma}
+ -\frac{\rho_R^2}{4\delta}
+ +(\lambda-\delta)\D(f)+(a-k-\sigma)\|\xi\|_{L^2(\mu)}^2 .
+\end{equation}
+\end{thm}
+\begin{proof}
+Add the action comparison to \eqref{eq:carry} and subtract
+\(\mathcal L_T\). The remaining action terms are bounded below by
+\[
+ -2\int A\xi\,d\mu+a\|\xi\|_{L^2(\mu)}^2+c\sum_i n_i\Var_i\xi .
+\]
+Reserve \((a-k)\|\xi\|_{L^2(\mu)}^2\) and complete squares separately
+on group means and centered functions. The resulting deduction is at most
+\(\|A\|_*^2\), giving \eqref{eq:joint}. Apply Young's inequality
+to the two terms in \(\mathcal L_T\) to obtain \eqref{eq:finaltransfer}.
+\end{proof}
+
+\paragraph{Why relative motion matters.}
+Along \(s=T+t\xi\) at fixed \(d\mu\), let \(p,g\) be the density
+of observations and the MMSE estimator. Define
+\[
+ h_u(y)=\frac{\phi(y-s(u))}{p(y)}
+       [1+(s(u)-g(y))(y-s(u))],\qquad
+ K(u,v)=\int p(y)h_u(y)h_v(y)\,dy .
+\]
+The action curvature has the form
+\begin{equation}\label{eq:pair-kernel}
+ \tfrac12\frac{d^2}{dt^2}\cR_\mu(s)
+ =\tfrac12\iint K(u,v)(\xi(u)-\xi(v))^2\,d\mu(u)d\mu(v).
+\end{equation}
+Indeed the posterior quotient gives \(\dot g=\int h_u\xi(u)\,d\mu(u)\).
+By \eqref{eq:ortho} the first derivative holds the estimator fixed.
+Half the second derivative is the corresponding diagonal form
+less \(\int p\dot g^2\). A common translation preserves the minimum estimation cost,
+so the mixed derivative with any constant velocity is zero.
+Thus the diagonal multiplier is the row integral of \(K\).
+Bounded signals and velocities give polynomial growth of posterior
+derivatives and Gaussian tails in these integrals.
+
+The kernel can change sign. A sufficient test for the tangent bound
+in Theorem~\ref{thm:joint} is \(K\ge0\) between groups and
+\(n_iK\ge c\) within group \(i\) throughout the segment. Indeed,
+the within-group integral in \eqref{eq:pair-kernel} then contributes
+at least \(c n_i\Var_i\xi\). Integrate twice in \(t\).
+
+\subsection{Choosing a common displacement functional}\label{sec:observe}
+For positive trial jumps \(\Delta_j\) at boundaries \(q_j\), use the rank
+metric suggested by \eqref{eq:ranklower},
+\[
+ \D(f)=a\sum_j\frac{\Delta_j f_j^2}{\gamma(q_j)}.
+\]
+Translating the internal boundaries at unit speed gives rank
+velocity \(v_j=\gamma(q_j)\). Its inner product with \(f\) in this metric
+is \(a\sum_j \Delta_j f_j\). More generally, assign the same
+levels \(c_i\) to successive cells of the two partitions.
+The resulting step functions satisfy
+\[
+ \int_I(A_q-A_x)\,dG=\sum_j(c_{j+1}-c_j)f_j .
+\]
+Thus matching a weighted sum of rank differences equates the means of the
+two step functions. The actual profiles may have different means.
+
+The integer labels in \eqref{eq:clipped} give each central boundary
+unit weight. Thus at equal displacement the sum of the selected
+rank differences vanishes. Enlarging the interval shifts the two
+ranks at each boundary by the same amount. Their differences stay
+fixed, though the end groups and MMSE estimators must be checked anew.
+
+\paragraph{Eliminating changes within groups.}
+Theorem~\ref{thm:joint} compares a trial with one competitor.
+Its last inequality gives a scalar lower bound as in
+\eqref{eq:scalar-price} below when the trials cover the range of the
+displacement. Theorem~\ref{thm:slice} requires a comparison between
+every pair in a convex class. We now use the curvature of the
+optimized cost to identify a single functional for the whole class.
+
+\begin{prop}[Reduction to boundary ranks]\label{prop:schur}
+Let \(\mathcal C\) be a compact convex class in the coordinates
+\((m_i,m_iT_i)_i\) above. Suppose \(J_I\) is continuous and half
+its second derivative along each segment has the form
+\[
+ f^\top D f-2\ip{Uf}{h}+\ip{\mathcal H h}{h}
+\]
+at every interior point. Here \(f\) is the velocity of the cumulative
+masses \(z\), \(h\) the induced action velocity in a Hilbert space,
+\(D\) symmetric, \(U\) bounded and \(\mathcal H\) bounded self-adjoint
+with \(\mathcal H\succeq cI\), \(c>0\). Suppose the Schur
+complement \(\mathcal S=D-U^*\mathcal H^{-1}U\)
+is continuous on \(\mathcal C\). If one unit vector \(p\) gives
+\(\mathcal S|_{p^\perp}\succ0\) everywhere, there is a finite \(\omega>0\)
+such that, with \(r(S)=p^\top z(S)\),
+\[
+ \min_{S\in\mathcal C} J_I(S)=
+ \min_{s\in r(\mathcal C)}\min_{S\in\mathcal C}
+       \{J_I(S)+\omega(r(S)-s)^2\},
+\]
+and each inner objective is convex.
+\end{prop}
+\begin{proof}
+Complete the square to get \(f^\top \mathcal S f+
+\|\mathcal H^{1/2}(h-\mathcal H^{-1}Uf)\|^2\).
+Write \(\mathcal S\) in the splitting \(p\oplus p^\perp\) with diagonal
+blocks \(\alpha,C\) and off-diagonal column \(b\).
+For \(C\succ0\) a second square gives
+\(\mathcal S+\omega pp^\top\succ0\) exactly when
+\(\omega>b^\top C^{-1}b-\alpha\). Compactness gives a common
+choice. Convexity follows along each segment, and \(s=r(S)\)
+removes the penalty.
+\end{proof}
+
+On the unrestricted variation space the first square completion
+also identifies the negative index and nullity with those of \(\mathcal S\).
+Feasibility can restrict the directions. A different eigenvector
+at each policy need not yield a single functional valid on the class.
+
+\paragraph{Minimum cost at fixed displacement.}
+A perturbation along \(p\) need not be the cheapest way to
+realize a specified displacement. For \(\mathcal Q=\mathcal S+\omega pp^\top
+\succ0\), put \(C=p^\top \mathcal Q^{-1}p\) and \(f_t=t\mathcal Q^{-1}p/C\).
+If \(p^\top f=t\), then \(f-f_t\) and \(f_t\) are orthogonal
+in the \(\mathcal Q\)-inner product. Hence
+\begin{equation}\label{eq:price-decomposition}
+ f^\top \mathcal S f=(f-f_t)^\top \mathcal Q(f-f_t)+(C^{-1}-\omega)t^2 .
+\end{equation}
+Thus \(f_t\) minimizes the form at the prescribed displacement
+and \(\omega-C^{-1}\) is the least real coefficient making
+the penalized form nonnegative.
+
+\begin{prop}[Two corrections of a boundary perturbation]\label{prop:corrections}
+Let \(W\) be a real symmetric matrix. For \(\alpha,\beta>0\) put
+\(R=(I-\beta W)(I-\alpha W)\) and \(F_R=\tr R^2\).
+For any unit vector \(y\), with \(\theta=y^\top Wy\),
+\[
+ 1-(\alpha+\beta)\theta+\alpha\beta\theta^2
+ \le y^\top Ry\le\sqrt{F_R}.
+\]
+In particular \(F_R<1\) implies \(W\succ0\).
+\end{prop}
+\begin{proof}
+Expand the product and use \(\|Wy\|^2\ge\theta^2\).
+For the upper bound apply Cauchy--Schwarz to \(R\) and
+\(yy^\top\) in the Frobenius inner product.
+\end{proof}
+
+For \(W=D\mathcal Q D\) with \(D\) a positive diagonal scaling,
+the test sums the squared lengths left after applying the two
+corrections to each coordinate vector. A nonpositive eigenvalue
+would expand or preserve the length in its direction. Only the
+product needs to contract. In Appendix~\ref{sec:central-response}
+we keep the original variables and complete squares in the full
+quadratic form. This also lets us exhibit a direction in which
+the lower estimate is negative before adding the penalty.
+
+\subsection{Growth of the scalar minimum}\label{sec:slices}
+
+It can be easier to evaluate a trial at each displacement than
+to calculate \(S_t^*\). Suppose reflection gives \(P(-t)=P(t)\)
+on a symmetric range. Let \(R\) be a strictly increasing odd function
+on \([-b_*,b_*]\) whose range covers the attainable displacements,
+with \(|R(b)|\le v|b|\). Assume that a comparison at equal
+displacement gives
+\begin{equation}\label{eq:scalar-price}
+ \cJ(S)\ge L+\lambda b^2 \quad\text{when }r(S)=R(b),
+ \qquad P(0)\le L+\varepsilon .
+\end{equation}
+Here \(b\) indexes the trial. The trial need not belong to the
+class, provided the comparison holds for every member at that
+displacement.
+
+\begin{cor}[Local curvature and a global comparison]\label{cor:scalar-growth}
+Let \(\kappa>0\) and \(0<b_0\le b_*\). If
+\(P(t)-\kappa t^2\) is convex for attainable \(|t|\le R(b_0)\)
+and
+\[
+ 0\le\varepsilon\le(\lambda-\kappa v^2)b_0^2 ,
+\]
+then \(S_0^*\) uniquely minimizes \(\cJ\) and
+\begin{equation}\label{eq:growth}
+ \cJ(S)-P(0)\ge \mathcal B(S,S_t^*)+\kappa t^2,\qquad t=r(S).
+\end{equation}
+\end{cor}
+\begin{proof}
+The even convex function on the central interval takes its
+minimum at zero. For \(|b|\ge b_0\), \eqref{eq:scalar-price} gives
+\(P(R(b))-P(0)\ge\lambda b^2-\varepsilon\ge\kappa R(b)^2\)
+whenever \(R(b)\) is attainable. Now use \eqref{eq:slice}.
+\end{proof}
+
+\paragraph{Testing one direction of the second variation.}
+To prove the local premise, it suffices to bound the curvature
+on chords between constrained minimizers. At a point of such a
+chord put \(K=\tfrac12 D^2\cJ\), assuming twice differentiability
+on the interior. Choose a direction \(u\) with \(Dr[u]=1\).
+For \(w\in\ker Dr\), suppose
+\[
+ K[w,w]\ge m\|w\|^2,\qquad |K[u,w]|\le l\|w\|,\qquad
+ K[u,u]\ge c,\qquad m>0.
+\]
+Then for a chord velocity \(d=w+\tau u\), completing the square gives
+\begin{equation}\label{eq:one-row}
+ K[d,d]\ge (c-l^2/m)\tau^2,\qquad \tau=Dr[d].
+\end{equation}
+If \(c-l^2/m\ge\kappa\) along the chord, \(\cJ-\kappa r^2\) is
+convex there. Testing \(P\) at the interpolated policy proves the
+local premise. Thus after controlling the directions at fixed
+displacement, one row of the second variation suffices. There is
+no assumption that the Hessian has a nontrivial kernel.
+
+\paragraph{Restoring the exterior states.}
+Suppose \(\cJ\) uses a retained set of states at its original
+mass. For a restriction \(S\) and an admissible exterior policy
+\(W\), let \(E(S,W)\) be the cost on the exterior with its own
+MMSE estimator plus the last term of \eqref{eq:parallel}. If an unrestricted optimum has
+its restriction in \(\mathcal C\), then
+\begin{equation}\label{eq:completion}
+ J_*=\min_t\{P(t)+\mathcal E(t)\},\qquad
+ \mathcal E(t)=\inf_{\substack{S\in\mathcal C,\ r(S)=t\\ W\ \mathrm{admissible}}}
+ \{\cJ(S)-P(t)+E(S,W)\}\ge0 .
+\end{equation}
+Indeed, group the feasible pairs by their displacement and apply
+\eqref{eq:parallel}. Thus \(\min P\) is a lower bound. Even when
+\(S_0^*\) is unique, restoring the exterior can change both the
+optimal displacement and the minimizing policy at that displacement.
+Fixing \(S=S_t^*\) in the infimum only bounds \(\mathcal E(t)\) from above.

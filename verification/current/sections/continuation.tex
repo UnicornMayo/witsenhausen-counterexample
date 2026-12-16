@@ -1,0 +1,485 @@
+\section{Continuation of the central branches}\label{app:passage}
+We first study the best responses to a fixed estimator. From
+Section~\ref{sec:separated} onward, we use optimality to bound the
+branch slope, prove that a switch occurs and test whether the next
+branch continues through another risk center.
+
+\subsection{Risk derivatives and action displacements}\label{sec:contact-slopes}
+
+Translate the reference action to zero, using the same origin and
+orientation for the state, action and estimate. For an estimator $g$
+of at most linear growth and standard Gaussian noise $Z$, write
+$E(t)=\E(g(t+Z)-t)^2$, $e_0=E(0)$ and $u=t^2$.
+
+\begin{prop}[Risk derivative near a risk center]\label{prop:contact-moments}
+Suppose $E'(0)=0$ and $e_0\le0.17$. Then
+$E'(t)/t>0.5223+3.68(0.17-e_0)$ for $0<t\le0.59$,
+$E'(t)>0.308$ on $[0.59,1.10]$ and $E'(1.10)>0.4226$.
+\end{prop}
+\begin{proof}
+Put $z=Z$, $\chi=e^{-tz-u/2}$, $f=g(t+z)$ and $b=(1-u/2)^2$.
+With $C_2=z+(3t-bz)\chi$, $C_1=1+tz-b\chi$,
+differentiation at fixed observation gives
+\[
+ t(E'(t)-bE'(0))+(3+b)ue_0=2u+t\E(C_2 f^2-2C_1 f).
+\]
+We have $C_2\ge2.4t\chi$ up to $t=1.10$. For $z\ge0$ use $b\le1$.
+For $z<0$, $1/\chi-b\le e^{tz}(e^{u/2}-b)\le1.5u e^{tz}$
+since $e^{u/2}\le1+u/2+u^2/4$ by the ratio test.
+Hence $C_2/(t\chi)\ge3-1.5/e$.
+The minimum of the quadratic in $f$ is $-C_1^2/C_2$, which
+we bound from below using \eqref{eq:major}. With a polynomial $q$
+the resulting integrals reduce to moments of translated
+Gaussians. Section~\extref{sup:derivative} gives the polynomial
+and verifies all three bounds.
+\end{proof}
+
+\paragraph{Displacement and control cost.}
+At a risk center with $e_0\le0.17$ we have $E'(0)=0$.
+If a minimizing action has displacement $0\le t\le0.59$ at
+relative state $h$, then $E'(t)=0.08(h-t)$ gives $t\le\bar s h$.
+For $e_0\le0.11$ we can take $\bar s=0.098$, and for $e_0\le0.17$
+we can take $\bar s=0.133$.
+
+For any $|t|\le0.59$ and $h\ge0$, $E(t)\ge u-u^2$ and $E(t)+a(h-t)^2\ge0.0384\min(h,4.75)^2 .$
+Proposition~\ref{prop:translation} gives the first inequality.
+In the control cost we may replace $t$ by $|t|$ and truncate
+$h$ at $4.75$. Thus it suffices to take $t\ge0$ and $h\le4.75$
+in the lower bound
+$u-u^2+a(h-t)^2-0.0384h^2=(t-0.04h)^2+t^2(0.04-t^2)$. For $t\ge0.20$
+this is smallest at $h=4.75$, where it equals
+$0.0001+(t-0.20)\{t-0.18-(t+0.20)t^2\}$. The factor in braces is positive
+by concavity and its endpoint values.
+
+\paragraph{Switch radii.}
+If two risk centers with risks at most $0.17$ and spacing $5.10\le d\le8.06$
+share a switch with both one-sided limits of $S$ within $0.59$ of their
+respective centers, neither distance from the switch to a center
+(the switch radius) can reach
+$4.75$ since $0.0384(4.75)^2>0.17+a(8.06-4.75)^2$.
+Testing a center with risk at most $P$ at distance $h$ from the switch gives
+\[
+ 0.0384(d-h)^2\le P+a h^2,\qquad
+ h\ge \ell_P(d):=\sqrt{600d^2-625P}-24d.
+\]
+For $0\le P\le0.17$, both $\ell_P(d)$ and $d-\ell_P(d)$ increase.
+For $d\ge5.70$ and one risk at most $0.11$ the corresponding
+radius exceeds $0.45d$ by $\ell_{0.11}(5.70)>0.45(5.70)$ and monotonicity
+of $\ell_{0.11}(d)/d$. Thus the jump is at least
+$(1-0.098(0.45)-0.133(0.55))d>5.03$.
+
+\subsection{Best responses near a risk minimizer}\label{sec:short}
+
+At a risk center with $e_0\le0.17$, orient the coordinates toward a
+minimizing action so that its displacement $t$ is nonnegative.
+Call the action \emph{short} if $t<0.59$ and $E(t)<0.30$, and
+\emph{distant} if $t>t_0=3(4.03)/4$. We prove this dichotomy
+whenever the relative state satisfies $h\le4.40$ or there is
+an action of risk at most $0.17$ in that direction at distance
+$3.60<d\le D=8.06$. In either case a minimizing action with
+$t\le t_0$ satisfies $E(t)\le0.17+at(8.80-t)$. Test the center
+in the first case and a mixture of the two actions with mean $t$
+in the second.
+
+The risk bound alone excludes the upper part of this range.
+For $1.50\le t\le t_0$ it is incompatible with the binary cost
+of distinguishing $t$ from the center. For smaller displacements
+we also use stationarity. A minimizing action must have a risk
+derivative small enough to offset the derivative of the control
+cost. Proposition~\ref{prop:contact-moments} and the curvature
+comparison \eqref{eq:risk-comparison} exclude $0.59\le t\le1.50$
+and give $E(t)<0.30$ below this range. When the competing
+action is at distance $d\le7.70$ the bound improves to $0.27$.
+Section~\extref{sup:derivative} gives the inequalities in each range.
+
+\paragraph{Distant minimizing actions.}
+For $r\ge t_0$, $\mathcal B_1(r)>0.34+ar(4.40-r)$ by
+\exteqref{eq:one-wall} through $4.20$ and \exteqref{eq:distant-quadratic}
+thereafter. Thus testing the center excludes distant minimizing actions through radius $2.20$.
+
+\paragraph{Exclusion of a third minimizing action.}
+For spacing at most $8.06$ between two centers of risk at most $0.17$
+no intermediate minimizing action can be distant from both, even at an isolated tie. Proposition~\extref{prop:balance} with
+$D=4.03$, $w=2$ would require
+$2\mathcal B_2(D)\le5(0.17)+aD^2<1.50$, while
+$\mathcal B_2(D)>0.750$ by the same proposition.
+
+At a risk center $n$ with $e(n)\le0.17$, any minimizing action at $n$
+has risk at most $0.17$ and distance at most $\sqrt{0.17/a}<3.60$.
+Lemma~\ref{lem:gaussian-separation} and $e'(n)=0$ give uniqueness.
+Wherever the dichotomy holds starting at a risk center $y$, strict convexity gives
+at most one short minimizing action at each state. Such actions
+form a \emph{short branch} given by the analytic inverse
+in \eqref{eq:station}. If a distant action minimizes the cost, take the first
+such state by closedness and local boundedness. The inward limit there
+is still short by the dichotomy. Order puts every later action beyond
+the smallest of the distant minimizing actions at that switch.
+
+\begin{proof}[Proof of Theorem~\ref{thm:single-switch}]
+Both points are risk centers and $d>3.60$ by Lemma~\ref{lem:gaussian-separation}.
+By order, the dichotomy and the balanced comparison every minimizing action between
+them is short at one endpoint. These two ranges are disjoint
+and each has at most one minimizing action at any state. Thus the first
+switch gives exactly two minimizing actions, and order precludes a second.
+For $5.70\le d\le7.70$ the short minimizing actions have risk below $0.27$.
+The convex function $d/2-\ell_{0.17}(d)$ is below $0.45$ at
+$5.70,7.70$, so the switch lies within $0.45$ of the midpoint.
+Thus both radii are below $4.30$ and the displacement on a side of risk
+at most $0.11$ is below $0.098(4.30)<0.43$.
+\end{proof}
+
+\subsection{Branch slopes from action separation}\label{sec:separated}
+We now use an optimal sender and its fitted estimator.
+
+\begin{lem}[Variance of a truncated Gaussian]\label{lem:tilted-tail}
+For a Gaussian variable $X_0\sim N(0,\sigma_0^2)$ let $\mathcal V(c)$ be its variance conditional on
+$[c-b,c+b]$, $b>0$. Then $\mathcal V$ decreases for $c\ge0$ and
+$\mathcal V(0)\le U=b^2/(3+2b^2/(5\sigma_0^2))$.
+\end{lem}
+\begin{proof}
+For independent draws $X_1,X_2$ from the centered truncation put
+$v=\E X_1^2$, $M=\E X_1^4$. The density relative to the uniform law
+decreases in $|X_1|$ even after weighting both by $X_1^2$, so $M/v\le3b^2/5$.
+Integration by parts with $y(b^2-y^2)$ gives $b^2-3v=(b^2v-M)/\sigma_0^2$,
+hence $v\le U$.
+
+Translation tilts the joint law by $e^{-\lambda(X_1+X_2)}$, $\lambda=c/\sigma_0^2$.
+By reflection $\mathcal V(c)$ is the weighted mean of $(X_1-X_2)^2/2$
+with weight $\cosh(\lambda s)$ for $s=|X_1+X_2|$.
+Given $s$, the difference has density proportional to $e^{-t^2/(4\sigma_0^2)}$
+on $|t|\le2b-s$. Its second moment decreases in $s$ while the ratio of
+weights for larger and smaller $\lambda\ge0$ increases by logarithmic differentiation.
+\end{proof}
+
+\begin{lem}[Branch slope from action separation]\label{lem:slope-separated}
+On a short branch through a risk center $y$ of risk $P\le0.17$,
+suppose the two state radii are at most $4.40$, their sum at most
+$R=8.76$, and the action gaps at least $3.60,4.75$ in either order,
+up to null sets. Then $\sup S'<0.041+0.033P$.
+\end{lem}
+\begin{proof}
+Consider an action group of width $w\le W$ with an exterior
+group on each side, at distances at least $\Delta_-,\Delta_+>2W$.
+For $s$ in the group interval put $m(z)=g_0(s+z)-s$
+where $g_0$ is the estimator fitted to this group alone.
+Set $u=m'$, $\bar u(s)=\E u(Z)$, $q=z^2+1/4$ and $D=z+2z/q$.
+Taking expectations at $z=Z$, write
+\begin{equation}\label{eq:slow-loss}
+ \mathcal I_\Delta(d)=(\Delta+d)I\big(\Delta-d-W^2/(4(\Delta+d))\big),
+ \quad I(T)=\E q(D-T)_+ .
+\end{equation}
+For each gap set
+$\delta_\Delta=\E q(D/2-\Delta)_+^2+\sup_{0\le d\le W}(\mathcal I_\Delta(d)-1.25d^2)$.
+Then
+\begin{equation}\label{eq:slow-restricted}
+ e''(s)+1.25e(s)\ge 2-4\bar u(s)-\delta_{\Delta_-}-\delta_{\Delta_+}.
+\end{equation}
+
+For the estimator fitted to the group alone the left side is $2-4\bar u+\E[qm^2]$
+by differentiation at fixed observation and $\E Zm=\bar u$.
+For either estimator \eqref{eq:kernel} writes it as 2 plus the average
+of $q\delta(\delta-D)$ at posterior action offset $\delta$.
+Orient each exterior group to the right, reflecting $z$ as well.
+With $d=(-m)_+$, replacing any posterior fraction by offsets
+$\delta\ge \Delta$ loses at most $q[(\Delta+d)D-\Delta^2+W^2/4+d^2]_++q(D/2-\Delta)_+^2 .$
+Indeed for $D<W$ nothing is lost since $\Delta>2W$.
+Otherwise use $u+m^2-Dm\le W^2/4+d^2+Dd$ and minimize over $\delta\ge \Delta$.
+
+Under the density $q\phi/1.25$ take two independent draws and
+interchange their $d$ values. This cannot decrease the sum of the two
+values of $[(\Delta+d)D-\Delta^2+W^2/4+d^2]_+$. Indeed $d$ decreases
+with $z$ and the right derivative of the positive part in $d$ increases
+with $z$, being zero when the argument is negative and $D+2d$
+thereafter ($D'=(z^2-3/4)^2/q^2$). Thus we may average with an
+independent $d$ of this same weighted distribution. At fixed $d$ the first
+term integrates against $\phi$ to $\mathcal I_\Delta(d)$. Subtracting $1.25d^2$ in both orientations uses exactly $\E[qm^2]$.
+
+\paragraph{The two gaps.}
+By Section~\ref{sec:contact-slopes}, $w\le 0.133R<W=1.17$.
+Use the two given lower bounds on the gaps in
+\eqref{eq:slow-restricted}. For $\Delta=3.60,4.75$ the function
+$\mathcal I_\Delta(d)$ is convex in $d$ by its positive-part
+representation. We can bound it from above by chords, subtract
+$1.25d^2$ and maximize the resulting quadratics. With the two
+tail terms included, Section~\extref{sup:slopes} gives
+$\delta_{3.60}+\delta_{4.75}<0.032$.
+
+\paragraph{The slope.}
+Put $\bar s=\sup S'$ and $r=\min(\bar s,0.133)$, so $w\le Rr$.
+The isolated posterior draw at observation $s+Z$ lies in an
+interval of length $w$. Its variance over $Z$ and the draw is
+$\bar u+\Var m\ge\bar u+\bar u^2$ by $\E Zm=\bar u$, and at most $w^2/4$.
+Since $e\le0.30$ by Section~\ref{sec:short}, the inverse in
+\eqref{eq:station} and \eqref{eq:slow-restricted} imply $2.048\le 0.08/r+2(\sqrt{1+R^2r^2}-1)+0.375 .$
+The right side is convex and below $2.0473$ at $0.06,0.133$.
+Thus $\bar s=r<0.06$.
+
+The average of $\bar u$ over the group equals the mean squared error of its fitted estimator,
+at most the action variance. By independent copies and
+Lemma~\ref{lem:tilted-tail} with $b=R/2$, this is at most $5.81\bar s^2$.
+Observations at distance $w$ or less have posterior density ratio
+at most $e^{w^2}$ by exponential tilting. Testing each posterior mean
+under the other distribution gives $4\sup\bar u\le4(5.81)e^{(0.06R)^2}\bar s^2<32\bar s^2$.
+Integrating $e'$ against $dS$ from $y$ gives $e\le P+0.04\bar s(4.40)^2$.
+Thus $2.048\le 0.08/\bar s+32\bar s^2+\bar s+1.25P$. The right side is convex
+in $(\bar s,P)$ and below $2.047$ at $\bar s=0.06$ and $\bar s=0.041+0.033P$
+for $P=0,0.17$. This excludes $\bar s\ge0.041+0.033P$.
+\end{proof}
+
+\subsection{Forcing a switch by changing the policy on a half-line}\label{sec:depart}
+\begin{lem}[Overlap bound for ordered supports]\label{lem:point-addition}
+For nonzero finite measures $\mu,\nu$ with finite second moments
+and ordered supports, take $d>0$, $0<\alpha<1$, $\beta=1-\alpha$ and
+$\kappa_d=\alpha\beta d-1/d$. Then
+\[
+ B(\mu,\nu)\le\frac{\pi d\phi(0)}{\sin(\pi\alpha)}
+ e^{-\alpha\beta d^2/2}
+ \left(\int e^{\kappa_d s/\alpha}\,d\mu(s)\right)^\alpha
+ \left(\int e^{-\kappa_d(t-d)/\beta}\,d\nu(t)\right)^\beta .
+\]
+\end{lem}
+\begin{proof}
+For observation densities $p_1,p_2$ let $u=\log(p_2/p_1)$. By \eqref{eq:score},
+$u'=g_\nu-g_\mu=D\ge0$. Write
+$B=\int Dp_1^\alpha p_2^\beta e^{\alpha u}u'/(1+e^u)\,dy$.
+Using $D\le d e^{(D-d)/d}$ and conditional Jensen gives
+\[
+ Dp_1^\alpha p_2^\beta\le d
+ \left(\int e^{-s/(\alpha d)}\phi(y-s)\,d\mu(s)\right)^\alpha
+ \left(\int e^{(t-d)/(\beta d)}\phi(y-t)\,d\nu(t)\right)^\beta .
+\]
+Bound $\log\phi$ by its tangents at $\beta d$ and $-\alpha d$.
+The terms in $y$ cancel and the remaining integral is at most
+$\int_{\R} e^{\alpha u}/(1+e^u)\,du=\pi/\sin(\pi\alpha)$.
+\end{proof}
+
+Write $\gamma,\bar G$ for the initial-state density and survival function
+and $M(v)=I_0(v)$ for the Gaussian Mills ratio.
+The recurrence in Section~\extref{sup:binary} and the inequalities
+$I_4,I_3>0$ give the bounds of Gasull and
+Utzet~\cite[Theorem~1 and Lemma~3]{mills},
+\begin{equation}\label{eq:two-mills}
+ \frac{v(v^2+5)}{v^4+6v^2+3}<M(v)<\frac{v^2+2}{v(v^2+3)}
+ \quad(v>0)
+\end{equation}
+respectively. For the decimal comparisons through Section~\ref{sec:physical-start}
+we use the exponential bounds in Section~\extref{sup:slopes}.
+
+\begin{lem}[Forcing an outward switch]\label{lem:forced-switch}
+Suppose the short branch through a risk center $7.50\le y\le25.22$
+of risk at most $0.17$ starts at $y-c$, $c\le4.35$, with all earlier
+actions at most $y-4.75$. At an optimum its first outward switch
+is at $y+r$ with $2.20<r\le4.40$.
+\end{lem}
+\begin{proof}
+By Section~\ref{sec:short} it suffices to rule out short minimizing actions
+through $y+r_{\max}$, $r_{\max}=4.40$. Translate actions by $-y$, replace the action on the remaining half-line by
+$d=8.20$ and refit. Put $N=\bar G(y+r_{\max})$, $x=(y+r_{\max})/5$, $b=d-r_{\max}$ and
+let $U=X-y-r_{\max}$ conditional on $X\ge y+r_{\max}$. By Section~\ref{sec:contact-slopes}
+the square root of the old cost at this threshold exceeds $0.2w$ with $w=4.311$.
+The square root of the minimum stage cost is $0.2$-Lipschitz as an infimum of norms. Omitting the excess
+over the cost with an estimator fitted to the prefix alone, the cost reduction per unit tail mass before the
+new interaction is at least
+\[
+ 0.04\E[(w-U)_+^2-(b-U)^2]\ge
+ 0.04\left[(w-b)(w+b-2m(x))-50e^{-xw/5}/x^2\right].
+\]
+Indeed $\E U=5(1/M(x)-x)\le m(x)=3/x+2x/(x^2+5)$
+by \eqref{eq:two-mills}, and translating the tail integral gives
+$\Pr(U>t)\le e^{-xt/5}$ for $t\ge0$. This lower bound is concave in $x$. Indeed
+$m(x)=5/x-10/[x(x^2+5)]$ has positive second derivative
+on $x\ge2$ by differentiation, and $e^{-xw/5}/x^2$ is log-convex.
+
+Apply Lemma~\ref{lem:point-addition} at $\alpha=3/8$.
+Here $4.75\kappa_d/\alpha>22$ and $0.133\kappa_d/\alpha<0.64$. For $0\le h\le r_{\max}$,
+put $v=e^{-0.32h}$. Since $v-v^3<0.4$, $(e^{0.64h}-1)\gamma(y+h) \le 0.4\,\gamma(y)e^{r_{\max}(0.96-y/25)_+}.$
+Also the hazard rate $\gamma(y+r_{\max})/N$ increases and at the upper endpoint
+is at most $x/5+m(x)/25<1.22$. Thus the short displacement bound
+$0.133h$ on the positive side bounds the prefix moment divided by $N$ by
+\[
+ T(y)=\frac{1.22}{\gamma(y+r_{\max})}
+ \left[e^{-22}+\bar G(y-4.35)+0.4r_{\max}\gamma(y)e^{r_{\max}(0.96-y/25)_+}\right].
+\]
+Translating the tail integral expresses $T$ as a positive sum of
+log-convex terms. By Lemma~\ref{lem:point-addition}, the interaction per unit
+tail mass is at most
+\[
+ \frac{\pi\phi(0)}{\sin(3\pi/8)}d e^{-15d^2/128}T(y)^{3/8}.
+\]
+This upper bound is convex in $y$, whereas the lower bound
+on the saving is concave. The two endpoint comparisons in
+Section~\extref{sup:slopes} show that the saving exceeds the
+interaction throughout the interval. The replacement would
+strictly improve the policy, a contradiction.
+\end{proof}
+
+\subsection{Identifying the next branch}\label{sec:recognize}
+\begin{lem}[A mass bound at a switch]\label{lem:switch-mass}
+At a switch suppose that the earlier actions satisfy $S(X)\le s$ and the later
+ones $S(X)\ge s$, of total later mass $N$. Put $b=s-S(X)$ and take
+$0\le u<v$, $m=v+M(v)$ and $K^2\ge\int_u^v dz/\phi(z)+M(v)/\phi(v)$,
+$K>0$. If $K\sqrt{e(s)}\le A_0$ and $w\ge0$ satisfies
+\begin{equation}\label{eq:one-sign}
+ e^{A_0+(u-m)b}+w e^{b^2/2-mb}\le1
+\end{equation}
+on the earlier states, then $\int_{\mathrm{earlier}} w\,dG\le N\exp(K\sqrt{e(s)})$.
+\end{lem}
+\begin{proof}
+For observation density $p$ put $\Psi(z)=\log(p(s-z)/\phi(z))$.
+By \eqref{eq:score}, $\Psi'=s-g(s-z)$ is nondecreasing. For nondecreasing $f\in L^2(\phi)$,
+\[
+ \int_u^m f\le\int_u^v f+\frac1{\phi(v)}\int_v^\infty f\phi
+ \le K\|f\|_{L^2(\phi)}.
+\]
+The first inequality follows by shifting mass to the right across $m$. The second is
+Cauchy--Schwarz. With the exact norm it is sharp even for nondecreasing $f$.
+The weight relative to $\phi$ is zero below $u$, then $1/\phi$ up to
+$v$ and constant thereafter, so this weight itself attains equality.
+Taking $f=\Psi'$ gives $\Psi(m)-\Psi(u)\le T=K\sqrt{e(s)}$.
+In $e^{\Psi(m)}-e^T e^{\Psi(u)}\le0$ each earlier action contributes
+$e^{mb-b^2/2}-e^Te^{ub-b^2/2}\ge w$ per unit mass.
+Each later action contributes at least $-e^T$ since $b\le0$ there.
+\end{proof}
+
+\begin{lem}[Identifying the next branch]\label{lem:recognize}
+In Lemma~\ref{lem:forced-switch} assume an incoming jump of at
+least $4.88$, $c\ge2.08$, and $c\ge2.70$, $e(y)\le0.11$ if
+$y\le10.90$. The smallest distant minimizing action $s=y+t$ at $y+r$ has
+$t>4.03$, the outgoing gap exceeds $3.60$ and $S'<0.047$ on the
+branch. If a risk center $n>y$ has $e(n)\le0.17$ and $n-y\le8.06$,
+there are exactly two minimizing actions at the switch, the next branch continues through
+$n$, $t>5.10$ and the jump exceeds $4.88$.
+\end{lem}
+\begin{proof}
+We first use Lemma~\ref{lem:switch-mass} to exclude a small
+outgoing gap. If $s$ were too close to $y$, then the actions
+on the incoming branch would be close enough to $s$ to force
+more mass beyond the switch than the Gaussian tail allows.
+Testing $y$ at the switch gives $e(s)\le e(y)+0.04r^2$,
+so the lemma bounds the weighted mass before the switch in
+terms of that tail. The first application
+in Section~\extref{sup:mass} gives $t>4.04$ for $y\le10.90$ and
+$t>4.19$ otherwise. Subtracting the incoming displacement, at
+most $0.098r$ or $0.133r$ respectively, gives a gap exceeding
+$3.60$. Lemma~\ref{lem:slope-separated} now gives $S'<0.047$.
+
+If $n$ exists, Theorem~\ref{thm:single-switch} gives two minimizing
+actions and continuation through $n$. Suppose $t\le5.10$.
+The smaller slope bounds the incoming displacement by $0.047r$,
+so we can apply the mass bound again. Section~\extref{sup:mass}
+shows that $e(s)>0.212$ would then be necessary.
+The risk decreases from $s$ to $n$ by strict convexity.
+Testing $y$ gives
+$0<-e'(s)=0.08(t-r)\le0.04t+(e(y)-e(s))/t<0.196$.
+But multiplying $e''+3e\ge1.031$ by $-2e'$ and integrating gives
+\[
+ e'(s)^2\ge[2.062e-3e^2]_n^s
+ \ge(0.212-0.17)(2.062-3(0.212+0.17))>0.196^2 ,
+\]
+since the dichotomy between short and distant actions gives $e(s)<0.30$.
+Hence $t>5.10$ and the jump exceeds
+$5.10-0.047(4.40)>4.88$.
+\end{proof}
+
+\subsection{The stopping rule}\label{sec:physical-start}
+Start with the centers of Theorem~\ref{thm:central-branches},
+using outward coordinates from the choice in
+Corollary~\ref{cor:middle-centers}.
+
+\begin{prop}[Continuation or a stopping switch]\label{prop:retain}
+Finish each exterior branch through $y$ at its first outward switch.
+If its mean action $z$ is below $17$ and a risk center $n>y$ satisfies
+$e(n)\le0.17$, $n-y\le8.06$, append its branch and repeat. Otherwise stop.
+
+At most two groups are added on each side. In every retained group
+the actions are within $0.375$ of their mean and have variance below
+$0.0107$. At a common switch $x_{\mathrm{sw}}$ with means $z,z'$ and $d=z'-z$,
+\begin{equation}\label{eq:recon-33}
+\begin{aligned}
+ -3.75\le z<17,\quad &4.90<d<8.26,\\
+ -0.96\le x_{\mathrm{sw}}\le21.81,\quad
+ &x_{\mathrm{sw}}-z,\ z'-x_{\mathrm{sw}}\in[1.90,4.81].
+\end{aligned}
+\end{equation}
+At the final switch $x_{\mathrm{end}}$ we
+have $7.30\le z\le26$, $x_{\mathrm{end}}-z\in[1.90,4.81]$ and all discarded actions
+exceed $z+3.80$ almost surely. Every retained state interval has
+length in $[4.25,8.76]$. The stopping estimate \eqref{eq:failed-step} holds.
+\end{prop}
+\begin{proof}
+By Section~\ref{sec:contact-slopes} both switch radii lie in $(2.38,4.19)$
+for center spacings in $[5.70,7.70]$ and in $(2.08,4.35)$ for $[5.10,8.06]$.
+To pass from centers to means, condition on the group through $y$ and put
+$h=X-y$. On either side of radius at most $R$ we have
+\[
+ \E h_\pm\le M_c(R):=\frac{R}{1-e^{-cR}}-\frac1c
+ \quad(c\ge\mp y/25),\qquad M_0(R)=R/2.
+\]
+Indeed, conditioning further on that side can only increase the
+expectation. The density of $|h|$ relative to $e^{c|h|}$ is then
+decreasing, and extending the comparison interval to $R$ increases its mean.
+
+Initial jumps exceed $5.03$. On an interior branch ($|y|\le7.50$),
+Lemmas~\ref{lem:slope-separated} and~\ref{lem:tilted-tail} give
+$S'<0.04463$ and conditional state variance below $5.36$.
+The action width is below $0.04463(8.38)<0.375$ and the variance
+below $0.04463^2(5.36)<0.0107$. Since $S(y)=y$ and
+$M_{0.30}(4.19)<2.53$, using $c=0$ on the right when $y\ge0$ gives
+\begin{equation}\label{eq:branch-means}
+ |z-y|<0.114,\qquad z-y<0.045(2.095)\quad\text{if }y\ge0 .
+\end{equation}
+
+The first exterior risk center lies in $(7.50,15.20]$. For $y\le10.90$
+its predecessor lies in $(-0.20,5.20]$ by the spacing bounds
+$[5.70,7.70]$. Both risks are at most $0.11$ by Theorem~\ref{thm:path-localization}.
+Thus the spacing exceeds $6.02$ by \eqref{eq:center-spacing} and
+$c\ge \ell_{0.11}(6.02)>2.70$.
+Lemmas~\ref{lem:forced-switch} and~\ref{lem:recognize} apply, and
+apply again at each appended center (above $12.60$) as long as
+$y\le25.22$.
+
+An exterior branch has inward radius in $(2.08,4.35)$ and outward
+radius in $(2.20,4.40]$. Section~\extref{sup:means} gives
+$\Var X<4.78$ and $\E h_+<0.73$ conditional on this branch.
+Also $\E h_-\le M_{1.01}(4.35)<3.42$ for $y\le25.22$.
+Using $S'<0.041+0.033(0.17)=0.04661$ gives
+\begin{equation}\label{eq:exterior-mean}
+ -0.160<z-y<0.035\quad\text{on every exterior branch}.
+\end{equation}
+Thus $|S-z|\le0.047\max(4.35+0.73,4.40+3.42)<0.374$ and
+$\Var S<0.047^2(4.78)<0.0107$. This closes the induction since
+$z<17$ implies $n<17+0.160+8.06=25.22$. Two additions already
+give $z>7.50+2(5.10)-0.160>17$.
+Theorem~\ref{thm:single-switch} excludes two eligible successors
+since the nearer would be an intermediate fixed point $S(n)=n$.
+
+For initial pairs both shifts are below $0.16$ in modulus, giving
+$5.70-0.32<d<7.70+0.32$ and radii from the means in $(2.38-0.16,4.19+0.16)$.
+For appended pairs $5.10<n-y\le8.06$, hence
+\[
+ 4.90<5.10-0.160-0.035<d<8.06+0.160+0.035<8.26 .
+\]
+Here $x_{\mathrm{sw}}-z\in(2.20-0.035,4.40+0.160)$ and
+$z'-x_{\mathrm{sw}}\in(2.08-0.160,4.35+0.035)$.
+The selected center has modulus below $3.50$ and its incident
+spacings exceed $6.02$. Thus the first mean exceeds $-3.75$ and
+the first switch exceeds $-3.50+2.54$ by the radius bound.
+The interval lengths follow by adding the two radii at each center.
+After the final switch all actions exceed $y+4.03>z+3.80$.
+
+If $z<17$, write $x=X-z$, $t=S-z$ on the discarded half-line.
+When $e(z+t)<0.17$ we have
+\begin{equation}\label{eq:failed-step}
+ a(t-x)^2+e(z+t)\ge a(7.93-x)_+^2 .
+\end{equation}
+Indeed the risk center $m'$ of the risk component lies within $0.59$ of
+$z+t$ by convexity and Section~\ref{sec:contact-slopes}.
+Thus $m'>y$ and the stopping rule gives $m'>y+8.06$. Put $W=\sqrt{a(t-x)^2+e(z+t)}/0.2$, $\kappa=\sqrt{0.96}$ and
+$r_{\max}=4.40$. The lower bound on control and estimation cost together
+and the test at $y$ give
+$\kappa\min((m'-X)_+,r_{\max})\le W\le\sqrt{4.25+(X-y)^2}$.
+Splitting at $W=\kappa r_{\max}$ gives
+\[
+ x+W\ge\min\{8.06-(1-\kappa)r_{\max},\ \kappa r_{\max}+\sqrt{(\kappa r_{\max})^2-4.25}\}-0.035>7.93 .
+\]
+\end{proof}

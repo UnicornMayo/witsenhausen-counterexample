@@ -1,0 +1,57 @@
+python-flint 0.9.0
+
+== Constants
+Panel variance [0.004706186014307 +/- 1.86e-16] < .00475
+Centered tilt [0.03974101618127 +/- 1.96e-15] < .03975
+Second Hermite maximum [0.7645730162019 +/- 3.33e-15] < .765
+Tail envelope [0.0001523810316505 +/- 4.47e-17] < .000154
+Centered score [0.09730591232582 +/- 3.57e-15] < .098
+Y2 debit [1.488872113380 +/- 2.34e-13] < 1.489
+Mass debit [0.01482379120781 +/- 1.85e-15] < .01483
+Crossing, first endpoint [0.2788371272772 +/- 2.61e-14] < .27884
+Crossing, second endpoint [0.1222602523131 +/- 1.16e-15] < .12227
+Incident density [0.007811146942969 +/- 2.45e-16] < .00782
+PASS scalar bounds for the measured comparison
+
+== Panels
+Degree 5 minimum certified slacks in millionths, rounded down.
+Short
+  length       1589249
+  gap          226166
+  slope        970
+  range        16008
+  centered     25630
+  offset       32886
+  band         26763
+  diameter     12857735
+  center gap   5190
+  mean gap     924980
+  offset lo    775
+  offset hi    8079
+  crossing     6273
+  tilt         180922
+Long (covers 11 and 13)
+  length       1589249
+  gap          275316
+  slope        1239
+  range        188
+  centered     331
+  offset       3559
+  band         16552
+  diameter     73284
+  center gap   27236
+  mean gap     4776
+  offset lo    10793
+  offset hi    8915
+  crossing     8231
+  tilt         616746
+PASS both signs and both wings using the actual end restriction.
+
+== Path
+Interpolation degree 5 precision 420
+9 groups, left, middle, right least pivots [0.137614693113 +/- 3.21e-13] [0.0622202334696 +/- 4.47e-14] [0.0259987340093 +/- 1.19e-15]
+9 groups, unpenalized direction upper bound [-3.55857830913 +/- 5.65e-13]
+11 and 13 groups, common least pivot after outer pairs [0.0233395968966 +/- 2.41e-15]
+11 and 13 groups, unpenalized direction upper bound [-4.16682526374 +/- 4.82e-12]
+PASS four matrices for the three trials by restriction and reflection
+PASS fixed-trial comparison on the three ranges of Appendix F

@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{19,49,74}\definecolor{accent}{RGB}{14,95,94}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Decentralized control}
+\fancyhead[R]{\small\color{accent}A finite comparison at the sixth measured branch}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.1em}\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[2]\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ee}[1]{\cdot 10^{#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A lower comparison at the sixth measured branch}\\[6pt]
+{\large\color{accent} A conditional estimate for the ordinary value}
+\end{center}
+\noindent
+Let \(X\sim N(0,25)\), let \(Z\) be independent standard normal,
+and take \(a=.04\). For an arbitrary square-integrable sender
+\(S=S(X)\) and report \(g\), the cost is
+\[
+       J(S,g)=\mathbb E\big[a(S-X)^2+(S-g(S+Z))^2\big].
+\]
+We bound the ordinary cost from below if the actual sender has
+thirteen measured groups on a specified interval. A second
+calculation certifies a feasible upper independently. Only
+the geometry of the measured groups is assumed. The physical
+report need not satisfy any approximation or stationarity
+equations. No restriction is imposed on the rays outside the
+interval. The reduction to this geometry for ordinary minimizers
+is a separate hypothesis.
+
+\input{Statement}
+\input{Separation}
+\input{Matrix}
+\input{Price}
+\input{Feasible}
+\end{document}

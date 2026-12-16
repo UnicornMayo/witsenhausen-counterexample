@@ -1,0 +1,42 @@
+Feasible policy
+Control cost plus second moment [28.260450939182894122538903808526120683853954 +/- 5.65e-44]
+Sampled gain [28.093528629087353474856285540430171298597280 +/- 4.89e-43]
+Source, strip and omitted states [1.49818512e-39 +/- 4.05e-48] [6.91159625e-40 +/- 1.51e-50] [7.35618467e-39 +/- 2.82e-48]
+Net before errors [0.16692231009554064768261826809594938525667357 +/- 2.46e-45]
+Full cost below 0.166922310095540647682618268095951
+PASS
+Appendix C
+Source 19879 integers with one weight check 1365
+Uniform site bounds passed
+Cubics 25798 prices 22704 stationary roots
+Grid 961 38 source mass 1999871702
+direct, grouped, seed, rectangles, leaves, cap tests, linear terms 126111 93795715 47958 844821 492260 1677979 25064961
+high and low lookups 1024543 895011
+Net minima 666133533718879534 670407590313799669 669216139592311199 668136159851715674 witness (150, 6, 301, 2)
+Passing probability bound 31922819219691/143044723774010
+Four spacing price tests and optimal jumps 6.01 and 5.77 passed
+Price cache CacheInfo(hits=1544950, misses=318761, maxsize=None, currsize=318761)
+PASS
+Appendix E
+Inner mean in -3.75 to 0
+zero -1 contact [1.2550e-6 +/- 1.68e-11] discriminant [4.5500e-8 +/- 6.69e-14] endpoint [0.032104 +/- 2.13e-8]
+zero 1 contact [1.2550e-6 +/- 1.68e-11] discriminant [1.3971e-7 +/- 1.81e-12] endpoint [0.046188 +/- 1.16e-7]
+Central discriminant [4.8645560e-8 +/- 2.64e-16]
+Inner mean in 0 to 17
+zero -1 contact [6.6989e-7 +/- 1.04e-12] discriminant [6.5663e-7 +/- 3.74e-12] endpoint [0.011265 +/- 2.59e-7]
+zero 1 contact [6.6989e-7 +/- 1.04e-12] discriminant [3.7470e-8 +/- 3.24e-13] endpoint [0.017393 +/- 1.52e-7]
+Central discriminant [4.8882896e-8 +/- 1.65e-17]
+terminal -1 contact [0.00035711 +/- 2.83e-9] discriminant [1.2025e-5 +/- 1.56e-11] endpoint [0.00091215 +/- 4.50e-9]
+terminal 1 contact [0.00035711 +/- 2.83e-9] discriminant [8.9947e-5 +/- 4.74e-10] endpoint [0.028450 +/- 1.85e-7]
+Central discriminant [6.1323979e-5 +/- 1.05e-13]
+Terminal 7.3 11 surplus over -.78 in millionths [7.1409378 +/- 5.00e-8]
+Terminal 11 14 surplus over -.78 in millionths [1.2406001 +/- 4.71e-8]
+Terminal 14 17 surplus over -.78 in millionths [0.34342662 +/- 2.31e-10]
+Terminal 17 18 surplus over -.78 in millionths [0.017104755 +/- 3.44e-10]
+Terminal 18 21 surplus over -.78 in millionths [0.36345627 +/- 3.68e-9]
+Terminal 21 26 surplus over -.78 in millionths [0.73807286 +/- 2.31e-9]
+Five pairs, reference lower bound [2.266000653884 +/- 1.17e-13]
+Five pairs, reference lower bound [2.266526594913 +/- 4.50e-13]
+Conditional floor given the analytic comparisons: 0.166911408
+Given the analytic comparisons, 0.166911408 <= J* < 0.166922310095540648
+PASS

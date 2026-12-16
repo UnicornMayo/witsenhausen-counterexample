@@ -1,0 +1,330 @@
+\section{How the cost varies with the sender's policy}\label{sec:model}
+
+Suppose the sender changes its policy only for initial states
+above a threshold $b$. With Gaussian noise, the same observation
+$y$ can arise on either side of $b$. The receiver must use a
+single estimate at $y$, so its best estimate depends on the
+actions chosen on both sides. Refitting the estimator can therefore
+change the estimation error even for $X\le b$, where the control
+cost stays the same.
+
+Replacing the requirement that the estimate be a function of
+$Y$ by a bound on mutual information can lower the minimum cost
+even for a fixed sender. If $\widehat V=g(Y)$,
+the Markov chain $X\to V\to Y\to\widehat V$ implies
+\mbox{$I(X;\widehat V)\le I(V;Y)$} by the data processing inequality.
+The relaxation in~\cite{kc} fixes the law of $X$ and the
+conditional law of $Y$ given $V$, but replaces the Markov
+condition by this inequality. At $k=1/5$ and
+$\sigma=5$, let $V=X+\widetilde Z$ with $\widetilde Z\sim N(0,1)$ independent
+of $(X,Z)$. The choice $\widehat V=V$ is feasible in the relaxation since
+$I(X;\widehat V)=\tfrac12\log 26<\tfrac12\log 27=I(V;Y)$.
+It incurs only the control cost $a\E[\widetilde Z^2]=1/25$.
+For the same sender, even the best estimate based on $Y$ alone
+has mean squared error $\Var(V\mid Y)=26/27$.
+
+\subsection{The cost of using a common estimator}
+
+To measure the cost of using one estimator, fix the sender and
+compare two receivers. Both observe $Y$, but one also learns
+whether $X$ belongs to a measurable set $I$, such as $(-\infty,b]$.
+If $I$ is an interval, $I$ and the actions chosen there form a
+\emph{group}. We allow any $a>0$ and any law $P_X$ with finite
+second moment. Write $G$ for the distribution function of $X$ and
+$\gamma$ for its density when it exists. We assume that the density
+$\kappa_s(y)$ of $Y$ given $(X,V)=(x,s)$ depends on $(x,s)$ only
+through $s$.
+
+\begin{defn}[Cost on a set of states]\label{def:restricted-measures}
+To add costs on disjoint sets for a fixed estimator, we keep the
+original weights. The \emph{restricted joint measure}
+$P_I(A)=\Pr((X,V)\in A,\,X\in I)$ on Borel sets $A\subseteq\R^2$
+has mass $\Pr(X\in I)$. More generally, let $P$ be a finite
+measure on state--action pairs $(x,s)$ with finite second moments.
+For a measurable estimator $g$, define the risk at $s$ and the cost under $P$ by
+\[
+ e_g(s)=\int (s-g(y))^2 \kappa_s(y)\,dy
+ \quad\text{and}\quad
+ J_g(P)=\int \big[a(s-x)^2+e_g(s)\big]\,dP(x,s).
+\]
+The observation density $p_P(y)=\int \kappa_s(y)\,dP(x,s)$ has mass
+$P(\R^2)$. For almost every $y$ with $p_P(y)>0$, the fitted estimator is the
+conditional mean $g_P(y)=p_P(y)^{-1}\int s\,\kappa_s(y)\,dP(x,s)$.
+We set $g_P(y)=0$ where $p_P(y)=0$. Write \mbox{$J(P)=J_{g_P}(P)$}
+for the minimum cost under $P$. For $V=S(X)$, we write
+$J_I(S)=J(P_I)$ for the cost with the receiver fitted on $I$
+alone.
+\end{defn}
+
+For any $g$ of finite cost, expand $(V-g(Y))^2$ about $g_P(Y)$.
+The cross term has conditional mean zero given $Y$, so
+\begin{equation}\label{eq:ortho}
+ J_g(P)=J(P)+\int p_P(g-g_P)^2\,dy .
+\end{equation}
+Now take $P=P_I$ and $Q=P_{I^c}$. A receiver told whether
+$X\in I$ can choose between $g_P$ and $g_Q$, attaining
+$J(P)+J(Q)$. To find the least cost attainable from $Y$ alone,
+we minimize $J_g(P)+J_g(Q)$ over a single estimator $g$. By \eqref{eq:ortho},
+the best estimate at each $y$ with $p_P+p_Q>0$ is the weighted
+mean $(p_Pg_P+p_Qg_Q)/(p_P+p_Q)$. Substitution gives
+\begin{equation}\label{eq:parallel}
+ J(P+Q)=J(P)+J(Q)+B(P,Q),\quad\text{where}\quad
+ B(P,Q)=\int\frac{p_Pp_Q}{p_P+p_Q}(g_P-g_Q)^2\,dy .
+\end{equation}
+We set the integrand to zero where $p_P+p_Q=0$. Only observations
+for which both densities are positive and the estimates differ
+contribute to the \emph{overlap penalty} $B(P,Q)$. The identity
+holds for any two finite measures with finite second moments.
+
+Suppose $P+Q$ minimizes $J$ among joint laws with state marginal
+$P_X$. Changing the sender's policy only outside $I$ replaces
+$Q$ by a measure $Q'$ with the same state marginal as $Q$.
+Applying \eqref{eq:parallel} to the optimality inequality
+$J(P+Q)\le J(P+Q')$ and cancelling $J(P)$ gives
+\begin{equation}\label{eq:intervene}
+ J(Q)+B(P,Q)\le J(Q')+B(P,Q').
+\end{equation}
+For example, assigning a constant action outside $I$ makes the
+estimation term in $J(Q')$ zero. The receiver may still incur
+the extra cost $B(P,Q')$ because it does not observe whether
+$X\in I$.
+To bound the cost without specifying the actions outside $I$,
+we apply \eqref{eq:ortho} on $I$ alone. For any $g$ of finite
+cost,
+\[
+ J_g(P+Q)=J(P)+\int p_P(g-g_P)^2\,dy+J_g(Q)\ge J(P).
+\]
+The integral measures the excess error on $I$ from using $g$
+in place of $g_P$. For a bounded interval $I$,
+Theorem~\ref{thm:continuation} uses this excess to bound the
+estimation error that $g$ must incur in the tails.
+
+\paragraph{Optimal transport and existence of a minimizer.}
+We return to standard Gaussian noise with density $\phi$ and
+distribution function $\Phi$, and write $\bar\Phi=1-\Phi$.
+Since $\kappa_s(y)=\phi(y-s)$, $p_P$ and $g_P$ depend on $P$
+only through its action marginal $\mu(D)=P(\R\times D)$.
+For $\mu\ne0$ we write $p_P=p_\mu$ and $g_P=g_\mu$, where
+\[
+ p_\mu(y)=\int\phi(y-s)\,d\mu(s),\quad
+ q_\mu(y)=\int s\phi(y-s)\,d\mu(s),\quad
+ g_\mu(y)=q_\mu(y)/p_\mu(y).
+\]
+Here $p_\mu(y)>0$ for every $y$. Set $e_\mu=e_{g_\mu}$ and
+$\mathcal R(\mu)=\int e_\mu\,d\mu$, with $\mathcal R(0)=0$.
+The control costs cancel in \eqref{eq:parallel}. Writing $\nu$ for
+the action marginal of $Q$, we obtain
+\mbox{$B(P,Q)=B(\mu,\nu)=\mathcal R(\mu+\nu)-\mathcal R(\mu)-\mathcal R(\nu)$}.
+For probability laws $\mu,\nu$ and $0<\theta<1$, the penalty
+$B(\theta\mu,(1-\theta)\nu)$ is the gap in the concavity inequality
+for the MMSE~\cite{guo,wv}, since $\mathcal R(c\mu)=c\mathcal R(\mu)$
+for $c>0$.
+
+To show that a minimizer as in \eqref{eq:intervene} exists, take
+a minimizing sequence of joint laws with state marginal $P_X$.
+Since $a>0$ and $V^2\le 2X^2+2(V-X)^2$, their second moments
+are uniformly bounded. A subsequence therefore converges weakly to
+a law $P$ with the same state marginal. The control cost is
+lower semicontinuous because its integrand is continuous and
+nonnegative. For the estimation cost, write
+\[
+ \mathcal R(\mu)=\int_{\R}
+ \left(\int s^2\phi(y-s)\,d\mu(s)-q_\mu(y)^2/p_\mu(y)\right)dy .
+\]
+The integrand is $p_\mu(y)$ times the conditional variance of
+$V$ given $Y=y$. It converges pointwise as the action marginals
+converge weakly, since $s^j\phi(y-s)$ is bounded and continuous
+in $s$ for $j=0,1,2$. Fatou's lemma now gives lower
+semicontinuity of $\mathcal R$. Thus $P$ minimizes $J$ and its
+action marginal attains the minimum in \eqref{eq:action-distribution}.
+
+Prescribing $P_X$ and $\mu$ fixes $\E[X^2]$ and $\E[V^2]$,
+so minimizing the control cost amounts to maximizing $\E[XV]$. For bounded nonnegative variables,
+$\E[XV]$ is the integral of $\Pr(X>x,V>s)$ over $x,s\ge0$.
+Matching quantiles maximizes each of these probabilities. Indeed,
+let $U$ be uniform on $(0,1)$ and take $X=G^{-1}(U)$ and
+$V=F_\mu^{-1}(U)$. The events $X>x$ and $V>s$ are then
+nested, so $\Pr(X>x,V>s)=\min\{\Pr(X>x),\Pr(V>s)\}$.
+Adding constants to bounded variables changes $\E[XV]$ by an
+amount fixed by the marginals. Truncation to $[-n,n]$ and
+convergence in $L^2$ extend the result to all distributions with
+finite second moments. For continuous $G$ and a minimizing
+$\mu$, taking $U=G(X)$ gives a nondecreasing optimal sender policy.
+
+\subsection{Moving actions and transferring mass}\label{sec:variations}
+
+Suppose the sender chooses $\ell$ for $X\le b$ and $h>\ell$ for
+$X>b$. Increasing $b$ transfers probability from $h$ to $\ell$,
+while moving the actions farther apart with $b$ fixed leaves
+their probabilities unchanged. Either change can affect the best
+estimate at every observation. Let $\mu$ and $\nu$ be the original and
+new action measures and set $\lambda=\nu-\mu$. We allow any two
+nonzero finite positive measures with finite second moments.
+If the receiver keeps $g_\mu$, the estimation cost changes by
+$\int e_\mu\,d\lambda$. By \eqref{eq:ortho}, replacing $g_\mu$ by
+$g_\nu$ then saves $\int p_\nu(g_\nu-g_\mu)^2\,dy$. To express this
+saving in terms of $\lambda$, set
+\[
+ K_s(y)=(s-g_\mu(y))\phi(y-s)
+ \quad\text{and}\quad U_\lambda(y)=\int K_s(y)\,d\lambda(s).
+\]
+Since $\int K_s\,d\mu(s)=q_\mu-p_\mu g_\mu=0$, we have
+$U_\lambda=q_\nu-p_\nu g_\mu$. Thus
+\begin{equation}\label{eq:signed-change}
+ g_\nu-g_\mu=\frac{U_\lambda}{p_\nu}
+ \quad\text{and}\quad
+ \mathcal R(\nu)-\mathcal R(\mu)=
+ \int e_\mu\,d\lambda-\int\frac{U_\lambda^2}{p_\nu}\,dy .
+\end{equation}
+Since we add the contributions to $U_\lambda(y)$ before squaring,
+changes in different groups can reinforce or offset one another.
+To see that both integrals are finite, choose $R>0$ with
+$\mu([-R,R])>0$. Integrating over $[-R,R]$ gives
+\mbox{$p_\mu(y)\ge c\exp(-(|y|+R)^2/2)$} for some $c>0$.
+For $|s|>4(|y|+R)$, \mbox{$|y-s|\ge3|s|/4$} and hence
+\mbox{$\phi(y-s)/p_\mu(y)\le C e^{-s^2/4}$}. Splitting the integral for
+$g_\mu(y)$ at $|s|=4(|y|+R)$ gives
+\mbox{$|g_\mu(y)|\le4(|y|+R)+C'$}, so $g_\mu$ has finite estimation
+cost under $\nu$.
+
+For finitely many actions, write $\mu=\sum_{i=1}^n m_i\delta_{s_i}$,
+where $\delta_s$ is the unit point mass at $s$ and the masses
+$m_i>0$ need not sum to one. When the masses and actions vary,
+refitting has no first-order effect on the estimation cost.
+Indeed, when we differentiate the integrand
+$\sum_i m_i(s_i-g_\mu(y))^2\phi(y-s_i)$ at fixed $y$, the
+coefficient of $dg_\mu(y)$ is $-2\sum_i m_i K_{s_i}(y)=0$.
+Since $g_\mu(y)$ lies between the extreme actions, the remaining
+derivatives are bounded by \mbox{$C(1+|y|)e^{-y^2/4}$} for nearby
+masses and actions. We can therefore differentiate under the integral.
+Writing $e=e_\mu$ and taking $e'$ at fixed $g_\mu$, we obtain
+\begin{equation}\label{eq:two-variations}
+ d\mathcal R=\sum_i e(s_i)\,dm_i+\sum_i m_i e'(s_i)\,ds_i .
+\end{equation}
+For the two actions $\ell<h$ in \eqref{eq:binary-curvature-intro},
+the probabilities are $t=G(b)$ and $1-t$. For $0<t<1$, we obtain
+\mbox{$d\mathcal R/dt=e(\ell)-e(h)$}. If $X$ has continuous density
+$\gamma$, the derivative with respect to the switch location $b$
+is $\gamma(b)[e(\ell)-e(h)]$. Moving $s_i$ alone gives the
+derivative $m_i e'(s_i)$. Shifting all actions in a group by $u$
+gives the sum of these derivatives at $u=0$. At an interior
+stationary point of a piecewise constant policy, each derivative
+cancels the corresponding derivative of the control
+cost~\cite[Proposition~4.9]{zhu-transport}.
+
+\paragraph{One estimator for several groups.}
+The risks in \eqref{eq:two-variations} depend on the estimator
+fitted to all actions. To bound the estimation cost from below, we
+fit each group separately and add the overlap penalty from
+\eqref{eq:parallel} for each adjacent pair. Each interior group belongs to two pairs,
+so we must show that adding the penalties does not count the
+same error twice. Let $\mu_i$ be the action measure of group $i$,
+with mass $m_i>0$ and finite second moment, for $1\le i\le n$.
+Suppose the groups have \emph{ordered supports},
+meaning $\sup\supp\mu_i\le\inf\supp\mu_{i+1}$ for $i<n$.
+This holds for consecutive intervals under a nondecreasing policy.
+At observation $y$, write $p_i=p_{\mu_i}(y)$ and $g_i=g_{\mu_i}(y)$.
+Each $g_i$ is a weighted mean of actions in group $i$, so
+$g_1\le\cdots\le g_n$. By \eqref{eq:ortho}, replacing the separate
+estimators by a common estimator $g$ increases the cost by the
+integral of $\sum_i p_i(g_i-h)^2$ over $y$, where $h=g(y)$.
+Mergen, Varma and Munif~\cite[Lemma~2]{mergen} bound this sum
+from below using the total weight on each side of every gap
+$g_{i+1}-g_i$. We decompose the minimum over $h$ into nonnegative
+terms, one for each interval of indices $i,\ldots,j$ with $i<j$.
+
+\begin{thm}[Cost of a common estimate for ordered targets]\label{thm:neighbors}
+For targets $g_1\le\cdots\le g_n$ in $\R$ and weights $p_i\ge0$, let
+$\mathcal R_{i:j}=\min_{h\in\R}\sum_{r=i}^j p_r(g_r-h)^2$,
+with $\mathcal R_{i:j}=0$ for $i>j$. For $1\le i<j\le n$, define
+\[
+ \Gamma_{ij}=(\mathcal R_{i:j}-\mathcal R_{i:j-1})
+             -(\mathcal R_{i+1:j}-\mathcal R_{i+1:j-1}).
+\]
+The minimum for all $n$ targets is
+$\mathcal R_{1:n}=\sum_{i<j}\Gamma_{ij}$, and each term satisfies
+\[
+ 0\le\Gamma_{ij}\le
+ \frac{p_i p_j(g_j-g_i)^2}{p_i+p_j+2\sum_{i<r<j}p_r},
+\]
+where $0/0=0$. For fixed weights and fixed $g_i,g_j$, the upper
+bound is attained for some choice of the intervening values.
+For $j=i+1$ the upper bound is always attained.
+\end{thm}
+\begin{proof}
+The two differences in $\Gamma_{ij}$ give the cost of adding $g_j$
+with and without $g_i$ present. Summing over $i<j$ at fixed $j$
+leaves $\mathcal R_{1:j}-\mathcal R_{1:j-1}$ since
+$\mathcal R_{j:j}=0$. Summing over $j$ gives the identity.
+To bound $\Gamma_{ij}$, put $u=p_i$, $v=p_j$ and
+$m=\sum_{i<r<j}p_r$. If $uv=0$ the two differences cancel, and
+if $m=0$ only the two endpoints contribute, giving the upper bound
+with equality. Otherwise let $h$ be the weighted mean of the
+intervening values. Replacing them all by $h$ subtracts the same
+$\sum_{i<r<j}p_r(g_r-h)^2$ from each of the four minima.
+With $\delta_1=h-g_i$ and $\delta_2=g_j-h$, evaluation at the
+weighted means gives
+\[
+ \Gamma_{ij}=\frac{uv}{u+m+v}
+ \left((\delta_1+\delta_2)^2-\frac{m\delta_1^2}{u+m}
+                              -\frac{m\delta_2^2}{v+m}\right).
+\]
+The expression in parentheses is at least $2\delta_1\delta_2\ge0$
+since $g_i\le h\le g_j$. For the upper bound, Cauchy--Schwarz gives
+$\delta_1^2/(u+m)+\delta_2^2/(v+m)\ge(g_j-g_i)^2/(u+v+2m)$.
+The bound follows, with equality when all intervening values
+equal the point $h$ satisfying $(h-g_i)/(u+m)=(g_j-h)/(v+m)$.
+\end{proof}
+
+Apply Theorem~\ref{thm:neighbors} at each observation $y$ and
+write $\Gamma_{ij}(y)$ for the resulting terms. For adjacent groups,
+$\Gamma_{i,i+1}(y)$ is exactly the integrand of $B(\mu_i,\mu_{i+1})$
+in \eqref{eq:parallel}. Integrating the minimum over $y$ gives
+\[
+ \mathcal R\left(\sum_i\mu_i\right)-\sum_i\mathcal R(\mu_i)
+ =\sum_{i<n}B(\mu_i,\mu_{i+1})+\sum_{i+1<j}\int\Gamma_{ij}(y)\,dy .
+\]
+Dropping the nonnegative last sum gives the lower bound used
+in Section~\ref{sec:matched}. It can be loose when an intervening
+group has small mass. For example, fix $d>0$ and assign masses
+$1,\varepsilon,1$ to the actions $-d,0,d$. For either adjacent
+pair, always estimating the nonzero action costs $\varepsilon d^2$.
+Thus the sum of the adjacent penalties tends to zero as
+$\varepsilon\downarrow0$. The penalty for all three groups remains
+at least $B(\delta_{-d},\delta_d)>0$, since even after discarding
+the middle action the two observation densities overlap everywhere.
+
+To bound the error from retaining only adjacent pairs, suppose
+the supports $A_r=\supp\mu_r$ are compact. Let $d_{ir}$ be the
+distance between $A_i$ and $A_r$ and $D_{ij}$ the diameter of
+$A_i\cup A_j$. For $i<j$ we have
+\begin{equation}\label{eq:triple}
+ \int\Gamma_{ij}(y)\,dy\le
+ \frac{D_{ij}^2 m_i m_j}{m_i+m_j+2\sum_{i<r<j}m_r e^{d_{ir}d_{rj}}}.
+\end{equation}
+Since $g_j-g_i\le D_{ij}$, Theorem~\ref{thm:neighbors} reduces
+the proof to bounding the integral of
+$p_i p_j/(p_i+p_j+2\sum_{i<r<j}p_r)$.
+First consider a single intervening group $r$. For $s\in A_i$,
+$v\in A_r$ and $t\in A_j$, the ordering $s\le v\le t$ gives
+$(v-s)(t-v)\ge d_{ir}d_{rj}$. Completing the square gives
+\[
+ \frac{\phi(y-s)\phi(y-t)}{\phi(y-v)}
+ =e^{-(v-s)(t-v)}\phi(y-s-t+v).
+\]
+Average over independent $s,v,t$ with laws $\mu_i/m_i$,
+$\mu_r/m_r$, $\mu_j/m_j$, respectively. By Jensen's inequality,
+the average of $1/\phi(y-v)$ is at least $m_r/p_r$.
+Integrating over $y$ therefore gives
+$\int p_i p_j/p_r\,dy\le m_i m_j/b_r$, where
+$b_r=m_r e^{d_{ir}d_{rj}}$. For $r\in\{i,j\}$ we have
+$b_r=m_r$ and equality follows by cancelling $p_r$.
+To combine the bounds, let $c_i=c_j=1$ and $c_r=2$
+for $i<r<j$. Applying Cauchy--Schwarz to $\sum_{r=i}^j c_r b_r$
+with weights $c_r p_r$ and integrating yields the required bound
+\[
+ \int\frac{p_i p_j}{\sum_{r=i}^j c_r p_r}\,dy
+ \le \frac{\sum_{r=i}^j c_r b_r^2\int (p_i p_j/p_r)\,dy}
+          {(\sum_{r=i}^j c_r b_r)^2}
+ \le \frac{m_i m_j}{\sum_{r=i}^j c_r b_r}.
+\]

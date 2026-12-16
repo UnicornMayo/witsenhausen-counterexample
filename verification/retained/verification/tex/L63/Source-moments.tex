@@ -1,0 +1,87 @@
+\section{Measurements on one source interval}\label{app:sources}
+We first bound the change of action within a measured group. The upper slope converts source moments into moment bounds for the actions. A lower slope is needed for the savings when the conditional action mean is replaced by an endpoint trace. Throughout this appendix \(c=2a=.08\).
+
+\paragraph{Regularity and mass.}
+For distance \(x\) from a fixed point, the error increment along its branch is at most \(aL x^2\) by stationarity and the upper slope \(L<1\). Thus \(e<.21\) throughout, with \(E=.17+.04(.039675)(4.40)^2\) sufficient off the terminals. A nonterminal interval starts between \(-7.54\) and \(19.35\), so has mass at least \(q(19.35)-q(24.10)>.00005\) and action width below .348. Here and below a weak bound on mass is sufficient. For \(f(y)=g(s+y)-s\) at a nonterminal action \(s\), monotonicity gives \(|f(0)|\le\sqrt{2E}<B=.635\). By the posterior entropy inequality and the mass bound, with \(t=|y|\),
+\[
+ |f(y)|\le t+\sqrt{(t+.348)^2-2\log(.00005)}\le 2t+2.70\qquad(t\ge d_0=2.85).
+\]
+In \(e''=2+\mathbb E[(Z^2-1)f^2-4Zf]\) first charge \((d_0^2-1)E\). Use \(y(f(y)-f(0))\ge t(|f(y)|-B)_+\). Above \(d_0\), convexity in \(|f|\) gives candidate endpoints \(B\) and \(2t+2.70\). The second minus the first equals
+\((2t+2.70-B)[(t^2-d_0^2)(2t+2.70+B)-4t]\).
+The bracket is negative through \(d_1=3.05\), then at most \((t^2-d_1^2)(2t+2.70+B)\). Hence
+\[
+ e''\le2+(d_0^2-1)E+
+ \mathbb E[B^2(Z^2-d_0^2)_+ +(Z^2-d_1^2)_+(2|Z|+2.70)^2]<3.850 .
+\]
+Stationarity gives inverse branch \(s+e'(s)/c\). Its differences also give \(c+e''\ge c/L\). Thus the nonterminal slope exceeds .0203.
+
+\paragraph{The last interval.}
+Write \(m,\mu\) for the last fixed point and its group mean. For this paragraph only let \(z\) denote the terminal source endpoint and \(t\) the preceding cut. Put \(r_{\rm tail}=q(z)/(q(t)-q(z))\). By increasing Gaussian hazard, \(z\ge20.90,\ z-t\ge5.12\) and the two Mills bounds give
+\[
+ \frac{q(z)}{q(t)}\le
+ \frac{1+3.156^2}{4.18(3.156)}
+ e^{-(4.18^2-3.156^2)/2}<1/51 .
+\]
+Thus \(r_{\rm tail}<.020\) in either case. At an artificial end \(z>27.66,\ z-t\ge6.68\) give \(r_{\rm tail}<.00117\) and \(z-\mu\ge4.40(1-.04060)>4.209\). At a true end the ray starts above \(\mu+4.60\) since \(|m-\mu|<.196\). On the ray \(\mathbb E[X-m\mid X>z]\le4.40+25/20.90<5.60\). Comparison to \(m\) gives \(S-X\le X-m+.75\). The lower action bound is \(m\) or \(m+4.96\), respectively. For \(T_{\rm ray}=c r_{\rm tail}\mathbb E[S-X\mid X>z]\) the two lower debits are therefore \(c(5.60)(.00117)\) and \(c(.64)(.020)\), and the upper is \(c(6.35)(.020)\). The trace relative to the fixed point matters here.
+
+\paragraph{Endpoint gains.}
+On any compact interval write \(\bar x,u\) for the true conditional means. The reduction in frozen cost obtained by using the contact trace instead of \(u\) at endpoint \(x\) is \(a\sigma(x-\bar x)^2\), where \(\sigma\) lies between the branch slope bounds. For completeness orient the endpoint to the right, let \(Y=x-X\) have distribution \(F\), survival \(Q\), mean \(t\), and set \(D(v)=S(x)-S(x-v)\), extended constantly to larger \(v\). By integrating the derivative of the contact cost, the gain divided by \(2a\) is
+\[
+ \sup_{w\ge0}\int_0^\infty D'(v)\{wQ(v)-(w-v)_+\}\,dv .
+\]
+Indeed the maximizer is the distance to \(S^{-1}(u)\). Log concavity implies \(tF(b)\le\int_0^b Q\) by decreasing residual life. Thus the kernel at \(w=t\) is nonnegative. Its integral is \(t^2/2\). For arbitrary \(w\) the negative part has integral \(\int_0^w(wF(v)-v)_+\,dv\), zero for \(w\le t\). For \(w>t\) its derivative almost everywhere is at most \(\int_0^b F\le b-tF(b)\le w-t\) at the last root \(b=wF(b)\). Therefore the positive part has integral at most \(wt-w^2/2+(w-t)^2/2=t^2/2\), as needed.
+
+
+
+\subsection{Centered moments and their enclosures}
+Here the letter \(c\) in a length interval denotes its lower endpoint. Let \(M_j\) be the \(j\)th centered source moment under the conditional Gaussian law on the interval. Here \(s=5\) is the source standard deviation.
+For \(X\sim N(0,s^2)\) let \(\gamma,q\) be its density and survival. In a panel \([x,x+\lambda]\) set
+\[
+ m=q(x)-q(x+\lambda),\quad g_0=\bar x-x,\quad w_0=\lambda-g_0,
+ \quad l=\gamma(x)/m,\quad r=\gamma(x+\lambda)/m,\quad V=M_2 .
+\]
+Translation and endpoint differentiation give
+\begin{align}
+ dg_0&=-V\,dx/s^2+w_0 r\,d\lambda,\notag\\
+ s^2\partial_x M_j&=j V M_{j-1}-M_{j+1},&
+ \partial_\lambda M_j&=r(w_0^j-M_j-jw_0M_{j-1}).\label{eq:proj-moment}
+\end{align}
+The start derivative is an exponential tilt after translation. The length derivative adds mass at the right and recenters the variable. Thus \(g_0,w_0\) both increase with length, since conditioning on a longer interval increases the mean and moving its right end increases its mean gap from that end by log concavity. The endpoint density ratios \(l,r\) decrease with length, and respectively increase and decrease with \(x\), by writing their reciprocals as integrals of density ratios.
+
+We record bounds that require no partition of either endpoint interval. Let \(x\in[A,B]\), \(\lambda\in[c,d]\), \(c>0\), and put \(b_*=(B-A)^2/(8s^4)\). Even centered moments increase with inclusion by quantile spread. Indeed the Gaussian density in rank coordinates \(I\) is concave with \(I''=-1/(s^2 I)\), so the derivative \(m/I(\alpha+pm)\) of the quantile on a rank interval \([\alpha,\alpha+m]\) increases under inclusion for fixed \(p\in(0,1)\). For fixed length the variance decreases with the absolute midpoint. On intervals with nonnegative midpoint the mean is between zero and the midpoint by reflection. The centered density at \(y>0\) minus its value at \(-y\) changes sign at most once, from negative to positive. Thus \(M_3\ge0\) and \eqref{eq:proj-moment} proves the variance assertion. Use the nearest midpoint at length \(d\) for a variance upper \(V_*\), and the farthest at \(c\) for a lower.
+
+Differentiating once more,
+\begin{align*}
+ s^4\partial_x^2 M_j&=M_{j+2}-(2j+1)V M_j-jM_3M_{j-1}+j(j-1)V^2M_{j-2},\\
+ -5VM_4&\le s^4\partial_x^2 M_4\le d^2M_4+12V^3,
+ \qquad -19VM_6\le s^4\partial_x^2 M_6 .
+\end{align*}
+For the first lower bound use \(M_3^2\le V(M_4-V^2)\), \(M_6V\ge M_4^2\) and \(\kappa+16/\kappa\ge8\) at \(\kappa=M_4/V^2\). For the second use \(|M_3 M_5|\le M_4\sqrt{V M_6}\le V M_6\).
+Comparison with each chord now gives
+\[
+ M_j\le U_j=\frac{\max_{x=A,B}M_j(x,d)}{1-k_j b_*V_*},\qquad
+ k_4=5,\quad k_6=19,
+\]
+whenever the denominators are positive. Use \(\min_{x=A,B}M_4(x,c)-b_*(d^2 U_4+12 V_*^3)\) as a lower for \(M_4\). For \(M_3\) use the derivatives in \eqref{eq:proj-moment} about the center of the rectangle with these bounds. All corner moments follow by integration by parts,
+\[
+ \bar x=s^2(l-r),\qquad
+ M_{j+1}=s^2\{jM_{j-1}+l(-g_0)^j-rw_0^j\}-\bar x M_j,\qquad M_0=1,\quad M_1=0.
+\]
+
+
+Suppose \(L\) bounds the slope of the increasing action on this group. In conditional rank coordinates the difference between \(L\) times the centered source and the centered action increases and has zero mean. At a sign change the two quantiles agree. Subtracting a supporting line there shows that the centered action has smaller convex expectations. The same proof applies to the extended and original centered source quantiles above. In particular even action moments of order \(j\) are bounded by \(L^jM_j\).
+
+\paragraph{Initial action moments.}
+Write \(v,b,f\) for upper bounds on variance, absolute signed third moment and fourth moment. The following table gives the left endpoint ranges used in \texttt{physical/entry.py}. Extend to length 8.77 with slope bound .039675, except for row 4, which uses length 9.02 and slope bound .04240. Reflect the middle interval if necessary so the extended midpoint is nonnegative. One may first choose the orientation for which the left endpoint is \(-\min(t_0^+,t_0^-)\). This is at least \(-4.385\) by the length bound and at most .96 by the first cut bounds. The choice leaves all even centered moments unchanged.
+\[
+\begin{array}{c|c|rrr}
+ \text{row}&\text{start}&v&b&f\\\hline
+ 0&[-4.385,.96]&.00910&.000900&.000164\\
+ 1&[-.96,7.54]&.00859&.000887&.000162\\
+ 2&[5.20,15]&.00606&.000729&.000125\\
+ 5&[9.53,19.35]&.00428&.000530&.000084\\
+ 4&[15.35,27.66]&.003008&.000380&.000057
+\end{array}
+\]
+For each of three equal parts of a start range use the fourth-moment chord bound with the common variance upper. If the action variance is \(w\), Cauchy--Schwarz gives the squared third moment at most \(w(f-w^2)\). Its maximum on \([0,v]\) occurs at \(\min(v,\sqrt{f/3})\).
+The four pairs of moment rows are \((0,1),(1,2),(2,5),(5,4)\). On a short wing the penultimate group begins no earlier than \(7.32+2.21=9.53\). Its bounds in row 5 imply those in row 2 when the edge requires row 2.

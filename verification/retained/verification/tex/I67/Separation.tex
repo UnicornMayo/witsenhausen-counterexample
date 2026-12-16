@@ -1,0 +1,185 @@
+\section{A crossing test for convexity of fitted Gaussian risk}\label{sec:sep67}
+
+Let $\nu$ be a finite measure of labels, of mass $M>0$. Conditional averages use its normalization. A sender assigns action $S$ to each label. We observe $S+Z$ with independent standard normal $Z$ and estimate $S$ by its conditional mean. Write $\phi$ for the density of $Z$ and
+\[
+ {\cal R}(S)=\inf_g\int \mathbb E\big[(S-g(S+Z))^2\big]\,d\nu .
+\]
+The functional need not be convex in $S$. We give a region of convexity specified only by the masses and the spacing of prescribed action intervals. The number of groups and the largest gap do not enter the test.
+
+\begin{theorem}[Separated groups]\label{sec64:main}
+Partition the labels into finitely or countably many ordered groups of masses $n_i>0$. The centers $c_i$ have no finite accumulation, and consecutive centers with gap $D=c_{i+1}-c_i$ satisfy
+\begin{equation}\label{sec64:spacing}
+ D\ge6.54,\quad |\log(n_{i+1}/n_i)|\le D(D/2-2.80).
+\end{equation}
+Let $S_0,S_1\in L^2(\nu)$ take values in $[c_i-r,c_i+r]$ on group $i$, where $r=.21$. Put $\xi=S_1-S_0$ with conditional means $\bar\xi_i$ and variances $\operatorname{Var}_i(\xi)$. For $0<\theta<1$,
+\begin{align}
+ &(1-\theta){\cal R}(S_0)+\theta{\cal R}(S_1)
+        -{\cal R}((1-\theta)S_0+\theta S_1)\notag\\
+ &\quad\ge\theta(1-\theta)\left[
+ .615\sum_i n_i\operatorname{Var}_i(\xi)
+ +\frac{.21}{M}\sum_{i<j}n_i n_j h\left(\frac{c_j-c_i}2+r\right)
+           (\bar\xi_i-\bar\xi_j)^2\right],
+ \label{sec64:chord}
+\end{align}
+where $h(x)=x^2 e^{-x^2}$. Thus equality in the unstrengthened convexity inequality occurs exactly for a common translation, up to null sets.
+\end{theorem}
+
+For finitely many groups the same bracket is a lower bound for the risk above its tangent. Adding a movement cost $a\int(S-X)^2d\nu$ adds $a\int\xi^2d\nu$ to this bracket. The group membership stays fixed throughout. The theorem does not imply convexity with respect to the cut locations defining the groups.
+
+\subsection{The pair kernel and a sign change}
+First suppose there are finitely many groups. At a point of the action segment write
+\[
+ p(y)=\int\phi(y-S)\,d\nu,\quad
+ g(y)=\frac{\int S\phi(y-S)\,d\nu}{p(y)},\quad
+ B_s(y)=1+(s-g(y))(y-s).
+\]
+For two labels with actions $s,t$ define
+\[
+ A(y)=\frac{\phi(y-s)\phi(y-t)}{p(y)},\quad
+ I=\int A(y)\,dy,\quad K(s,t)=\int A(y)B_s(y)B_t(y)\,dy .
+\]
+Subscripts on $\xi$ refer to the labels even at coincident actions. Along the segment,
+\begin{equation}\label{sec64:second}
+ \frac12{\cal R}''=\frac12\iint K(s,t)(\xi_s-\xi_t)^2\,d\nu(s)d\nu(t).
+\end{equation}
+Indeed $\dot g(y)=\mathbb E[B_S(y)\xi_S\mid y]$. For any perturbed law the difference between the frozen and fitted errors is the square of the report change integrated at the new observation density. Thus half the Hessian is a diagonal multiplier less the form $\int p\dot g^2$, which has kernel $K$. Translation invariance annihilates the constant velocity in the mixed Hessian, so the multiplier is the row integral of $K$. Bounded actions and velocities give polynomial growth of the posterior derivatives. Gaussian tails justify differentiation and integration by parts.
+
+To estimate this kernel set $m=(s+t)/2$, $d=|s-t|/2$, $x=d^2$, $z=y-m$ and $w=g(y)-m$. Write $\langle\cdot\rangle$ for averaging under $A/I$ and then the full posterior of $U=S-m$. In particular $w=\mathbb E[U\mid y]$. Directly,
+\[
+ B_sB_t=(1-x)^2-xz^2-2zw+(z^2-x)w^2,\quad
+ A'=-(z+w)A.
+\]
+Use $w'=\mathbb E[U^2\mid y]-w^2$ to get
+$2Aw^2=A''+2zA'+(1+z^2+\mathbb E[U^2\mid y])A$.
+Integrating the derivatives against $z^2-x$ gives $2-6\langle z^2\rangle+2x$ after division by $I$. Also $\langle zw\rangle=1-\langle z^2\rangle$. Collecting terms gives the identity
+\begin{equation}\label{sec64:key}
+ 2K/I=\langle V^2+(1+x-U^2)V\rangle-4x,\quad V=x-z^2 .
+\end{equation}
+The important point is that $V$ is positive precisely between the two tested actions. An upper bound on the posterior second moment is needed only there. Outside, a lower bound suffices.
+
+\subsection{One crossing for every pair of distinct groups}
+We give the test with parameters. In \eqref{sec64:spacing} replace $6.54,2.80$ by $G,\beta$ and take $0<2r<\beta\le G/2$. Put $\tau=\beta-2r$, $h_0=e^{-G\tau}$ and suppose $G\tau\ge2$. Choose $\epsilon,\lambda>0$ such that
+\begin{equation}\label{sec64:aux}
+ \frac{2G^2h_0(1+h_0)}{(1-h_0)^3}\le\epsilon^2,
+ \quad \frac{e^{-G\lambda}}{1-e^{-G^2}}<1,
+ \quad b=\tau-\lambda>\epsilon,\quad \delta=2r+\epsilon<1.
+\end{equation}
+
+\paragraph{A one-sided bound.}
+Write $p_i$ for the contribution of group $i$ to $p$. For the group $j$ places to its right let $R$ be the sum of the intervening consecutive gaps $D_1,\ldots,D_j$. If $y\le c_i+a$ and $0\le a\le\beta-r$, then
+\begin{equation}\label{sec64:remote}
+ \frac{p_{i+j}(y)}{p_i(y)}
+ \le\exp\left[-R(\beta-r-a)-\sum_{k<h}D_kD_h\right].
+\end{equation}
+The ratio increases with $y$ since its log derivative is the difference of the two conditional means. At $c_i+a$ use distances $\ge R-r-a$ and $\le r+a$ in the numerator and denominator. The log mass ratio contributes at most $\sum D_k^2/2-R\beta$. This proves \eqref{sec64:remote}. The reflected inequality holds on the other side.
+
+With $a=r$, the posterior second moment of the excess center distance on the indicated side is at most $\epsilon^2/2$, assigning distance zero to all remaining labels. Indeed $R^2e^{-R\tau}$ decreases for $R\ge G$ and $R\ge jG$. Sum $G^2j^2 h_0^j$. This remains true when conditioning on any collection of groups containing $i$, since its observation density still dominates $p_i$.
+
+\paragraph{Second moments at the two actions.}
+Suppose $s<t$ are in different groups. For $s\le y\le t$, any intermediate group has $|U|\le d+2r$. For groups beyond either endpoint add the excess center distance there. The one-sided bound applies at both endpoints, so by the triangle inequality in conditional $L^2$,
+\[
+ \mathbb E[U^2\mid y]\le(d+\delta)^2\quad(s\le y\le t).
+\]
+For $y\ge t$ the same estimate at the right endpoint bounds the expected center distance lost to groups to its left by $\epsilon$. Thus $w\ge d-\delta$. By reflection and Jensen, if $d\ge\delta$ then
+\[
+ \mathbb E[U^2\mid y]\ge(d-\delta)^2\quad(y\notin[s,t]).
+\]
+Combining both estimates in \eqref{sec64:key}, with $P=\langle V^2\rangle^{1/2}$, gives
+\begin{equation}\label{sec64:bound}
+ 2K/I\ge P^2-2d\delta P+(1-\delta^2)\langle V\rangle-4d^2.
+\end{equation}
+We need only show that the mean of $V$ is sufficiently large. No comparison of normalizing integrals of different posteriors is needed.
+
+\paragraph{Placing the crossing.}
+Select any consecutive edge between the two tested groups, with centers $c-\ell,c+\ell$. Split the entire population at this edge. The log ratio of right to left observation densities has derivative at least $2(\ell-r)$. At $y=c-\ell+\beta-r-\lambda$ the total right density divided by the density of the incident left group is below one by \eqref{sec64:remote} and \eqref{sec64:aux}, since the pair products of the gaps sum to at least $(j-1)G^2$. The reflected inequality holds on the right. Their unique crossing $q$ therefore satisfies
+\[
+ |q-c|\le\ell-\beta+r+\lambda,\quad |q-m|\le d-b .
+\]
+At $y=q+u$ with $u\ge0$ the right posterior probability is at least $(1+\tanh((\ell-r)u))/2$. The right conditional mean is at least $c+\ell-r$. The left one is at least $c-\ell-r-\epsilon$ by the one-sided bound on the left half. Including the reflected case yields
+\[
+ \operatorname{sgn}(u)(g(y)-c)\ge\ell\tanh((\ell-r)|u|)-r-\epsilon .
+\]
+Integrate $(uA)'$ to obtain
+\[
+ \langle z^2\rangle=1+(q-m)^2+\langle u(q-g(y))\rangle.
+\]
+The last integrand is at most $|u|(\ell-b+\epsilon-\ell\tanh((\ell-r)|u|))$. Use $\tanh v\ge v/(1+v)$ for $v\ge0$ and maximize over $v=(\ell-r)|u|$. The resulting upper bound is
+\[
+ \frac{\ell}{\ell-r}\left(1-\sqrt{\frac{b-\epsilon}{\ell}}\right)^2
+ \le f(d)=\frac{G}{G-2r}\left(1-\sqrt{\frac{b-\epsilon}{d+r}}\right)^2 ,
+\]
+since $G/2\le\ell\le d+r$. In particular $\langle V\rangle\ge2bd-1-b^2-f(d)$.
+
+
+\paragraph{Scalar test.}
+Put $d_*=G/2-r$. Suppose $d_*\ge\delta$ and choose $c_0>\delta$ with
+\begin{equation}\label{sec64:scalar}
+ 2b-c_0\ge\frac{G}{4(G-2r)(d_*+r)},\quad
+ (2b-c_0)d_*\ge 1+b^2+f(d_*).
+\end{equation}
+The first right side bounds $f'(d)$ for $d\ge d_*$ by $t(1-t)\le1/4$ for $0\le t\le1$. Thus $P\ge\langle V\rangle\ge c_0d$. Substitution into \eqref{sec64:bound} gives
+\begin{equation}\label{sec64:sign}
+ \frac{K}{d^2 I}\ge \frac{c_0(c_0-2\delta)-4}2+\frac{c_0(1-\delta^2)}{2d}.
+\end{equation}
+For $G=6.54,\ \beta=2.80,\ r=.21$ take $\epsilon=.005,\ \lambda=.001,\ c_0=2.57$. The first left side of \eqref{sec64:aux} is below $.000015$. In \eqref{sec64:scalar} we have $d_*=3.06$, $b=2.379$ and $\sqrt{(b-\epsilon)/(d_*+r)}>.852$, giving a margin above $.012$ in the second inequality. The constant in \eqref{sec64:sign} is $.2102$.
+
+\subsection{Pairs in the same group}
+Here $d\le r$. Set $W=n_i e^x A$ and let $\eta$ be the mean of $U$ within group $i$ before observing $y$. Put $u=\eta^2\le4r^2$. Fix $r<T<\tau$ and consider $|z|\le T$. The log ratio in \eqref{sec64:remote} with $a=T+r$ is at most $-jG(\tau-T)$. Thus $p/p_i\le F=(1+\zeta)/(1-\zeta)$ with $\zeta=e^{-G(\tau-T)}$. Since
+\[
+ p_i(y)/(n_i\phi(z))=\mathbb E_i e^{zU-U^2/2},
+\]
+we have
+\begin{equation}\label{sec64:W}
+ F^{-1}\phi(z)e^{-z\eta-r^2z^2/2}\le W\le e^{r^2/2+u}\phi(z+\eta).
+\end{equation}
+For the first inequality drop $-U^2/2$ in the group expectation and use the variance bound $r^2$ under all exponential tilts in that group. This bounds the second derivative of the log moment generating function. The second inequality follows from Jensen and holds everywhere.
+
+The only adverse contribution from $w^2$ in the expanded product $B_sB_t$ is at $|z|<d$. There the observation lies inside the tested group interval. Equation~\eqref{sec64:remote} with $a=r$ on both sides gives $|w|\le2r+\epsilon=\delta$. Using $W'=-(z+w)W$ and integrating $-2zwW$ by parts, we obtain
+\begin{align*}
+ \int_{-T}^T B_sB_t W
+ &\ge (2-x)\int_{-T}^T z^2W+2[zW]_{-T}^T
+ -(1+2x-x^2)\int_{-T}^T W-x\delta^2\int_{-r}^r W .
+\end{align*}
+We enlarged the last interval only after bounding $w$. This lower bound decreases with $x$ for fixed $W$, so replace $x$ by $s_0=r^2$ throughout the coefficients.
+
+Put $P_T=\int_{-T}^T\phi$, $M_T=\int_{-T}^T z^2\phi$, $E=e^{-s_0T^2/2}$. Pair the two signs of $z$ in \eqref{sec64:W} to get
+\begin{align*}
+ [zW]_{-T}^T&\ge J_e=(P_T-M_T)E/F,\\
+ \int_{-T}^T z^2 W+[zW]_{-T}^T&\ge J_0+J_1u,\quad
+ J_0=\frac{P_T-3s_0 M_T/2}{F},\quad J_1=\frac{3M_T E}{2F}.
+\end{align*}
+Indeed use $\cosh(z\eta)\ge 1+uz^2/2$, bounding the exponential factor below by $1-s_0z^2/2$ in the constant term and by $E$ in the other. The fourth moment plus $2T^3\phi(T)$ equals $3M_T$.
+
+Outside the window, minimize the product in $w$. Its minimum is $-x(2+z^2-x+1/(z^2-x))\ge-s_0(z^2+C)$ with $C=2+1/(T^2-s_0)$. Under the density $\phi(z+\eta)$, the integral of $z^2+C$ there is at most $q_0+q_1u$ with
+\[
+ q_0=1+C-M_T-CP_T,\quad q_1=1+(M_T+CP_T)/2.
+\]
+Indeed the full integral is $1+C+u$ and the inner integral is at least $(1-u/2)(M_T+CP_T)$ by symmetry. The shifted probability inside the window is at most $P_T$. Hence
+\begin{align}
+ n_i e^x K&\ge (2-s_0)(J_0+J_1u)+s_0J_e\notag\\
+ &\quad-e^{s_0/2+u}\left[(1+2s_0-s_0^2)P_T+
+             s_0(2r\phi(0)\delta^2+q_0+q_1u)\right].
+ \label{sec64:in}
+\end{align}
+The right side is concave in $u$. A positive lower bound at $0,4s_0$, multiplied by $e^{-s_0}$, therefore bounds $n_i K$ from below.
+
+In the numerical case $T=1.6$ gives $F<1.0123$, $.89040<P_T<.89041$ and $.53545<M_T<.53546$. Consequently
+\[
+ J_0>.8445,\quad J_1>.749,\quad J_e>.331,\quad q_0<.728,\quad q_1<2.336 .
+\]
+After multiplication the bounds exceed $.6156$ and $.6528$. The script \texttt{fractions64.py} verifies the displayed constants by rational Taylor bounds. It integrates the Gaussian series through orders 13 and 14 in $z^2$, with the normalizing constant bounded using Machin's formula. For the positive exponential series the upper bound adds twice the first omitted term when successive terms thereafter have ratio at most one half.
+
+\begin{proof}[Proof of Theorem~\ref{sec64:main}]
+Within a group use $n_iK>.615$ in \eqref{sec64:second}. Between distinct groups use $K>.21d^2 I$ and
+\[
+ I=e^{-d^2}\int \frac{\phi(y-m)^2}{p(y)}\,dy\ge e^{-d^2}/M
+\]
+by Cauchy--Schwarz. The function $h$ decreases on $[1,\infty)$ and $d\le (c_j-c_i)/2+r$. Average the velocity difference over the two groups and use Jensen. This bounds half the second derivative from below by the bracket in \eqref{sec64:chord}. Integrating gives both the chord and tangent inequalities.
+
+For countably many groups exhaust the ordered family by increasing consecutive finite blocks. For any of the three actions, fitted risk equals its second moment less $\int (\int S\phi(y-S)\,d\nu)^2/p(y)\,dy$. Each truncated integrand converges pointwise and is bounded by the integrable full second moment density $\int S^2\phi(y-S)\,d\nu$. Dominated convergence passes the left side to the limit. The nonnegative sums on the right converge by monotonicity with total mass bounded above by $M$. The bracket vanishes only when $\xi$ is constant, and translations preserve fitted risk.
+\end{proof}
+
+\paragraph{Application and scope.}
+The condition $|\log(n_{i+1}/n_i)|\le 2\ell\min(1.25\ell-3.80,1.16)$ at gap $2\ell\ge6.54$ implies \eqref{sec64:spacing}, since $\max(3.80-\ell/4,\ell-1.16)\ge2.808$. Thus the finite comparison in \emph{Pricing moving groups with one Gaussian receiver} can use this theorem at the changed masses. Its required within-group coefficient is $.60$. No additional payment from the between-group term is needed. These conclusions concern a finite comparison after its hypotheses have been proved. They impose no global structure on a minimizing law.
+
+The same argument applies separately to private observers estimating a common scalar action through Gaussian noise of standard deviation $\sigma_j>0$ with additive positive weights in the cost. Divide centers, actions and interval radii by $\sigma_j$ for each observer and multiply the resulting risk bound by $\sigma_j^2$. The hypotheses must hold in each observer's units. For instance it suffices that actual radii are at most $.21\min_j\sigma_j$, and the gap and odds conditions hold with gaps divided by $\max_j\sigma_j$. Correlations among the noises do not enter if each observer sees only its own observation and the noises are independent of the label.

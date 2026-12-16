@@ -1,0 +1,21 @@
+Independent full-interval rectangle height [0.3453392177984 +/- 3.22e-14]
+row 1 L [1.493355524 +/- 3.36e-10] [5.620776768 +/- 6.31e-11] s [3.926804399 +/- 5.69e-11] [6.043564812 +/- 2.69e-12]
+C [0.03478787199 +/- 1.26e-12]
+upper derivative of conditional location mean [0.9509231598 +/- 3.56e-11]
+node taper lower [0.4083096557 +/- 3.83e-11]
+occupation adjacent radii 2 [0.001313738236 +/- 4.13e-13]
+spacing adjacent radii 2 [0.004322827085 +/- 6.92e-14]
+Independent recombination 1 occupation [0.001313343659737 +/- 1.26e-16]
+Independent recombination 1 spacing [0.004322827084931 +/- 9.75e-17]
+Independent lattice consistency checks on trial f and k 60
+row 2 L [2.908973863 +/- 3.93e-10] [8.521144615 +/- 2.80e-10] s [3.594344042 +/- 2.98e-10] [5.747994669 +/- 3.85e-10]
+C [0.02933795488 +/- 4.57e-12]
+upper derivative of conditional location mean [0.9724799529 +/- 4.55e-11]
+node taper lower [0.5556525121 +/- 1.83e-11]
+occupation adjacent radii 2 [0.0009904411172 +/- 1.88e-14]
+spacing adjacent radii 2 [0.004012459096 +/- 3.72e-13]
+Independent recombination 2 occupation [0.0009901028996124 +/- 1.22e-17]
+Independent recombination 2 spacing [0.004012459096371 +/- 3.79e-16]
+Independent lattice consistency checks on trial f and k 60
+PASS independent height and recombination, sampled trial checks
+Attached fraction floor, old formula ceiling [0.6091095745157 +/- 1.76e-14] [0.6001950461418 +/- 4.62e-14]

@@ -1,0 +1,53 @@
+\section{Rank-one coercivity and one-dimensional reduction}\label{sec:rank}
+
+Even when the number of groups is known, the sender must choose
+the boundaries and an action profile on each group. We give a
+condition under which fixing one scalar displacement determines
+the optimal choice of all these variables. Write \(\cJ\) for the
+cost after optimizing the receiver's estimator. We identify
+policies that agree almost surely.
+
+We call the condition \emph{rank-one coercivity}. Adding a
+quadratic penalty \(\omega r^2\) in one scalar functional \(r\)
+makes the cost strictly convex. On each slice \(r=t\), the penalty
+is constant. We can therefore control the excess cost above the
+slice minimum even if \(\cJ\) fails to be convex in directions
+that change \(r\).
+
+\begin{thm}[Reduction to one displacement]\label{thm:slice}
+Let \(\cJ\) be continuous on a nonempty compact convex class
+\(\mathcal C\) with a continuous affine functional \(r\).
+Assume \(\cJ\) is differentiable along each segment, with one-sided
+derivatives at the ends. For some \(\omega\ge0\) suppose that
+for all \(S,T\in\mathcal C\),
+\[
+ \cJ(S)-\cJ(T)-\cJ'(T)[S-T]+\omega |r(S)-r(T)|^2\ge \mathcal B(S,T),
+\]
+where \(\mathcal B(S,T)\ge0\), strictly positive for distinct policies.
+At each \(t\in r(\mathcal C)\) there is exactly one minimizer
+\(S_t^*\) subject to \(r=t\). Writing \(P(t)=\cJ(S_t^*)\),
+the function \(t\mapsto P(t)+\omega t^2\) is strictly convex.
+For every \(S\in\mathcal C\) and \(t=r(S)\),
+\begin{equation}\label{eq:slice}
+ \boxed{\cJ(S)-\min_{\mathcal C}\cJ\ \ge\
+ \mathcal B(S,S_t^*)+P(t)-\min_s P(s).}
+\end{equation}
+\end{thm}
+\begin{proof}
+Compactness gives a minimizer on the slice. Its directional
+derivative toward every other member of the slice is nonnegative
+and the penalty vanishes. Hence
+\(\cJ(S)-\cJ(S_t^*)\ge\mathcal B(S,S_t^*)\), proving uniqueness.
+Adding \(P(t)-\min_s P(s)\) gives \eqref{eq:slice}.
+The hypothesis gives a strict supporting tangent for
+\(\cJ+\omega r^2\) at every point. Applying it at an interior
+point of a segment toward both endpoints and averaging gives
+strict convexity. Mixing the minimizers at two distinct levels
+yields a feasible policy at the intermediate level and proves
+the scalar assertion.
+\end{proof}
+
+Several displacements may still minimize \(P\). For instance,
+a reflection that preserves the class and the cost and reverses
+the displacement makes \(P\) even, which alone does not imply
+uniqueness.

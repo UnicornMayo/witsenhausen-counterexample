@@ -1,0 +1,22 @@
+Nine panels: minimum length, maximum action radius 164390073233303/25000000000000 1544627991587/12500000000000
+Nine-panel boundary speed lower bound 0 191312176719693/190000000000000
+Nine-panel boundary speed lower bound 1 386415212754687/380000000000000
+Short geometry [26.065525146361 +/- 3.19e-13] [28.167395791639 +/- 1.28e-13]
+Short geometry [7.4097641055120 +/- 1.99e-14] [7.5513559432773 +/- 1.37e-15]
+Short geometry [7.2188700418773 +/- 1.37e-15] [7.2887690201223 +/- 4.78e-14]
+Short geometry [3.8041016152910 +/- 2.71e-14] [3.8809834942959 +/- 1.67e-14]
+Short geometry [3.8436572946126 +/- 4.94e-14] [3.9186247055473 +/- 4.83e-14]
+Short geometry [7.6477681537333 +/- 1.65e-14] [7.7995989560136 +/- 8.48e-15]
+Eleven-panel absolute displacement bound 5753101/100000000
+Density lower and upper, certified signed margin [0.091610574587146 +/- 3.14e-16] [0.050073839377416 +/- 1.96e-16] 621/20000000
+Density lower and upper, certified signed margin [0.12663716308436 +/- 2.89e-15] [0.022473256761547 +/- 2.16e-16] 27/10000000
+Gaussian mass coefficient and log error [0.85683733080910 +/- 4.76e-15] [0.030846143909128 +/- 2.29e-16]
+Gaussian mass coefficient and log error [1.3161193025336 +/- 2.37e-14] [0.023690147445604 +/- 3.75e-16]
+Gaussian mass coefficient and log error [1.6644765709108 +/- 6.17e-15] [0.026631625134573 +/- 1.02e-16]
+Tail Q(26/5), upper mass ratio, two overlap charges per tail mass [9.9644263169335e-8 +/- 1.88e-22] [2299.2998411209 +/- 6.48e-12] [0.49575921094091 +/- 1.17e-15] [0.0015873855503749 +/- 3.27e-17]
+Unsigned completion in units of the tail mass [1.0464000000000 +/- 3e-18]
+Short-chain net margin above the feasible upper bound [2.4105000000000e-9 +/- 3e-27]
+PASS ordinary-law match and completion arithmetic
+Initial ray ratio upper and centered log ratio bounds [0.00016042596572086 +/- 1.38e-18] [-0.026919922767817 +/- 2.79e-16] [0.026825160694284 +/- 2.60e-16]
+Initial price correction and clamped maximizing offset [-0.0016957430907167 +/- 5.01e-17] [0.0015613545629820 +/- 5.15e-18] [4.3333625642674 +/- 4.79e-14]
+PASS independent before-budget odds and price

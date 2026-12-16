@@ -1,0 +1,34 @@
+\subsection{Moving actions and transferring mass}\label{sec:variations}
+
+There are two ways to change a group. Translating its actions
+changes the separation from neighboring signals. Moving a boundary
+instead changes how much probability the group carries. We can
+compute both first variations with the original MMSE estimator
+held fixed.
+
+For example, take finitely many signals \(s_i\) of masses \(m_i>0\)
+in the Gaussian channel. Let \(\mathcal R(m,s)\) be the minimum
+estimation cost at the given total mass. With \(g\) the MMSE
+estimator and \(e=e_g\), we have
+\begin{equation}\label{eq:two-variations}
+ d\mathcal R=\sum_i e(s_i)\,dm_i+\sum_i m_i e'(s_i)\,ds_i .
+\end{equation}
+Indeed \(g(y)=\sum m_i s_i\phi(y-s_i)/\sum m_i\phi(y-s_i)\).
+On differentiating, the terms involving \(dg\) cancel by
+conditioning on \(Y\). Locally the masses stay positive and the
+signals bounded, so polynomial factors times translated Gaussian
+densities dominate the derivatives.
+
+We call the derivative of the estimation cost under translation
+of the actions on one side of a boundary the \emph{force} across
+that boundary. Its sign depends on which side moves. Transferring
+mass from \(i+1\) to \(i\) at state \(t\) has marginal cost
+\[
+ a(s_i-t)^2+e(s_i)-a(s_{i+1}-t)^2-e(s_{i+1}).
+\]
+At an interior switch this cost difference vanishes. At a stationary
+signal \(s_i\), force balance gives
+\(2a(s_i-\E[X\mid V=s_i])+e'(s_i)=0\). A switch tests two
+actions at one state, whereas translation averages over all
+states in the group. Section~\ref{sec:reconstruct} derives the
+corresponding equations for a varying action within each group.

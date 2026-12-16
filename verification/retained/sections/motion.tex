@@ -1,0 +1,95 @@
+\section{Transport within groups and across thresholds}\label{app:bounds}
+Moving a boundary transports states within cells and across action
+levels. We bound the distance moved and the cost of these crossings.
+
+\subsection{Mean motion and variation within a group}
+Use the rank map of Section~\ref{sec:rank} for \(X\sim N(0,\sigma^2)\).
+The velocity in source length is \(Z(Q(u))=\Delta(u)/\gamma(Q(u))\).
+For the cell \([r_i,t_i]\) put \(\theta_i=\sqrt{m_i}\epsilon_i\).
+Integrating the two linear rank weights in source length gives
+\[
+ M_i=\sqrt{m_i}\E_i Z
+ =\frac{(\bar x_i-r_i)f_{i-1}+(t_i-\bar x_i)f_i}{\sqrt{m_i}},
+ \qquad \bar x_i=\E_i X .
+\]
+With \(\beta_i=\pi^2/(t_i-r_i)^2+1/(2\sigma^2)+\min_{r_i\le s\le t_i}s^2/(4\sigma^4)\),
+\begin{equation}\label{eq:motion-bound}
+ |M|^2+\sum_i(1+\sigma^2\beta_i)m_i\Var_i Z\le\sigma^2|\theta|^2 .
+\end{equation}
+For \(\sigma=5,\ \beta_i\ge.24\) this gives the weights
+\(1\) on squared group means and at least \(7\) on within-group
+variances in Appendix~\ref{app:certs}.
+
+Indeed \((\gamma Z)'=\gamma\epsilon_i\) on each cell. Squaring
+\(Z'-sZ/\sigma^2=\epsilon_i\) and integrating gives
+\(|\theta|^2=\|Z'\|^2+\|Z\|^2/\sigma^2\) in the original mass.
+Continuity of \(Z\) and its zero endpoint values cancel the boundary terms.
+For \(U=Z-\E_i Z\), the primitive
+\(\psi(s)=\gamma(s)^{-1/2}\int_{r_i}^s U\,dG\) vanishes at both ends.
+Integration by parts and the Dirichlet inequality give on this cell
+\[
+ -\int Z'\psi\sqrt\gamma\,ds=\int U^2\,dG
+ =\int\{\psi'^2+(1/(2\sigma^2)+s^2/(4\sigma^4))\psi^2\}\,ds
+ \ge\beta_i\int\psi^2\,ds .
+\]
+Cauchy--Schwarz yields \(\int Z'^2\,dG\ge\beta_i\int U^2\,dG\).
+Sum and split the square of \(Z\) into mean and variance.
+
+\subsection{The cost of crossing a threshold}\label{sec:crossings}
+Let \(\Psi\) be a convex primitive of the nondecreasing policy \(T\)
+and \(\Psi^*\) its conjugate on the source interval.
+With \(b(x,s)=\Psi(x)+\Psi^*(s)-xs\), whenever finite,
+\[
+ a(x-s)^2+e_g(s)=ax^2-2a\Psi(x)+
+ \underbrace{as^2+e_g(s)-2a\Psi^*(s)}_{c_g(s)}+2ab(x,s).
+\]
+The action law fixes the mean of \(c_g\), and \(b(x,T(x))=0\).
+
+\begin{lem}[Counting crossings]\label{lem:cross-count}
+Let \((X,V)\) have joint mass \(\mu\). Assume the source has continuous
+positive density on its interval, with quantile \(Q\) in mass units.
+At level \(y\) put \(t=\mu\{T(X)\le y\}\) and let \(D_y\)
+be the event that \(\ind_{\{V\le y\}}\ne\ind_{\{T(X)\le y\}}\). Then
+\[
+ \int|V-T(X)|\,d\mu=\int\mu(D_y)\,dy,\quad
+ \int b(X,V)\,d\mu=\int B_y\,dy,\quad B_y=\int_{D_y}|X-Q(t)|\,d\mu .
+\]
+\end{lem}
+\begin{proof}
+Count each intervening level once. For the second identity integrate
+\(b(X,V)=\sup_x\int_X^x(V-T(s))\,ds\) by levels, counting the
+distance to the threshold, possibly infinite. For \(V=\widetilde T(X)\)
+in Section~\ref{sec:rank}, moving \(t\) to \(v(t)\) moves mass
+\(|v(t)-t|\) and contributes \(D_B(v(t),t)\) to \(B_y\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:stability-sender}]
+For rearrangement the action law stays fixed, so \(h=2a\E b(X,V)\).
+For a best response take
+\(\Psi(x)=\sup_s\{xs-s^2/2-e_g(s)/(2a)\}\).
+Then \(c_g\ge0\), with equality at each best-response action, so \(h\ge2a\E b(X,V)\).
+Lower semicontinuity and coercivity give a contact, unique wherever \(\Psi\) is differentiable.
+
+At level \(y\) write \(w=\Pr(T(X)\le y<V)\),
+\(z=\Pr(V\le y<T(X))\). For each crossing direction, the ranks nearest \(t\) minimize \(B_y\), so
+\(B_y\ge D_B(t-w,t)+D_B(t+z,t)\). Here \(B\) is a primitive of \(Q\) and \(d=\gamma\circ Q\).
+Since \(d'=-Q/\sigma^2\), \(d\) is concave. Jensen's inequality gives
+\[
+ 2D_B(t+s,t)=s^2\int_0^1\frac{2(1-r)}{d(t+rs)}\,dr
+ \ge \frac{s^2}{d(t+s/3)} .
+\]
+The centroids \(t-w/3,t+z/3\) average to \(t+(z-w)/6\).
+Since \(\Pr(V\le y)=t+z-w\), this is precisely \(\Pr(M\le y)\).
+Cauchy--Schwarz and concavity give
+\(4B_y d(\Pr(M\le y))\ge(w+z)^2\).
+For almost every level at an infinite threshold there is no crossing.
+Finally
+\[
+ \int d(\Pr(M\le y))\,dy=-\int_0^1 d'(u)Q_M(u)\,du
+ \le\operatorname{sd}(M)/\sigma .
+\]
+Integrate \(d'\) from zero for \(y<0\) and backwards from one
+otherwise, then interchange integrals. Since \(\int d'=0\) and
+\(\|d'\|_2=1/\sigma\), we can center \(Q_M\). Apply Cauchy--Schwarz
+to \(\E|V-T(X)|=\int(w+z)\,dy\).
+\end{proof}

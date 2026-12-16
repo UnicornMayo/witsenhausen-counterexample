@@ -1,0 +1,246 @@
+\section{Continuation of the central branches}\label{sup:continuation}
+
+We use the outward coordinates of Appendix~\extref{app:passage}.
+The derivative estimates restrict how far a minimizing action
+can move from a risk center. The Gaussian mass bounds then
+determine when the next switch leads to another branch.
+
+\subsection{Risk derivatives and short minimizing actions}\label{sup:derivative}
+We complete the proof of Proposition~\extref{prop:contact-moments}.
+Use its coordinates $z=Z$, $u=t^2$, $\chi=e^{-tz-u/2}$,
+$b=(1-u/2)^2$, $C_2=z+(3t-bz)\chi$ and $C_1=1+tz-b\chi$.
+The bound $C_2\ge2.4t\chi$ holds for $0<t\le1.10$.
+In \exteqref{eq:major} take $q=(0.52+0.06u)t+(0.49+0.09u)z-0.053z^3+0.0017z^5$ and write
+\[
+ t(2qC_1-C_2q^2)+(C_1-C_2q)^2/(2.4\chi)=P_0+\chi P_1+P_{-1}/\chi .
+\]
+For $\E_s$ denoting expectation at $z=s+Z$, set
+\[
+ P(u)=2-0.17(3+b)-
+ \frac{\E_0 P_0+\E_{-t} P_1+(1+u+u^2/2+u^3/6+u^4/16)\E_t P_{-1}}{u}.
+\]
+Since $P_{-1}\ge0$ and the factor bounding $e^u$ follows by the ratio
+test, $E'(t)/t\ge P(u)+(3+b)(0.17-e_0)$.
+
+The recurrence
+$\E_s z^{j+1}=s\E_s z^j+j\E_s z^{j-1}$ starting with $1,s$
+through order twelve gives the coefficients of $28800000000P$
+in ascending order
+\[
+\begin{array}{rrrrr}
+15902370960&-1969256340&-1346833060&-319673945&213663830\\
+-46515897&-19079032&-14994887&-463250&-4335 .
+\end{array}
+\]
+Thus $\Psi(t)=tP(t^2)$ is concave for $t\ge0$.
+Indeed $\Psi''(t)/(2t)=3P'(u)+2uP''(u)$, where all coefficients
+are negative except at degree three. The terms of degrees two
+through four have nonpositive sum since
+\[
+ (36\cdot213663830)^2<4(21\cdot319673945)(55\cdot46515897).
+\]
+Hence $\Psi(t)/t$ decreases, and on $[0.59,1.10]$ it suffices to bound
+$\Psi$ at both endpoints. Now $P(0.59^2)>0.5223$,
+$P(1.21)>0.3888$ and $b\ge0.68$ for $0\le t\le0.59$.
+
+\paragraph{Excluding intermediate displacements.}
+Use the coordinates in Section~\extref{sec:short}. At the origin
+$E'(0)=0$ and $e_0=E(0)\le0.17$. A minimizing action at distance
+$t\le t_0=3(4.03)/4$ from the origin is tested either at a state
+$h\le4.40$ or against an action of risk at most $0.17$ at distance
+$3.60<d\le D=8.06$ in the same direction. In both cases
+$E(t)\le0.17+at(8.80-t)$.
+For $t\le1.50$, stationarity in the first case and testing $d$
+in the second give the respective bounds
+\[
+ E'(t)\le 0.352-0.08t,\qquad
+ E'(t)\le a(d-t)+\frac{0.17-E(t)}{d-t}
+         \le a(D-t)+\frac{0.17-E(t)}{D-t},
+\]
+since $a(3.60-1.50)^2>0.17$. Suppose $0.59\le t\le1.50$. Then $E(t)>0.17$, since otherwise
+Lemma~\extref{lem:gaussian-separation} gives convexity from zero to $t$,
+contradicting $E(0.59)\ge0.59^2-0.59^4>0.17$. Thus the two derivative
+bounds are below $0.305$ and $0.299$ respectively, contradicting
+Proposition~\extref{prop:contact-moments} for $t\le1.10$.
+
+For $1.10\le t\le1.50$ put $s=1.10$ and
+$\psi(u)=\cos(\sqrt2(u-s))$. By \exteqref{eq:risk-comparison}
+and \eqref{eq:mills-tests}, with $\lambda=2$ and $c=0.62$,
+\[
+ 0.4226<E'(s)\le\psi(t)E'(t)-\psi'(t)(E(t)-c/2).
+\]
+In the first case both $E(t)$ and $E'(t)$ are bounded above by
+$Q(t)=0.17+at(8.80-t)$ and $Q'(t)$, respectively.
+In the second, substituting the derivative bound with $D$ gives
+an affine function of $E(t)$ on $[0.17,0.17+at(D-t)]$.
+At the lower endpoint it is at most $a(D-s)$ since $0.17<c/2$.
+At the upper endpoint it is again bounded by the expression for $Q$.
+That expression increases since its derivative is
+$\psi(Q''+2Q-c)>0$, yet its value at $1.50$ is below $0.421747$.
+This excludes the whole interval.
+
+For $0\le t\le0.59$, if $E(t)\ge R=0.30$, both derivative bounds give
+$E'(t)\le b-mt$ with $(b,m)=(0.352,0.08)$. For a competitor at
+$d\le7.70$ we may instead take $R=0.27$ and $(b,m)=(0.296,0.04)$.
+Now use \exteqref{eq:risk-comparison} from zero with $\lambda=3$,
+$c=1.031$ and $\psi(u)=\sin(\sqrt3\,u)/\sqrt3$.
+Since $\psi'>0$, either choice requires
+\[
+ T(t)=0.17+\psi(t)(b-mt)-R\psi'(t)-c(1-\psi'(t))/3\ge0.
+\]
+But $T'=(b-mt)\psi'-(m+c-3R)\psi$ decreases and at $0.59$
+exceeds $0.0550,0.0135$, respectively. Thus $T(t)\le T(0.59)$,
+whose two values are below $-0.000757,-0.001063$.
+For both comparisons use the alternating cosine sums through degrees
+ten and twelve and sine sums through degrees eleven and thirteen.
+
+For $1.50\le t\le t_0$ take $w=9/4$. A minimizing action would imply
+$we_0+E(t)\le0.5525+at(8.80-t)<\mathcal B_w(t)$, a contradiction.
+After division by $t$, the middle expression is log-convex
+in $t^2$ since both summands are, and the right side is log-concave
+by Lemma~\extref{lem:binary-comparison}.
+Indeed $\mathcal B_1$ exceeds $0.6963,0.857$ at $1.50,t_0$
+by \eqref{eq:binary-short} and \eqref{eq:fixed-tests}, interpolating in $t^2$ between
+$1.80$ and $97/30$ for the second bound. Lemma~\extref{lem:weight-change}
+with $\log w<0.811$ gives $\mathcal B_w>0.9908,1.253$ there.
+
+\subsection{The loss from two gaps and the cost of forcing a switch}\label{sup:slopes}
+For the two gaps in Lemma~\extref{lem:slope-separated} we take
+$W=1.17$ in \exteqref{eq:slow-loss}. Recall that $q=z^2+1/4$,
+$D(z)=z+2z/q$ and $I(T)=\E[q(D(Z)-T)_+]$ with $z=Z$.
+For $T\ge D(b)$, $b\ge0$, a single integration gives
+\[
+ I(T)\le (b^2+4.25-bD(b))\phi(b)-1.25D(b)\bar\Phi(b).
+\]
+Use $\bar\Phi(b)\ge\max\{0.5-0.4b,b\phi(b)/(1+b^2)\}$.
+The resulting bound increases with $\phi(b)$ since
+$b^2+4.25-bD(b)>2.25$ and $D(b)b/(1+b^2)<1.8$.
+Using $\phi(b)\sum_{j=0}^{11}(b^2/2)^j/j!<0.4$ we obtain
+\[
+\begin{array}{c|cccc|cc}
+ \Delta&\multicolumn{4}{c|}{3.60}&\multicolumn{2}{c}{4.75}\\
+ d&0&0.19&0.38&W&0&W\\
+ b&2.81&2.56&2.3&0.4&4&2.8\\
+ \phi(b)<&0.00775&0.0154&0.03&0.4/1.08&0.00016&0.008\\
+ \mathcal I_\Delta(d)<&0.026&0.054&0.11&1.37&0.001&0.05
+\end{array}
+\]
+Indeed $\Delta-d-W^2/(4(\Delta+d))\ge D(b)$ in each column.
+The positive-part formula shows that each $\mathcal I_\Delta$ is convex. An upper chord
+$a_0+hd$ gives at most $a_0+h^2/5$ after subtracting $1.25d^2$.
+The maximum over the three chords for $3.60$ is therefore below $0.0304$
+and the one for $4.75$ below $0.0014$.
+Since $D(6)<7.20$ and $e^{3.92}>50$ by the same series,
+the two remaining tail terms sum to at most
+$2\int_6^\infty z^4\phi(z)\,dz<0.0001$.
+Thus the total loss is below $0.032$.
+
+For Sections~\extref{sec:depart}--\extref{sec:physical-start} use
+the exponential bounds of Section~\ref{sup:binary} and
+$0.3989<\phi(0)<0.3990$. Write $P_j(u)=\sum_{i=0}^j u^i/i!$.
+
+\paragraph{A constant action on the remaining half-line.}
+At the endpoints $y=7.50,25.22$ of Lemma~\extref{lem:forced-switch}
+use $d=8.20$, $r_{\max}=4.40$, $w=4.311$,
+$x=(y+r_{\max})/5$ and the upper bound $T(y)$ in its proof.
+For the two endpoints write $u=(y-4.35)/5$.
+The three terms in brackets divided by $\gamma(y+r_{\max})$ are bounded by
+\[
+ 0.25,\qquad 5\frac{u^2+2}{u(u^2+3)} e^{(x^2-u^2)/2},\qquad
+ 1.76 e^{r_{\max}^2/50+r_{\max}\max(0.96,y/25)} .
+\]
+Indeed $x^2/2-22<-4$. At $7.50$ the two exponentials are below $14$ and $102$, and at
+$25.22$ they are below $6880$ and $126$. Thus $T<320$ and $T<9850$ respectively.
+Since $(\pi\phi(0)/\sin(3\pi/8))^2=2\pi/(2+\sqrt2)<1.357^2$, the interaction per unit
+tail mass is bounded by the convex function
+$1.357d e^{-15d^2/128}T(y)^{3/8}<0.004211 T(y)^{3/8}$.
+At the endpoints the upper bound is below $0.037,0.1325$, while the reduction
+exceeds $0.050,0.1326$ using $e^{-xw/5}<0.129,0.0061$ respectively.
+Thus the replacement strictly improves the cost.
+
+\subsection{Two applications of the mass bound at a switch}\label{sup:mass}
+Use the notation of Lemmas~\extref{lem:switch-mass}
+and~\extref{lem:recognize}. The outgoing action is $s=y+t$ at
+the state $y+r$. We apply the mass bound first with the
+displacement estimates of Section~\extref{sec:contact-slopes} and
+then with the improved slope bound of Lemma~\extref{lem:slope-separated}.
+Write $M(v)=\bar\Phi(v)/\phi(v)$ and $b=s-S(X)$.
+In \exteqref{eq:one-sign} we may round $m$ down. Use
+$(u,v,m_{\mathrm{low}},K)=(5/8,2,2.418,4.29)$ and $(7/4,8/3,3,7.90)$.
+With $P(z)=16z^3-112z^2+236z-84$ we have $(P/\phi)'=\{115+(4z^2-14z+11)^2\}/\phi .$
+Use $e^{u^2/2}>1.215,4.623$ and $e^{v^2/2}<7.390,35.008$
+respectively. Thus \exteqref{eq:two-mills} gives $m_{\mathrm{low}}<v+M(v)$ and
+$[P/\phi]_u^v/115+M(v)/\phi(v)<18.27,62.34$, below $K^2$.
+
+Put $h=X-y$, $r_{\min}=2.20$, $r_{\max}=4.40$. With $y\ge y_0$, $c\ge c_0$ and
+$e(y)\le e_0$ use
+\[
+\begin{array}{c|ccc|cccc}
+ &y_0&c_0&e_0&\bar s&\ell&d&c_1\\\midrule
+ y\le10.90&7.50&2.70&0.11&0.098&2.58&4.04&1.50\\
+ y>10.90&10.90&2.08&0.17&0.133&2.43&4.19&1
+\end{array}
+\]
+Suppose $t\le d$. Since $t>3.0225$, the displacement bounds
+$\bar s|h|$ and order give $b\ge \ell$ on the earlier states, and
+$b\le d+\bar s h_-$ for $-c_0<h\le r_{\min}$. Take $w=e^{c_1-h_-/6}$
+on this interval and zero elsewhere. For the first choice of
+$u,v,m,K$ and $A_0=4.18$, inequality \exteqref{eq:one-sign} follows by
+convexity in $(b,h_-)$ and decrease in $h_-$ from the three tests $(\ell,0),(d,0),(d+\bar s c_0,c_0)$.
+Indeed write the two exponents as $-a_1,-a_2$. Both here
+and for the second choice below, $(a_1,a_2)$ dominates one of
+$(0.44,1.41),(0.176,1.92),(2.73,0.093)$ coordinatewise.
+For these three pairs $(P_4(a_1)-1)(P_4(a_2)-1)>1.06$,
+so $(e^{a_1}-1)(e^{a_2}-1)>1$ as required. Testing $y$ gives
+$K\sqrt{e(s)}\le T(r)=K\sqrt{e_0+0.04r^2}<A_0$. The lemma requires
+\begin{equation}\label{eq:fixed-old-mass}
+ \int_{-c_0}^{r_{\min}} e^{-h_-/6}\gamma(y_0+h)\,dh\le e^{T(r)-c_1}\bar G(y_0+r),
+\end{equation}
+since tilting from $y_0$ to $y$ increases the ratio of earlier to
+later mass. This also covers minimizing actions that the sender never selects.
+
+Divide by $\gamma(y_0)$. Using $e^x\ge1+x$ on the left gives
+\[
+ c_0+r_{\min}+(y_0/25-1/6)c_0^2/2-y_0 r_{\min}^2/50-(c_0^3+r_{\min}^3)/150
+ >4.45,\ 3.67
+\]
+in the two rows. The right side is largest at $r_{\max}$ since $T$ is
+convex with chord slope above $0.70$ on $[r_{\min},r_{\max}]$ and the hazard rate there
+is at most $(y_0+r_{\max})/25+1/(y_0+r_{\max})<0.70$. Using $T(r_{\max})<4.04,4.18$
+and \exteqref{eq:two-mills} gives upper bounds $4.28,3.61$ using $e^{0.8328}<2.30$, $e^{0.8744}<2.40$, impossible.
+Thus $t>d$ and the gap exceeds $3.60$. Hence Lemma~\extref{lem:slope-separated}
+gives $S'<0.047$.
+
+If $n$ exists, Theorem~\extref{thm:single-switch} gives exactly two
+minimizing actions at the switch and continuation through $n$. Suppose $t\le5.10$. Use the second choice
+of $u,v,m,K$, now with
+$(\bar s,\ell,d,c_1,A_0)=(0.047,3.82,5.10,2.20,3.64)$ in both rows.
+Indeed $b>4.03-0.047r_{\max}>3.82$, and the same three tests apply.
+If $K\sqrt{e(s)}\le A_0$, we obtain \eqref{eq:fixed-old-mass} with
+$T=A_0$, whose right side after division is below $4.40,2.58$
+by \exteqref{eq:two-mills} at $r=r_{\min}$ and $e^{0.6832}<2$, $e^{0.384}<1.5$. Thus $e(s)>0.212$.
+
+\subsection{Conditional moments on exterior branches}\label{sup:means}
+For Proposition~\extref{prop:retain}, let $h=X-y$ on the branch
+through the exterior center $y>7.50$. Its state interval starts
+above $3.15$ and has length at most $8.75$. Translating it left
+to start at $3.15$ increases the variance by Lemma~\extref{lem:tilted-tail}.
+Extending it to $11.90$ increases the variance further. Indeed the
+density decreases, so the mean is at least half a length from
+the right endpoint. The squared distance there is therefore at
+least the variance, which gives the sign of its derivative under
+extension. Thus we can bound the variance by $\E(h+1.5)^2$ at
+$y=7.50$ on $[-4.35,4.40]$.
+
+For $\E h_+$ we may tilt to $y=7.50$, shorten the interval on the
+left and extend it on the right, giving $[-2.08,4.40]$.
+On both intervals the density at $y=7.50$ is proportional to $e^u$,
+where $u=-0.30h-h^2/50<1$. With $P_j$ as in Section~\ref{sup:slopes}, Taylor's theorem for $u\le0$ and the
+ratio test for $0<u<1$ give
+\[
+ P_7(u)\le e^u\le P_6(u)+2/7! .
+\]
+Using the lower polynomial in each denominator and the upper
+polynomial in each numerator gives denominators above $9.87,5.03$
+and ratios below $4.451,0.724$, respectively. In particular
+$\Var X<4.78$ and $\E h_+<0.73$ on the original branch.

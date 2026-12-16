@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{RGB}{17,57,79}
+\definecolor{sea}{RGB}{9,102,99}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Witsenhausen's counterexample}}
+\fancyhead[R]{\small\textcolor{sea}{Supplementary calculation \quad 16 December 2026}}
+\fancyfoot[L]{\small\textcolor{ink}{Research draft \quad Conditional on the thirteen-group comparison}}
+\fancyfoot[R]{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries\color{sea}#1}\par}
+\newcommand{\file}[1]{\texttt{#1}}
+\begin{document}
+\head{A lower bound from the two omitted Gaussian tails}
+A minimizing sender can change the receiver's estimate on the central interval
+by changing the actions in the tails. This observation gives a lower bound
+on the cost of the states beyond the last measured switch. The calculation
+below uses that bound twice. The first application constrains the outer
+groups more tightly. The second application uses those constraints.
+
+\sub{Conditional result}
+Let \(X\sim N(0,25)\), \(Z\sim N(0,1)\) independently, \(V=S(X)\),
+\(Y=V+Z\), \(a=.04\). Write \(J_*\) for the minimum of
+\(a\E[(V-X)^2]+\E[(V-g(Y))^2]\). Subject to the inputs below and the
+enclosures in the accompanying programs, the nineteen-panel policy
+\(A\) and its fitted estimator satisfy
+\[
+\begin{aligned}
+ .166922310095540647682618176 &< J_* \le J(A,g_A)\\
+                            &< .166922310095540647682618268095951=U .
+\end{aligned}
+\]
+In particular \(J(A,g_A)-J_*<9.21\cdot10^{-26}\).
+All printed endpoints are rounded outwards. No symmetry of a minimizing
+policy is assumed. The calculation does not establish uniqueness.
+
+\sub{What the proof uses}
+The directory \file{retained/} preserves revision \file{3479729}. Use its
+unrestricted value proof through the display labelled \file{eq:retained13}
+in \file{sections/value.tex}, including its entry, continuation and
+four-rank comparison, the amendments in \file{proof/Addenda.pdf} and
+the arithmetic for Appendix G.1. The present note replaces only the
+last step, where that proof discards the exterior. The upper bound
+is evaluated independently in \file{current/checks/Upper.py} with
+the integration errors in Section S2 of the accompanying supplement.
+
+Take any attained minimizer in the nondecreasing representation with its
+full MMSE estimator \(g\). Set \(t=48.78\), \(I=[-t,t]\), and let \(G,\gamma,q\)
+be the distribution function, density and survival function of \(X\).
+The standard normal density and survival function are \(\phi,\bar\Phi\).
+Refitting on \(I\) gives \(g_I\), with observation density \(p_I\) at
+the original mass. The archived estimate reads
+\[
+ J_I(S)>L_0+\kappa\theta^2+.08\D_{13}
+                +.00025\sum_i n_i\E_i\xi_i^2,\qquad
+ L_0=.16692231009554064768247581 .
+\]
+Here \(\theta\) is one common displacement on both sides, \(\kappa=1.08459
+\cdot10^{-7}\), \(n_i\) are the actual group masses and \(\xi_i\)
+the action errors at matched conditional ranks. The next page describes
+\(\D_{13}\). With \(e_g(s)=\int (s-g(y))^2\phi(y-s)\,dy\), orthogonality gives
+\[
+ J_*=J_I(S)+\int p_I(g-g_I)^2\,dy+
+        \int_{I^c}\{a(x-S(x))^2+e_g(S(x))\}\,dG(x).
+\]
+Put \(D=g-g_I\), so \(D^2=D_+^2+D_-^2\). Assign
+\(\int p_I D_+^2\) to the right and \(\int p_I D_-^2\) to the left.
+Reflect all coordinates on the left. Reserve the sixth mean errors by writing
+\[
+ \kappa\theta^2+.08\D_{13}+.00025\sum_i n_i\E_i\xi_i^2
+  =E_{\rm rem}+.00025\sum_{i=\pm6}n_i(\E_i\xi_i)^2 .
+\]
+Thus \(0\le E_{\rm rem}\le E\) jointly, initially with \(E=1.425\cdot10^{-22}>U-L_0\).
+
+\newpage
+\head{1 \quad From a value bound to measurements}
+\input{Residual}
+
+\newpage
+\head{2 \quad Estimator bounds near the last group}
+Use Appendix E.4 of \file{retained/main.pdf} and
+\file{retained/Localization.pdf}, \S4, with the full width
+\(.03866(8.65)<.34\) on the fifth branch. In the outward coordinates the fifth
+group occupies \((T,R)\) and the sixth continues on \((R,P)\) with
+\(P>48.80\). Its mean \(w\) there satisfies \(44.5947<w<44.625\).
+Denote the means on \((T,R),(R,t)\) by \(v,b\) with masses \(M,N\).
+The action width through \(P\) is below \(.367\). Thus \(q(t)/N<r=2.63
+\cdot10^{-7}\) gives \(0\le w-b<10^{-7}\). The variance through \(P\)
+is below \(.000531\), so centering at \(w\) first bounds the variance
+through \(t\) by \(.000532\). The two groups have centered supports
+\([-\ell_i,h_i]\) bounded by
+\[
+ (\ell_5,h_5)=(.0313,.34),\qquad(\ell,h)=(\ell_6,h_6)=(.0241,.325).
+\]
+Indeed the slope bounds \(.03866,.03854\) control the widths, using
+\(31.966<T\), \(40.3597<R<40.385\), and the mean excess on an interval
+starting at \(x>0\) is at most \(25/x\). The upper variance bound for
+group six is denoted by \(\nu=.000532\) or \(.00035\) in the respective passes.
+
+\sub{An upper bound that can be integrated before taking absolute values}
+Measure observations \(y\) relative to \(b\). For the centered sixth
+action \(U_6\) set \(p_y(u)=\exp(yu-u^2/2)\). Dropping all actions
+before group six increases the estimator. Since \(\E p_y(U_6)\ge
+e^{-\nu/2}\) by Jensen and \(U_6+\ell\ge0\), the resulting estimate
+relative to \(b\) is at most
+\[
+ A_1(y)=e^{\nu/2}\left\{\E[(U_6+\ell)p_y(U_6)]
+             +r(1+\ell+y_+)e^{y_+^2/2}\right\}-\ell .
+\]
+The second term bounds the suffix by maximizing \((u+\ell)p_y(u)\)
+over \(u\ge0\). For \(y\le0\) also use \(A_0=e^{\nu/2}(\nu\ell/2+r)\).
+Indeed at zero, centering gives
+\(\E[U_6(e^{-U_6^2/2}-1)]\le\nu\ell/2\); the later numerator costs
+at most \(r\), and the restricted estimate is nondecreasing.
+Set \(A(y)=\min(A_1(y),A_0)\) there and \(A=A_1\) otherwise.
+
+For \(Y_z\sim N(z,1)\), \(z\ge0\), put \(s=5.5\), \(D_h(z)=(e^{hz}-1)/h\).
+Then \(\E[A(Y_z)\mathbf1_{Y_z\le s}]\le D(z)\) where
+\[
+\begin{aligned}
+D(z)={}&e^{\nu/2}\left\{\nu D_h(z)+\ell\left(1+\nu\frac{D_h(z)-z}h\right)
+       +r\left(1+\ell+(1+\ell+s)\phi(0)\frac{e^{sz}-1}{z}\right)\right\}\\
+ &-\ell\big(1-\bar\Phi(s-z)\big).
+\end{aligned}
+\]
+Use the continuous limit at zero. For the nonnegative group numerator
+extend integration to the full line, giving \(\E[(U_6+\ell)e^{zU_6}]\).
+Use the increasing divided differences of the exponential at \(h\)
+for the linear and quadratic remainders. For the suffix use
+\(e^{y^2/2}\phi(y-z)\le\phi(0)e^{zy}\) on \([0,s]\).
+The function \(D\) increases and is convex for \(0\le z\le1.5\)
+by the power series and \(s-z>0\). We use its chord on \([0,.65]\)
+and \(D(1.5)<.003\) thereafter.
+
+\newpage
+\head{3 \quad Keeping the fifth group in the estimate}
+Fix one interval \(b\in[b_-,b_+]\) and let \(d_-=b_--v_{\max}\),
+\(d_+=b_+-v_{\min}\). Set \(L=\log(\underline n_5/(q(R_{\min})-q(t)))\).
+For \(y\in[-7,-1.8]\) the fifth group decreases the preceding upper
+bound by at least \(c(y)\pi(y)\). To see this, put \(a_0=y+d_-\) and
+\[
+\begin{aligned}
+ B(a_0)&=1+.00046\left[
+ (1-(.0313a_0+.0005)/3)(a_0-.17)^2/2-1/2\right],\\
+ \pi(y)&=\frac{B(a_0)}
+ {B(a_0)+(1+r+\nu y^2 e^{-\ell y}/2)\exp\{d_+(y+d_+/2)-L\}},\\
+ J_5(x)&=.00048e^{.00048/2}\big(\ell_5/2+(e^{h_5 x}-1)/h_5\big),\\
+ c(y)&=d_--J_5(y+d_+)-(.2-y)\nu .
+\end{aligned}
+\]
+Here \(\pi\) bounds below the fifth posterior weight after dropping
+only the earlier groups. For the centered fifth action \(u\), take
+\(a'=y+b-v\in[1.69,7]\) and \(x=a'u-u^2/2\). Then
+\(x\ge-.0313a'-.0005\) and \(x^2\ge u^2(a'-.17)^2\).
+Averaging \(e^x\ge1+x+x^2(1+x/3)/2\) gives at least \(B(a')\),
+using the lower variance bound. The bracket in \(B\) is positive
+and increasing on this interval. For the sixth group,
+\(\E p_y(U_6)\le1+\nu y^2e^{-\ell y}/2\) by centering and Taylor's
+formula. The suffix adds at most \(r\), and \(d(y+d/2)\) increases
+in \(d\ge d_-\). This proves the weight estimate.
+
+For \(x\ge0\) the centered fifth posterior mean is at most \(J_5(x)\).
+Subtract the centered mean in the numerator. For \(u\ge0\),
+\(u(p_x(u)-1)\le u^2(e^{h_5x}-1)/h_5\), and for \(u<0\) use
+\(u^2(x+\ell_5/2)\). Apply Jensen to the denominator. Also
+\(A(y)\ge-(.2-y)\nu\) on the specified interval by
+\(p_y(u)\ge1+yu-u^2/2\) and \((h+\ell)/2<.2\).
+Thus \(g(b+y)-b\le A(y)-c(y)\pi(y)\) there, with \(0<c<9\)
+by concavity of \(c\), the endpoints and \(d_-<9\). Elsewhere use \(A\) alone.
+
+\sub{Two tangents give a quadratic risk bound}
+For \(i=1,2\) let \(T_i(z)=\int_{-7}^{-1.8}(c\pi)^i\phi(y-z)\,dy\).
+Both are convex for \(z\ge0\) since \((y-z)^2>1\). For \(0\le z\le.65\),
+expanding \((u-A)_+^2\ge u^2-2uA\) at
+\(u=z+c\pi\mathbf1_{[-7,-1.8]}\) gives
+\[
+ e_g(b+z)\ge z^2+2zT_1(z)+T_2(z)-2zD(z)-.000005 .
+\]
+The debit covers \(.65^2\bar\Phi(4.85)+18A_0\bar\Phi(1.8)\).
+Use the tangents at \(.24\) and the chord for \(D\), obtaining
+\(J_2z^2-Kz+I_0\). For \(.65\le z\le1.5\) drop group five and
+use \(z^2-.006z-.000072\), since \(1.5^2\bar\Phi(4)<.000072\).
+The program checks that this dominates the same quadratic at \(.65\)
+and that the difference increases. Completing the square gives the near
+cost bound, increasing on \(x\ge t\),
+\[
+ N_*(x)=a(x-b_+)^2+I_0-
+          \frac{(2a(x-b_+)+K)^2}{4(a+J_2)} .
+\]
+Indeed \(2J_2(t-b_+)>K\), so replacing \(b\) by \(b_+\) is safe.
+
+\newpage
+\head{4 \quad Allocating the estimator correction}
+By monotonicity, the far states \(S(x)-b\ge1.5\) on this side form
+a terminal interval starting at some \(x_0\), possibly infinite.
+The bound on width through \(P\) gives \(x_0\ge48.80\).
+Let \(p_6,g_6\) refer to the sixth group through \(t\). In the outward
+orientation \(p_I\ge p_6\) and \(g_I\le g_6\) since the remaining
+retained actions are smaller. Thus our part of the correction dominates
+\(\int p_6(g-g_6)_+^2\).
+
+Choose any nonnegative measurable \(k(x)\) on far states satisfying
+\(\int_{x_0}^\infty k\,dG\le1\). For action distance \(d=S(x)-b\)
+let
+\[
+ F_d(k)=\int\frac{kp_6(y)\phi(y-b-d)}{kp_6(y)+\phi(y-b-d)}
+          (b+d-g_6(y))^2\,dy .
+\]
+Pointwise minimization over an estimate \(u\) of
+\(kp_6(u-g_6)_+^2+\phi(y-b-d)(u-b-d)^2\) gives this integrand,
+since \(g_6\le b+.325<b+d\). Integration first over \(y\), then
+over the far states, bounds their estimation cost plus the assigned
+correction below by \(\int F_{d(x)}(k(x))\,dG(x)\).
+For fixed \(d\), \(F_d\) is increasing and concave in \(k\), as the
+infimum of increasing affine functions. The near proof uses the
+original estimator throughout and spends none of this correction.
+
+\sub{Affine lower bounds in the far action}
+Put \(m=\underline n_6\), \(H=.325\), \(L'=\log(mk)-\nu/2\) and
+\[
+ f(d,L')=d^2\int\frac{e^{L'}\phi(y)\phi(y-d)}
+                         {e^{L'}\phi(y)+\phi(y-d)}\,dy .
+\]
+For \(3.8\le d\le12\), \(L'\ge Hd/2\), the terminal group lemma
+of Appendix E in \file{current/} gives
+\[
+ F_d(k)\ge f(d,L')\left(1-\frac{\nu e^{\nu/2}}d
+ \left[\frac H2+\frac{e^{H(d/2+L'/d)}-.96}H\right]\right)_+^2.
+\]
+Indeed reduce \(kp_6\) by Jensen to \(e^{L'}\phi\) in translated
+coordinates. Under the normalized resulting weight, Jensen bounds
+the squared separation by the square of its mean. With
+\(u=d(y-d/2)-L'\) the weight is proportional to
+\(\phi((u+L')/d)/(2\cosh(u/2))\). Pairing opposite \(u\) gives
+\(\E e^{Hu/d}\le1\) since \(|Hd-L'|\le L'\).
+The probability of \(y<0\) is below \(.04\) by increasing tilt from
+\(L'=0\), where the even kernel reduces the two Gaussian tails about
+\(d/2\). Apply the posterior estimate used for \(J_5\) with
+\(\nu,H,H\) at \(y_+\), using \(e^{Hy_+}\le e^{Hy}+\mathbf1_{y<0}\).
+
+The reciprocal of the integrand in \(f/d^2\) is log-convex in
+\((y,d)\), so integration preserves log-concavity by Prékopa's
+theorem. Thus \(f/d^2\) is even and decreasing on the positive axis
+and \(f\) is log-concave there. For \(1.5\le d\le3.8\) the same
+density reduction and the support alone give
+\[
+ F_d(k)\ge (1.5-H)^2 f(3.8,L')/3.8^2>1.16
+\]
+at each tested \(k\). For \(d\ge12\) we need only \(F_d\ge0\).
+
+\newpage
+\head{5 \quad Enclosing all possible departure points}
+For each \(\alpha=.04,.045,\ldots,.38\) we seek
+\(F_d(k)\ge\beta_\alpha(k)-\alpha d\) for all \(d\ge3.8\).
+Use successive knot spacings \(.20,.05,.01,.10\) on the four
+intervals with endpoints \(3.8,8,8.7,11,12\). Between adjacent knots
+with positive lower costs \(v_0,v_1\) for \(f\), use the tangent at
+the midpoint of \(v_0^{1-s}v_1^s\), where \(s\in[0,1]\) is the
+affine coordinate. Log-concavity justifies this lower bound.
+Multiply by the lower bound on the squared factor on that interval.
+Minimize the resulting affine function plus \(\alpha d\) at both
+endpoints and take the minimum over the intervals and \(12\alpha\).
+
+The grid in \(\log(mk)\) runs from \(11.8\) to \(17.7\) with step
+\(.05\) in the first pass and \(.025\) in the second.
+Interpolate the lower bounds linearly in \(mk\) by concavity of the
+\emph{actual} \(F_d\) in \(k\), including the constant bound for
+\(d\le3.8\). Completing the control square gives the far lower line
+\[
+ B_\alpha(x)=\beta_\alpha(k)-\alpha(x-b_c)-\frac{\alpha^2}{4a},
+ \qquad b_c=44.608654 ,
+\]
+up to a deduction of at most \(.38(b_c-b_-)_+\) per unit mass.
+Indeed the exact reference is \(b\). Require \(B_\alpha\le1.16\)
+at the left endpoint of the integration interval to cover the
+smaller actions. The zero line is always available.
+
+\sub{Continuous coverage}
+Subdivide \([48.80,54.40]\) into cells of length \(.04\). For
+\(x_0\le49.84\), cover the first 26 cells by 25 equal subcells each
+in pass one and 100 each in pass two. For a candidate subcell
+\([l_0,h_0]\ni x_0\), retain the near cost through \(l_0\).
+On the remainder of its cell and each later cell use a constant
+weight \(w=\max(.06,1-.21(\bar x-49.44))\), with \(\bar x\) the
+midpoint. In the first cell use the midpoint of the part from
+\(h_0\) to the cell end, extending that weight back to \(l_0\).
+Set \(k=w/\int_{l_0}^{54.40}w\,dG\) there and zero beyond \(54.40\).
+Its integral over the actual far states is at most one.
+
+On \([l_0,h_0]\) use the lesser of \(N_*(l_0)\) and the best tested
+line at \(h_0\). Integrate a single selected lower line over each
+remaining cell or partial cell. Subtract \(.38q(l_0)(b_c-b_-)_+\)
+once. For \(x_0\ge49.84\), take \(l_0=h_0=49.84\) and restrict every
+line to be below \(1.02\) at its left endpoint. Since
+\(N_*(49.84)>1.02\), these lines also work for any remaining near
+states. This includes \(x_0=\infty\). Beyond \(54.40\) discard the
+nonnegative cost. All integrals in \(x\) use moments of order at most two.
+
+\newpage
+\head{6 \quad Reproduction and scope of the result}
+For \(b\in[b_-,b_+]\) add, on this side only,
+\[
+ .00025\,\underline n_6\,
+ \operatorname{dist}([b_-,b_+],[44.608653,44.608655])^2 .
+\]
+This follows from \(\E\xi_6^2=\var\xi_6+(\E\xi_6)^2\).
+Use endpoints \(44.594699,44.625\) and the following interior knots,
+in millionths relative to \(b_c\),
+\[
+ -2000,-1000,-500,-200,-100,0,20,40,\ldots,400,500,600,800,1200,2000,4000 .
+\]
+There are 33 intervals. On each side independently minimize the
+sum over the intervals and possible threshold cells. Doubling the
+common minimum gives a valid total even if the minimizer is asymmetric.
+The program checks both inequalities in the following table.
+\[
+\begin{array}{c|r|c|c}
+ \text{Pass}&\text{Threshold cases}&
+   \text{Two sides exceed}&U-L_0-\text{contribution below}\\\hline
+ 1 &651 & 1.42319569\cdot10^{-22}&2\cdot10^{-25}\\
+ 2 &2601& 1.42366393\cdot10^{-22}&9.21\cdot10^{-26}
+\end{array}
+\]
+In pass one the remaining retained terms are therefore below
+\(2\cdot10^{-25}\). Apply the second measurement row and calculate
+the joint lower bound again. Add only the \emph{second} contribution
+to \(L_0\). The first serves solely to restrict the admissible groups.
+
+\sub{Two ways to verify the integrals}
+The default calculation uses the heat expansion in Appendix F of
+\file{current/}, with 15 terms after the first exponential is removed,
+and Arb integration for \(T_i(.24),T'_i(.24)\). The analytic kernels
+are evaluated on the finite interval \([-7,-1.8]\).
+The alternate run uses order-18 Taylor quadrature on 208 equal intervals,
+integrating through degree 17 at each midpoint and enclosing the
+eighteenth coefficient on the whole interval for the remainder.
+For \(f\) it uses only Gaussian survival probabilities.
+Let \(n=52,\ h_j=j+1/2,\ c_j=(-1)^j2^{-n}\sum_{r=j+1}^n\binom nr\).
+Since
+\[
+ (1+x)\sum_{j=0}^{n-1}c_jx^j=1-((1-x)/2)^n ,
+\]
+substitution \(x=e^{-|u|}\) in the hyperbolic kernel, splitting at
+zero and completing squares, gives a lower bound on \(f(d,L')\)
+with relative loss at most \(2^{-n}\),
+\[
+ d^2e^{L'/2-d^2/8}\sum_{j<n}c_j\sum_{\pm}
+ e^{h_j^2d^2/2\pm h_jL'}\bar\Phi(h_jd\pm L'/d).
+\]
+The signed sums use outward interval arithmetic. Floating-point slope
+suggestions merely select valid lines. Every used line, mass bracket
+and endpoint inequality is checked. The two runs share the same
+reduction, interval library and covering argument.
+
+\sub{Verification and scope}
+Run \file{python3 -B verify.py full} from the package root for the
+arithmetic. A replay establishes the stated numerical implications.
+The accompanying \file{Localization.pdf} checks the entry into the retained comparison. The local Gaussian estimates, receiver inequalities and the arguments in both notes remain analytic inputs. This is a computer-assisted
+research certificate. Formal verification in a proof assistant remains open.
+\end{document}

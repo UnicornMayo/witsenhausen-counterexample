@@ -1,0 +1,371 @@
+\section{Coercivity and cost bounds for the Gaussian trials}\label{app:certs}
+\subsection{Gaussian transport and MMSE estimation}\label{sec:threecuts}
+
+Moving one boundary transfers mass between two groups. Since the
+MMSE estimator uses all the groups, even this change can alter the
+estimate at every observation. We first bound the resulting saving
+by the changes in the odds of neighboring groups. We then show
+that matching the sum of four central ranks rules out every
+direction in which the lower bound is negative.
+
+Use the trials \(T=T_b\) of Appendix~\ref{sec:phase-price-D} on
+\(|b|\le3.38,.060,.060\), respectively, with the band, mass
+and endpoint conditions of Proposition~\ref{prop:unified}.
+We allow \(\Pi\ne0\) while proving
+\begin{equation}\label{eq:trial-support}
+ J_I(S)-J_I(T)-\mathcal L_T+.48\Pi^2
+ \ge .088\D+.001\|\xi\|_n^2+.015\sum_i n_i\Var_i\xi .
+\end{equation}
+The argument proves \eqref{eq:joint} directly by keeping the curvature
+from relative motion of adjacent groups. A comparison starting at an
+arbitrary member of the restricted class requires the separate estimates
+in \path{Stability.pdf}.
+
+\paragraph{Transport.}
+In the notation of Section~\ref{sec:rank} take \(a=.04,\ k=.039\),
+\(\eta=.032,\ \rho=1-\eta,\ \tau=1+\eta\).
+For panel boundaries \(q_j=Q_j(b)\) with action jumps \(\Delta_j\) put
+\[
+ x_j=f_j\sqrt{a \Delta_j/\gamma(q_j)},\qquad
+ \theta_i=\frac{f_i-f_{i-1}}{\sqrt{m_i}},\qquad
+ \nu_i=\frac{n_i}{m_i}\in[\rho,\tau].
+\]
+Thus \(\D=|x|^2\). Function norms without subscripts use trial mass. Let \(C\)
+subtract conditional group means and write \(Z(Q(u))=\Delta(u)/\gamma(Q(u))\).
+Use the mean motions \(M_i=\sqrt{m_i}\E_i Z\) of Appendix~\ref{app:bounds}.
+On each panel of length \(l\) at distance \(r\) from zero,
+\(\pi^2/l^2+r^2/2500\ge .22\) and \(T'_X\ge .027\).
+By \eqref{eq:motion-bound} with \(\beta_i\ge.24\) and the density
+bounds in \eqref{eq:ranklower},
+\begin{align*}
+ 7\|CZ\|^2+|M|^2&\le25|\theta|^2,\qquad
+ P_{\rm cut}\ge A_\eta|x|^2+\frac{.027a}{\tau}\|Z\|^2,
+ & A_\eta&=\frac{2(\tau\log\tau-\eta)}{\eta^2},\\
+ E&=a[Q(v)-Q(u)-Z],
+ & |E|&\le a\frac{-\log\rho-\eta}{\eta}|Z|\le.01636a|Z|.
+\end{align*}
+The two terms in the bound on \(P_{\rm cut}\) come from jumps and slopes, respectively.
+
+\paragraph{The change in odds.}
+For adjacent groups \(e=(i,j)\), \(j=i+1\), let \(d\) denote the
+gap of trial action means. It differs from the jump \(\Delta_i\) at their
+common boundary. The two unit-variance Gaussian densities centered at
+the means and weighted by \(m_i,m_j\) cross at distances
+\[
+ u_{ei}=d/2+\log(m_i/m_j)/d,\qquad u_{ej}=d-u_{ei},\qquad
+ p_e=m_i\phi(u_{ei})=m_j\phi(u_{ej}).
+\]
+Write \(l_{es}=\sqrt{\phi(u_{es})}\) on side \(s\).
+The operator \((Vz)_e=l_{ej}z_j-l_{ei}z_i\) measures relative
+motion. In particular
+\[
+ y_e=(V\theta)_e=\sqrt{p_e}(\nu_j-\nu_i),\qquad
+ Y_2=\sum_e d\,y_e^2,\qquad
+ (V(h/\nu))_e=\sqrt{p_e}(\E_j\xi-\E_i\xi).
+\]
+Here \(h_i=\nu_i\sqrt{m_i}\E_i\xi\) records the mean action movement.
+
+\paragraph{Receiver estimates.}
+For the observation density \(p\) at the trial put
+\(D=(e'_{g_0}(T)-e'_{g_1}(T))/2\) and
+\(h_\nu(y)=\E[\nu\mid y]\). By Appendix~\ref{sec:force},
+\(\ell=\int p(y)\Cov(T,\nu\mid y)^2\,dy=\int p(h_\nu')^2\,dy\).
+Then \(A=aZ+E+D\)
+and \(L(f)\le\ell/\rho\). We use the following three estimates
+from Sections~1--4 of \path{verification/central/Gaussian.pdf}.
+The first retains the adjacent terms of \eqref{eq:pair-kernel}.
+\begin{align*}
+ \cR_\mu(T+\xi)-\cR_\mu(T)-\int e'_{g_1}(T)\xi\,d\mu
+ &\ge .615\sum_i n_i\Var_i\xi+4.15|V(h/\nu)|^2,\\
+ \sqrt{m_i}\E_i D
+ &=-\sum_{e\ni i} l_{ei}m^*_{ei}y_e+R_i,\qquad |R|\le10^{-6}|\theta|,\\
+ \ell&\le .43Y_2+10^{-6}|\theta|^2,\qquad
+ \|CD\|^2\le .10\ell/\rho^2 .
+\end{align*}
+Here the pair coefficients satisfy
+\[
+ |m^*_{ei}-(.461d-.875)u_{ei}|\le .04d\,u_{ei}.
+\]
+Indeed Lemma~3.1 of that supplement puts \(m^*_{ei}/(d u_{ei})\)
+within \(.039\) of \(\pi/8+.011-3.3/d^2\), which differs from
+\(.461-.875/d\) by less than \(.001\) on \(6.5\le d\le8.72\).
+Lemma~2.1 integrates the overlap along the action segment.
+Lemma~4.1 bounds \(\|CD\|\) by differentiating the observation score.
+The error \(R\) includes the change from the full observation density
+to each pair denominator. Both MMSE estimators use all the retained groups with their
+respective masses.
+
+\paragraph{Keeping relative motion in the square completion.}
+The quadratic cost available for \(h\) after reserving
+\((a-k)\|\xi\|_n^2\) is bounded below by
+\[
+ k\sum_i h_i^2/\nu_i+4.15|V(h/\nu)|^2\ge h^\top \mathcal H_0 h,\qquad
+ \mathcal H_0=(k/\tau)I+3.65V^\top V .
+\]
+To see this, put \(\alpha_i=\tau/\nu_i-1\in[0,.067]\). The panel
+masses are unimodal and both crossing distances are at least \(2.91\)
+by Section~1 of the supplement. Each interior group has a neighbor
+of no greater mass, so its incident densities sum to at most
+\(\phi(2.91)+\phi(3.25)<.00782\). On edges where \(h_i,h_j\) have
+opposite signs, \(|(Vh)_e|\le\tau|(V(h/\nu))_e|\).
+On the others use \(Vh=\tau V(h/\nu)-V(\alpha h)\), dropping the
+nonpositive mixed term in \((V(\alpha h))_e^2\). Hence
+\[
+ |Vh|\le \tau|V(h/\nu)|+
+    \sqrt{.067(.00782)\sum_i\alpha_i h_i^2}.
+\]
+Apply Cauchy--Schwarz and \(\tau^2/4.15+.067(.00782)\tau/k<1/3.65\).
+
+The same quadratic cost controls the pair errors. Define
+\[
+ (L_1^\top h)_e=\sqrt d\,(u_{ei}l_{ei}h_i+u_{ej}l_{ej}h_j),\qquad
+ B_i=aM_i-\sum_{e\ni i}l_{ei}(.461d-.875)u_{ei}y_e .
+\]
+Then \((\sqrt{m_i}\E_i A)_i=B+E_m+P+R\), with \(E_m\) the scaled
+means of \(E\) and \(|P_i|\le .04[L_1(\sqrt d\,|y_e|)_e]_i\).
+For the matrix \(L_1L_1^\top-54V^\top V\), a single edge contributes
+at most
+\[
+ (du^2-54)\phi(u)+(duv+54)\sqrt{\phi(u)\phi(v)}
+ \le 2d\phi(\sqrt{2+54/d})+(d^3/4+54)\phi(d/2)<.28
+\]
+to a diagonal entry plus the absolute off-diagonal row sum, with
+\(u=u_{ei},v=u_{ej}\). Maximize the first term in \(u^2\) and use
+\(u+v=d\) in the second. The upper expression is convex in \(d\) on
+the stated interval by differentiation, so the two endpoints suffice.
+Each group has at most two neighbors. Since \(54k/\tau<.56(3.65)\),
+\[
+ L_1L_1^\top\preceq .56I+54V^\top V\preceq (.56\tau/k)\mathcal H_0,
+ \qquad P^\top \mathcal H_0^{-1}P\le (.04)^2(.56\tau/k)Y_2 .
+\]
+For the second bound test \(P\) against arbitrary \(h\), using that
+taking componentwise absolute values cannot increase \(h^\top \mathcal H_0 h\).
+
+\paragraph{A quadratic form in the boundary shifts.}
+Add the action inequality to \eqref{eq:carry} and subtract
+\(\mathcal L_T\). Split the remaining linear term using
+\[
+ \int A\xi\,d\mu=h^\top(B+E_m+P+R)
+     +\int(aCZ+CE+CD)C\xi\,d\mu .
+\]
+Completing the square in \(h\) costs at most
+\(\|B+E_m+P+R\|_{\mathcal H_0^{-1}}^2\).
+With \(\mathcal H=I/27.5+V^\top V/.285\), weighted Cauchy--Schwarz in the
+\(\mathcal H_0^{-1}\) norm on \(B,E_m,P,R\), using weights
+\(1,.009,.030,.0002\), bounds the loss by
+\[
+ B^\top \mathcal H^{-1}B+3056|E_m|^2+917(.04)^2(.56)Y_2+140000|R|^2
+\]
+since \(\mathcal H_0\succeq1.0392\mathcal H\). For centered functions use \(.60\)
+of the within-group coefficient. The corresponding loss is at most
+\[
+ \frac{\tau}{k+.60}\|aCZ+CD+CE\|^2
+ \le1.62(1.5a^2\|CZ\|^2+3\|CD\|^2)+3056\|CE\|^2 ,
+\]
+since \(1/1.62+1/3056<(k+.60)/\tau\).
+The error terms in \(E\) together cost at most \(3056\|E\|^2\).
+After subtracting the contribution of the trial slopes they cost
+at most \(b_0\|Z\|^2\) for \(b_0=3056(.01636a)^2-.027a/\tau<.000263\).
+With \(c_\ell=1/\rho+1.62(3)(.10)/\rho^2\), the total coefficients of
+\(Y_2,|\theta|^2\) are bounded respectively by
+\begin{align*}
+ .43c_\ell+917(.04)^2(.56)&<1.5,\\
+ 25\max\{b_0,(b_0+1.62(1.5)a^2)/7\}
+   +10^{-6}c_\ell+140000\cdot10^{-12}&<.015 ,
+\end{align*}
+where we used \(\|Z\|^2=|M|^2+\|CZ\|^2\) and the transport bound.
+The centered term still has coefficient \(.615-.60=.015\).
+We have proved
+\begin{equation}\label{eq:measured-cuts}
+ \begin{aligned}
+ J_I(S)-J_I(T)-\mathcal L_T
+ &\ge .001\|\xi\|_n^2+.015\sum_i n_i\Var_i\xi\\
+ &\quad +A_\eta|x|^2-.015|\theta|^2-1.5Y_2-B^\top \mathcal H^{-1}B .
+ \end{aligned}
+\end{equation}
+
+\subsection{One negative direction and the four central boundaries}\label{sec:central-response}
+
+Moving one boundary transfers mass from one group to the other
+and moves both mean source positions in the same direction.
+Thus \(\theta_i\) depends on the difference of the two rank shifts,
+while \(M_i\) uses their weighted sum (Appendix~\ref{app:bounds}). The inverse
+in \eqref{eq:measured-cuts} couples all boundaries through the
+response of the group means. To recover a sum over adjacent pairs,
+introduce one variable \(z_i\) per group and complete the square.
+\[
+ -B^\top \mathcal H^{-1}B=\min_z\{25z^\top \mathcal H z-10B^\top z\}.
+\]
+On \(n-1\) boundaries and \(n\) groups consider
+\[
+ \mathcal Q_b(x,z)=.9015|x|^2-.015|\theta|^2-1.5Y_2
+       +25z^\top \mathcal H z-10B^\top z .
+\]
+The four central boundaries enter the additional square
+\(\Pi^2=(\sum_{j=m-1}^{m+2} f_j)^2\), where \(m=(n-1)/2\).
+
+\paragraph{The motion detected by the displacement.}
+For all three trials the two checks below give
+\[
+ \mathcal Q_b+.48\Pi^2\succ0,\qquad
+ \mathcal Q_b(x_*,z_*)<-3.5 ,
+\]
+where the nonzero entries of \(x_*\) are \(1,3,3,1\) at the four
+central boundaries and those of \(z_*\) are \(1,2,3,2,1\) on the five
+central groups. Thus moving all four boundaries in one direction can
+make the lower estimate negative. On the hyperplane \(\Pi=0\)
+it is positive definite. This proves that the estimate has exactly
+one negative eigenvalue, also after minimization over \(z\)
+since \(\mathcal H\succ0\). The index concerns the estimate alone and
+does not determine the index of the physical Hessian.
+
+The first check suffices for \eqref{eq:trial-support}.
+Indeed \(A_\eta\ge1-\eta/3+\eta^2/6-\eta^3/10>.9895\),
+so minimizing in \(z\) after adding \(.48\Pi^2\) leaves at least
+\((A_\eta-.9015)|x|^2>.088|x|^2\) for \(x\ne0\). At matched
+displacement the added square vanishes.
+
+\paragraph{Four matrices for the three trials.}
+Write \(A_n(t)\) for the matrix of \(\mathcal Q_b+.48\Pi^2\) at
+\(b=b_{\max}t,\ 0\le t\le1\), with \(b_{\max}=3.38,.060,.060\).
+Reflection reverses and negates \(x,z\), covering negative \(b\).
+The two longer trials agree on the inner eleven panels. Extending by
+zero on the new cuts and groups adds just two pair terms. The small
+outer masses put each crossing far from its inner mean, bounding each
+term above by \(.002 z_i^2\) for the adjoining inner group \(i\).
+Thus a lower matrix for \(A_{13}(t)\) after subtracting these squares
+also bounds \(A_{11}(t)\) on restriction.
+
+Section~5 of \path{verification/central/Gaussian.pdf} proves this bound.
+Degree-five enclosures give one such constant matrix and bound \(A_9(t)\)
+below by a convex combination of three matrices on its wider interval.
+In \texttt{Path.py} all four matrices have elimination pivots above \(.02\).
+The same enclosures give the negative bound, identical on the longer
+trials since the new pair terms vanish in the stated direction.
+
+\subsection{The cost of a common displacement}\label{sec:phase-price-D}
+
+Once the four ranks agree in sum, it remains to bound the cost
+at their common displacement. The trial parameter \(b\) changes
+both the masses and the actions. Reflection makes the corrected
+cost even, so we compare it with a chord in \(b^2\).
+Use the standard normal density \(\phi\), \(\gamma(x)=\phi(x/5)/5\), \(a=.04\) and
+\(e_g(s)=\int_{\mathbb R}(s-g(y))^2\phi(y-s)\,dy\).
+Use the MMSE estimator \(g_b\) for the trial on all panels at their
+original masses. Write \(s=T_b(x)\), \(q_j\) for the boundary
+between panels \(j,j+1\), and \(\Delta_j\) for the jump there. Put
+\[
+ C=a(s-x)^2+e_{g_b}(s),\quad F=2a(s-x)+e'_{g_b}(s),\quad
+ B_j=C+2a\int_{q_j}^x(T_b(v)-v)\,dv,\quad W_j=\frac{\gamma(q_j)}{a \Delta_j}.
+\]
+The derivative holds \(g_b\) fixed. As in Section~\ref{sec:rank},
+\(B_j\) differs from \(C_*\) by the same constant on both incident
+panels. Taking the dual norm in \(\D\) with \(\E_i\) denoting the
+average on panel \(i\) gives
+\begin{equation}\label{eq:phase-H-D}
+ \underline J_n(b)=\int C\,dG-345\int F^2\,dG
+        -31.25\sum_{j=1}^{n-1}W_j(\E_jB_j-\E_{j+1}B_j)^2 .
+\end{equation}
+Use the same base point \(q_j\) on the two incident panels.
+An additive constant cancels in the difference of means.
+Reflection takes \(b\) to \(-b\), reverses \(F\) and exchanges
+the two averages. Thus \(\underline J_n\) is even.
+
+\begin{prop}\label{prop:phase-chords-D}
+Under the finite checks below the three trials satisfy
+\begin{align*}
+ \underline J_9(b)&>U+5\cdot10^{-11}+3.98\cdot10^{-8}(b^2-.05^2)
+                              &&(.05\le |b|\le3.38),\\
+ \underline J_{11}(b)&>.16692231009554017384+7.1268\cdot10^{-8}b^2
+                              &&(|b|\le.060),\\
+ \underline J_{13}(b)&>L+1.08459\cdot10^{-7}b^2 &&(|b|\le.000247).
+\end{align*}
+\end{prop}
+
+\begin{lem}[A chord in the squared trial parameter]\label{lem:phase-test-D}
+Let \(\mathcal A(Bz)\) be even, real on \([-1,1]\), analytic and bounded
+by \(M\) on a Bernstein ellipse of ratio \(\rho>1\) and its interior.
+For \(m\ge3\) take real \(v_i\) within \(d\) of \(\mathcal A(B\cos(\theta_i/2))\),
+\(\theta_i=(2i+1)\pi/(2m),\ 0\le i<m\).
+Put \(t=2z^2-1\), \(P(t)=\sum_{k<m}c_k T_k(t)\),
+\(T_k(\cos u)=\cos(ku)\), and
+\(c_k=(2-\ind_{\{k=0\}})m^{-1}\sum_i v_i\cos(k\theta_i)\).
+On \([-1,1]\),
+\begin{align}
+ |\mathcal A(Bz)-P(t)|&\le E:=\sqrt{2m-1}\,d+4M\rho^{-2m}/(1-\rho^{-2}),\label{eq:phase-error-D}\\
+ -P''(t)&\ge K:=-4c_2-\tfrac13\sum_{k=3}^{m-1} k^2(k^2-1)|c_k|.\label{eq:phase-sign-D}
+\end{align}
+If \(L\) is the chord of \(P\) on \([l,r]\subset[-1,1]\), then
+\(\mathcal A(Bz)\ge L(t)-E+K(t-l)(r-t)/2\) for \(l\le t\le r\).
+\end{lem}
+\begin{proof}
+For \(z=(w+w^{-1})/2\), Cauchy's estimate at \(|w|=\rho\)
+bounds the coefficient of \(T_{2k}(z)=T_k(t)\) by \(2M\rho^{-2k}\).
+Odd modes vanish. At the nodes an omitted mode agrees up to sign
+with a retained mode or vanishes, by reduction modulo \(2m\).
+Each therefore costs at most twice its coefficient in absolute value.
+For the data errors, cosine orthogonality gives
+\((\delta c_0)^2+\tfrac12\sum_{k=1}^{m-1}(\delta c_k)^2\le d^2\).
+Cauchy--Schwarz gives the first term of \(E\).
+
+By geometric summation \(T_k'(\cos u)=k\sin(ku)/\sin u\) has
+nonnegative cosine coefficients, hence so does \(T_k''(\cos u)\).
+Expansion at zero gives \(\|T_k''\|_\infty=T_k''(1)=k^2(k^2-1)/3\).
+Take the chord of the concave polynomial \(P(t)+Kt^2/2\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:phase-chords-D}]
+We use the following checks in \texttt{Common.py} and
+\texttt{phase.py}. The order \(q\) is used for source quadrature
+and the observation lattice. The columns \(u,v\) bound the computed
+force and rank norms before squaring. The checks allow \(2md\)
+for nodal errors, which dominates the term in \eqref{eq:phase-error-D}.
+\[
+\begin{array}{c|rrrrrrrr}
+ n&B&\rho&m&q&u&v&d& K\text{ exceeds}\\\midrule
+ 9&3.38&1.615&65&29&3.5\cdot10^{-7}&4.1\cdot10^{-8}&10^{-15}&8.6\cdot10^{-8}\\
+ 11&.060&40&11&40&6.3\cdot10^{-7}&1.36\cdot10^{-7}&10^{-22}&6.69\cdot10^{-11}\\
+ 13&.000247&500&8&50&8\cdot10^{-11}&2.8\cdot10^{-12}&10^{-30}&1.92\cdot10^{-20}
+\end{array}
+\]
+
+\paragraph{Trials.}
+Use \(X=q_{i-1}+L_i(1+\xi)/2\), \(L_i=q_i-q_{i-1}\),
+\(-1\le\xi\le1\), on each panel, in increasing source order.
+For nine panels sum rows \(j=0,\ldots,20\) of \texttt{coarse}
+in \texttt{basis.json} with weights \(10^{-14}T_j(b/3.8)\).
+Use the first ten entries as endpoints and the next nine blocks of
+nine as ascending Chebyshev coefficients in \(\xi\).
+For eleven panels each row of \texttt{trial.json} from the middle
+panel rightwards gives the right endpoint
+\texttt{r} plus \(b\) times \texttt{speed} and Legendre coefficients
+\texttt{c} plus \(b\) times \texttt{v} through degree 18, padding velocities
+with zeros. Reflect by \(T_b(-x)=-T_{-b}(x)\).
+For thirteen use the restriction and velocities of
+Section~\ref{sec:thirteen}. All decimals are exact.
+For the quadrature estimates let \(\kappa_i\) denote the constant
+coefficient in the current panel coordinate.
+
+\paragraph{The corrected cost at the nodes.}
+Section~6 of \path{verification/central/Gaussian.pdf} proves the
+following error bounds for the three rows. Truncating the observation
+integrals gives an even analytic function \(\widetilde J_n(Bz)\), bounded
+by \(M=3\cdot10^{14}\) on and inside the indicated ellipse, within
+\(10^{-62}\) of \(\underline J_n\) on the real interval. The computed nodal
+values approximate \(\widetilde J_n\) within \(d\).
+The source rule uses polynomial exactness as in \cite[Theorem~4.5]{gaussquad}.
+At every node the MMSE estimator uses all panels together.
+The bounds also hold separately for the cost and for the sum
+of the two subtracted terms in \eqref{eq:phase-H-D}.
+
+\paragraph{Endpoint test.}
+Apply Lemma~\ref{lem:phase-test-D} to \(\widetilde J_n\).
+The table gives \(K>0\). Deduct \(E+10^{-62}\) from \(P\)
+to bound the corrected trial cost \(\underline J_n\). At \(b=.05,3.38\) the corrected
+polynomial for nine panels exceeds \(U\) by
+\(5\cdot10^{-11},4.56\cdot10^{-7}\), respectively, both
+strictly. The claimed increment at \(3.38\) is below
+\(4.55\cdot10^{-7}\). For eleven and thirteen panels the corrected
+value at \(t=-1\) and slope \((P(1)-P(-1))/B^2\) strictly exceed
+the stated intercept and slope. Taking chords proves the bounds.
+\end{proof}

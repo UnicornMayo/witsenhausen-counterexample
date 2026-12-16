@@ -1,0 +1,71 @@
+\section{Variational calculus for signaling teams}\label{sec:projection}
+\subsection{The cost of using a common estimator}
+
+A \emph{population} \(P\) is a finite measure on state-action pairs. When we restrict a joint law to a set of states, we keep
+its original mass. For an estimator \(g\), the estimation risk at
+action \(s\) is \(e_g(s)=\int(s-g(y))^2 k_s(y)\,dy\).
+Write \(p\) for the observation density induced by \(P\), \(g_P\)
+for its MMSE estimator and \(J(P)\) for the cost at this estimator, including movement.
+Let \(J_g(P)\) be the cost with
+\(g\) fixed. For any \(g\) of finite cost, conditioning on the
+observation gives
+\begin{equation}\label{eq:ortho}
+ J_g(P)=J(P)+\int p(g-g_P)^2\,dy .
+\end{equation}
+For two populations \(P,Q\) with observation densities \(p,q\),
+minimize the sum of these squares over a common estimator to obtain
+\begin{equation}\label{eq:parallel}
+ J(P+Q)=J(P)+J(Q)+B(P,Q),\quad
+ B(P,Q)=\int\frac{pq}{p+q}(g_P-g_Q)^2\,dy .
+\end{equation}
+Use zero weight where both densities vanish. The last term is the extra cost of hiding which population produced
+the observation. If \(P+Q\) is optimal, reassigning the actions of
+\(Q\) to obtain \(Q'\) and reoptimizing the estimator gives
+\begin{equation}\label{eq:intervene}
+ J(Q)+B(P,Q)\le J(Q')+B(P,Q').
+\end{equation}
+For instance, a constant signal on a ray eliminates its internal
+estimation error. To show that a set of actions must carry positive probability, we must
+also account for the change in estimation cost on the retained states.
+
+\begin{prop}\label{prop:occupation}
+Write \(N>0\) for the mass of \(Q\) and \(\E_+\) for its conditional
+average. For any estimator \(g\) of finite cost put \(\rho=N^{-1}\int p(g-g_P)^2\,dy\).
+If \(w\ge0\), \(\E_+w\le1\) and the original choices satisfy
+\(a(t-x)^2+e_g(t)+w(x)\rho+D(x,t)\ge H_0(x)\), then the gain
+\(\Delta_g=J_g(P+Q)-J(P+Q')\) satisfies, for integrable terms,
+\[
+ \Delta_g/N+\E_+D\ \ge\ \E_+H_0-[J(Q')+B(P,Q')]/N .
+\]
+\end{prop}
+\begin{proof}
+Integrate the hypothesis. By \eqref{eq:ortho} the original cost
+on \(P\) is \(J(P)+N\rho\), so \(N\E_+[w\rho]\) is at most this excess. Subtract \eqref{eq:parallel} for \(P+Q'\).
+\end{proof}
+
+If a feasible change saves at least \(N(\alpha-Cm)\) for \(C>0\)
+and a conditional fraction \(m\) using a specified set of actions,
+a policy of excess at most \(\varepsilon\) must satisfy
+\[
+ m\ge C^{-1}(\alpha-\varepsilon/N)_+ .
+\]
+Indeed \(\Delta_g\le\varepsilon\) when the cost at \(g\) is within
+\(\varepsilon\) of the optimum. A positive margin forces occupation
+at a minimum. For a rare group the same margin may give no
+information at positive excess. Appendix~\ref{app:occupation} uses
+\(D=(1-\eta)(p_*-e_g(t))_+\ind_{\mathcal G}(t)\) with \(p_*>0\)
+and \(0\le\eta\le1\).
+If \(m\) is the conditional mass of actions in \(\mathcal G\)
+with \(e_g(t)<p_*\) and \(e_*\) a lower bound on their risk,
+dropping one factor at a time gives
+\begin{equation}\label{eq:massquality}
+ \E_+D\le(p_*-e_*)_+\min\{m,1-\E_+\eta\}.
+\end{equation}
+
+For a lower bound we may also discard \(Q\) altogether. Indeed,
+at the original estimator \eqref{eq:ortho} gives
+\begin{equation}\label{eq:outside}
+ J_g(P+Q)=J(P)+\int p(g-g_P)^2\,dy+J_g(Q)\ge J(P).
+\end{equation}
+When we extend the last branches instead, we bound the total change
+with the estimator fixed before optimizing it for the new population.

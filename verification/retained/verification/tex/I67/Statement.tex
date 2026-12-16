@@ -1,0 +1,167 @@
+\section{A comparison on a fixed source interval}\label{sec:thirteen}
+
+Use density \(\gamma(x)=\phi(x/5)/5\), cumulative distribution
+\(G\), survival \(q=1-G\), and \(I=[-48.78,48.78]\).
+Write \(J_I(A)\) for the cost restricted to \(I\) at sender
+\(A\), minimized over a single report for this entire restricted
+population. All masses retain their original scale.
+For every pair of finite cost, conditioning on the restricted
+population gives
+\begin{equation}\label{eq:ordinary}
+ J(S,g)=J_I(S)
+       +\int p_{S,I}(g-g_{S,I})^2\,dy
+       +\int_{\mathbb R\setminus I} C_g(x,S(x))\,dG(x),
+\end{equation}
+where \(C_g(x,s)=a(x-s)^2+\mathbb E(s-g(s+Z))^2\) and the
+density and fitted mean use the restriction. We bound the first
+term directly. This leaves the report error and the exterior
+cost available for separate estimates. Neither endpoint of \(I\)
+needs to be a switch.
+
+\paragraph{Definition of the trial.}
+Take \(|b|\le B=.000247\). The data in \texttt{base.json} are
+the fixed degree-18 piecewise Legendre coefficients on affine
+coordinates from \(-1\) to \(1\). Index the nineteen original
+pieces from \(-9\) to \(9\). Increase the cut between groups
+\(i\) and \(i+1\) by \(b\) times entry \(\min(|i|,|i+1|,8)\)
+of the cut velocities in \texttt{motion.json}, starting at zero.
+Keep the twelve internal cuts of the thirteen groups
+\(-6,\ldots,6\). Set the exterior endpoints to \(\pm48.78\).
+On each group restrict its original polynomial to the
+resulting \emph{zero-phase} interval, re-expanding in Legendre
+coefficients. This changes coefficients only on the two outer
+groups. Then add to coefficient \(j\) the entry of degree \(j\)
+in row \(|i|\) of the action velocities times \(b\), multiplying
+also by \((-1)^j\) on the negative groups. Missing velocities
+are zero. Evaluate on the affine coordinate of the moving
+interval. Denote the trial by \(T_b\). The moving outermost
+polynomial is newly specified in these coordinates.
+The feasible upper uses a different rule on the whole line.
+
+\paragraph{Measurements.}
+At internal trial cut \(q_j\) let \(d_j=T_b(q_j+)-T_b(q_j-)\).
+Let \(q'_j\) be the actual cuts on \(I\), ordered with the same
+two exterior endpoints. Put
+\[
+ f_j=G(q'_j)-G(q_j),\quad
+ \mathcal D=\sum_j\frac{a d_j}{\gamma(q_j)}f_j^2,\qquad
+ \Pi_8=\sum_{j\ {\rm inner\ eight}}w_j f_j .
+\]
+Here \(w_j\) is the difference of the neighboring constant
+action coefficients at phase zero, right minus left.
+The inner eight cuts separate groups \(-4,\ldots,4\).
+Measure actual minus trial action \(\xi\) at equal conditional
+source ranks on corresponding groups. Its squared norm
+\(\|\xi\|_n^2\) sums the conditional squares weighted by actual
+group masses \(n_i\).
+
+\begin{theorem}[Retained cost and feasible upper bound]\label{th:leading}
+Let some \(b\) in the stated range meet all three hypotheses.
+\begin{enumerate}
+\item The actual mass of each group differs from the corresponding
+trial mass by at most .032 times that trial mass.
+\item Actual actions lie within .21 of the zero-phase constant
+coefficient on the nine inner groups. Use instead the outward
+centers \(36.05\) and \(44.76\) with the same radius on groups
+of absolute indices 5 and 6.
+\item \(|\Pi_8|\le .08\sqrt{\mathcal D}\).
+\end{enumerate}
+Then the fitted cost on \(I\) alone satisfies
+\begin{align}
+ J_I(S)>&\ .16692231009554064768247581
+     +1.08458\cdot10^{-7} b^2\notag\\
+ &\quad +.006\mathcal D+.00025\|\xi\|_n^2 .\label{eq:lower67}
+\end{align}
+By \eqref{eq:ordinary} the same lower bound holds for
+\(J(S,g)\) for every report. Independently of these hypotheses,
+there exists a feasible ordinary rule of cost below
+\(.166922310095540647682618268095951\).
+Thus if an ordinary global minimizer satisfies the hypotheses,
+the remaining value gap is below \(1.425\cdot10^{-22}\).
+\end{theorem}
+
+\begin{proof}
+On the restricted population the fixed-mass result of
+Section~\ref{sec:sep67} applies along each straight segment
+from the trial actions to the new actions at matched ranks.
+Taking the one-sided derivative of its chord inequality at the
+trial gives the tangent estimate with $c=.60$ by discarding the
+nonnegative differences of conditional means.
+Section~\ref{sec:matrix67} proves the finite comparison
+\[
+ J_I(S)\ge J_I(T_b)-345\|F\|^2-31.25\mathfrak r^2
+                       +.006\mathcal D+.00025\|\xi\|_n^2 ,
+\]
+where \(F\) and \(\mathfrak r\) denote respectively the trial
+action force and the signed rank residual there. In particular
+both residuals use the fitted report of the restricted trial.
+Section~\ref{sec:price67} bounds the first three terms jointly,
+giving \eqref{eq:lower67} before any exterior cost is counted.
+The last section establishes the feasible price.
+\end{proof}
+
+\subsection{Sufficient data from the branches}
+
+For use with a previous eleven-group comparison, take its
+actual inner ten cuts and let \(T,R\) denote the true outward
+departures from groups 4 and 5 on a wing. Denote the corresponding
+trial cuts by \(Q_4,Q_5\), so \(Q_5\) was formerly an exterior
+endpoint. In each outward coordinate the phase is \(b\) or
+\(-b\), as appropriate. The two trial specifications in
+\texttt{trial.json} and the new data agree exactly through
+these eleven groups. The following conditions suffice on each wing.
+\begin{itemize}
+\item On the nine inner groups retain the .032 relative mass
+condition and the stated bands. In particular a bound .16 about
+the old constants translated by \(b\) suffices.
+\item Take \(|T-Q_4|\le.0227,\ |R-Q_5|\le.016\).
+Comparison with \(Q_5(0)\) to accuracy .0155 suffices for
+the latter condition.
+\item On group 5 measured from \(T\) to \(R\) take
+\(T>31.964\), action mean in \([35.89,35.910046]\) and
+width at most .34. On group 6 measured from \(R\) to some
+\(P\ge48.78\) take mean in \([44.59095,44.62653]\).
+Both groups can use the common Lipschitz upper .03866 and
+nondecreasing actions.
+\end{itemize}
+Indeed for \(x>0\) the source hazard exceeds \(x/25\).
+The mean of a truncated increasing branch starting at \(x\)
+is at most \(25(.03866)/x\) above its initial action.
+For the far end of the sixth band use
+\(44.62653+.03866(48.78-40.35)<44.97\).
+The resulting two bands are as required. For the two relative
+mass errors use each endpoint's larger outward or inward change,
+which is the inward one by decreasing density. For example the
+fifth numerator is bounded by
+\[
+ q(\underline Q_4-.0227)-q(\underline Q_4)
+    +q(\underline Q_5-.016)-q(\underline Q_5),
+\]
+and the denominator from below by \(q(\overline Q_4)-q(\underline Q_5)\).
+Bars denote trial endpoint bounds over the whole phase interval.
+The last two relative errors are below .030169 and .026594.
+For this test only, the measured sixth mean may cover a longer
+interval than the comparison. The restriction is always to the
+fixed interval \(I\). No information about groups beyond 6 is needed.
+
+For the application in the main paper retain the ten-cut zero
+from localization throughout. The inner nine relative mass
+errors are already below \(.004\) there.
+Either \(\Pi_8=0\) or the corresponding ten-cut equation
+\(\Pi_{10}=0\) with weights at zero suffices at the same phase
+as all the data. Indeed the added two terms in \(\Pi_{10}\)
+satisfy
+\[
+ |\Pi_{10}-\Pi_8|\le
+       \sqrt{2\gamma(31.97)\,8.1^2/(.04\cdot6)}\sqrt{\mathcal D}
+       \le.00026\sqrt{\mathcal D}.
+\]
+Here the two weights equal one another and are below 8.1. The equations need not select identical roots.
+
+\paragraph{Consequences for one competitive rule.}
+If its price is at most the stated upper, then
+\[
+ |b|<3.63\cdot10^{-8},\quad
+ \sqrt{\mathcal D}<1.542\cdot10^{-10},\quad
+ \|\xi\|_n<7.55\cdot10^{-10}.
+\]

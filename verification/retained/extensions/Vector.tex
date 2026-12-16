@@ -1,0 +1,470 @@
+\documentclass[10pt]{article}
+\input{Preamble}
+\hypersetup{pdftitle={Gaussian stability for vector actions}}
+\fancyhead[L]{\small\color{ink}Gaussian stability for vector actions}
+\fancyhead[R]{\small\color{ink}Research note}
+\title{Gaussian stability for vector actions}
+\author{Independent extension of the scalar comparison}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+The first decision in a team often minimizes a quadratic movement
+cost plus a downstream loss. A small improvement from changing this
+decision controls a mean distance to the optimizing action even
+when it jumps. We allow an arbitrary error in a supporting
+hyperplane and control the distance between its slope and the
+gradient of the convex potential. The estimate is sharp through
+dimension five and for separable potentials in every dimension.
+This note is independent of the scalar value calculation.
+
+\section{A Gaussian estimate for approximate supporting slopes}
+\begin{thm}\label{thm:trace-vector}
+Let \(X\sim N(0,\Sigma)\) in \(\R^k\), with \(\Sigma>0\), and let
+\(V\) be a finite convex function on \(\R^k\). Suppose \(T=\nabla V(X)\)
+and \(U\) are square integrable. For some random variable \(b\) with
+\(\E b\le\epsilon\), assume that almost surely
+\[
+ V(y)\ge V(X)+\langle U,y-X\rangle-b
+ \quad\text{for all }y\in\R^k .
+\]
+For any fixed \(c\in\R^k\) put
+\[
+ D_\Sigma=\frac{\E\|\Sigma^{1/2}(U-T)\|}{\sqrt k},
+ \quad
+ R_\Sigma=\max_{S\in\{U,T\}}
+   \left(\frac{\E\|\Sigma^{1/2}(S-c)\|^2}{k}\right)^{1/2}.
+\]
+For \(1\le d\le k\) let \(\chi_d\) have the law of the length
+of a standard Gaussian vector in \(\R^d\), and put
+\[
+ q_{k,d}=\frac{\E\chi_d/\sqrt d}{\E\chi_k/\sqrt k}.
+\]
+
+For \(d=\min(k,5)\) one has
+\begin{equation}\label{eq:sphere-result}
+  q_{k,d}^2 D_\Sigma^2\le 4 R_\Sigma\epsilon .
+\end{equation}
+In particular the constant in a bound for \(D_\Sigma^2\) is four
+through dimension five and at most \(45\pi/32\) in every dimension.
+\end{thm}
+
+Set \(Z=\Sigma^{-1/2}X\) and
+\(F(z)=V(\Sigma^{1/2}z)-\langle c,\Sigma^{1/2}z\rangle\).
+At \(Z\) the gradient is \(P=\Sigma^{1/2}(T-c)\) and the
+approximate supporting slope is \(W=\Sigma^{1/2}(U-c)\), with the
+same slack.
+
+At differentiability points, \(F\) is bounded above by
+\(F(0)+\langle z,\nabla F(z)\rangle\) and below by an affine
+function. These estimates are integrable under bounded translations
+of a standard Gaussian, even with polynomial weights, by
+Cauchy--Schwarz and the square integrability of the gradient.
+
+\subsection{Separable potentials}
+Under the hypotheses of Theorem~\ref{thm:trace-vector}, suppose
+\(V(\Sigma^{1/2}z)\) is a sum of convex functions of the individual
+coordinates, in some orthonormal basis. Then
+\begin{equation}\label{eq:trace-product}
+ D_\Sigma^2\le 4R_\Sigma\epsilon .
+\end{equation}
+The constant is sharp in every dimension. No independence assumption
+on the coordinates of \(U\) is needed.
+
+\begin{proof}
+We first give the scalar crossing argument. Let \(Z\) be standard
+normal with distribution function \(\Phi\) and density \(\phi\).
+For a finite convex \(F\) let \(P=F'(Z)\), and let \(W\) be any
+action coupled to \(Z\). Suppose both actions are square integrable
+and \(\eta=\E[F(Z)+F^*(W)-ZW]<\infty\). We show that
+\[
+ (\E|P-W|)^2\le 4\eta\sqrt{\E(P^2+W^2)/2}.
+\]
+Let \(Q=\Phi^{-1}\). At an action threshold \(s\) put
+\(u=\Prob(P\le s)\), \(p=\Prob(W\le s)\), \(m=(p+u)/2\), and
+let \(d\) be the probability of disagreement of the two threshold
+indicators. At almost every threshold in the interior of the domain
+of \(F^*\), the derivative \((F^*)'(s)=Q(u)\) by the inverse
+relation for convex subgradients. Indeed \(P\le s\) precisely for
+states below this derivative, up to null sets. Thresholds outside
+the closure of the domain contribute nothing since \(F^*(P),F^*(W)\)
+are almost surely finite.
+
+Integrating the derivative of \(F^*(s)-Zs\) from \(P\) to \(W\)
+expresses \(\eta\) as the integral over thresholds of the mean of
+\(|Z-Q(u)|\) on disagreements, weighted by their probability.
+The formula at a finite endpoint follows by continuity from inside
+the domain. A singleton domain gives \(P=W\).
+In each direction the least cost uses the nearest source ranks to
+\(u\). These fill \([m-d/2,u]\) and \([u,m+d/2]\). For
+\(B(v)=\int_0^v Q(r)\,dr\), the resulting cost is at least
+\[
+ B(m+d/2)+B(m-d/2)-2B(m)
+ \ \ge\ \frac{d^2}{4\phi(Q(m))}.
+\]
+The first bound uses \(B(m)\ge B(u)+Q(u)(m-u)\).
+For the second, the symmetric triangular average of
+\(B''=1/\phi(Q)\) is at least its midpoint value by convexity.
+Take zero when \(d=0\).
+
+The function \(s\mapsto m(s)\) is the distribution function of the
+equal mixture of the two actions. For its quantile \(M\),
+\[
+ \int_\R\phi(Q(m(s)))\,ds
+ =\E[Z M(\Phi(Z))]\le\sqrt{\E(P^2+W^2)/2}.
+\]
+Indeed integrate
+\(\E[Z(\ind_{\{M(\Phi(Z))>s\}}-\ind_{\{0>s\}})]\) in \(s\).
+The subtracted constant gives absolute integrability.
+Since \(\int d(s)\,ds=\E|P-W|\), Cauchy--Schwarz gives the claim.
+
+Now use \(Z,P,W,F\) from Theorem~\ref{thm:trace-vector}.
+The coordinate conjugate slacks sum to the full conjugate slack,
+which is bounded by \(b\). If their expectations are \(\eta_i\)
+and \(r_i^2=\E(P_i^2+W_i^2)/2\), then
+\[
+ \sqrt k D_\Sigma\le\sum_i\E|P_i-W_i|
+ \le 2\sum_i\sqrt{r_i\eta_i}
+ \le 2\sqrt{k R_\Sigma\epsilon}.
+\]
+Here \(\sum_i r_i\le\sqrt{k\sum_i r_i^2}\le kR_\Sigma\).
+\end{proof}
+
+\paragraph{Sharpness.}
+Take \(\Sigma=I\), \(c=0\), and let \(T\) round each coordinate
+to the nearest point of \(h\mathbb Z\). This is a best response for
+Euclidean movement and the continuous frozen loss
+\(a h\sum_i\operatorname{dist}(t_i,h\mathbb Z)\). Indeed, writing
+\(d(x)=\operatorname{dist}(x,h\mathbb Z)\), when \(|x-t|<d(x)\)
+we have \(d(x)^2-|x-t|^2\le h\,d(t)\).
+
+For each of finitely many boundaries \(x_j=(j+1/2)h\), exchange
+the two adjacent intervals of Gaussian ranks of length
+\(\tau\phi(x_j)\) on either side, in each coordinate separately.
+Let \(U\) be the resulting action. It has the law of \(T\).
+As \(\tau\downarrow0\) the scalar exchange calculation above gives,
+with \(A_h=\sum_j h\phi(x_j)\),
+\[
+ \epsilon=\E\langle X,T-U\rangle\sim k\tau^2 A_h,
+ \quad
+ \E\|T-U\|\sim 2k\tau A_h .
+\]
+Indeed the probability that at least two coordinates change is
+\(O(\tau^2)\) for fixed \(h,k\) and the chosen boundaries.
+Exhausting the grid and then sending \(h\) to zero gives
+\(A_h\to1\) and \(R_\Sigma\to1\), proving sharpness of
+\eqref{eq:trace-product}.
+
+\paragraph{Why the total slack enters.}
+Even if both action laws have scalar covariance matrices, no bound
+on \(D_I\) tends to zero with \(\epsilon/k\) uniformly in \(k\)
+at bounded \(R_I\).
+For \(X\sim N(0,I)\), let \(e_i\) be the coordinate unit vectors
+and use the frozen loss
+\[
+ e(t)=a\min_{i,\ \pm}\|t\mp\sqrt{k}\,e_i\|^2 .
+\]
+Write \(M=\max_i|X_i|\) and let \(j\) attain the maximum. Completing
+the square gives \(T=(X+\sqrt{k}\operatorname{sign}(X_j)e_j)/2\).
+Reverse the sign of \(X_j\) before evaluating this response to get
+\(U\). This preserves the source law since \(j\) depends only on
+the magnitudes. The action laws coincide and have scalar covariance
+matrices by signed permutation symmetry. Taking \(c=0\) gives
+\(R_I\le1\), whereas \(\|T-U\|=M+\sqrt{k}\). Yet
+\[
+ \epsilon/k=\E\langle X,T-U\rangle/k
+            =\E[M^2]/k+\E[M]/\sqrt{k}\longrightarrow0
+\]
+since \(\E[M^4]\le3k\). Both examples use general frozen losses.
+
+\subsection{A spherical comparison}
+For \(k=1\) this is the scalar inequality
+\eqref{eq:trace-product}. The examples there establish sharpness
+through dimension five. We give the argument for \(k\ge 2\).
+The key estimate uses an average on a three- or five-dimensional
+ball. We keep a transverse derivative in this estimate because it
+will pay for the change of the source density under translation.
+
+\paragraph{The spherical estimate.}
+In dimension \(m=3\) or \(5\) let \(v\) be uniform on the unit
+sphere and let \(Y=rv\) with \(r\) independent of \(v\). The law
+of \(r\) is \(2r\,dr\) on \([0,1]\) for \(m=3\). For \(m=5\) it
+is the mixture of this law with mass \(1/3\) and the point \(1\)
+with mass \(2/3\). In either case
+\(\E Y Y^\top=I_m/6\) by rotational invariance.
+For a unit vector \(e\) put
+\[
+ \theta_e(v)=
+ \frac{v-\langle v,e\rangle e}{\sqrt{1-\langle v,e\rangle^2}}
+\]
+away from the two poles, assigning zero at the poles.
+For every smooth convex \(f\) on \(\R^m\),
+\begin{equation}\label{eq:sphere-identity}
+ \E\Delta f(Y)\ \ge\
+ f(e)+f(-e)-2f(0)+2\E\langle\theta_e(v),\nabla f(v)\rangle .
+\end{equation}
+
+To see this, set \(A(r)=\E f(rv)\) and let \(H(t,s)\) denote
+the spherical average of \(f(te+s\omega)\) over unit vectors
+\(\omega\) perpendicular to \(e\). The function \(H(t,\cdot)\)
+is convex and even, so \(H_s,H_{ss}\ge0\) for \(s\ge0\).
+The spherical average of \(\Delta f(rv)\) is
+\(A''(r)+(m-1)A'(r)/r\), by the divergence theorem.
+The density of \(\langle v,e\rangle\) on \((-1,1)\) is \(1/2\)
+in dimension three and \(3(1-t^2)/4\) in dimension five. In
+dimension three the radial integration gives
+\[
+ \E\Delta f(Y)+2f(0)=2(A(1)+A'(1)).
+\]
+Differentiate \(2rA(r)=\int_{-r}^{r}H(t,\sqrt{r^2-t^2})\,dt\)
+at \(r=1\) to express the right side as
+\[
+ f(e)+f(-e)+\int_{-1}^1 H_s(t,s)/s\,dt,
+ \quad s=\sqrt{1-t^2}.
+\]
+This proves \eqref{eq:sphere-identity} since \(1/s\ge1\).
+
+In dimension five write
+\[
+ B(r)=\tfrac43r^3 A(r)=
+ \int_{-r}^r(r^2-t^2)H(t,\sqrt{r^2-t^2})\,dt.
+\]
+Radial integration now gives
+\begin{align*}
+ \E\Delta f(Y)+2f(0)
+ &=\tfrac23\big(A''(1)+5A'(1)+3A(1)\big)
+   =\tfrac12\left(\frac{B'(r)}r\right)'_{r=1}\\
+ &=f(e)+f(-e)+
+   \tfrac12\int_{-1}^1
+       \left(\frac{3H_s(t,s)}s+H_{ss}(t,s)\right)dt,
+ \quad s=\sqrt{1-t^2}.
+\end{align*}
+Indeed the integrand of \(B'(r)/r\) is \(2H+sH_s\) at
+\(s=\sqrt{r^2-t^2}\). Evenness and smoothness of \(H\) justify
+the derivatives at the endpoints. Since \(1/s\ge s^2\), this
+also proves \eqref{eq:sphere-identity}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:trace-vector} for \(k\ge2\)]
+Use \(Z,F,P,W\) from the whitening and centering in
+Theorem~\ref{thm:trace-vector}. We may take \(R_\Sigma=1\) by
+dividing \(F,P,W,b,\epsilon,D_\Sigma\) by \(R_\Sigma\) if it
+is positive. The result for \(R_\Sigma=0\) is immediate.
+Write \(D=D_\Sigma\), so
+\[
+ \E\|P\|^2,\ \E\|W\|^2\le k,\quad
+ D=\E\|W-P\|/\sqrt k\le2 .
+\]
+Let \(L:\R^d\to\R^k\) be an independent uniformly rotated
+orthonormal frame. For a fixed vector \(u\),
+\begin{equation}\label{eq:sphere-random}
+ \E_L\|L^\top u\|^2=(d/k)\|u\|^2,\quad
+ \E_L\|L^\top u\|=q_{k,d}\sqrt{d/k}\,\|u\|.
+\end{equation}
+The second identity follows by taking \(u\) standard Gaussian and
+using independence of its length and direction. Thus \(q_{k,d}\le1\).
+The cases \(\epsilon\ge1\) and \(\epsilon=0\) follow respectively
+from \(D\le2\) and differentiability of \(F\) at \(Z\).
+Suppose for a contradiction that
+\[
+ 0<\epsilon<1,\quad q_{k,d}D>2\sqrt\epsilon,\quad
+ h=\sqrt{\epsilon/d}.
+\]
+
+Take \(m=3\) for \(d=2,3\), and \(m=5\) for \(d=4,5\).
+Write \(J:\R^m\to\R^d\) for projection onto the first \(d\)
+coordinates. Choose \(e\) along \(J^\top L^\top(W-P)\), using a
+fixed unit vector in the image of \(J^\top\) when this vector
+vanishes. In \eqref{eq:sphere-identity} use
+\(f(y)=F(Z+hLJy)\). The approximate support at \(Z\) gives
+a lower bound on \(f(e)\), and the exact support with slope
+\(P\) gives one on \(f(-e)\). After averaging we obtain
+\begin{equation}\label{eq:sphere-test}
+ h\sqrt d\,q_{k,d}D\le\epsilon+h^2 A-2h B,
+\end{equation}
+where \(v,Y\) are independent of the frame, source and actions,
+and
+\begin{align*}
+ A&=\E\langle L^\top P,\psi(L^\top Z)\rangle,\\
+ \psi(z)&=\E_y[(z-hy)\exp(h\langle z,y\rangle-h^2\|y\|^2/2)],
+       \quad y=JY,\\
+ B&=\E\langle LJ\theta_e(v),\nabla F(Z+hLJv)\rangle\ge0 .
+\end{align*}
+In the smooth case the expression for \(A\) follows by integrating
+the trace of \(L^\top\nabla^2 F\,L\) by parts against the density
+of \(Z+hLy\). Nonnegativity of \(B\) follows by first averaging
+the transverse derivative at fixed \(\langle e,v\rangle\).
+
+For clarity, \eqref{eq:sphere-test} also holds for the stated
+finite convex \(F\). Apply \eqref{eq:sphere-identity} to compactly
+mollified potentials before using either support inequality. Keep
+the original \(e\) throughout. The values converge locally uniformly.
+For shifts of length at most two, convexity bounds the shifted
+values from above by the maximum over the vertices of
+\(Z+[-2,2]^k\), and an affine function bounds them from below.
+These bounds are integrable by the affine and gradient estimates
+in Theorem~\ref{thm:trace-vector} and the square integrability of
+every translated Gaussian density ratio times a polynomial.
+For gradients, if \(p=\nabla F\) and \(p_\delta\) is its
+mollification, then
+\[
+ \sup_{\|w\|\le1}\E\|p_\delta(Z+w)-p(Z+w)\|\longrightarrow0.
+\]
+Indeed one may first approximate \(p\) in Gaussian \(L^2\) by
+a continuous compactly supported function. For every translation
+of length at most two the \(L^1\) error is bounded by \(e^2\)
+times that \(L^2\) error, by Cauchy--Schwarz. The same argument
+works with a fixed polynomial weight in \(Z\), with a changed
+constant. This justifies the trace integration by parts for the
+mollifications by truncation, and the passage to the limit in its
+translated gradient formula. In \(B\) the translating vector is
+independent of \(Z\), and the multiplier involving \(e\) has
+norm at most one. Thus the same convergence applies despite
+the dependence of \(e\) on both actions.
+
+To bound \(A\), put
+\[
+ \alpha=\E\langle Z,P\rangle/k,\quad
+ \xi(z)=\nabla F(z)-\alpha z,\quad
+ t=\sqrt{\E\|\xi(Z)\|^2/k}.
+\]
+Then \(\alpha^2+t^2\le1\). For \(G\) standard normal in \(\R^d\),
+Gaussian translation gives \(\E\langle G,\psi(G)\rangle=d\)
+and, with \(y'\) an independent copy of \(y\),
+\[
+ \E\|\psi(G)\|^2=\E[(d+a)e^a],\quad
+ a=h^2\langle y,y'\rangle .
+\]
+For the latter identity translate \(G\) by \(h(y+y')\) in the
+product of the two copies of \(\psi\). The variable \(a\) is
+symmetric, \(|a|\le h^2\), and \(\E a^2=dh^4/36\).
+Consequently
+\[
+ \E\|\psi(G)-G\|^2
+ =\E[d(\cosh a-1)+a\sinh a]\le d\beta^2,\quad
+ \beta^2=\frac{(d+2)h^4\cosh(h^2)}{72}.
+\]
+Using \eqref{eq:sphere-random} and Cauchy--Schwarz gives
+\begin{equation}\label{eq:sphere-score}
+ A\le d(\alpha+\beta t).
+\end{equation}
+If \(A\le d\), \eqref{eq:sphere-test} and \(B\ge0\) contradict
+the assumed failure. Hence \(\alpha+\beta t>1\). In particular
+\(t<2\beta\) and \(\alpha>1-2\beta^2\), since
+\(\alpha\le\sqrt{1-t^2}\le1-t^2/2\).
+
+We next reduce the range of \(\epsilon\).
+Since \(h^2\le1/d\), \(\cosh(1/2)<1.13\) implies
+\(\beta<.13\), \(t<.26\), and \(\alpha>.96\).
+Testing the approximate support at \(Z\) with \(-Z\) and using
+symmetry gives
+\(\E\langle Z,W\rangle\ge-\epsilon/2\). Therefore
+\[
+ 4\epsilon<D^2
+ \le\E\|W-P\|^2/k
+ \le 2+\alpha\epsilon/k+2t<2.52+\epsilon/2.
+\]
+It follows that \(\epsilon<.72\) and \(h^2<.36\).
+
+It remains to bound \(B\) from below. Let
+\[
+ b_d=\E\|Jv\|,\quad c_m=\E\sqrt{1-v_1^2},\quad
+ r_d=\frac{c_m(d-1)}{b_d(m-1)}.
+\]
+Here \(c_3=\pi/4\), \(c_5=9\pi/32\), and \(b_d\) equals one if
+\(d=m\) and \(c_m\) otherwise. Thus \(b_d\ge3/4\),
+\(r_2=1/2\) and \(r_d\ge3/4\) for \(d\ge3\).
+The part of \(B\) from the linear field \(\alpha z\) is
+\(\alpha h b_dr_d\). Indeed \(\E_v\theta_e(v)=0\) and,
+conditional on \(\langle v,e\rangle\), the unit direction
+\(\theta_e(v)\) is uniform in \(e^\perp\). Its projected squared
+length has mean \((d-1)/(m-1)\) because \(e\) lies in the
+image of \(J^\top\).
+
+For the remaining field \(\xi\), use
+\(\|J\theta_e(v)\|\le\|Jv\|\), which follows by separating
+the \(e\) component of \(v\). Thus its contribution in absolute
+value is bounded by
+\[
+ \E[\|Jv\|\,\|L^\top\xi(Z+hLJv)\|]
+ \le b_d\sqrt{\cosh(h^2)}\,\sqrt d\,t .
+\]
+Indeed for fixed \(L\) the density ratio after averaging these
+translations with weight \(\|Jv\|\) has squared Gaussian \(L^2\)
+norm
+\[
+ \E_{v,v'}[\|Jv\|\|Jv'\|\exp(h^2\langle Jv,Jv'\rangle)]
+ \le b_d^2\cosh(h^2)
+\]
+by symmetry and independence of \(v,v'\). Now apply
+Cauchy--Schwarz and \eqref{eq:sphere-random}. We have proved
+\[
+ \frac{B}{h}\ge b_d
+ \left(\alpha r_d-\sqrt{\cosh(h^2)}\,\sqrt d\,t/h\right).
+\]
+Using \(t<2\beta\), \(dh^2<.72\), and \(\cosh(.36)<1.07\),
+the subtracted term in parentheses is less than
+\(2.14\sqrt{(d+2)/100}\). This is at most \(.428\) for \(d=2\)
+and less than \(.567\) otherwise. Hence \(B/h>.037\).
+On the other hand \eqref{eq:sphere-score} gives
+\[
+ A-d\le d(\sqrt{1+\beta^2}-1)
+ \le d\beta^2/2\le (d+2)\cosh(1/2)/(144d)<.016 .
+\]
+Thus \(A-2B/h\le d\), contradicting \eqref{eq:sphere-test}.
+This proves \eqref{eq:sphere-result}. Finally, for \(k\ge5\),
+\(q_{k,5}\ge\E\chi_5/\sqrt5=8\sqrt2/(3\sqrt{5\pi})\),
+which yields the claimed uniform constant.
+\end{proof}
+
+\paragraph{A limitation of the averaging argument.}
+In dimensions \(m\ge6\) there is no probability law \(K\) on
+\(\R^m\) satisfying
+\[
+ f(e)-f(0)-\langle\nabla f(0),e\rangle
+ \le\int\Delta f(y)\,K(dy)
+\]
+for all smooth convex \(f\) and unit \(e\). Indeed take
+\(f(y)=g(\langle e,y\rangle)\) with \(g''\) any nonnegative smooth
+function compactly supported in \((0,1)\). Then the projection
+of \(K\) onto \(e\) must dominate \((1-t)\,dt\) on \((0,1)\).
+Reflection gives the corresponding bound on \((-1,0)\).
+These bounds exhaust the mass, so every projection has density
+\((1-|t|)_+\). In particular \(K\) is supported in the closed
+unit ball, by taking a countable dense family of directions.
+Every projected fourth moment is then \(1/15\). But if \(e\)
+is an independent uniform direction and \(y\) lies in the ball, then
+\(\E_e\langle e,y\rangle^4=3\|y\|^4/(m(m+2))\le1/16\).
+This contradiction rules out this averaging identity in higher
+dimensions. Whether the sharp bound there is four remains open
+in this argument.
+
+\section{Control and transport}
+\paragraph{Application to the sender.}
+Let the frozen cost be
+\(a\langle A(t-x),t-x\rangle+e_g(t)\), with \(a>0\),
+\(A\) symmetric positive definite and \(e_g\) nonnegative and
+lower semicontinuous. Suppose an action \(S\) coupled to \(X\)
+has finite cost. Let \(B\) be a minimizing action at \(X\) with
+the report fixed. Take
+\[
+ V(x)=\sup_t\{\langle At,x\rangle-\langle At,t\rangle/2
+                         -e_g(t)/(2a)\}.
+\]
+This function is finite by coercivity and the existence of an
+action with finite loss. Every maximizer gives a supporting slope
+\(At\), so \(AB=\nabla V(X)\) almost surely. Both actions are
+square integrable by the movement bound. Use \(U=AS,\ T=AB\)
+and take \(\epsilon\) equal to the expected cost decrease divided
+by \(2a\). If the original cost is within \(\delta\) of the
+deterministic team infimum, \(\epsilon\le\delta/(2a)\).
+For Euclidean movement \(A=I\) the discrepancy is measured by
+\(\|\Sigma^{1/2}(S-B)\|\). For \(A=\Sigma^{-1}\) it is measured
+by the Cameron--Martin norm \(\|\Sigma^{-1/2}(S-B)\|\).
+
+\paragraph{Changing the coupling.}
+If \(T=\nabla V(X)\) has the law of a square-integrable \(U\) for
+a finite convex \(V\), take \(b=V(X)+V^*(U)-\langle X,U\rangle\). The affine bounds used above give
+integrability of \(V(X)\). Equality at \(T\) then gives integrability
+of \(V^*(T)\), hence also of \(V^*(U)\). The theorem applies with
+\(\epsilon=\E\langle X,T-U\rangle\).
+
+\end{document}

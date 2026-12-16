@@ -1,0 +1,14 @@
+Heat and Arb integration
+Pass 1 log mass ratio at least [12.3728636316 +/- 3.46e-11]
+Two-wing contribution including sixth means [1.423195697609616525e-22 +/- 4.30e-41]
+Weakest lower estimate on cell beginning at [49.43680000 +/- 3e-13] mean interval 15 of 33
+Conditional lower endpoint [0.1669223100955406476826181295697609616524570999 +/- 2.81e-47]
+Conditional gap [1.385261900383475e-25 +/- 4.30e-41]
+Pass 2 log mass ratio at least [12.3778573184 +/- 1.84e-11]
+Two-wing contribution including sixth means [1.423663934053969317e-22 +/- 3.05e-41]
+Weakest lower estimate on cell beginning at [49.43800000 +/- 3e-13] mean interval 15 of 33
+Conditional lower endpoint [0.1669223100955406476826181763934053969317304103 +/- 2.86e-47]
+Conditional gap [9.170254560306827e-26 +/- 4.13e-43]
+PASS given the retained comparison, group bounds and estimator identities
+0.166922310095540647682618176 < J* < 0.166922310095540647682618268095951
+Gap < 9.21e-26

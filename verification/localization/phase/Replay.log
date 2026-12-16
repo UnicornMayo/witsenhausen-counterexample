@@ -1,0 +1,8 @@
+PASS staged authenticated files 192
+PASS Entrance
+PASS Transfer
+PASS BeforeBudget
+PASS PhaseReplay
+PASS Fixed
+PASS Nine
+PASS pre-budget G.1 value checks

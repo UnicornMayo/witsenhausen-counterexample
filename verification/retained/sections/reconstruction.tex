@@ -1,0 +1,94 @@
+\subsection{Force balance and equality of costs at a switch}\label{sec:reconstruct}
+
+A branch need not send a single action. We can still write the
+two equations of Section~\ref{sec:variations} in terms of its
+mean action, provided we keep the cost of replacing the action
+at the switch by that mean. Both equations use the MMSE estimator for the
+entire population, including the states outside the retained interval.
+
+Consider a sender \(S\) that is a best response to its MMSE estimator \(g\)
+in the additive Gaussian channel. Assume finite cost and positive
+source density. Write \(e=e_g\). In a consecutive list of intervals
+\((t_{i-1},t_i)\) denote the mass, mean state and mean action by
+\(m_i,x_i,u_i\). Assume the internal endpoints are switches.
+Write \(D_d(t)=a(d-t)^2+e(d)-H(t)\) for the extra cost of action
+\(d\) at \(t\). For the mean action \(u_i\) abbreviate \(D_{u_i}\) by \(D_i\).
+Put \(\Phi_{\rm cut}(t)=\int_{x<t}e'(S(x))\,dG(x)\),
+\(d_i=u_{i+1}-u_i\) and \(k_i=t_i-(u_i+u_{i+1})/2\).
+We call \(d_i\) the spacing and \(k_i\) the offset.
+
+\begin{prop}[Force balance and the switch condition]\label{prop:balance}
+For this common estimator,
+\begin{equation}\label{eq:reconstruct}
+ \begin{aligned}
+ \Phi_{\rm cut}(t_{i-1})-\Phi_{\rm cut}(t_i)&=2a m_i(u_i-x_i),\\
+ 2a d_i k_i
+    &=D_i(t_i)-D_{i+1}(t_i)-e(u_i)+e(u_{i+1}).
+ \end{aligned}
+\end{equation}
+\end{prop}
+\begin{proof}
+Integrate \(e'(S)=2a(X-S)\) on one interval and
+subtract the two definitions of \(D\) at a shared endpoint.
+Each \(D_i(t)\) can be bounded using only the one-sided limit \(s_i(t)\)
+from that group and the intervening risk derivative, since
+\[
+ D_i(t)=\int_{s_i(t)}^{u_i}\{2a(s-t)+e'(s)\}\,ds .
+\]
+The first identity in \eqref{eq:reconstruct} holds even on a partial group. At the last
+retained endpoint \(T\), translation invariance gives
+\(\Phi_{\rm cut}(T)=2a\int_{x>T}(S(x)-x)\,dG(x)\)
+by Appendix~\ref{sec:force}. This term accounts for the remaining
+population without assigning it to any groups.
+\end{proof}
+
+\subsection{Reconstructing the quantities needed for comparison}
+\label{sec:reconstruct-rows}
+Fix the central mean action. On each side, number the groups
+outward from the central one. The error in a switch location
+relative to a reference is exactly
+\[
+ \Delta t_i=\sum_{j<i}\Delta d_j+\tfrac12\Delta d_i+\Delta k_i .
+\]
+A spacing error may be offset by movement of neighboring switches.
+Estimating each term separately loses this information.
+Subtract the equations at a reference configuration. Write
+\(Av=d\) for the resulting system in the deviations \(v\),
+retaining any nonlinear remainder in \(d\). For any desired rows
+\(M\) and any coefficients \(R\), \(Mv=Rd+(M-RA)v\).
+With \(v\in K\), use \(R=C\) for the identity rows and \(R=MC\)
+for the desired rows to obtain
+\begin{equation}\label{eq:projected}
+ v\in K\cap\{Cd+(I-CA)K\},\qquad Mv\in MCd+(M-MCA)K .
+\end{equation}
+For example, the mass of a central group enters the equations
+on both sides. Forming a signed sum of the rows before enclosing
+the terms preserves cancellation of that common mass.
+Appendix~\ref{sec:force} derives a bound for a single switch
+by combining force balance with equality of costs.
+Appendix~\ref{app:alignment} uses the joint comparison to bound several
+switches at once. No convergence of successive enclosures is needed.
+
+\subsection{A displacement independent of the outer groups}
+Suppose the source has no atoms at the cell boundaries. Number the groups
+of an ordered policy \(S\) consecutively from a central group
+labeled zero. For at least \(K\) groups on either side set
+\(\ell_K(i)=\max(-K,\min(i,K))\). Extend the extreme labels
+constantly on the exterior rays. Writing \(L_S\) for the group
+index and \(x_j\) for the boundary between \(j\) and \(j+1\), we get
+\begin{equation}\label{eq:clipped}
+ r_K(S)=-\E\ell_K(L_S(X))
+       =\sum_{j=-K}^{K-1}G(x_j)-K .
+\end{equation}
+Indeed, the label starts at \(-K\) and increases by one at each
+of these boundaries. Taking expectations counts the probability to the
+right of each boundary. Splitting an exterior group or moving an outer endpoint has no
+effect as long as the \(2K\) central boundaries stay fixed. This lets us
+define a displacement before we know how far the branches extend.
+
+\input{sections/rank-figure}
+
+Figure~\ref{fig:ranks} shows what is lost by taking the sum.
+Opposite changes of two ranks can increase the middle mass while
+keeping \(r_K\) fixed. We next ask whether the cost of such a
+redistribution pays for the improvement in the receiver's estimate.

@@ -1,0 +1,438 @@
+\noindent\textsc{Supplement L \enspace $\cdot$ \enspace Gaussian signaling}
+\section{Two measured chains and one comparison phase}
+\label{sec:rn63}
+
+For the ordinary scalar problem take independent \(X\sim N(0,25)\), \(Z\sim N(0,1)\),
+\(a=.04,\ c=2a\), and write \(\gamma,\Gamma,q\) for the source density, distribution and survival.
+The unrestricted value is the infimum of
+\(\mathbb E[a(S-X)^2+(S-g(S+Z))^2]\) over measurable policies with finite cost.
+Here \(S=S(X)\), \(g(y)=\mathbb E[S\mid S+Z=y]\),
+\(e(s)=\mathbb E(s-g(s+Z))^2\) and
+\(V(x)=\inf_s\{a(s-x)^2+e(s)\}\).
+At an ordinary minimum, testing rational substitutions on measurable sets gives contact
+\(a(S-X)^2+e(S)=V(X)\) almost surely.
+Adding two contact inequalities excludes crossed actions. Full source support and continuity extend contact and \(e'(S(x))=c(x-S(x))\) throughout each continuous branch and to both switch traces.
+All subsequent statements are implications from contacts and the indicated geometry. The full receiver always includes both tails.
+
+We start with the measured intervals of Supplement H. Theorem~\ref{thm:measured63} bounds the endpoint on each side without assuming a departure there. These bounds and the endpoint price below allow the replacement argument in Supplement K to identify the actual departures. Only then do we use the two physical equations of K in Theorem~\ref{thm:switch63}. The numerical conclusions are conditional on the indicated finite inequalities.
+
+\subsection{An ordered integral for Gaussian pairs}
+
+Here is a way to calculate all needed point, moment and derivative data using the same positive integrals. It applies in observation standard deviations, without a restriction on prior odds in the ordering assertion.
+For two atoms at \(0,d\) of masses \(e^\ell,1\), \(d>0\), define
+\[
+ I_j=\int_{\mathbb R}\frac{y^j e^{-y^2/2}}{2\cosh(s/2)}\,ds,\qquad
+ y=(s+\ell)/d,\qquad R_j=I_j/I_0 .
+\]
+Write \(\phi\) for the standard Gaussian density.
+Completing the posterior square gives the integrated loss \(f=d\phi(d/2)e^{\ell/2}I_0\).
+The point force \(F=-f_d\) and outer site price \(E=f-f_\ell\) satisfy
+\[
+ (F,E)=\phi(d/2)e^{\ell/2}I_0(D,d/2+R_1),\qquad D=d^2/4-1-R_2.
+\]
+The inner site price is \(e^{-\ell}f_\ell=e^{-\ell}\phi(d/2)e^{\ell/2}I_0(d/2-R_1)\).
+The formulas follow by differentiating under the integral.
+
+\begin{lemma}[Ordering and positive ratios]\label{lem:ordered63}
+The integral \(I_0\) increases in \(d\) and decreases in \(|\ell|\). For \(\ell\ge0\) each \(d^j R_j\), \(j\ge1\), increases in both \(d\) and \(\ell\). For \(\ell<0\) apply reflection with sign \((-1)^j\).
+When \(|\ell|<d^2/2\), all corners can be evaluated by two finite sums of positive half-line moments with a certified relative error on each unsigned moment.
+\end{lemma}
+\begin{proof}
+The first assertion follows by pointwise order in \(d\) and convolution of even decreasing functions in \(\ell\). The latter property follows by integrating lengths of intersections of centered intervals under translation.
+For \(x=|s+\ell|\) the normalized density is proportional on \(x>0\) to
+\[
+ e^{-x^2/(2d^2)}\frac{\cosh(x/2)}{\cosh x+\cosh\ell} .
+\]
+Increasing either parameter gives a density ratio increasing in \(x\). The conditional mean of the sign is
+\(\tanh(x/2)\tanh(\ell/2)\). The covariance inequality applied to \(x^j\), multiplied by this mean for odd \(j\), proves the claim. The ordering concerns the moments of \(s+\ell\). Divide by the appropriate interval power of \(d\) only afterwards.
+
+Take \(s=\pm du\) with \(u>0\). Before shifting the powers of \(s\), the two halves, apart from \(d e^{-(\ell/d)^2/2}\), use the positive integrands
+\[
+ u^j e^{-u^2/2-(d/2\pm\ell/d)u}/(1+e^{-du}).
+\]
+Approximate \(1/(1+v)\) on \([0,1]\) by \((2/3)\sum_{i=0}^{n-1}((1-2v)/3)^i\). Its relative error is at most \(3^{-n}\), so divide each integrated approximation by \(1+[-3^{-n},3^{-n}]\) before taking differences. Expansion uses \(m_j(p)=\int_0^\infty u^j e^{-pu-u^2/2}\,du\) at \(p=d/2\pm\ell/d+id>0\).
+Integration by parts gives \(m_0=\Pr(Z>p)/\phi(p)\), \(m_1=1-pm_0\) and \(m_{j+1}=jm_{j-1}-pm_j\) for \(j\ge1\).
+Alternatively \(r_j=m_{j+1}/m_j=(j+1)/(p+r_{j+1})\), \(m_0=1/(p+r_0)\).
+Start with \(0\le r_N\le(N+1)/p\) at any chosen depth and recurse backwards. This avoids cancellation at large \(p\).
+\end{proof}
+
+\subsection{The measured inputs and the finite implication}
+
+Orient the selected middle fixed point to be nonnegative. With three fixed points in \([-7.50,7.50]\) select the middle, with two select the nearer zero, allowing either in a tie. Use a single action mean \(\beta\) on its entire interval. In outward coordinates \(oX,oS\), \(o=\pm1\), write \(u_0=o\beta,u_1,\ldots,u_n\) for the compact conditional means and \(t_i\) for the cut between \(u_i,u_{i+1}\). All masses are differences of \(q\) at the actual endpoints. On the negative wing \(n=4\). On the positive wing take \(n=4\) with three fixed points and \(n=3\) with two.
+Use rows \(0,1,2,3\) on a long wing, \(0,1,3\) on the short wing. For \(u=u_i,v=u_{i+1},t=t_i\) the incoming geometry is
+\[
+\begin{array}{c|rrrrr}
+ &t&v-u&t-u&v-t&v\\\hline
+0&[-.96,7.54]&[5.69,7.68]&[2.37,4.21]&[2.37,4.21]&[2.68,11.02]\\
+1&[5.20,15]&[4.92,8.42]&[2.21,4.36]&[1.90,4.54]&[7.32,19.09]\\
+2&[10.25,19.35]&[4.92,8.42]&[2.58,4.32]&[1.90,4.54]&[12.42,23.44]\\
+3&[15.35,27.66]&[5.27,8.98]&[2.57,4.58]&[2.08,4.81]&[17.85,32.06]
+\end{array}
+\]
+The first neighbor fixed point is inside the window on a long wing, above \(7.50\) on a short wing. The measured branches are continuous, increasing, each through its own fixed point of error at most .17. Successive action supports have gaps above \(4.92\), above \(5.27\) at the last pair. Nonterminal lengths are in \([4.75,8.77]\), distances to the fixed point at most \(4.40\), slopes at most .039675. Thus the first neighbor mean is at most \(7.68\) or at least \(7.32\), respectively. Terminal lengths are in \([5.12,9.02]\), with inward source distance in \([2.28,4.61]\) to a fixed point \(m\in(18.05,31.86)\). End the measurement at \(T\) with \(2.85\le T-m\le4.40\).
+At a real departure assume slope at most .039609, width at most .357 and trace above \(m+4.96\). Otherwise \(T=m+4.40,\ m>23.26\), slope at most .04060 and width at most .363501. Equality of a switch with this endpoint uses the real case. No later gap is assumed.
+
+\begin{theorem}[Measured enclosure]\label{thm:measured63}
+Assume the preceding inputs and the indicated incoming middle mean ranges. The following enclosures hold, with both lengths retained in the overlap.
+\[
+\begin{array}{c|c|rr|c}
+\text{groups}&\beta\text{ in}&\text{leaves}&\text{survive}&\text{necessary range}\\\hline
+9&[-.162,1.65]&20&11&[-.000374,.915907]\\
+8&[-.012,3.67]&36&24&[.915484,3.257285]
+\end{array}
+\]
+For \(|\beta|\le .057\), on each wing let \(l,\mu,T\) be the last incoming cut, measured terminal mean and endpoint. Put \(M=q(l)-q(T)\), \(z=T-\mu\) and use the corresponding oriented error and sender. Then
+\begin{align*}
+ 24.10&<l<24.25,\qquad 27.75<\mu<27.90,\qquad
+ 3.946<z<4.611,\qquad31.66<T<32.52,\\
+ 8.99&<\log(M/q(\mu+4.15))<9.07,\qquad q(T)/M<.00017,\quad e(\mu)<.079,\\
+ -.030&<S-\mu<.24,\qquad \operatorname{Var}(S\mid l<X<T)<.0009 .
+\end{align*}
+Almost surely, all earlier actions are below \(\mu-6.90\). These conclusions precede the proof that \(T\) is a departure.
+\end{theorem}
+
+\begin{proof}
+We specify the inclusion argument and the finite tests. Appendices~\ref{app:sources}--\ref{sec:receiver-derivatives} give the algebraic bounds for the finite tests. Appendix~\ref{app:tests} identifies the calculations and the data at each stage. The proof is for the same physical law at each step.
+
+\paragraph{The pressure equations.}
+Write \(m_i\) for source masses, \(g_i,w_i\) for distances of the conditional source mean from the left and right endpoints. In particular \(m_0=q(-t_0^{\rm opp})-q(t_0)\). Put
+\(\ell_i=\log(m_i/m_{i+1})\), \(d_i=u_{i+1}-u_i\), \(k_i=t_i-u_i-d_i/2\).
+Measure the adjacent force \(H_i\) per unit outer compact mass. It is the integral of the pair error derivative on its inner label, using both populations and including any attached ray. Let \(L_i,R_i\) be the pair increments of error at the inner and outer means when adding the other label. With point functions at \((d_i,\ell_i)\), write
+\[
+ H_i=\tau_i F_i,\quad L_i=\lambda_i e^{-\ell_i}f_{\ell,i},
+ \quad R_i=\eta_i E_i,\quad
+ P_i=e(u_i)=v_i+R_{i-1}+L_i+\epsilon_i .
+\]
+Here \(v_i\) is the separate error including that label's ray, \(R_{-1}=L_0^{\rm opp}\), \(L_n=0\). For a conditional group put
+\(a\sigma_i^\pm h^2\) equal to the savings in frozen cost by using the trace in place of its mean action at the given endpoint, at distance \(h=g_i,w_i\) from the conditional source mean.
+
+The integral of \(e'\) over the full action law vanishes by conditioning
+\(2(S-g(S+Z))(1-g'(S+Z))\) on the observation. Its integrability follows from
+\(g'=\operatorname{Var}(Z\mid S+Z)\) and \(\mathbb E Z^4<\infty\).
+Taking differences of cumulative forces at consecutive cuts, followed by cost equality there, gives
+\begin{align}
+ H_i&=c(d_i/2-k_i-g_{i+1})+N_i,\qquad
+ N_i=\delta_i+
+ \begin{cases}
+ e^{-\ell_{i+1}}H_{i+1}&i+1<n,\\
+ c\,q(T)\mathbb E[S-X\mid X>T]/m_n&i+1=n,
+ \end{cases}\label{eq:press63}\\
+ cd_i k_i&=P_{i+1}-P_i+a(\sigma_i^+w_i^2-\sigma_{i+1}^-g_{i+1}^2).\label{eq:tie63}
+\end{align}
+The sign of the final sender term uses the \emph{whole} outgoing tail. The pair multipliers, separate error and sender term describe different integrals. In particular the outer site increment is relative to its separate label with the ray already included. At the middle label use the same separate cost and residual for the two wings.
+
+\paragraph{Input bounds.}
+For adjacent source lengths \(h,k\), the log mass ratio
+\(\log[(q(t-h)-q(t))/(q(t)-q(t+k))]\) increases in \(t,h\) and decreases in \(k\) by Gaussian likelihood ratio order and set inclusion. Its four ranges are
+\([-.554,2.202],[.765,4.384],[1.747,5.765],[2.70,8.518]\).
+On each measured branch the error increases by at most \(aLr^2\) at distance \(r\) from the fixed point, by integrating stationarity against \(dS\) with upper slope \(L\). This gives \(P_i<.21\). Each nonterminal branch has lower slope .0203 by the Gaussian error-curvature estimate in Appendix~\ref{app:sources}. The trace gains lie between the corresponding slope bounds by the decreasing mean excess argument there. Zero suffices for the terminal lower bound.
+
+The variance caps in long order are \(.00910,.00859,.00606,.00428,.003008\).
+On the short side omit the third cap. In fact the penultimate population starts at least at \(7.32+2.21=9.53\). Terminal moments use slope at most .04240, which follows in both cases. All centered displacements have absolute value below .364. The original log ratios and these moments suffice for the following compact multipliers. They exclude the ray for this display.
+\[
+\begin{array}{c|ccc}
+ &\tau&\lambda&\eta\\\hline
+0&[.984,1.057]&[.942,1.051]&[.949,1.054]\\
+1&[.980,1.065]&[.923,1.053]&[.953,1.066]\\
+2&[.980,1.046]&[.942,1.037]&[.969,1.047]\\
+3&[.981,1.039]&[.947,1.031]&[.976,1.039]
+\end{array}
+\]
+The calculation integrates the signed terms of the Gaussian tilts through degree ten. Use Lemma~\ref{lem:ordered63} with \(n=21\) and respectively \(6\times2,9\times3,9\times3,12\times4\) equal rectangles in \(d,\ell\). In the reflected coordinate the term multiplying the inner tilt derivative in the outer site expression is \(1+x/d\) for observation \(x\) measured from the inner mean. Appendix~\ref{sec:compactpair} derives both expressions by the two conditional draws and bounds the remaining terms in mean square.
+
+The terminal ray ratio \(r=q(T)/m_n\) is below .020 by increasing hazard at \(T=20.90,\ T-l=5.12\), below .00117 at an artificial end by the same test at \(27.66,6.68\).
+Artificial ends satisfy \(T-\mu>4.209\) by the slope. Real ends give \(S(T+)>\mu+4.60\) by the fixed-point error in position \(.04240(4.61)<.196\).
+Use the larger of the two products of the applicable ratio bound with
+\((11.88,5.01,1.89)\) in the artificial case and \(10^{-6}(47,24,6.9)\) in the real case, componentwise and in both directions in the last row. These bounds use the variance caps below .005 for \emph{both} final labels. For the sender term the bounds are \(cr[-5.60,6.35]\) and \(cr[-.80,6.35]\), respectively. Indeed \(X-m\) on the ray has conditional mean below \(4.40+25/20.90<5.60\). Compare to \(m\) for the upper and use ordering from \(m\) or \(m+4.96\) for the lower. Update the ratio by evaluating \(q(l+b+z)/(q(l)-q(l+b+z))\) at lower \(l,b=\mu-l,z\). The separate-cost bounds are .000122 off the terminal labels and .02460 at them, refined with this ratio.
+
+For nonadjacent signals use the identity
+\(\phi_s\phi_t/\phi_u=e^{-(u-s)(t-u)}\phi_{s+t-u}\) with \(\phi_s=\phi(\cdot-s)\) and \(u\) an intermediate mean. All extreme actions, including the free rays, lie in the ordered supports. The omitted terms per site or cumulative pressure are bounded at gap \(h=4.92\) by \(4B_2+26B_3<.00008\), where
+\[
+ B_j=1.08(jh+1)^3e^{L_j-(j-1)h^2},\qquad L_2=5.765,\quad L_3=25.554 .
+\]
+Lemma~\ref{lem:cp-remote} gives the mass exponents and counts. The outward mass ratio in the differencing step is below one. Thus \(|\delta_i|<.00018,\ |\epsilon_i|<.00008\). Positivity of both site increments, the pressure recursion and the tie now give \(L_i,R_i<.211,\ 0<H_i<5,\ |k_i|<.92\).
+
+\paragraph{First contractions.}
+On \(|\ell|\le.176d^2,\ d\ge4.91\), \(F\) increases in \(\ell\) and decreases in \(d\) by Lemma~\ref{lem:po-gauss}. Entry follows first from the outer site. Indeed \(\ell\ge.175d^2\) requires \(d<6.98\) and \(E\ge f/2\). Jensen gives
+\[
+ f\ge\sqrt{\pi/2}\,d\exp\{-d^2(.5-.175)^2/2-\pi^2/(2d^2)\}.
+\]
+Log concavity and evaluation at \(4.91,6.98\) contradict \(.91 E<.211\).
+The lower log bound handles the other direction.
+
+Given far radius \(b'\) beyond the outer mean, \(d/2-k-g_{i+1}\) equals \(u+d-\mathbb E[X\mid u+d/2+k<X<u+d+b']\). This increases in \(u,d\) and decreases in \(k,b'\), since each mean derivative in its endpoints is nonnegative and their sum is at most one. At a candidate \(d=x\), to exclude \(d\le x\) test for a strictly positive lower on \(\tau F-c(d/2-k-g)-N\). First move the log down, then \(d\) up. To exclude \(d\ge x\) use the opposite corners and move the log up along the permitted strip, testing only if the upper log is in the strip at \(x\). A lower log above \(.175x^2\) already excludes \(d\le x\).
+
+For a simultaneous backward contraction write \eqref{eq:tie63} as \(cdk=D_0+BH\), \(B=(R-L)/H\), with the remaining terms in \(D_0\). Use \(Y=N+c(d/2-g)\), check \(d+B>0\), then intersect using
+\[
+ H=(dY-D_0)/(d+B),\qquad ck=(D_0+BY)/(d+B).
+\]
+At \(x_0=7.50\) the first neighbor mean is at most \(x_0+.039675\mathbb E_1(X-x_0)_+\) on the long side, at least \(x_0-.039675\mathbb E_1(x_0-X)_+\) on the short side by order and the slope. Both conditioning endpoints move the expectation in the same direction by stochastic order.
+After 22 passes on each retained interval the tests give \(6.07<d<8.2,\ -.555<\ell<8\) and \(d>6.6,\ \ell>0\) on the last pair. Only now use \(h=6.07-.364=5.706\) in the remote bound, giving \(|\epsilon_i|\le10^{-7},|\delta_i|\le2\cdot10^{-7}\). Only now replace the two ordered-tail vectors by \((5.315,3.335,1.673)\) and \(10^{-8}(12.6,8.69,3.76)\).
+
+\paragraph{Measured profiles.}
+At a terminal step price the mean by \(P_n=v_n+R_{n-1}+\epsilon_n\).
+For a true switch with trace \(\mu+t,\ t>4.60\), testing the mean gives
+\(ctz\ge at^2+e(\mu+t)-P_n\). The pre-switch harmonic estimate in Lemma~\ref{lem:po-cross} uses a cap .135 on the compact report displacement up to \(6.5\) and lower log odds
+\(\min\{10.2,\log(q(l)/q(l+\mu-l+z)-1)-.003\}\), evaluated at lower values of \(l,\mu-l,z\) separately. Its lower test is capped at 4.19, hence is also valid for an artificial end. No estimate of a subsequent gap enters this contraction.
+
+At mean \(u\) of a group with variance \(v\), mass \(m\), write \(K_0=v-2\log m\) and \(k(y)=(g(y)-y)^2+2g'(y)\).
+The entropy bound on the posterior gives
+\(k(u+x)\le2(x^2+K_0)\), by Jensen on the group's contribution to the likelihood. Integration by parts gives \(1+e(s)=\mathbb E k(s+Z)\).
+Since \(m>8\cdot10^{-9}\), \(v\le.01\), we have \(K_0<38\), and
+\((k(u+x)-x^2)^2\le2K_0 k(u+x)+x^4\).
+Bessel's inequality for Hermite polynomials then gives
+\(\sum_{j\ge3}|e^{(j)}(u)|^2/j!<100\).
+On \(|y|\le.364\) the degree-five expansion of \(e'(u+y)\) has remainder at most
+\[
+ 10|y|^6 \sqrt{\frac7{720}\left(1-\frac{8(.364)^2}{49}\right)^{-1}}
+ <.998 |y|^6\quad (y\ne0).
+\]
+Use signed derivative estimates at the mean from the compact and ordered-tail calculations. For example the scale in a derivative increment at a site of mass \(m_*\) adjoining the \(i\)-th edge is
+\[
+ \frac{m_{i+1}}{m_*}\frac{H_i}{\tau_i d_i\langle X_*(1-X_*)-d_i^{-2}\rangle},
+\]
+where \(X_*=x/d_i\) is the observation facing the neighbor and the brackets denote normalized point overlap. This follows by the point force identity. The quotient \(H_i/\tau_i\) recovers only the point force. The actual ray increment and, at its own label, the change in separate error must still be added. Under reversal multiply the derivative of order \(j\) by \((-1)^j\). Normalized moments use \(X_*-\tfrac12=(s+\ell)/d^2\). In particular the mean of this variable has magnitude at most \(|\ell|/d^2\), by reflecting about zero and the center of the Gaussian damping. The signed multiplier and derivative calculations need powers through 50. Lemma~\ref{lem:ordered63} supplies all of them.
+
+For completeness the inversion at an actual branch uses \(Y=S-u,\ W=X-\bar x\),
+\[
+ D(y)=cy+e'(u+y)-e'(u),\quad K=D'(0),\quad A=D/K,\quad
+ A(Y)=v_0+cW/K,\qquad v_0=\mathbb E A(Y).
+\]
+Here \(K\ge c/L\) from the branch slope. If \(A=y+p y^2+q_3 y^3+r y^4+\cdots\), set
+\begin{align*}
+ P_1(t)&=t-pt^2+(2p^2-q_3)t^3+(5pq_3-5p^3-r)t^4,\\
+ P_2(t)&=t^2-2pt^3+(5p^2-2q_3)t^4,\quad
+ P_3(t)=t^3-3pt^4,\quad P_4(t)=t^4 .
+\end{align*}
+The polynomials \(P_j(A(y))-y^j\) begin in degree five. The fifth coefficient is fixed. Bound the remainder by ranging the quotient of the terms from degree six on by \(y^6\), then multiplying by \(\mathbb E Y^6\). This allows the sixth coefficient in \(D\) to vary with \(y\). Thus
+\(T_j(v_0)=\mathbb E P_j(v_0+cW/K)=\mathbb E Y^j+\epsilon_j\)
+with the indicated errors. Intersect the direct estimate for \(v_0\) with
+\((\epsilon_1-T_1(0))/[(T_1(v_0)-T_1(0))/v_0]\), using the polynomial quotient including at zero. The remaining identities enclose the second through fourth moments. The fifth uses Cauchy--Schwarz.
+At an endpoint of sign \(o\) and distance \(h\) to \(\bar x\), solve \(D(ohs)/(oh)=C=c+oKv_0/h\) for \(s\in[0,L]\) by a polynomial divided difference with center near \(C/K\). Freeze the last coefficient at that endpoint only. Integrate with a separately varying coefficient for the gain, giving
+\[
+ a\sigma= C^2/(2K)-K(s-C/K)^2/2-
+ \sum_{j=2}^6 D_j (oh)^{j-1}s^{j+1}/(j+1),
+\]
+where \(D_j\) are the polynomial coefficients, with \(D_6\in[-.998,.998]\).
+The upper action moment bounds follow by quantile contraction against the upper slope. Use the centered chord inequalities in Appendix~\ref{app:sources} for the source moments.
+
+\paragraph{Solving by inclusion.}
+Keep the multipliers, \(\sigma,v,\delta,\epsilon\), the terminal sender terms and \(T-\mu\) fixed at their physical values. The resulting equations for \(d_i,k_i\) use all the moving true source integrals. For each interval of \(\beta\), use an arbitrary affine line of comparisons \(\widehat y(\beta)\) in these unknowns. Form the residual \(f_0\) there from \(\log(\tau F)-\log H\) and \eqref{eq:tie63}, with \(H\) evaluated backwards by \eqref{eq:press63}. In the tie use \(L,R\) expressed as multiples of this \(H\). The logarithmic secant between the physical and comparison values \(h_1,h_2>0\) of \(H\) is between \(2/(h_1+h_2)\) and \(1/\sqrt{h_1h_2}\), by integrating the reciprocal and its square. In the segment Jacobian \(A_0\) use this scalar times \(dH\) for the subtraction of \(\log H\). For the error \(w=y-\widehat y\), any matrix \(C_0\), and any linear projection \(M_0\),
+\[
+ M_0 w\in -M_0 C_0 f_0+(M_0-M_0 C_0 A_0)w .
+\]
+Indeed \(A_0w=-f_0\) for some enclosed Jacobian by the fundamental theorem of calculus. Use \(M_0=I\) and the projections to cuts and means. Whenever the line changes translate the old errors by the difference of the lines before intersecting.
+
+A direct endpoint rule suffices for the second derivative of the residual on the line. For a Gaussian panel \((x,x+h)\) with velocities \(x'=a_0,\ h'=b_0\), let \(g,w\) be its conditional mean distances, \(V_2,V_3\) its centered moments, \(B=\gamma(x+h)/m\), \(m\) its mass. Then
+\begin{align*}
+ g'&=wBb_0-V_2 a_0/25,\qquad
+ B'=-B\{wa_0/25+(B+(x+h)/25)b_0\},\\
+ V_2'&=B(w^2-V_2)b_0-V_3 a_0/25,\qquad
+ (\log m)'=Bb_0-(x+g)a_0/25 .
+\end{align*}
+Indeed common translation with the left endpoint subtracted is an exponential tilt and varying length adds the upper endpoint. Differentiating the first and last equalities once more uses only these data and \(w'=b_0-g'\). Differentiate the point functions in \(I_j\) by \(y'=(\ell'-yd')/d\) and \(y''=(\ell''-2d'y')/d\). This proves the residual bounds by Taylor's theorem, independently of any smooth dependence of the physical branches on \(\beta\).
+
+\paragraph{Exclusion.}
+If \(u+\xi\) is a fixed point, \([D(\xi)/\xi-c]\xi=c(u-\bar x)+Kv_0\), by stationarity. The divisor is at least \(c(1/L-1)\). Let \(w_-,w_0,w_+\) denote the resulting offsets for the first left, middle and first right centers in the original coordinates. Their positions are \(\beta-d^-_0+w_-,\beta+w_0,\beta+d^+_0+w_+\).
+Require the middle position to be nonnegative and the first left to be at least \(-7.50\). On a long positive wing the first right center is at most \(7.50\). On a short wing it is at least \(7.50\) and \(2\beta\le d^-_0-w_--w_0\). The support bounds already give weaker versions of these inequalities.
+
+Split the first domain at \(\pm.057\). Bisect down to length .125, further to length .032 where the range tests clip an endpoint away from zero. Each shared dividing point belongs to both closed children. The finite calculation uses six profile refinements and five projected updates per refinement, with 2368 branch inversions. The moment and endpoint divisors exceed .9937 and .99 respectively. Thirteen exclusions are disjoint intervals for \(u_{i+1}=u_i+d_i\) in the initial pressure calculation. Two use the support test for the nearer middle point and six use fixed point positions. The least distance between the disjoint intervals exceeds .000155. There is no rejection on a failed auxiliary calculation. The surviving \(\beta\) ranges in billionths are \([-372970,915906346]\) and \([915484799,3256971091]\).
+
+Finally \(l=A+f\xi,\ \mu+4.15=B+g_1\xi,\ \xi=o\beta\) with the projection errors included in \(A,B\). At fixed errors the derivative of \(\log(q(l)/q(\mu+4.15))\) is at least \(g_1(\mu+4.15)/25-f(l/25+1/l)>.355\) by the Gaussian hazard bounds. Take both endpoints and subtract \(\log(1+q(T)/M)\). Both wings give a log ratio between \(9.0025\) and \(9.0579\), with \(q(T)/M<.00016007\) from the least start and length. The centered action interval fits \([-.029827,.239212]\), the variance is below .000850 and the distance to all earlier actions exceeds 7.3105. The last price upper is below .078475. This proves the stated inputs for the departure step.
+\end{proof}
+
+\subsection{A single phase and the fourth switch}
+
+Let \(r_i(b)\) be the comparison cuts in original coordinates and \(D_i(b)\) the positive differences of consecutive constant coefficients of the trial polynomials. For nine groups evaluate these coefficients at \(b\), and for eleven groups evaluate them at zero. The differences of the two action traces at a cut occur separately in the quadratic price. Write \(x_i\) for the physical cuts in the same coordinates. The signed rank equation is
+\[
+ \Psi(b)=\sum_i D_i(b)\{\Gamma(x_i)-\Gamma(r_i(b))\}=0 .
+\]
+A cut inserted exactly at its trial value contributes identically zero. On the left the outward cut changes sign in this formula and its trial is evaluated at \(-b\). The trial tables are specified in Appendix~\ref{app:tests}.
+
+\paragraph{Rank signs.}
+Subtract the trial curves from the projected affine enclosures before ranging over \(\beta\). For a nonlinear comparison bound the error of its endpoint chord on each interval of length \(h\) by \(h^2\sup|r_i''|/8\). Multiply each signed difference by the range of \(\gamma\) between the endpoints. Where weights vary, check
+\(\sum_i D_i\gamma(r_i)r_i'>\sum_i |D_i'||\Gamma(x_i)-\Gamma(r_i)|\)
+on the contributing cuts. This makes \(\Psi'<0\).
+For the 34 noncentral survivors the signs are opposite at \(\beta\pm.00096\), with absolute margins above .00064. The short wing uses zero change at its added cut. Relative mass errors are below .01038 by the chord estimate and the measured actions lie within .17965 of the moving constants. The added action on a short wing is tested separately at radius .21. Where the short group ends before the comparison cut, the separate completion estimates apply to the intervening strip. The terminal center itself belongs to the measured support \(\mu+[-.05,.26]\) and has error at most .17. Thus at \(3.681<x-\mu\le4.004\),
+\[
+ (S(x)-x)^2\le(4.004+.05)^2+.17/.04<4.004^2+.21/.04
+\]
+by contact, also at an artificial end. This is a bound for pricing the alteration, with no assumption that the physical law has another branch there.
+
+For \(|\beta|\le.057\), use \(b=1.00493\beta\pm.00031\). In the sum take the two measured endpoints \(T\) initially, even before proving they are departures. The two outward endpoints and corresponding trial values exceed 31.66. Their total possible effect on either sign is less than \(1.957\cdot10^{-9}\) by the Gaussian tail at 31.66. The full signs have margins above \(3.857\cdot10^{-5}\) and \(-\Psi'>.998\), using only the first eight terms for the derivative. Hence the zero in this bracket is unique. Once the endpoints are shown to be switches this is already the full ten-cut zero.
+
+On each side put \(\theta=ob\). Throughout the bracket \(|b|<.060\), and define
+\[
+\begin{array}{ll}
+ Q=Q_c+1.237178024180\theta,& |Q_c-31.97209689073855|\le10^{-12},\\
+ z_*=4.14635629+.04701\theta,&d_*=8.07401227+.09158\theta,\\
+ \ell_*=9.02546627+.46110\theta,&P_*=.01849597+.000192\theta .
+\end{array}
+\]
+Here \(Q\) is the fourth trial cut. The measured bounds on the whole bracket give
+\begin{align}
+ |Y|&=|\mu-Q+z_*|<.00265,\qquad
+ |B_0|=|\log(M/q(Q))-\ell_*|<.00324,\label{eq:aff63}\\
+ |J|&=|V(T)-az^2-P_*+t(z-z_*)|<.00195,\qquad t=.01752 .
+ \label{eq:gain63}
+\end{align}
+Use the signed expressions within the absolute values to define \(Y,B_0,J\).
+For the log difference retain the common linear term at zero in
+\(\log q(l)-\log q(Q)\), use \(-1/25\le(\log q)''\le0\) by the Gaussian conditional variance, and subtract the correction \(\log(1+q(T)/M)\).
+
+For the price let \(H=H_{n-1},\,\rho=R_{n-1}/H,\,N=N_{n-1},\,\sigma=\sigma_n^+\).
+With \(w=z+(H-N)/c\) the exact expression is
+\[
+ J=H\rho+v_n+\epsilon_n-a\sigma w^2+tz-P_*-tz_* .
+\]
+In the two wings the bounds are
+\[
+\begin{gathered}
+ .21519<H<.21638,\quad .35830<\rho<.36076,\quad
+ .03106<\sigma<.03217,\quad v_n<.00042,\\
+ |N|\le c(6.35)(.00017)+2\cdot10^{-7}.
+\end{gathered}
+\]
+In evaluating \(\rho\) use the exact point factor
+\((1/2+R_1/d)/(d(1/4-1/d^2-R_2/d^2))\) times \(\eta_{n-1}/\tau_{n-1}\).
+The variable part \(H\rho-a\sigma w^2+tz\) increases in \(H,N\) since \(\rho-\sigma w,\sigma w>0\). It is concave in \(z\) with maximum bounded by \(H(\rho-t/c)+(t/c)N+a(t/c)^2/\sigma\). Taking the lower at the two endpoints gives \(-.001925<J<.001800\) before departure. In particular the required endpoint price obeys
+\[
+ V(T)-az^2=P_*-t(z-z_*)+J>.018484-.01752(.468)-.001925>.00835 .
+\]
+This uses \(z<4.611\) and the entire phase interval. At the measured fixed point \(m\), stationarity and the slope give \(e'(m)=0,\ e''(m)\ge c(1/L-1)>0\). Thus the fixed point and endpoint hypotheses of the late continuation argument hold before either departure. No displaced value of the report is needed.
+
+\begin{theorem}[One binary evaluation for both wings]\label{thm:switch63}
+Use the central conclusions already obtained. Assume the following additional physical facts on each side.
+\begin{enumerate}
+\item The same \(T\) is a true switch, \(z<4.39\), with a continuous increasing next branch on \((T,R)\) of slope at most .03866. It has fixed point \(n\), \(e(n)\le.17\),
+\[
+ 7.31<S(T+)-\mu<n-\mu<8.79,\qquad
+ 2.91<n-T<4.75,\qquad 3.75<R-n\le4.40 .
+\]
+\item Write \(N_5=q(T)-q(R)\), \(r=q(R)/N_5\), \(v=\mathbb E[S\mid T<X<R]\), \(d=v-\mu\), \(\ell=\log(M/N_5)\). At this very pair assume the force and cost estimates
+\[
+ N_5^{-1}\int_{x<T}e'(S(x))\gamma(x)\,dx=\alpha F(d,\ell)+\epsilon_F,
+ \qquad e(v)=\eta E(d,\ell)+e_0 ,
+\]
+where
+\[
+\begin{aligned}
+ \alpha-1&\in10^{-6}[-3021,14818]+[-4.32,4.32]r,\\
+ \eta-1&\in10^{-6}[-3503,9770]+[-1.453,1.453]r,\\
+ |\epsilon_F|&\le2\cdot10^{-10},\qquad e_0\in[0,.000163]+[-2,2]10^{-10}.
+\end{aligned}
+\]
+\end{enumerate}
+Then throughout the same comparison bracket, in particular at the full ten-cut zero,
+\[
+                |T-Q|<.0165,\qquad |d-d_*|<.0179 .
+\]
+The wider bounds .0227 and .0195 also pass directly. There is no lower slope assumption for the fifth group in this implication.
+\end{theorem}
+
+\begin{proof}
+First verify the domain of the second input from the first. In particular \(M\ge q(24.25)-q(31.66)>4\cdot10^{-7}\). The ratio \(q(R)/q(T)\) is bounded by \(q(38.81)/q(32.14)\) since \(R>\mu+11.06,\ T<\mu+4.39,\ \mu>27.75\) and the hazard increases. Thus \(r<\tau=.000070\). Let \(m_0(T)=\mathbb E[X-T\mid X>T]\), \(m=\mathbb E[X-T\mid T<X<R]\). Then
+\(W=m-m_0(T)=-r(R-T+m_0(R)-m_0(T))\in[-9.15\tau,0]\).
+The excess survival \(p\) satisfies \(p(x+y)\le p(x)p(y)\) by log concavity. Integration gives the second moment at most twice the squared mean for either excess. Hence
+\[
+ v-S(T+)\le.03866(25/31.66)<.0313,\qquad
+ \operatorname{Var}(S\mid T<X<R)\le(.03866\cdot25/31.66)^2<.000981 .
+\]
+Thus \(7.31<d<8.83,\ -.0313<S-v<.354,\ M>4\cdot10^{-7},N_5>10^{-11}\).
+The source hazard \(\lambda\) is in \([1.28,1.34]\) on \([31.66,32.52]\). This gives \(8.66<\ell<9.45\), with
+\[
+ \ell=\ell_*+\log(q(Q)/q(T))+U,\qquad U=B_0+\log(1+r).
+\]
+For the multiplier estimates the centered variables are \(S-\mu\) and \(v-S\). Their second through fourth moments in millionths are in
+\([0,900],[-7,216],[0,52]\) and \([0,1000],[-354,8],[0,126]\).
+For the one-sided third moment use \(\mathbb E[(D+h)(D-\mathbb E D^2/h)^2]\ge0\) at centered \(D\ge-h\), giving \(\mathbb E D^3\ge-h^3/4\). The other bounds follow by multiplying \(D^2\) by the support bounds.
+
+By the full force identity, \(c(d-z-m)=\alpha F+\rho_0\) where
+\(|\rho_0|\le.45\tau+2\cdot10^{-10}\). Indeed comparison to \(n\) bounds
+\(c\,\mathbb E[|S-X|\mid X>R]\) by \(c(4.40+25/38.81)+.17/3.75<.45\).
+The gain \(D_R\) over the mean action \(v\) at \(T\) obeys
+\[
+ 0\le D_R=c\int_T^R(v-S(x))_+\,dx
+ \le a(.03866)\mathbb E[(X-T)^2\mid T<X<R]\le 2a(.03866)m^2.
+\]
+For the identity integrate \(V'(x)=c(x-S(x))\) from \(T\) to the point with action \(v\). For the inequality apply the slope bound to
+\((v-S(x))_+\le.03866\,\mathbb E[(X-x)_+\mid T<X<R]\).
+This estimate applies to any increasing Lipschitz contact branch with an increasing conditional source hazard.
+
+Write \(\zeta=z_*+T-Q\). The original force and indifference equations imply
+\begin{align*}
+ H&=c(d-\zeta-m_0(T))-\alpha F-\widehat\rho=0,
+ &\widehat\rho&=\rho_0+cW-cY,\\
+ G&=ad(d-2\zeta)+\eta E-P_*+t(T-Q)+\widehat e=0,
+ &\widehat e&=e_0-D_R-J+(cd-t)Y .
+\end{align*}
+Freeze the five residuals at their physical values, including the occurrence of \(d\) inside \(\widehat e\). In the order \(U,\alpha,\eta,\widehat\rho,\widehat e\) the enclosing box is
+\[
+ [-.00324,.00324+\tau]\times[.9966,1.0152]\times[.9963,1.0099]
+ \times[-.00030,.00025]\times[-.0057,.0040].
+\]
+Freezing applies only to the proof of enclosure.
+
+On \(7.2\le d\le8.9,\ 31.66\le T\le32.52\) one has \(8.2<\ell<10\). Differentiation of the integrals gives
+\[
+ \begin{aligned}
+ k&=-F_d/F=d/4-\frac{d^2/2+(d^2/4+1)R_2-R_4}{dD}, \\
+ p&=F_\ell/F=1/2+\frac{R_3-(d^2/4+1)R_1}{dD},
+ \quad h=E_\ell/F=(1+2/D)/d
+ \end{aligned}
+\]
+and \(E_d=(p-1)F\). The Gaussian moment bounds give
+\(D>.185d^2,\ .13d<k\le d/4,\ .20<p\le.50,\ 0<h/d<.025\).
+Indeed the undamped law of \(s\) has moment generating function \(\sec(\pi v)\). Reweight by the decreasing function \(e^{-y^2/2}\) of \(|y|\), first on the full law and then with weight \(y^2\). This gives \(R_2\le(\ell^2+\pi^2)/d^2,\ R_4/R_2\le(\ell^2+5\pi^2)/d^2\). The same argument on the positive signed difference at \(y,-y\) times \(y\) gives \(R_3/R_1\le(\ell^2+3\pi^2)/d^2\).
+Use \(R_1\le\ell/d\). Jensen at the lower face and the undamped estimate at the upper face give \(H(7.2)<-.309,\ H(8.9)>.081\). Since \(H_d>0\), a unique response \(d=r_*(T)\) exists for every residual vector and threshold.
+
+On this graph set \(A=H_d,\ B=-H_T,\ C=-G_T,\ D_1=G_d,\ w=\alpha F/(cd)\).
+Here \(.16<w<.75,\ 1/16<m_0/d<1/8,\ 0\ge m_0'>-.025\) by the Gaussian excess variance. With \(B=c(1+m_0')+\alpha\lambda F_\ell,\ C=cd-t-\eta\lambda E_\ell,\ D_1=cm_0+\widehat\rho+(\alpha-\eta)F+\eta F_\ell\) we obtain
+\[
+ \frac Ac\ge1+6.37w,\quad 0<\frac Bc\le1+6w,\quad
+ \frac C{cd}\ge.90-.315w,\quad
+ 0<\frac{D_1}{cd}\le.135+.525w .
+\]
+For positivity use \(D_1/(cd)\ge m_0/d-.01+.16w\). Thus
+\((AC-BD_1)/(c^2d)>.76\) by the two endpoint tests on the concave lower quadratic at \(0,.75\).
+The response increases in \(T\) and is nondecreasing in every residual since \(H_u\le0\). The reduced price \(G(r_*(T),T)\) decreases in \(T\) and is nondecreasing in every residual since \(G_u\ge0,\ D_1>0\).
+
+For sign \(s=\pm1\) evaluate \(T_s=Q+sx,\ d_s=d_*+sy\) at the corresponding bottom or top vertex. Both tests below use one evaluation of \(F,E\) at \(d_c=d_*(0),\ell_c=\ell_*(0)\). We detail the directed test below. Entries give strict lower margins in millionths.
+\[
+\begin{array}{cc|rr|rr}
+ x&y&-H_-&G_-&H_+&-G_+\\\hline
+ .0227&.0195&1489&4085&393&4444\\
+ .0165&.0179&2042&748&950&1092
+\end{array}
+\]
+On the segment from the test action to the response, \(G_d\ge c(d-\zeta)-.8\eta F\), with increasing right side. For the upper vertex this lower is positive at the response by \(m_0/d-.01+.16w>0\). For the lower vertex it is positive at the test by \(d>8,\ \zeta<4.20,\ F<.27\). Hence the reduced price has the required signs at both thresholds and, by order, at all residuals. Strict decrease and the monotonic response prove both bounds.
+
+For the vertex calculation use Lemma~\ref{lem:ordered63} with \(n=18\) at the common point. It gives
+\(.253478054<F_c<.253478057,\ .089530140<E_c<.089530141\).
+All segments to test points lie in
+\([8.049,8.100]\times[8.96,9.09]\).
+Improve the moment bounds there using
+\[
+ R_1\ge(\ell-\pi\tan(\pi\ell/d^2))/d,\qquad R_2\ge R_1^2,\qquad R_4\ge R_2^2 .
+\]
+Indeed under the tilt \(\exp(-\ell s/d^2)\) of the undamped law the mean is
+\(-\pi\tan(\pi\ell/d^2)\). The conditional mean at \(|s|=u\) is \(-u\tanh(\ell u/d^2)\), decreasing in \(u\), so further damping by \(\exp(-s^2/(2d^2))\) increases this mean.
+Substitution gives intervals \(\mathcal K,\mathcal P,\mathcal H\) for \(k,p,h\) on the segments.
+Denote linear trial coefficients by a subscript 1 and put
+\[
+ \Lambda=x[1.28,1.34]+.00324+[0,\tau],\quad
+ W_0=-\mathcal K y+\mathcal P\Lambda,\quad
+ W_1=-\mathcal K d_1+\mathcal P\ell_1,\quad W=sW_0+\theta W_1 .
+\]
+Since \(\ell-\ell_c\in s\Lambda+\ell_1\theta\), integration on the segment gives
+\begin{align*}
+ F/F_c&\in1+sW_0+\theta W_1+[0,e^{\sup|W|}\sup|W|^2/2],\\
+ E-E_c&\in F_c\exp([0,1]W)\{s[(\mathcal P-1)y+\mathcal H\Lambda]
+ +\theta[(\mathcal P-1)d_1+\mathcal H\ell_1]\}.
+\end{align*}
+Collect the coefficient of \(\theta\) in \(H\) before using the interval \([-.060,.060]\), with \(m_0(T_s)-m_0(Q_c)\in[-.025,0](sx+Q_1\theta)\).
+In \(G\) write \(d_s-2\zeta=d_c-2z_c+s(y-2x)+(d_1-2z_1)\theta\).
+This uses no subdivision of the phase or fitting to a new pair.
+
+In particular \(v\in(35.8022,35.9973)\), so \(R>39.50\). The full ten-cut constraint has used the same phase throughout. The proof bounds actual switches at any ordinary minimizing law supplied by the earlier geometry and continuation results. It proves uniqueness of the implicit zero at fixed residuals only. Pricing the comparison and proving a numerical lower bound require further arguments.
+\end{proof}

@@ -1,0 +1,22 @@
+Working precision 192 bits
+Initial beta .057 1.65 right spacings 4 joint systems 8 upper [1.650000002 +/- 3.41e-11]
+Projected errors [0.003227861340 +/- 1.63e-13] [0.007022416608 +/- 3.79e-13]
+PASS switch motion, coverage, maximum action error [0.1973856639 +/- 4.79e-11]
+coarse beta upper, first spacing lower upper, excess [3.514181 +/- 2.13e-7] [6.084945 +/- 7.71e-8] [6.901935 +/- 1.53e-7] [0.1264264 +/- 1.04e-8]
+Initial beta 1.65 3.67 right spacings 3 joint systems 8 upper [3.314389601 +/- 1.22e-10]
+Projected errors [0.004197633301 +/- 3.74e-13] [0.008526174155 +/- 1.23e-13]
+PASS switch motion, coverage, maximum action error [0.2075003534 +/- 4.06e-11]
+Initial beta 0 .057 right spacings 4 joint systems 10 upper [0.05700000004 +/- 4.01e-12]
+Central errors [0.0001709537403 +/- 3.28e-14] [0.0003271100664 +/- 3.99e-14] [0.0005034949780 +/- 1.47e-14] [0.002147058248 +/- 4.94e-13]
+signed wing 1 projected errors [[-152665, 166881], [-284485, 315055], [-448200, 481619], [-1178359, 2112511], [-252529, 9866], [-366019, 156838], [-343095, 485149], [-951791, 2144091]]
+fourth group [[-29684889, 237624630], [812438, 841464], [41176, 46274], [4135, 5716], [-334, 817], [116, 117]] pressure inputs [[215581749, 216336136], [358693608, 360311238], [31213379, 32004567], [-1, 409029]]
+arm, translated radius and mean error 1 [0.15771884 +/- 3.25e-9] [0.0042573129 +/- 2.93e-11]
+signed wing -1 projected errors [[-153396, 167472], [-286838, 317434], [-454500, 488088], [-1203928, 2157343], [-252834, 11364], [-369462, 158637], [-351333, 489451], [-981834, 2182891]]
+fourth group [[-29770938, 237611747], [816343, 846081], [41422, 46642], [4165, 5774], [-339, 826], [118, 119]] pressure inputs [[215222189, 215986430], [358732237, 360373432], [31216792, 32022815], [-1, 417526]]
+arm, translated radius and mean error -1 [0.14683157 +/- 3.09e-9] [0.0048948427 +/- 9.54e-12]
+initial price residual [-0.0016957431 +/- 3.35e-12] [0.0015613546 +/- 3.26e-11]
+PASS unconditional reconstruction inputs
+conditional fourth log ratio bounds [-0.0019612446 +/- 1.73e-11] [0.0019361837 +/- 4.78e-12]
+conditional price residual [-0.0012545964 +/- 4.91e-11] [0.0012912066 +/- 1.15e-11]
+PASS implication from the later eleven-panel budget
+PASS independent finite differences, projections and 61 shared moment updates

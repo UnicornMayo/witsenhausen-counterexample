@@ -1,0 +1,143 @@
+\section{Order tests for adjacent pressures and a free continuation}
+\label{sec:pressure}
+
+We consider the ordinary quadratic team
+\[
+ J=\mathbb E\bigl[a(S(X)-X)^2+(S(X)-g(S(X)+Z))^2\bigr].
+\]
+The receiver is the full posterior mean. We write \(e(u)=\mathbb E_Z[(u-g(u+Z))^2]\). At an ordinary minimum almost every source point chooses a global minimum of \(a(u-x)^2+e(u)\). This follows by holding \(g\) fixed and testing countably many constant replacements. Distinct source ranks cannot cross since their two scalar price comparisons add to the ordering inequality. The stationarity equation at a contact is \(2a(u-x)+e'(u)=0\). These facts do not require the solution to be symmetric.
+
+We give two order tests that enter the analysis of a sequence of compact populations of a minimizing law. The first controls their spacings and cuts. The second uses a posterior comparison at the last observed switch with arbitrary actions beyond it. In the application the observation noise is standard Gaussian, \(X\) is independent of the noise with density \(\gamma\) of \(N(0,25)\), \(q(x)=\Pr(X>x)\), and \(a=.04\).
+
+\subsection{A two-corner test on a moving source interval}
+
+Let \(u\) and \(u+d\) be the action means of consecutive source intervals. Denote their mass ratio by \(\exp\ell\), their cut by \(t=u+d/2+k\), and the far end of the second interval by \(u+d+b\). Set
+\[
+ P(u,d,k,b)=u+d-\mathbb E[X\mid u+d/2+k<X<u+d+b].
+\]
+A force measurement has the form
+\begin{equation}
+ \tau F(d,\ell)=2a P(u,d,k,b)+N .\label{eq:po-force}
+\end{equation}
+Here \(F\) is a known response, \(\tau>0\) accounts for within-group variation, and \(N\) includes the next force and any certified errors. Only enclosures on these terms are needed.
+
+\begin{lemma}[Corner comparison]\label{lem:po-corner}
+Suppose the source has positive, differentiable log-concave density. Suppose \(F>0\) is nonincreasing in \(d\), nondecreasing in \(\ell\). Use subscripts \(-,+\) for enclosing endpoints. At \(x\) consider
+\begin{align*}
+ A(x)&=\tau_- F(x,\ell_-)-2aP(u_+,x,k_-,b_-)-N_+,\\
+ B(x)&=\tau_+ F(x,\ell_+)-2aP(u_-,x,k_+,b_+)-N_- .
+\end{align*}
+If \(A(x)>0\), all solutions have \(d>x\). If \(B(x)<0\), all solutions have \(d<x\). Each assertion needs the response inequalities only along the comparison paths from a possible solution to its test point.
+\end{lemma}
+
+\begin{proof}
+The conditional mean on an interval is nondecreasing in either endpoint. Its derivative when both endpoints increase at unit speed is at most one. Indeed subtract the translation and differentiate the tilted density on the original interval. The derivative of the resulting mean is the covariance of the coordinate with the log density derivative, hence is nonpositive. Thus \(P\) is nondecreasing in \(u,d\) and nonincreasing in \(k,b\). If \(d\le x\), first decrease \(\ell\) to \(\ell_-\), then increase \(d\) to \(x\). The left side minus the right side in \eqref{eq:po-force} is at least \(A(x)\). If \(d\ge x\), increase \(\ell\) to \(\ell_+\), then decrease \(d\) to \(x\), to get the upper bound \(B(x)\).
+\end{proof}
+
+All tested intervals are nonempty. Using a rectangular enclosure in this lemma does not assume that cut positions, shapes and forces can be varied independently in a physical team.
+
+\subsection{Gaussian response and its range of validity}
+
+For a pair of atoms at \(0,d\) with masses \(e^\ell,1\), let \(f\) be the unnormalized Bayes loss and \(F=-f_d\). With \(\phi\) the standard normal density, put
+\[
+ I_j=\int_{\mathbb R}\frac{y^j e^{-y^2/2}}{2\cosh(s/2)}\,ds,\quad
+ y=(s+\ell)/d,\qquad R_j=I_j/I_0,\quad D=d^2/4-1-R_2 .
+\]
+Completing the square gives \(f=d\phi(d/2)e^{\ell/2}I_0\). The errors at the two sites are \(e^{-\ell}f_\ell\) and \(f-f_\ell\). Differentiating yields
+\begin{align*}
+ F&=fD/d,\qquad f_\ell/f=1/2-R_1/d,\\
+ -dF_d/F&=d^2/4-\bigl[d^2/2+(d^2/4+1)R_2-R_4\bigr]/D,\\
+ F_\ell/F&=1/2+\bigl[R_3-(d^2/4+1)R_1\bigr]/(dD).
+\end{align*}
+
+\begin{lemma}[Separated Gaussian pairs]\label{lem:po-gauss}
+The corner comparison applies on \(d\ge4.91,\ |\ell|\le.176d^2\). With \(v=\ell/d^2\) one has
+\begin{equation}
+ \max\{0,|v|-\pi\tan(\pi|v|)/d^2\}\le |R_1|/d\le |v|,\qquad
+ (R_1/d)^2\le R_2/d^2\le v^2+\pi^2/d^4 ,
+ \label{eq:po-ratios}
+\end{equation}
+and \(R_1\) has the sign of \(v\).
+\end{lemma}
+
+\begin{proof}
+For \(v\ge0\), the paired densities at \(y\) and \(-y\) have nonnegative difference for \(y>0\). The probability measure \(ds/(2\pi\cosh(s/2))\) has moment generating function \(1/\cos(\pi t)\), by the beta integral. Weighting by \(e^{-y^2/2}\) decreases the second moment by covariance. In \(s\) coordinates tilt first by \(e^{-vs}\). The new mean is \(-\pi\tan(\pi v)\). Given \(|s|=w\), the mean is \(-w\tanh(vw)\). The remaining damping by \(e^{-s^2/(2d^2)}\) therefore increases that mean while keeping it nonpositive. This proves \eqref{eq:po-ratios}, using reflection for negative \(v\).
+
+The same damping in \(y\) coordinates applied to the positive difference density multiplied by \(y\) gives \(0\le R_3\le R_1d^2(v^2+3\pi^2/d^4)\) for \(v\ge0\). Set \(c=4.91^{-2}\), \(U=.176^2+\pi^2c^2,\ D_*=1/4-c-U>0\). Then \(D\ge d^2 D_*\), and
+\[
+ -F_d/(d F)\ge1/4-\frac{c/2+(1/4+c)U}{D_*}>0,\quad
+ \frac12\ge F_\ell/F\ge\frac12-.176\frac{1/4+c}{D_*}>0.
+\]
+For negative \(\ell\) use \(F(d,-\ell)=e^{-\ell}F(d,\ell)\).
+\end{proof}
+
+There is a cost test for entry into this region. Suppose \(4.92\le d,\ -.554\le\ell\le8.518\), and that the true outer-site error includes a contribution at least \(.91(f-f_\ell)\), with this contribution at most .211. Then \(|\ell|<.175d^2\). Indeed only \(v\ge.175\) is in question, in which case \(d<6.98\), \(v<1/2\). Jensen's inequality gives
+\[
+ f\ \ge\ \sqrt{\pi/2}\,d\exp\left\{-\frac{d^2}{2}(1/2-v)^2-\frac{\pi^2}{2d^2}\right\}.
+\]
+At \(v=.175\) the right side is log-concave in \(d\) and exceeds \(2(.211)/.91\) at \(4.91\) and \(6.98\). This contradicts \(f-f_\ell\ge f/2\). Thus, for the lower test, \(\ell_->.175x^2\) by itself excludes \(d\le x\). For the upper test take only \(x\) with \(|\ell_+|\le.176x^2\). The comparison paths of Lemma~\ref{lem:po-corner} then stay in the proved region.
+
+\subsection{Testing the far end of the measured chain}
+
+At the last measured mean \(u\), let the compact population have mass \(M\), variance at most \(V\) and action width at most \(w\). The omitted suffix has mass \(N>0\). Suppose its first action is a switch trace \(u+t\), \(t>0\), at source \(u+\alpha\). The populations preceding the compact one have actions below it. In these coordinates put
+\[
+ h=V e^{V/2}\max\left\{\frac{e^{Aw}-1}{w},A+w/2\right\},\qquad
+ L\le\log(M/N)-V/2,\qquad A>0.
+\]
+An upper bound for \(h\) may be used. The conditional report on the compact population at \(u+x\), \(x\le A\), is at most \(u+h\). By monotonicity it suffices to use \(x=A\). For the centered action \(v\), subtract its zero mean in the tilted numerator. For \(v>0\) bound \((e^{Av-v^2/2}-1)/v\) by the first term of the maximum, for \(v<0\) use the second. Jensen gives the denominator bound \(e^{-V/2}\).
+
+\begin{lemma}[Error before a switch]\label{lem:po-cross}
+For \(t>h\) choose \(b<L\) with
+\[
+ (t-h)\{t/2+(b-L)/t\}\ge1+e^{-b},\qquad t/2+(L-b)/t\le A .
+\]
+Write
+\begin{align*}
+ m_b&=\arctan(e^{b/2})-\frac{e^{b/2}}{1+e^b},\qquad Z_b=\pi/2-m_b,\\
+ C&=\frac{(\pi/2)(L^2-4L+\pi^2)-m_b(L-b)^2}{Z_b}.
+\end{align*}
+Then the full error obeys
+\begin{equation}
+ e(u+t)\ge H(t):=Z_b\,\frac{(t-h)^2}{t}\,\phi(t/2)\exp\{L/2-C/(2t^2)\}.
+ \label{eq:po-H}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At observation \(u+t-y\) set \(s=L+ty-t^2/2\) and \(D=(t-h)/(1+e^{-s})\). For \(s\ge b\) one has \(yD\ge1\), \(t-y\le A\). The compact density is at least \(M e^{-V/2}\phi(t-y)\), hence at least \(Ne^s\phi(y)\). Its contribution to the posterior numerator of the displacement \(u+t-D-S\) is at least \(ND\phi(y)\). The preceding actions make nonnegative contributions by order. Each suffix action \(u+t+v,\ v\ge0\), has negative contribution per unit mass at most \(D\phi(y)\) in magnitude since \((D+v)e^{-yv-v^2/2}\le D\). Thus \(u+t-g(u+t-y)\ge D\).
+
+Integrate \(D^2\phi(y)\,dy\) over this ray. After taking out \((t-h)^2\phi(t/2)e^{L/2}/t\), the integral is
+\[
+ \int_b^\infty e^{-(s-L)^2/(2t^2)}\,j(s)\,ds,\qquad
+ j(s)=\frac{e^{s/2}}{4\cosh^2(s/2)}.
+\]
+The total mass of \(j\) is \(\pi/2\), its normalized moment generating function is \((1+2v)/\cos(\pi v)\) near zero, and its mass below \(b\) is \(m_b\), by substituting \(e^{s/2}\). Thus the normalized second moment about \(L\) on the retained ray is at most \(C\), by subtracting at least \(m_b(L-b)^2\) from the full integral. Jensen proves \eqref{eq:po-H}.
+\end{proof}
+
+At the switch, comparison with \(u\) gives
+\begin{equation}
+ \alpha\ \ge\ t/2+(e(u+t)-p)/(2at),\qquad p\ge e(u).
+ \label{eq:po-launch}
+\end{equation}
+The following calculation minimizes a lower support for this expression without subdividing the unknown trace. For fixed \(b,L\) write
+\[
+ k(t)=-(\log H)'(t)=t/4+1/t-2/(t-h)-C/t^3.
+\]
+Then \(k'>0,\ k''<0\) for \(t>h\), so \(H\) is log-concave. On \([l,T]\), choose \(s_0\) with \(l<s_0<T\) and check
+\[
+ k(s_0)>0,\quad k(s_0)^2>k'(s_0),\qquad
+ H(l)\ge H(s_0)[1+k(s_0)(s_0-l)] .
+\]
+It follows that \(H\) lies above this tangent throughout the interval. Indeed on \(k\ge0\) the sign of \(H''\) is the sign of the increasing function \(k^2-k'\), and on \(k<0\) the difference from the tangent increases. Thus on the left of \(s_0\) the difference has minimum at an endpoint, and on the right \(H\) is convex. For \(A_0=H(s_0)[1+k(s_0)s_0]-p>0\), the arithmetic-geometric mean inequality in \eqref{eq:po-launch} now gives
+\[
+ \alpha\ge\sqrt{A_0/a}-H(s_0)k(s_0)/(2a).
+\]
+
+\paragraph{Checks for the standard Gaussian source.}
+Take \(V=.005,\ w=.364,\ A=6.5,\ h=.135,\ p\le.27,\ t\ge4.60\). If \(t\ge9.30\), nonnegativity of \(e\) gives \(\alpha>4.19\). Otherwise use
+\[
+ L=\min\{10.2,\log(q(x)/q(x+c+\alpha_0)-1)-.003\}
+\]
+with lower bounds \(x,c,\alpha_0\) on the preceding cut, the inward distance to \(u\), and \(\alpha\), respectively. This is valid by the increasing Gaussian hazard. If \(L\le2.50\) retain the old bound. Otherwise take \(s_0=\sqrt{24.6+3.72L},\ l=\max\{4.60,s_0-1.28\}\). Use the preceding tangent on \([l,9.30]\). On \([4.60,l]\) use the smaller \(J_0\) of the two endpoint values of \(H\) by log-concavity. Under \(\alpha<4.19\) the movement difference \(at^2-2at\alpha\) increases, giving
+\(\alpha\ge 4.60/2+(J_0-p)/(.08\cdot4.60)\).
+Use the minimum of these two lowers and \(4.19\). On each interval choose \(b\in[-2.5,1.5]\) to pass the first test in Lemma~\ref{lem:po-cross} at the lower endpoint, which suffices by monotonicity. The second follows at both endpoints of \([4.60,9.30]\) using \(L-b\le12.70\). All tangent hypotheses are tested for the actual directed inputs. An artificial end with \(\alpha\ge4.209\) already satisfies the resulting lower. Start at \(2.65\) and perform five updates at each call.

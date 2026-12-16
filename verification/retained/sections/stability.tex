@@ -1,0 +1,63 @@
+\paragraph{Distance to the explicit sender.}\label{sec:stability}
+For \(J(V,g)\le U\), both comparisons in
+Proposition~\ref{prop:stability-sender} have \(h<U-L\) and
+\(\operatorname{sd}(M)\le5+\sqrt{U/a}<7.044\).
+Thus each changes the signal by less than \(1.01\cdot10^{-10}\)
+in mean absolute error. To compare with a fixed sender we also
+need the positive terms in \eqref{eq:retained13}.
+
+\begin{cor}[Distance to the matched trial and the explicit policy]\label{cor:policy}
+Let \(T_b\) be the thirteen-panel trial on \(I\) with \(|b|\le4\cdot10^{-8}\).
+For every \(Y\) satisfying the hypotheses of Proposition~\ref{prop:unified}
+at \(T_b\),
+\begin{equation}\label{eq:matched-distance}
+ \|Y-T_b\|_{1,I}^2\le K_I\bigl[J_I(Y)-\underline J_{13}(b)\bigr],
+ \qquad K_I=4000+\frac{16}{.08\,a\,6.12}.
+\end{equation}
+On the whole line, every optimal sender \(S\) satisfies
+\(\E|S(X)-A(X)|<7.1\cdot10^{-8}\) at the same source state.
+\end{cor}
+
+\begin{proof}
+Apply \eqref{eq:rank-control} with \(T=T_b\) and the two positive terms
+in \eqref{eq:uniform}. The jumps lie between \(6.12\) and \(9\),
+each panel varies by less than \(.42\) and \(\sum_j\gamma(Q_j)<.16\).
+Thus \(a_j<9+2\cdot.42<10\). The action term contributes at most
+\(1/.00025=4000\) to \(K_I\), and the boundaries contribute at most
+\(10^2\sum_j\gamma(Q_j)/(.08\,a\,6.12)\). This proves
+\eqref{eq:matched-distance}.
+
+Now move the trial from zero to \(b\). Its speed in mean absolute
+error is bounded by
+\[
+ \sum_i\int_{Q_{i-1}}^{Q_i}|\partial_b T_b(x)|\,dG(x)
+       +\sum_j \Delta_j\gamma(Q_j)|Q'_j|<1.948 .
+\]
+To see this, integrate the variation at each fixed state, counting
+the jump when a boundary passes it, and change variables at each moving
+boundary. For the numerical check write a panel as \(P(t,b)\) in its
+affine coordinate \(-1\le t\le1\) on \([l,r]\). Its derivative
+at fixed \(x\) is
+\[
+ P_b-\frac{(1-t)l'+(1+t)r'}{r-l}P_t .
+\]
+Bound the derivatives using the Legendre bounds \(1,k(k+1)/2\)
+for order \(k\) and its derivative. Both \(P_t\) and the displayed
+difference are positive. Summing the resulting bounds gives
+\(.97371\) for the first sum and \(.97320\) for the second.
+The same calculation verifies the jump, variation and density bounds
+used above (\texttt{Matrices.py}, calling \texttt{Stability.py}).
+
+For an optimal \(S\), put \(\Delta=1.425\cdot10^{-22}\) and
+\(\lambda=1.08459\cdot10^{-7}\). Its matched phase satisfies
+\(|b|<4\cdot10^{-8}\) by \eqref{eq:retained13}. Since
+\(\underline J_{13}(b)>L+\lambda b^2\) and \(T_0=A\) on \(I\),
+Cauchy--Schwarz gives
+\[
+ \|S-A\|_{1,I}\le\|S-T_b\|_{1,I}+1.948|b|
+ <\sqrt{\Delta(K_I+1.948^2/\lambda)} .
+\]
+On the complement the two movement cost bounds give at most
+\(2\sqrt{(U/a)\Pr\{X\notin I\}}<5.4\cdot10^{-11}\).
+Adding proves the claim.
+\end{proof}

@@ -1,0 +1,115 @@
+\section{Changing the retained interval}\label{app:formula}
+
+\subsection{The cost of continuing a branch and discarding the tail}
+With the estimator fixed, let \(\Delta J\) be the cost change from
+using a constant action on \([t,W]\), \(W\ge t\), and discarding the
+remaining ray. Assume continuous risk \(e\ge0\) and use \(H\) from
+Section~\ref{sec:concentrations}. The original policy need not be optimal.
+
+\begin{prop}[A signed continuation bound]\label{lem:overshoot}
+Suppose the constant action minimizes the cost at \(y\), with \(|y-t|\le\delta\).
+Write \(q=\Pr(X>W)>0,\ v=x-t+\delta\) and put
+\[
+ h=\max\{\sqrt{H(y)/a},W-t+\delta\},\quad
+ r=q^{-1}\int_t^W v\,dG,\quad c=\E[v\mid X>W].
+\]
+For any lower bound \(\ell\le h\),
+\begin{equation}\label{eq:debit}
+ \frac{\Delta J}{aq}\le 4rh-(h-c)_+^2
+ \le \mathcal T(\ell):=4r(c+r)-(\ell-c-2r)_+^2 .
+\end{equation}
+If the action is the one-sided limit at \(t\) along a \(p\)-Lipschitz
+best-response branch extending through \(b\in[t,W]\), then
+\begin{equation}\label{eq:branch-debit}
+ \Delta J/a\le p\int_t^W[(x-t)^2-(x-b)_+^2]\,dG+q\,\mathcal T_b(\ell),
+\end{equation}
+where \(\mathcal T_b\) and the condition \(\ell\le h\) use \(t=y=b,\ \delta=0\).
+\end{prop}
+Thus \(\ell=0\) bounds the possible cost increase. For a single continuation
+\(\ell>(\sqrt{c+r}+\sqrt r)^2\) guarantees a saving.
+
+\begin{proof}
+Set \(h_0=\sqrt{H(y)/a}\). Since \(|x-y|\le v\) for \(x\ge t\),
+Section~\ref{sec:concentrations} bounds the new cost in units of \(a\)
+above by \((h_0+v)^2\) and the old below by \((h_0-v)_+^2\).
+The difference of the bounds increases with \(h_0\), so on the retained part
+it is at most \(4hv\). On the discarded part
+\((h_0-v)_+=(h-v)_+\). Apply Jensen there, then maximize over
+\(h\ge\ell\) by completing the square.
+
+For a branch \(S\), first continue \(S(b)\) from \(b\). Replacing \(S(x\wedge b)\)
+by \(S(t)\) adds \(2a\int_t^x[S(z\wedge b)-S(t)]\,dz\)
+by \eqref{eq:envelope} up to \(b\) and affinity thereafter.
+Bound the integrand by \(p((z\wedge b)-t)\).
+\end{proof}
+
+\subsection{Mass ratios and action ranges on the new interval}
+For \(X\sim N(0,\sigma^2)\), \(\sigma>0\), let \(\mu(x,h)=\E[X-x\mid x<X<x+h]\).
+The excess density on \([0,h]\) is proportional to
+\(e^{-xv/\sigma^2-v^2/(2\sigma^2)}\), so \(\mu\) decreases in \(x\)
+by likelihood ratio order. For \(x>0\), comparison with an exponential
+of rate \(x/\sigma^2\) gives \(\mu(x,h)\le\sigma^2/x\) even for
+\(h=\infty\). For finite \(h\) and rate \(\lambda\ge(x+h)/\sigma^2\),
+the ratio reverses monotonicity, giving \(\mu(x,h)\ge1/\lambda-h/(e^{\lambda h}-1)\).
+
+\begin{lem}[Variation of Gaussian cell masses]\label{lem:panel-change}
+Let two partitions of one interval have boundaries \(x_j,\tilde x_j\)
+and cell lengths at least \(h>0\). Put \(K(s,t)=(\gamma(s)+\gamma(t))/(G(t)-G(s))\).
+For \(A>0\), \(\rho=e^{-h(A+h/2)/\sigma^2}\) and
+\(E_A=\max_j\{|\tilde x_j-x_j|\max(1,|x_j|/A,|\tilde x_j|/A)\}\),
+corresponding masses satisfy
+\[
+ |\log(\tilde m/m)|\le E_A K(A,A+h)
+ \le E_A(A/\sigma^2+1/A)\frac{1+\rho}{1-\rho}.
+\]
+\end{lem}
+\begin{proof}
+Move the boundaries linearly. The absolute logarithmic derivative of
+a cell mass is at most \(K(s,t)\) times the faster endpoint speed.
+For that endpoint \(x\), \(K(s,t)\le K(|x|,|x|+h)\).
+At fixed length \(2d\), \(K\) increases with the absolute
+midpoint \(c\). Indeed \(\sigma^2\partial_c\log K\) equals the cell mean
+minus the density-weighted mean of the endpoints. Pairing \(c\pm y\) gives
+mean \(c-y\tanh(cy/\sigma^2)\), smallest at \(y=d\).
+Take the outward interval and shorten it to \(h\).
+
+For \(x>0\), integrating \(-\gamma'\) gives
+\[
+ \frac{K(x,x+h)}x=\frac{1+\mu(x,h)/x}{\sigma^2}
+ \frac{1+\rho_x}{1-\rho_x},\qquad \rho_x=e^{-h(x+h/2)/\sigma^2}.
+\]
+Both factors decrease. Thus \(K(|x|,|x|+h)\le K(A,A+h)\max(1,|x|/A)\).
+Use \(\mu(A,h)\le\sigma^2/A\) and integrate along the faster endpoint.
+One may replace \(E_A\) by
+\(\max_j|\int_{x_j}^{\tilde x_j}\max(1,|v|/A)\,dv|\).
+\end{proof}
+
+\begin{lem}[A branch relative to its mean]\label{lem:two-prefixes}
+Let \(T\) be an integrable state supported on an interval where the
+secant slopes of \(S\) lie in \([\ell,p]\). At each endpoint use the
+one-sided limit from within the interval. For any \(t\) in the closed
+interval set \(L_t=\E(t-T)_+\),
+\(R_t=\E(T-t)_+\). Then
+\[
+ \ell L_t-pR_t\le S(t)-\E S(T)\le pL_t-\ell R_t .
+\]
+In particular take \(\ell=0\) on a branch starting at \(l>0\)
+and lengths \(D,D_0\) within it. Let \(Y\) have the law of \(X-l\)
+given \(l<X<l+D_0\) and \(u=\E S(l+Y)\). Through \(l+D\) and for
+constant continuation thereafter,
+\[
+ u-p\E Y\le S(x)\le u+p\E(D-Y)_+ .
+\]
+For \(X\sim N(0,\sigma^2)\), let \(0<t\le\min(D,D_0)\) and
+\(\lambda\ge(l+t)/\sigma^2\). Then
+\[
+ \E Y\le\sigma^2/l,\qquad
+ \E\min\{Y,D\}\ge1/\lambda-t/(e^{\lambda t}-1).
+\]
+\end{lem}
+\begin{proof}
+Bound \(S(t)-S(T)\) on each side of \(t\) and average. For the
+two lengths take \(\ell=0\), \(T=l+Y\) and \(t=l,l+D\). Conditioning
+further on \(Y<t\) can only decrease the truncated mean. Therefore
+\(\E Y=\mu(l,D_0)\le\sigma^2/l\) and \(\E\min\{Y,D\}\ge\mu(l,t)\).
+\end{proof}

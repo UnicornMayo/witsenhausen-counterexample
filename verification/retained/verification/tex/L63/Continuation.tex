@@ -1,0 +1,183 @@
+\section{Effect of an unrestricted continuation on a pair of populations}
+\label{sec:freepair}
+
+A Gaussian receiver is fitted to two ordered groups of signals. The last group is then enlarged by a population supported on an entire ray. We bound the change in a force and two site errors relative to the values for the pair of atoms with the original group masses and means. The bounds are linear in the added mass. They require no upper bound on the new signals. We give one formula for a ray starting at the last mean and a sharper one for a ray starting after a gap.
+
+\subsection{Measurements}
+
+Take standard normal observation noise with density \(\phi\). Let \(A,B\) be finite signal measures of masses \(a,b>0\) with means \(0,d\), \(d>0\), conditional variance at most \(V\), and centered signals of absolute value at most \(h\). Put \(\ell=\log(a/b)\ge0\). For each measure \(M\) let \(p_M(y)=\int\phi(y-s)dM(s)\) and let \(e_M(u)\) be the mean squared error at action \(u\) of the posterior mean fitted to \(M\). Define
+\[
+ \mathcal T=\int e_{A+B}'(s)\,dA(s),\qquad
+ \mathcal L=e_{A+B}(0)-e_A(0),\qquad
+ \mathcal R=e_{A+B}(d)-e_B(d).
+\]
+Primes on these three calligraphic letters denote replacing \(B\) by \(B+C\), keeping both test sites fixed. Here \(C\) has mass \(rb\) and support in \([d+s_0,\infty)\). Superscript \(0\) denotes the two atoms at \(0,d\) of masses \(a,b\), without the new population.
+
+\begin{theorem}[Terminal pair corrections]\label{thm:freepair}
+Suppose \(h=.364,\ V=.005\). For the three quantities in order, \(|\mathcal T'-\mathcal T|\le r K_T\mathcal T^0\), \(|\mathcal L'-\mathcal L|\le r K_L\mathcal L^0\) and \(|\mathcal R'-\mathcal R|\le r K_R\mathcal R^0\) hold with the following constants. All point denominators are strictly positive.
+\[
+\begin{array}{ccc|rrr}
+ s_0&d&\ell&K_T&K_L&K_R\\\hline
+ 0 &[5.27,9]&[0,8.7]&11.88&5.01&1.89\\
+ 0 &[6.6,8.2]&[0,8]&5.315&3.335&1.673\\
+ 4.60 &[5.27,9]&[0,8.7]&4.70\cdot10^{-5}&2.40\cdot10^{-5}&6.90\cdot10^{-6}\\
+ 4.60 &[6.6,8.2]&[0,8]&1.26\cdot10^{-7}&8.69\cdot10^{-8}&3.76\cdot10^{-8}
+\end{array}
+\]
+\end{theorem}
+
+\subsection{A common integral for the three changes}
+
+Write \(x=y,\ w=d-y,\ X=|x|+h,\ Y=|w|+h,\ W=|w+\lambda|\), where \(d+\lambda\) is drawn from \(C\). Set \(B_0=e^{V/2}\) and \(p=p_A+p_B\). The three absolute differences, multiplied respectively by \(1,a,b\), are bounded by integrals against the common measure
+\begin{equation}
+ \frac{p_A}{p}\phi(w+\lambda)\,dy\,dC(d+\lambda)\label{eq:fp-meas}
+\end{equation}
+of the following nonnegative functions
+\begin{align}
+ &(d+h+\lambda)(XW+1)+(d+2h)(XY+1),\notag\\
+ &B_0[(d+\lambda)W+(d+h)Y+hX],\label{eq:fp-P}\\
+ &B_0[(d+h)X+2hY+\lambda W].\notag
+\end{align}
+To see this, let \(Z_M\) denote the posterior expectation of \((S-u)(S-y)\) in \(M\). Its integral against \(\phi(y-u)\,dy\) is \(e_M(u)\), by Gaussian integration by parts using the posterior variance identity. Differentiation at \(u=s\) gives the kernel
+\[
+ (S-s)[(y-s)(S-y)-1].
+\]
+It is antisymmetric on exchanging \(s,S\). Thus the integrated derivative on \(A\) has only the cross term with \(B\), with density weight \(p_Ap_B/p\). The addition introduces the pair with \(C\) and attenuates the old term. Both weights are dominated by \(p_Ap_C/p\), giving the first polynomial after bounding the two kernels.
+
+At the inner test the change is \(p_C(Z_C-Z_{A+B})/(p+p_C)\) before integration. At the outer test subtract the change of the separate error as well, obtaining
+\[
+ -\frac{p_Ap_C}{p+p_C}
+ \left(\frac{Z_A-Z_B}{p}+\frac{Z_C-Z_B}{p_B+p_C}\right).
+\]
+Use \(a\phi(x)/p_A,b\phi(w)/p_B\le B_0\) by Jensen to get the other two bounds. The argument applies directly to finite second moments. For an arbitrary finite added measure it follows by truncating \(C\) and taking limits. To justify the latter step, a fixed positive compact mass bounds the posterior second moment about \(y\) by a quadratic in \(|y|\), uniformly in the truncation. Indeed the negative log of the mean likelihood relative to its peak under the normalized prior bounds half that second moment from above by relative entropy.
+
+\paragraph{Point normalization.}
+Let \(p_A^0=a\phi(x),\ p_B^0=b\phi(w)\), and write
+\[
+ H_0=\int\frac{p_A^0}{p_A^0+p_B^0}\phi(w)\,dy .
+\]
+Normalize the integrand. The density of \(z=x-d/2\) is proportional to
+\(\exp(-z^2/2)/(2\cosh((dz-\ell)/2))\).
+Let \(\mu,\mu_2\) be the first and second moments of \(z\) under this law, and put \(P=1/2+\mu/d,\ Q=1/2-\mu/d\). Directly from the same kernels,
+\begin{equation}
+ (\mathcal T^0,a\mathcal L^0,b\mathcal R^0)
+ =bH_0\bigl(d^3(1/4-d^{-2}-\mu_2/d^2),\,d^2 Q,\,d^2 P\bigr).
+ \label{eq:fp-den}
+\end{equation}
+Before the Gaussian damping the coordinate \(dz-\ell\) has moment generating function \(1/\cos(\pi t)\) by the beta integral. The damping reduces the second moment of \(z\) by covariance, and favors negative over positive values of \(dz-\ell\) at fixed absolute value. Pairing at \(z,-z\) gives the other mean bound. Consequently
+\[
+ 0\le\mu/d\le\ell/d^2,\quad
+ \mu_2/d^2\le(\ell^2+\pi^2)/d^4,\qquad
+ H_0\ge \frac{\sqrt{\pi/2}}d
+     \exp\!\left(-\frac{(d/2-\ell/d)^2}{2}-\frac{\pi^2}{2d^2}\right)
+\]
+where the last bound uses Jensen before damping.
+
+\subsection{Two changes of density}
+
+Write \(U\) for a centered draw from the first compact population. For \(t\ge0\),
+\[
+ \mathbb E e^{tU}\le M(t):=1+\frac{V}{h^2}(e^{ht}-1-ht)
+\]
+by the integral Taylor remainder. For either parameter range let \(d_0,d_1,E\) denote the lower spacing, upper spacing and upper log ratio. Put
+\[
+ u=1/d_0,\quad t=h/d_0,\quad c=1/2-Eu^2,\quad
+ J=1/4-u^2-(E^2+\pi^2)u^4 .
+\]
+Then \(c,J>0\), \(Q\in[c,1/2]\), and \(J\) bounds the first parenthesis in \eqref{eq:fp-den} from below.
+
+\paragraph{Ray at the last mean.}
+Consider the normalized point law tilted by \(\exp(vz)\), for any real \(v\). Its variance is at most one. Indeed integration by parts with the centered coordinate gives
+\[
+ 1=\operatorname{Var}_v(z)+\tfrac d2
+       \operatorname{Cov}_v(z,\tanh((dz-\ell)/2)).
+\]
+In particular the log moment generating function has second derivative in \([0,1]\). The tilted mean lies between \(\mu\) and \(\mu+v\), and the exponential moment is at most \(\exp(\mu v+v^2/2)\).
+
+Jensen gives \(p\ge(p_A^0+p_B^0)/B_0\). Divide \eqref{eq:fp-meas} by \(H_0\,dC(d+\lambda)\). The resulting measure is dominated by the normalized point law multiplied by
+\[
+ B_0\,\mathbb E_U e^{xU-U^2/2-w\lambda-\lambda^2/2}.
+\]
+For fixed \(U\) this tilts by \(v=U+\lambda\). Its total factor is at most
+\(B_0\exp(dPU-(dQ-U)\lambda)\).
+Write \(y_*=\lambda/d\ge0\). The averaged total factor is bounded by \(A_* e^{-G y_*}\), where
+\begin{equation}
+ A_*=B_0 M(d_1/2+E/d_1),\qquad G=c d_0^2-hd_0 .
+ \label{eq:fp-direct}
+\end{equation}
+Indeed \(dP\le d/2+E/d\), increasing here, and \(c d^2-hd\) is increasing.
+
+Set \(f(v)=\sqrt{(v+t)^2+u^2}\). Under each tilted law the root mean squares of \(X/d,Y/d,W/d\) are bounded by
+\[
+ f(P)+t+y_*,\qquad f(Q)+t+y_*,\qquad f(Q)+y_*,
+\]
+respectively. For the last quantity the mean of \(w+\lambda\) lies within \(h+\lambda\) of \(dQ\), since the change of mean of \(z\) is between 0 and \(U+\lambda\) in either order. The variance bound then gives the result. Apply Cauchy--Schwarz to the products. We give explicit polynomial uppers below with variable \(y=y_*\).
+
+Let \(S=f(c)+f(1-c)+t\). Convexity gives \(f(P)+f(Q)+t\le S\). The arithmetic-geometric mean inequality bounds the first polynomial in \eqref{eq:fp-P}, divided by \(d^3\) and averaged, by
+\[
+ P_T(y)=(1+t+y)[(S/2+y)^2+u^2]
+       +(1+2t)[((S+t)/2+y)^2+u^2].
+\]
+For the others divide by \(d^2Q,d^2P\), respectively. Since \(f(v)/v\) decreases for \(v>0\), valid uppers are
+\begin{align*}
+ P_L(y)&=\frac{B_0}{c}\bigl[(1+y)(f(c)+y)+(1+t)(f(c)+t+y)+t(f(1-c)+t+y)\bigr],\\
+ P_R(y)&=2B_0\bigl[(1+t)(f(1/2)+t+y)+2t(f(1/2)+t+y)+y(f(1/2)+y)\bigr].
+\end{align*}
+
+\paragraph{Ray after a gap.}
+Take \(s=s_0=4.60\), \(y=(\lambda-s)/d\ge0\). Use \(p_A/p\le p_A/p_B\), then Jensen on \(p_B\). At fixed \(U\) the identity
+\[
+ \frac{\phi(x-U)\phi(w+\lambda)}{\phi(w)}
+       =e^{-(d-U)\lambda}\phi(x-U-\lambda)
+\]
+gives the new Gaussian law \(N(U+\lambda,1)\) for \(x\). Dividing by \(H_0\) as before, its total factor averaged over \(U\) is bounded by \(A_*e^{-Gy}\) for
+\begin{align}
+ A_*&=B_0M(s)\frac{d_0}{\sqrt{\pi/2}}
+     \exp\left\{-sd_0+E+\frac{\pi^2}{2d_0^2}
+                         +\frac{(d_0/2-E/d_0)^2}{2}\right\},\notag\\
+ G&=(s-h)d_0 .\label{eq:fp-gap}
+\end{align}
+In fact use \(e^{U\lambda}\le e^{Us+h(\lambda-s)}\). The remaining quotient \(d\exp(-sd+\ell+\pi^2/(2d^2)+(d/2-\ell/d)^2/2)\) increases in \(\ell\), and its log derivative in \(d\) is at most \(1/d_0-s+d_1/4<0\).
+
+With \(\Lambda=su+y\), the following bound the root mean squares of \(X/d,Y/d,W/d\) for each \(U\).
+\[
+ X_* = u\sqrt{(s+h)^2+1}+t+y,\quad
+ Y_* = \sqrt{(1-(s-h)/d_1)^2+u^2}+t+y,\quad
+ W_* = \sqrt{(1+t)^2+u^2}.
+\]
+In the last expression the \(\lambda\) terms cancel exactly. The normalized averaged polynomials are now bounded by
+\begin{align*}
+ P_T(y)&=(1+t+\Lambda)(X_*W_*+u^2)+(1+2t)(X_*Y_*+u^2),\\
+ P_L(y)&= B_0[(1+\Lambda)W_*+(1+t)Y_*+tX_*]/c,\\
+ P_R(y)&= 2B_0[(1+t)X_*+2tY_*+\Lambda W_*].
+\end{align*}
+
+\paragraph{Four coefficient checks.}
+For nonnegative coefficients use \(D_G(P)=\max_j j![y^j]P/G^j\). The exponential series gives \(P(y)e^{-Gy}\le D_G(P)\) for \(y\ge0,\ G>0\). Thus in either case the vector of upper bounds is
+\[
+ A_*\bigl(D_G(P_T)/J,\ D_G(P_L),\ D_G(P_R)\bigr).
+\]
+Here the added population integrates to \(rb\), canceling \(b\) in \eqref{eq:fp-den}. Substituting the endpoints of the two ranges gives the following rounded values in the order of the theorem.
+\[
+\begin{array}{r|rrrrr}
+ G\ \text{at least}& A_*\ \text{at most}&J\ \text{at least}
+  &\text{force}&\text{inner}&\text{outer}\\\hline
+ 3.268&1.166113&.103069&11.87846&5.00781&1.88812\\
+ 11.377&1.134784&.188112&5.31424&3.33496&1.67219\\
+ 22.323&1.59984\cdot10^{-6}&.103069&4.69172\cdot10^{-5}&2.38729\cdot10^{-5}&6.85170\cdot10^{-6}\\
+ 27.957&1.11971\cdot10^{-8}&.188112&1.25869\cdot10^{-7}&8.68289\cdot10^{-8}&3.75513\cdot10^{-8}
+\end{array}
+\]
+The last three columns use the formulas before rounding the first three. This proves Theorem~\ref{thm:freepair}. \(\square\)
+
+\subsection{The separate terminal cost}
+For this estimate the added population lies to the right of all compact actions. This order follows at either kind of endpoint. Use the compact variance bound and radius in Appendix~\ref{app:sources}.
+For clarity, a separate compact mean with variance \(V\) has report norm in \(L^2(\phi)\) at most \(V e^{(V+h^2)/2}\) in centered coordinates. This follows by Jensen on the denominator and \(\mathbb E[UU'e^{UU'}]\le V^2e^{h^2}\) for independent centered copies. With a ray starting at \(s\ge0\) and mass ratio \(R\), the squared change of report is at most
+\[
+ B_\theta=(R e^{V/2})^{1-\theta}\frac{\pi\theta}{\sin(\pi\theta)}
+ \max_{v\ge s}\frac{v+h}{\sqrt{2\pi}}e^{-\theta(1-\theta)v^2/2},
+ \quad 0<\theta<1 .
+\]
+Indeed the posterior ray probability satisfies \(\eta'=\eta(1-\eta)(g_C-g_B)\ge0\). Write the squared report difference times \(dx\) as \((g_C-g_B)\eta/(1-\eta)\,d\eta\). Replace \(1-\theta\) powers of the odds by the Jensen bound using the compact likelihood. For the normalized ray likelihood \(p_C^*\),
+\((p_C^*)^{1-\theta}(g_C-g_B)\le\sup_{v\ge s}(v+h)\phi(x-v)^{1-\theta}\)
+by concavity of the power \(\theta\). Completing the square and integrating the remaining odds power in \(\eta\) gives the claim. Use \(v_n\le(Ve^{(V+h^2)/2}+\sqrt{B_\theta})^2\), taking the best tested \(\theta\) separately in each alternative.

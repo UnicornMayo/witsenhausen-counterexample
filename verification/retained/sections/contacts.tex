@@ -1,0 +1,562 @@
+\section{Best responses, occupation and switch comparisons}\label{sec:order}
+
+We use the risk at a fixed estimator to determine which actions
+the sender can use, which it must use and where it switches.
+
+\subsection{Best responses to a fixed estimator}
+For continuous \(e=e_g\ge0\), a best response selects a contact
+almost surely. With positive source density, order and closedness
+identify the limits \(S(x-),S(x+)\) with the least and greatest
+contacts at \(x\) (Section~\ref{sec:concentrations}).
+Since \(H(x)-ax^2\) is concave with supergradient \(-2aS(x)\),
+\begin{equation}\label{eq:envelope}
+ H(y)-H(x)=2a\int_x^y(z-S(z))\,dz .
+\end{equation}
+On any interval with \(2a+e''>0\), the best-response actions
+invert the strictly increasing map \(s\mapsto s+e'(s)/(2a)\). The branch has slope
+\(2a/(2a+e'')\) and is analytic for analytic \(e\).
+
+If \(e'(n)=0\), a competing contact \(s\ne n\) at \(n\) must have
+\(e(s)\le e(n)\), \(|s-n|\le\sqrt{e(n)/a}\) by testing \(n\).
+Strict convexity of \(e\) on each such segment therefore forces
+\(n\) to be the unique contact.
+
+\begin{lem}[Projection onto adjacent gaps]\label{lem:project-binary}
+For ordered scalar actions, the weighted squared error of any one
+estimator is at least the sum of the minimum errors for adjacent pairs.
+Use the same nonnegative weight for each action in both incident
+pairs, including the likelihood and any restriction on observations.
+For \(u<t<v\) with weights \(j,1,k>0\), let \(B_{u,t},B_{t,v}\)
+denote the minimum weighted risks of the two pairs. Taking expectation
+under the observation law at \(t\) gives
+\[
+ \E_t(t-g)_+^2\ge[B_{u,t}-j e(u)]_+,\quad
+ \E_t(g-t)_+^2\ge[B_{t,v}-k e(v)]_+ .
+\]
+\end{lem}
+\begin{proof}
+Project the estimate onto each interval between adjacent actions.
+At a shared action the two projections use opposite signs of the
+error and can only decrease its magnitude. Integrate and minimize
+over the estimator for each pair separately.
+\end{proof}
+
+For two signals in isotropic Gaussian noise, use the noise standard deviation as unit length.
+For weights \(j=e^L,1\) and separation \(r>0\), completing the square
+and integrating out the transverse coordinates give the least weighted risk
+\begin{equation}\label{eq:pair-support}
+ f(r,L)=\mathcal B_j(r)=r^2\int\frac{j\phi(x)\phi(x-r)}
+ {j\phi(x)+\phi(x-r)}\,dx ,
+\end{equation}
+where \(\phi\) is the standard normal density. The reciprocal of the
+fraction is a sum of log convex functions of \((x,r,L)\).
+Integration preserves log concavity, so both \(f/r^2\) and \(f\)
+are jointly log concave.
+
+At fixed \(L\), a chord of \(\log f\) gives \(f(r,L)\ge Ae^{-m(r-u)}\) on its interval.
+For \(m,b_0>0\) the minimum excess of this exponential over
+\(a_0-b_0r\) on the line is
+\begin{equation}\label{eq:logline}
+ b_0u-a_0+(b_0/m)(1+\log(mA/b_0)).
+\end{equation}
+
+\begin{lem}[Separation of stationary actions]\label{lem:separation-test}
+Let \(Z\) be a standard Gaussian vector, \(g\) a measurable estimator
+of at most linear growth and \(e(u)=\E\|u-g(u+Z)\|^2\). For
+\(\lambda>1\) put \(x=\sqrt{\lambda-1}\),
+\(I_j(x)=\int_0^\infty t^j e^{-xt-t^2/2}\,dt\) and
+\(c_\lambda=-2+4xI_0(x)\).
+For \(p>0\) suppose \(0<\delta\le L,\ \delta<\pi/\sqrt\lambda\) and
+\[
+ c_\lambda>\lambda p,\quad
+ \min\{\mathcal B_1(\delta),\mathcal B_1(L)\}>2p .
+\]
+Then \(e\) is strictly convex on every segment of length at most
+\(L\) whose endpoint risks are at most \(p\).
+Thus distinct stationary actions at the same state with such risks
+are more than \(L\) apart for any differentiable convex movement cost.
+\end{lem}
+\begin{proof}
+By \eqref{eq:pair-support} and log concavity the length is below
+\(\delta\). For a unit direction \(h\), put \(V=h^\top Z\).
+The directional form of \eqref{eq:channel-curvature} gives
+\begin{equation}\label{eq:directional-curvature}
+ \partial_h^2e+\lambda e\ge 2-4\E[V^2/(V^2+x^2)]=c_\lambda
+\end{equation}
+by integrating \(e^{-xt}\E\cos(tV)\).
+Apply \eqref{eq:curvature-principle} with \(B=c_\lambda\).
+The endpoint risks are strictly below \(B/\lambda\), so \(e\)
+has positive second derivative throughout the segment. Adding
+a convex movement cost preserves strict convexity.
+\end{proof}
+To bound \(c_\lambda\), use \(I_1=1-xI_0\) and
+\(I_{j+1}=jI_{j-1}-xI_j\) from integration by parts.
+The coefficient of \(I_0\) alternates in sign, so \(I_{2n}>0\)
+gives a lower bound and \(I_{2n+1}>0\) an upper bound
+\cite[Theorem~1 and Lemma~3]{mills}.
+
+\subsection{The cost of replacing a branch by one action}\label{app:occupation}
+
+For an ordered best response of finite cost with \(\E X^2<\infty\) consider the
+extra cost of action \(d\) from Section~\ref{sec:reconstruct},
+\[
+ D_d(x)=a(x-d)^2+e(d)-H(x),\quad D_d'(x)=2a(S(x)-d)\quad\text{a.e.}
+\]
+By \eqref{eq:envelope}, \(D_d\) is convex and vanishes exactly
+where \(d\) is a best response. For the mean action \(v\), the average derivative of \(D_v\) vanishes.
+At any boundary \(t\), \(H(t)=a(t-v)^2+e(v)-D_v(t)\). On an affine branch of
+slope \(p\), \(S(\bar x)=v\) at the mean state, so \(D_v(x)=ap(x-\bar x)^2\).
+
+In Proposition~\ref{prop:occupation} let \(P\) contain the states up to \(u\).
+Replace the remaining population \(Q\) of mass \(N\) by \(Q_d\), assigning
+action \(d\) throughout. Let \(Np_0,g_0\) be the observation density
+and MMSE estimator on \(P\), and \(k_t\) the density at action \(t\). With \(\rho=\int p_0(g-g_0)^2\)
+and \(\eta>0\) we have
+\[
+ B_\eta(t)=\frac{B(P,\eta Q_t)}{N}
+ =\int\frac{p_0\eta k_t}{p_0+\eta k_t}(t-g_0)^2
+ \le \rho+\eta e(t).
+\]
+The bound tests \(g\) even at unused actions. For \(\Delta_g(d)=J_g(P+Q)-J(P+Q_d)\),
+\eqref{eq:outside} and \eqref{eq:parallel} give
+\begin{align}
+ [J_g(P+Q)-J(P)]/N&=\rho+\E_+H(X),\label{eq:replace}\\
+ \Delta_g(d)/N&=\underbrace{\rho+e(d)-B_1(d)}_{\text{gain from updating }g}
+                  -\underbrace{\E_+D_d(X)}_{\text{excess cost at fixed }g} .
+ \label{eq:b-ray-replace}
+\end{align}
+Choosing \(d\) amounts to minimizing \(a(d-\E_+X)^2+B_1(d)\) since \(a\Var_+X\) is fixed.
+At an optimum \(\Delta_g(d)\le0\).
+
+For a nonnegative distance \(V\) of mean \(m>0\), we will use
+\begin{equation*}
+ T(r):=\E(V-r)_+\le m\Pr(V>r)\quad(r\ge0).
+ \tag{R}\label{eq:remaining-distance}
+\end{equation*}
+An increasing hazard rate suffices, since the expected remaining
+distance cannot increase. From \(T'\le-T/m\) a.e. we obtain
+\(T(r)\le me^{-r/m}=\E(mZ-r)_+\) for a unit mean exponential \(Z\).
+Equal means and comparison of positive parts give \(V\le_{\rm cx}mZ\).
+
+\begin{lem}[Testing a constant action]\label{lem:suffix}
+If \(H(X)+\omega\rho+\mathcal C\ge K(X)\) on the suffix with integrable
+\(\mathcal C,\omega\ge0,\ \E_+\omega\le1\), then
+\[
+ \Delta_g(d)/N+\E_+\mathcal C\ge\E_+\big[K(X)-a(X-d)^2\big]-B_1(d) .
+\]
+If \(V=X-u\) satisfies \eqref{eq:remaining-distance} on the suffix and
+\(K(x)-ax^2\) is concave, we may replace \(X\) on the right by \(u+mZ\).
+\end{lem}
+\begin{proof}
+Apply Proposition~\ref{prop:occupation} to \(Q_d\), then use convex
+order since \(K(x)-a(x-d)^2\) is concave in the second assertion.
+\end{proof}
+The concavity is automatic for an infimum of costs \(a(x-t)^2+\psi(t)\).
+It also holds for \(K(x)=\min_i\{A_i+c_i(k-x)_+^2\}\) with
+\(0\le c_i\le a\). At fixed \(k-d,A_i,c_i\) the exponential expectation
+is then concave in \((k-u,m)\), as it is for every fixed draw of \(Z\).
+
+A positive lower bound with \(\mathcal C=0\) rules out optimality.
+To prove that a component is occupied, take \(\mathcal C\) positive
+only on that component. Avoiding it requires high risk or movement
+toward a distant minimum \(j\). The latter costs
+\(\inf_t\{a(t-x)^2+k(t-j)^2\}=a_*(j-x)^2\)
+with \(a_*=(a^{-1}+k^{-1})^{-1}\).
+
+\begin{lem}[An occupied minimum]\label{lem:suffix-branch}
+Assume positive source density. Fix \(L>0\) and \(0<p\le aL^2\).
+Let \(e\) be \(C^2\) and strictly convex between any two actions of
+risk below \(p\) at distance at most \(L\). Assume each component of
+\(\{e<p\}\) has a minimum
+\(j\) and satisfies, for fixed \(b,k>0\),
+\begin{equation}\label{eq:component-growth}
+ e(t)\ge\min\{e(j),b\}+k(t-j)^2\quad\text{throughout the component}.
+\end{equation}
+Let \(s=S(u+)>t_0\ge u\) and \(t_0<W\le t_0+L\). For \(0<\eta<1\) put
+\[
+\begin{aligned}
+ A(x)&=(1-\eta)p+\inf_{t\ge t_0}\{a(t-x)^2+B_\eta(t)\},\\
+ C(x)&=\inf_{j\ge W}\{a_*(j-x)^2+\min\{B_1(j),b\}\},\\
+ \mathcal M(d)&=\E_+[\min\{A(X),C(X)\}-a(X-d)^2]-B_1(d).
+\end{aligned}
+\]
+If \(\Delta_g(d)/N\le\varepsilon<\mathcal M(d)\), exactly one
+component \(I\) has its minimum \(m\) in \((t_0,W)\).
+This minimum satisfies \(s<m<W\) and
+\[
+ \Pr_+(S\in I)(p-e(m))\ge
+ \E_+[(p-e(S))_+\ind_I(S)]\ge\frac{\mathcal M(d)-\varepsilon}{1-\eta}.
+\]
+The sender passes through \(S(m)=m\) on a continuous branch,
+analytic when \(e\) is analytic.
+\end{lem}
+\begin{proof}
+At the boundary \(u\), \(e'(s)=2a(u-s)<0\). On each component \(e'\) is locally
+increasing and hence increasing. By order every suffix action satisfies
+\(t\ge s\). If one belonged to a component with \(j\le s\), then
+\(s\in[j,t]\) would give \(e'(s)\ge0\). Thus the minimum of every component
+used on the suffix lies to the right of \(s\). Two minima in \((t_0,W)\) would contradict strict convexity
+between them.
+
+Set \(\mathcal C=(1-\eta)(p-e(t))\) on components with \(j<W\)
+and zero elsewhere. If \(\mathcal C>0\) or \(e(t)\ge p\),
+\(\rho+H(x)+\mathcal C\ge A(x)\) by \(\rho+\eta e(t)\ge B_\eta(t)\).
+In the remaining case \(j\ge W\), \eqref{eq:component-growth} gives
+\(\rho+e(t)\ge\min\{B_1(j),b\}+k(t-j)^2\). Adding movement gives
+the bound \(C(x)\). Lemma~\ref{lem:suffix} with unit weight and
+\(K=\min\{A,C\}\) gives \(\E_+\mathcal C\ge\mathcal M(d)-\varepsilon>0\).
+Only one component can contribute. Dividing by \(1-\eta\) gives the
+mass estimate.
+
+The stationary point test applies since \(e(m)<p\le aL^2\).
+Closedness, local boundedness and \(2a+e''(m)>0\) give the branch.
+\end{proof}
+To show that the branch extends back to \(u\), we need a separate
+comparison at this boundary.
+
+The force at \(A\) includes the entire suffix. To recover the mean
+action on \((A,B)\) we subtract the contribution beyond \(B\).
+Write \(q(t)=\Pr(X>t)\), \(\mu_t=\E[X\mid X>t]=t+m_0(t)\),
+\(w_t=\E[S\mid X>t]\) and \(\bar d=\E(S-X)\).
+
+\begin{lem}[Force beyond the retained interval]\label{lem:measured-force}
+Assume positive source density and differentiable risk.
+For \(A<B<\infty\) put \(N=q(A)-q(B)\),
+\(r=q(B)/N\) and \(v=\E[S\mid A<X<B]\). Then
+\[
+ 2a(v-\mu_A)=\frac{1}{N}\left(\int_{X<A}e'(S)\,dG+2a\bar d\right)
+ -\mathcal R,\quad \mathcal R=2ar(w_B-\mu_A),
+\]
+where \(2ar(v-\mu_A)\le\mathcal R
+ \le 2ar[B-\mu_A+2m_0(B)+\sqrt{H(B)/a}\,]\).
+\end{lem}
+\begin{proof}
+By \(e'(S)=2a(X-S)\), the numerator equals
+\(\int_{X>A}D_{\mu_A}'(X)\,dG\). Split at \(B\) and use \(w_B\ge v\)
+by order. For \(x>B\) the radius bound in Section~\ref{sec:concentrations}
+gives \(S(x)\le x+R(x)\le B+2(x-B)+R(B)\). Average beyond \(B\).
+\end{proof}
+If \(m_0(B)\le m_0(A)\), testing \(n\) at \(B\) gives
+\(\mathcal R\le 2ar[B-A+m_0(B)+\sqrt{(B-n)^2+e(n)/a}]\).
+When joint translation preserves estimation cost, shifting by
+\(-\bar d\) saves \(a\bar d^2\), bounded by the excess cost.
+
+For the endpoint costs take averages on \(A<X<B\), with \(\bar x=\E X\),
+\(v=\E S\), \(M=\E D_v(X)\). Use the limits \(S(A+),S(B-)\) at the endpoints.
+
+\begin{lem}[Replacing a branch by its mean]\label{lem:endpoint-cost}
+If \(S\) has secant slopes in \([\ell,p]\subset[0,\infty)\) on
+the finite interval, then \(a\ell\Var X\le M\le ap\Var X\).
+For \(t=A\) or \(B\), if \(V=|X-t|\) satisfies \eqref{eq:remaining-distance}, then
+\begin{equation}\label{eq:entry-area}
+ a\ell(t-\bar x)^2\le D(t):=D_v(t)\le ap(t-\bar x)^2 .
+\end{equation}
+Both comparisons are exact for an affine branch at its own slope.
+\end{lem}
+\begin{proof}
+By continuity \(S(y)=v\) for some \(y\). Then \(D_v(y)=0\) and integrating
+\(D_v'=2a(S-v)\) gives \(D_v(x)\ge a\ell(x-y)^2\), hence the lower
+bound. For \(p=0\) the loss vanishes. Otherwise, for \(z\) between
+\(y\) and \(x\), integrate \(|S(z)-v|\le\min\{p|z-y|,|S(x)-v|\}\)
+to get
+\[
+ D_v(x)/a\le 2(x-y)(S(x)-v)-(S(x)-v)^2/p .
+\]
+Averaging cancels the term in \(y\), giving
+\(M/a\le p\Var X-\Var(pX-S)/p\).
+
+Put \(L=B-A,\ m=\E V\). Write \(s(r)=S(A+r)\) at the entrance and
+\(s(r)=-S(B-r)\) at the exit. In either direction \(s'\in[\ell,p]\).
+Integrate from the endpoint, average and substitute
+\(s(r)=s(0)+\int_0^r s'(z)\,dz\) to get
+\[
+ \frac{D_v(t)-M}{2a}
+ =m\,\E s(V)-\E\int_0^V s(r)\,dr
+ =\int_0^L s'(r)\big[m\Pr(V>r)-T(r)\big]\,dr .
+\]
+The bracket is nonnegative by \eqref{eq:remaining-distance} and integrates
+to \(m^2-\E V^2/2=(m^2-\Var X)/2\). Bound \(s'\) and add the
+estimates for \(M\).
+\end{proof}
+In \(D(t)/(am^2)\) the normalized average \(M/(a\Var X)\) has
+weight \(\Var X/m^2\). The rest is a weighted mean of slopes.
+To pass from entrance to exit without \eqref{eq:remaining-distance}
+at the exit, use \(F(r)=\Pr(X-A\le r)\), \(m=\bar x-A\),
+\(L=B-A,\ s(r)=S(A+r)\). Integrating \(D_v'\) gives
+\begin{equation}\label{eq:terminal-area}
+ \frac{D(B)-D(A)}{2a}=\int_0^L(s(r)-v)\,dr
+ =\int_0^L s'(r)[LF(r)-r]\,dr .
+\end{equation}
+If \(F(r)\ge r/L\), as for decreasing density, the weight is nonnegative
+with integral \(L^2/2-Lm\). Thus for \(\sigma_t=D(t)/[a(t-\bar x)^2]\),
+\(\sigma_B=\theta\sigma_A+(1-\theta)\bar p\), where
+\(\theta=m^2/(L-m)^2\) and \(\bar p\) is the weighted mean slope.
+For a uniform law the second term vanishes.
+
+The slope \(D_v'/(2a)=S-v\) also controls the centered moments.
+
+\begin{lem}[Spread around the mean action]\label{lem:outer-quantile}
+On \(I=\{A<X<B\}\) of mass \(N\), allowing \(B=\infty\), let \(S\) be
+nondecreasing and \(p_0\)-Lipschitz. Put \(V=S-\E_I S\),
+\(b=p_0\E_I(X-A)\). If \(X-A\) satisfies \eqref{eq:remaining-distance}
+on \(I\), then
+\[
+ V\ge-b,\quad V\le_{\rm cx}p_0(X-\E_I X)\le_{\rm cx}b(Z-1).
+\]
+For positive nonincreasing density and nondecreasing hazard
+\(\lambda>0\) above \(x_0\le A\), this condition holds,
+\(b\le p_0m_0(A)\le p_0/\lambda(x_0)\) and
+\(V\le_{\rm cx}p_0(\xi_{x_0}-m_0(x_0))\),
+where \(\xi_x\) has the law of \(X-x\) given \(X>x\).
+\end{lem}
+\begin{proof}
+Lemma~\ref{lem:two-prefixes} at \(A\) gives \(V\ge-b\).
+Since \(p_0X-S\) is nondecreasing, the centered \(p_0X\) crosses the
+centered \(S\) from below. Subtract a supporting line at the crossing
+and integrate to obtain convex order. Apply the exponential
+comparison to \(X-A\).
+
+Truncation decreases the mean excess and multiplies the hazard
+by \(q(x)/(q(x)-q(B))\), a nondecreasing factor. Thus under the
+density assumptions \eqref{eq:remaining-distance} holds and
+\(m_0(A)\le1/\lambda(x_0)\). At almost every rank \(z\), the source quantiles conditional on each interval satisfy
+\[
+ Q'_{A,B}(z)=\frac{N}{f(Q_{A,B}(z))}
+ \le\frac{q(A)}{f(Q_{A,\infty}(z))}
+ =\frac{1}{(1-z)\lambda(Q_{A,\infty}(z))}
+ \le Q'_{x_0,\infty}(z)
+\]
+since removing the cutoff raises the quantile and lowers the density \(f\),
+and moving the start back to \(x_0\) lowers the hazard. Apply the same
+crossing argument.
+\end{proof}
+Thus \(\E_I V^2\le p_0^2\Var(X\mid X>x_0)\) under the density
+assumptions. Under \eqref{eq:remaining-distance} alone, integration
+gives \(\E_I|V|^3\le(12/\mathrm e-2)b_0^3,\ \E_I V^4\le9b_0^4\)
+for \(b_0\ge b\). The scale \(b\) is sharp when \(A\) is the essential
+lower endpoint. For affine \(S\) of slope \(p_0\), \(\E_I(-c-V)_+>0\) for \(0\le c<b\),
+whereas \(c(Z-1)\ge-c\).
+
+\subsection{Locating a switch by a scalar cost comparison}\label{sec:bracket}
+
+Moving the switching threshold \(t\) and the next mean action \(y\)
+together fixes \(u=y-t\) and the movement cost \(au^2\).
+As \(t\) increases, the means separate and the entering group loses
+mass. We bound how fast the log odds can grow while risk decreases.
+
+For the minimum binary risk \(f(d,L)\) in \eqref{eq:pair-support} put
+\(F=-f_d,\ E=f-f_L\). These are the force per unit outer mass and
+the estimation risk at the outer signal. Indeed, for fixed inner
+mass \(M\), differentiating \(Nf(d,\log(M/N))\) in the outer mass
+\(N\) gives \(E\).
+
+\begin{lem}\label{lem:binary-motion}
+For \(d\ge7,\ 0\le L\le d^2/4\), the functions \(f,F,E\) are positive
+and strictly increasing in \(L\). All three decrease strictly as \(d\)
+grows if \(L-d^2/5\) does not increase. Moreover
+\[
+ -\tfrac45 F<E_d\le-\tfrac12 F,\quad F/E\le d/2 .
+\]
+The ratio \(E/F\) is nondecreasing in \(L\) and nonincreasing in \(d\).
+\end{lem}
+
+We prove the lemma below. Let \(\omega\) be the inner mean,
+\(z=t-\omega,\ d=y-\omega=z+u,\ c=2a\). With mean excess \(m\),
+inward cost \(\mathcal H(z)\), positive multipliers \(\alpha,\eta\)
+and corrections \(\rho,\nu\), write \(D\) for the force residual
+and \(C\) for the excess of the outer cost over the inner cost,
+\[
+ D=c(u-m)-\alpha F(d,L)-\rho,\quad
+ C=au^2+\eta E(d,L)+\nu-\mathcal H(z).
+\]
+At the switch \(D=C=0\). At a candidate threshold \(t\), minimize
+the cost difference subject to a nonnegative force residual,
+\begin{equation}\label{eq:switch-price}
+ \Gamma(t)=\min\{C(t,u):D(t,u)\ge0,\ z+u\ge\max(7,2\sqrt L)\}.
+\end{equation}
+All tests and roots below are in this binary domain. The minimum
+exists since \(D,C\to\infty\) as \(u\to\infty\). Put \(b=cu-4\eta F/5\).
+
+\begin{prop}[A scalar comparison at a switch]\label{prop:order}
+Fix \(\omega,\alpha,\eta,\rho,\nu\). Suppose \(\mathcal H,L\) are
+nondecreasing, \(L\ge0\) is \((14/5)\)-Lipschitz and \(m\) is
+nonincreasing and \(1\)-Lipschitz. Then \(\Gamma\) strictly decreases
+with \(t\). At a fixed \(t\) it is nondecreasing in each of
+\(\omega,\alpha,\eta,\rho,\nu,m,L\), keeping the same function
+\(\mathcal H\). At a force root with \(b\ge0\), \(\Gamma=C\).
+For force roots at \(t_1<t_2\) with the original data,
+\(0\le y_2-y_1<t_2-t_1\).
+\end{prop}
+\begin{proof}
+At fixed \(u\), advancing \(t\) by \(s>0\) raises \(d\) by \(s\) and
+\(L\) by at most \(14s/5\le((d+s)^2-d^2)/5\). The domain expands,
+\(D\) rises and \(C\) falls strictly by Lemma~\ref{lem:binary-motion}.
+Thus the feasible set expands and every candidate cost difference falls.
+Increasing any listed input at fixed \(t\) can only restrict the domain,
+lower \(D\) and raise \(C\). In particular raising \(\omega\) reduces
+both \(d\) and \(z\).
+
+At fixed \(t\), \(D_u\ge c\), and integrating \(C_u=cu+\eta E_d\)
+using the decrease of \(F\) gives, for \(r\ge0\),
+\begin{equation}\label{eq:price-ray}
+ C(t,u+r)-C(t,u)\ge br+ar^2 .
+\end{equation}
+A force root is the least feasible \(u\), so if \(b\ge0\) it attains \(\Gamma(t)\).
+At successive roots \(u\) strictly decreases by the fixed displacement
+comparison. The mean cannot fall since \(t+m\) and \(L\) do not
+decrease, so a smaller \(y\) would lower \(D\).
+\end{proof}
+
+\begin{cor}[Two tests with endpoint bounds]\label{cor:corners}
+Under Proposition~\ref{prop:order} let \(D=C=0\) at the switch.
+Use lower bounds on the seven inputs at the lower test and upper
+bounds at the upper test, keeping \(\alpha,\eta>0\) and the same
+\(\mathcal H\). If \(b\ge0\) at
+the switch and lower test, then
+\[
+ D_-<0<C_-,\quad C_+<0<D_+
+ \quad\Longrightarrow\quad t_-<t<t_+,\quad y_-<y<y_+ .
+\]
+\end{cor}
+\begin{proof}
+At the lower test \(D_-<0\) excludes smaller displacements and
+\eqref{eq:price-ray} keeps \(C\) positive for larger ones.
+The upper test is feasible. By Proposition~\ref{prop:order},
+\(0<\Gamma_-\le\Gamma(t_-)\) and \(\Gamma(t_+)\le\Gamma_+<0\),
+where \(\Gamma_\pm\) use the test data. This brackets the zero.
+If \(y_-\ge y\), then \(d_-\ge d,\ L_-\le L\) and
+\(t_-+m_-\le t+m\), so \(D_-\ge0\). Reverse the argument at \(+\).
+\end{proof}
+At a force root \(b=cm+\rho+(\alpha-4\eta/5)F\). For
+\(m=m_0(t+\xi),\ L=b_0-\log q(t+\xi)\) with \(\xi,b_0\) fixed,
+increasing hazard \(\lambda\) gives \(m_0'=\lambda m_0-1\in[-1,0]\)
+a.e. and \(L'=\lambda(t+\xi)\).
+
+\paragraph{The marginal cost of transferring mass.}
+For \(\alpha=\eta=1,\ \rho=\nu=0,\ L=\log(M/q(t)),\ m=m_0(t)\)
+take a positive continuous source density of finite variance, continuous \(\mathcal H\)
+and fixed \(M>0,t_0\). The cost
+\[
+ J(t,y)=\int_{t_0}^t\mathcal H(x-\omega)\,dG(x)
+ +\int_t^\infty a(y-x)^2\,dG(x)+q(t)f(y-\omega,L)
+\]
+has \(J_t=q'C,\ J_y=qD\). On an interval of interior force roots the
+root minimizes over admissible means and \(cu=cm+F\), so \(b>0\).
+Thus \(d(\min_yJ)/dq=C=\Gamma(t)\). Under Proposition~\ref{prop:order}
+this marginal cost increases strictly with remaining mass, giving strict convexity.
+
+At threshold \(t_i\) write \(D_i(u),C_i(u)\) for the residuals and
+\(D_i,C_i,b_i\) for the values at \(u_i\). For \(t_1\le t_2\)
+suppose \(u_1\) lies in the binary domain at \(t_2\) and
+\(D_2(u_1)\ge D_1,\ C_2(u_1)\le C_1-k(t_2-t_1)\).
+Then for \(\Delta=u_1-u_2,\ \Delta_\pm=(\pm\Delta)_+\),
+\[
+ C_1-C_2\ge k(t_2-t_1)+a\Delta^2+b_2\Delta_+-cu_2\Delta_-,
+ \quad c\Delta_-\le(D_2-D_1)_+ .
+\]
+Use \eqref{eq:price-ray} at \(t_2\) for \(\Delta\ge0\).
+Otherwise \(E\) increases on reducing \(u_2\) to \(u_1\).
+The second bound uses \(D_u\ge c\).
+
+For the same nondecreasing \(\mathcal H\) and ordered data
+\((\omega,\alpha,\eta,\rho,\nu)_1\ge
+(\omega,\alpha,\eta,\rho,\nu)_2\), assume
+\(m_2-m_1\le(t_1-t_2)_+\) and \(L_2-L_1\le(14/5)(t_2-t_1)_+\).
+Suppose \(D_1>D_2\). If \(t_1\le t_2\), the fixed displacement
+comparison gives the hypotheses above with \(k=0\) since
+\(z_2-z_1\ge t_2-t_1\), and forces \(\Delta>0\). Thus either
+\(C_1\le C_2,\ b_2\ge0\) or \(C_2-C_1>(-b_2)_+^2/(4a)\)
+forces \(t_1>t_2\) and hence \(y_1>y_2\) by comparison at fixed mean.
+
+\begin{proof}[Proof of Lemma~\ref{lem:binary-motion}]
+Under the outer signal, the posterior probability of the inner signal
+has the law of \(P=(1+\exp(-L+d^2/2-dZ))^{-1}\), with \(Z\)
+standard normal. Write \(W=\E P\) and \(V=2\E[P^2(1-P)]\).
+Then \(f=d^2W\) and \(E=d^2\E P^2\). The same observations
+that make \(E\) sensitive to the odds determine how fast
+the overlap \(W\) falls with separation. Indeed, Gaussian integration
+by parts gives
+\[
+ W_d=\E[(Z-d)P(1-P)]=-dV,\quad E_L=d^2V,\quad F=d^3V-2dW .
+\]
+For \(K=W,V\) put \(p_K=K_L/K,\ b_K=-K_d/(dK)\) and
+\(\delta=d^{-2}\). In particular \(b_W=V/W\).
+Changing variables to \(s=d^2/2-L-dZ\) gives
+\[
+ K=\frac{e^{L/2-d^2/8}}{\sqrt{2\pi}\,d\,2^{(j+1)/2}}\int_{\mathbb R}
+    e^{-\delta(s+L)^2/2}\cosh^{-j}(s/2)\,ds,\quad
+ j=1\ (W),\quad j=3\ (V).
+\]
+With expectation under the normalized integral, differentiation gives
+\begin{equation}\label{eq:overlap-moments}
+ p_K=\tfrac12-\delta\E_K(s+L),\quad
+ b_K=\tfrac14+\delta-\delta^2\E_K[(s+L)^2]
+     =p_K(1-p_K)+\delta-\delta^2\Var_K(s).
+\end{equation}
+The integrand is jointly log concave in \(s,L\), so \(K\) is log
+concave in \(L\). Hence \((\log K)_{LL}=\delta^2\Var_K(s)-\delta\le0\).
+Pairing opposite values of \(s+L\) gives \(\E_K(s+L)\ge0\).
+Given \(|s|=r\), the conditional mean of \(s\) is
+\(-r\tanh(\delta Lr)\). The extra factor \(\cosh^{-2}(r/2)\) for
+\(V\) favors smaller \(r\). It follows that
+\[
+ \tfrac14\le p_V\le p_W\le\tfrac12,\quad
+ p_K(1-p_K)\le b_K\le\tfrac14+\delta .
+\]
+Thus \(F/(df)=b_W-2\delta>1/7\), \(E/f=1-p_W\) and \(F/E\le d/2\).
+Moreover
+\[
+ \tfrac15<\frac{F_L}{F}=
+ \frac{b_Wp_V-2\delta p_W}{b_W-2\delta}\le p_W .
+\]
+For the lower bound use \(p_V-1/5\ge1/20\) and
+\(p_W-1/5\le(6/5)p_W(1-p_W)\le(6/5)b_W\), with \(12\delta/5<1/20\).
+This gives the bounds on \(E_d=F_L-F\).
+Since \((\log f)_{dL}=d b_W(p_W-p_V)\ge0\), joint log concavity
+of \(f\) after \eqref{eq:pair-support} gives the stated orders of
+\(E/F=(1-p_W)/(-(\log f)_d)\).
+
+\emph{Increasing the spacing.}
+With \(p=p_W,\ \partial=\partial_d+(2d/5)\partial_L\), the bounds
+\(F_L/F\le p,\ b_W\ge p(1-p)\) give
+\[
+ \min\{-\partial f/(df),-\partial E/(dE)\}
+ \ge p(3/5-p)-2\delta>0 .
+\]
+For \(F\) we need \(\Var_V(s)<7/2\). Relative to
+\(\tfrac12\cosh^{-2}(r/2)\) on \(r>0\), the density of \(|s|\)
+under \(V\) is proportional to
+\(e^{-\delta r^2/2}\cosh(\delta Lr)/\cosh(r/2)\), which decreases.
+The comparison second moment is \(4\int_0^\infty r/(1+e^r)\,dr
+<4(1-1/4+1/9)<7/2\) by the alternating series.
+Putting \(p=p_V\) gives
+\[
+ \begin{aligned}
+ -\frac{F_d+(2d/5)F_L}{d^4V}
+ &= b_V-2p/5-5\delta+
+       \frac{2\delta(\delta+2p_W/5)}{b_W}\\
+ &\ge p(3/5-p)-2\delta-\tfrac72\delta^2
+       -\frac{2\delta(1/4-2p/5)}{1/4+\delta}>0 .
+ \end{aligned}
+\]
+This lower bound decreases in \(\delta\) and is concave in \(p\).
+At \(\delta=1/49\) both endpoint values exceed \(1/6000\).
+Smaller log odds slopes only strengthen these inequalities.
+For a finite comparison, follow the curve of constant \(L-d^2/5\)
+and then lower \(L\) at the final spacing.
+\end{proof}
+
+\paragraph{Displacing the outer action.}
+For binary actions \(0,d\), evaluate their MMSE estimator at observations
+from the displaced action \(d+\tau\), where \(0\le\tau\le L/d\).
+Relative to the constant estimate \(d\), the excess risk is
+\(E^\tau=E(d,L-d\tau)+2\tau f(d,L-d\tau)/d\).
+Indeed the shift reduces the log odds by \(d\tau\) and the cross
+term gives \(2\tau f/d\) at these shifted odds. At fixed \(\tau\)
+the same monotonicity holds since the shift reduces the change in
+log odds as \(d\) increases. Using \(dE_L=F+2f/d\) at the shifted odds gives
+\[
+ \partial_\tau E^\tau=-F-2\tau f_L<0,\quad
+ \partial_\tau^2 E^\tau=dF_L-2f_L+2\tau d f_{LL}>0 .
+\]
+Here \(dF_L>dF/5>f\ge2f_L\) and \(f_{LL}/f\ge p_W^2-\delta>0\).

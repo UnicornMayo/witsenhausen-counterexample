@@ -1,0 +1,30 @@
+"""Final deductions only. No package or interval library required."""
+from fractions import Fraction as F
+from decimal import Decimal as D, getcontext
+getcontext().prec=65
+assert __debug__
+U=D('0.166922310095540647682618268095951')
+L=D('0.166922310095540647682618176')
+base=D('0.16692231009554064768247581')
+c1=D('1.42319569e-22')
+c2=D('1.42366393e-22')
+assert U-base==D('1.42458095951e-22')<D('1.425e-22')
+assert U-base-c1==D('1.38526951e-25')<D('2e-25')
+assert U-base-c2==D('9.1702951e-26')
+assert base+c2-L==D('3.93e-28') and U-L==D('9.2095951e-26')<D('9.21e-26')
+assert c2/(U-base)>D('.9993')
+print('Retained deficit, after first pass, after second pass',U-base,U-base-c1,U-base-c2)
+print('Rounded lower margin, displayed gap',base+c2-L,U-L)
+one=D('.16692231009554064768247581466418')
+two=D('1.42366402285e-22')
+assert one+two>D('.166922310095540647682618181066')
+assert U-one-two==D('8.7029486e-26')<D('8.704e-26')
+print('Conditional independent floor and gap',one+two,U-one-two)
+assert D('.166910')+D('1e-6')*(D('2.266')+D('.349')-D('.004')+D('.34')+D('.017')-2*D('.78'))==D('.166911408')
+assert U-D('.166911408')<D('1.09021e-5')
+print('Gap with current proof',U-D('.166911408'))
+assert F(666133533718879534,4*10**18)==F('.1665333834297198835')
+assert F(668136159851715674,4*10**18)==F('.1670340399629289185')
+assert D('.03866')*D('8.65')==D('.334409')
+assert D('.546')*D('.03866')**2<D('.000817')
+print('PASS exact endpoint arithmetic given the numerical bounds')

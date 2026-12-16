@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\input{Preamble}
+\hypersetup{pdftitle={Reading a signaling policy from imperfect measurements}}
+\fancyhead[L]{\small\color{ink}Recovering a signaling policy}
+\fancyhead[R]{\small\color{sea}Imperfect measurements}
+\begin{document}
+{\Large\bfseries Reading a signaling policy from imperfect measurements}\par
+\medskip
+A threshold can change many labels when observations are close to
+it. The cost of these changes in the comparison argument is small
+for exactly the same reason. We quantify this observation, including
+the case in which only the fraction of left labels is available.
+
+\section{The exact cost of a reading}
+
+Use the hypotheses of Theorem~1.3 in \texttt{Supported.pdf}.
+In each middle interval \(W_i\) of mass \(m_i\), let \(c_i\)
+be the midpoint of the conditional means of the original action
+\(V\) on its two neighboring intervals of the same mass. Set
+\(D_i=V-c_i\). Write \(F_i\) for the distribution function of
+\(D_i\) given \(X\in W_i\), and \(\alpha_i=F_i(0-)\).
+The original labels are left for \(D_i<0\) and right otherwise.
+
+\begin{prop}
+For arbitrary proposed left fractions \(b_i\in[0,1]\), the least
+loss in the labeling test, allowing randomized labels, is
+\[
+ \delta(b)=2\sum_i m_i
+ \int_{\min(\alpha_i,b_i)}^{\max(\alpha_i,b_i)}
+            |F_i^{-1}(u)|\,du .
+\]
+For specified labels \(\ell\), the actual loss is
+\[
+ \delta_\ell=2\sum_i\E\left[
+  \ind_{\{X\in W_i\}} |D_i|
+  \ind_{\{\ell\ \mathrm{disagrees\ with\ the\ original\ label}\}}\right].
+\]
+In the reading and recovery bounds of Theorem~1.3 one may use
+the proposed fractions with \(\varepsilon\) replaced by
+\(\varepsilon+\delta(b)\). To control actual wrong-side events
+for the specified labels, use \(\varepsilon+\delta_\ell\).
+\end{prop}
+
+\begin{proof}
+In the labeling test \(\E[wV]\), the left contribution at an action
+is the lower guard mean minus the action. The right contribution is
+the action minus the upper guard mean. Their difference is
+\(-2D_i\), proving the loss formula. At fixed fraction \(b_i\)
+the maximizing assignment puts the lowest \(b_i\) fraction of the
+conditional actions on the left, splitting an atom when necessary.
+Indeed, subtracting the cutoff value from \(D_i\) leaves the
+difference of any two such objectives unchanged and makes each
+pointwise comparison favor this assignment. The endpoints use
+constant labels. Integrating the change from the original assignment
+gives the formula for \(\delta(b)\).
+
+The lower bound \(\E[wV]\ge-\varepsilon\) in the reading proof
+therefore loses at most the displayed amount, also on any subset of
+triples. The ordering inequality for each trial holds for arbitrary
+labels. The rank reading depends only on the left fraction.
+\end{proof}
+
+\newpage
+\section{Perturbing the measurements}
+
+For integrable measured actions \(\widehat V\), calculate the guard
+midpoints \(\widehat c_i\) from the measurements. Keep the same source
+and the same three intervals at each cut. Take the measured labels
+from the signs of \(\widehat D_i=\widehat V-\widehat c_i\), with
+zero labeled right. Write \(\widehat F_i\) for their centered action
+distribution functions on the middle intervals. With
+\(b_i=\widehat F_i(0-)\),
+\[
+ \begin{split}
+ \delta_\ell&\le 2\sum_i\E[\ind_{\{X\in W_i\}}|D_i-\widehat D_i|],\\
+ \delta(b)&\le 2\sum_i m_i\int_0^1
+       |F_i^{-1}(u)-\widehat F_i^{-1}(u)|\,du .
+ \end{split}
+\]
+The first inequality holds because on disagreement
+\(|D_i|\le |D_i-\widehat D_i|\). The same observation applied at
+each quantile proves the second inequality. The latter needs only
+the two conditional distributions and cannot identify which states
+were mislabeled. Both bounds ignore an additive measurement bias
+constant on each triple. Neither requires a bound on mass near zero.
+
+\paragraph{Application to the Gaussian comparison.}
+Fix the setting and scale \(s\) of Proposition~2.6 in
+\texttt{Supported.pdf}. Use \(s=1\) if only the cost ceiling is known.
+Obtain \(\widehat\theta\) by substituting the proposed fractions in
+the same projected formula. In the residual of (2.3) at this
+displacement keep the original action \(V\) in every distance and
+retain both the original and response labels. Call this residual
+\(R\). Use \(\delta=\delta(b)\). If the actual measured labels
+are also included in the maximum of wrong-side probabilities,
+use \(\delta=\delta_\ell\) instead. With \(q=s^2\Delta\) we have
+\[
+ 10^{-7}\left(|\widehat\theta|-\frac{\delta}{.934}\right)_+^2+
+ \frac{1}{200\,000}
+ \left(R-\left(1+\frac{1.948}{.934}\right)\delta\right)_+^2
+ \le q .
+\]
+
+Indeed, set \(h_0=(d_0+\varepsilon)/.934\) in the notation of
+(2.3). The modified test gives
+\(\int |b-\widehat\theta|\,d\pi(b)\le h_0+\delta/.934\),
+where \(b\) in the integral is the trial displacement.
+Thus \(|\widehat\theta|\) is bounded by
+\((\int b^2\,d\pi)^{1/2}+h_0+\delta/.934\).
+On each triple realizing a label maximum use its maximizing
+labeling. The total extra loss is at most \(\delta\), so
+\[
+ R\le d_0+\varepsilon+\delta+1.948(h_0+\delta/.934).
+\]
+Subtract the two allowances. The remaining bounds are exactly the
+ones used to prove (2.3). The cost and all response equations concern
+the original policy throughout. With only the original and response
+labels the separate loss in the bound on $R$ is unnecessary. In
+that case the allowance inside its positive part can be reduced to
+$1.948\delta/.934$.
+\end{document}

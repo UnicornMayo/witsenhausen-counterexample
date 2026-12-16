@@ -1,0 +1,7 @@
+python3 -B extensions/Obstruction.py
+z and supporting C bounds 3/2 5918/6971 17918/20331
+z and supporting C bounds 2 46/45 5478/5281
+z and supporting C bounds 3 422/341 190/153
+contact, risk lower, derivative upper, G2 deficit lower 59/100 541/2000 301/1000 1/500
+contact, risk lower, derivative upper, G2 deficit lower 23/40 2703/10000 6119/20000 1/500
+PASS every scalar D envelope, contact obstruction, derivative-only obstruction, all nonnegative risk comparisons

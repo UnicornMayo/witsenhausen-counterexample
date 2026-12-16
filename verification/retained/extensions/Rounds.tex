@@ -1,0 +1,176 @@
+\documentclass[10pt]{article}
+\input{Preamble}
+\hypersetup{pdftitle={Stability of both controllers under repeated responses}}
+\fancyhead[L]{\small\color{ink}Stability of both controllers}
+\fancyhead[R]{\small\color{sea}Repeated responses}
+\begin{document}
+\section{One response round in arbitrary finite dimension}
+
+An update in a signaling team changes the experiment itself. We
+control the two resulting decisions by the saving in a round of
+best responses. An averaged second difference of a convex function
+takes the place of an ordering of the signals. The estimates and
+the compactness argument require no numerical comparison.
+
+Let $X\sim N(0,\Sigma)$ in $\R^n$ with $\Sigma>0$ and let $Z$
+be an independent standard Gaussian vector, independent also of
+sender randomness. Give an initial pair $(V,g)$ cost
+\[
+ J(V,g)=\E[a|V-X|^2+|V-g(V+Z)|^2]\le J_0<\infty,\qquad a>0 .
+\]
+Here $|\cdot|$ is Euclidean norm. Fit $f=g_V$ to $V$, take a best
+response $T=T(X)$ to $f$, and refit to obtain $g_T$. Put
+$\eta=J(V,g)-J(T,g_T)$. Write $\gamma_\Sigma$ for the source
+density. For any square integrable action $S$ the fit is
+\[
+  g_S(y)=\frac{\E[S e^{-|S-y|^2/2}]}{\E[e^{-|S-y|^2/2}]} .
+\]
+
+\begin{thm}[Both controllers]
+For every $1\le p\le2$ one has
+\[
+ \E[|V-T|^p+|g(V+Z)-g_T(T+Z)|^p]\le C\sqrt\eta
+\]
+with $C$ depending only on $a,\Sigma,J_0$. If $V,g$ obey fixed
+linear growth bounds in their respective inputs, this holds for
+each finite $p\ge1$, allowing dependence also on $p$ and those bounds.
+In particular this extension holds after the first response round.
+The power $1/(2p)$ in the $L^p$ norms cannot be increased in general.
+\end{thm}
+
+\begin{proof}
+Write $e_f(u)=\E_Z|u-f(u+Z)|^2$, and define
+\[
+ H(x)=\min_u\{a|u-x|^2+e_f(u)\},\quad
+ z=a|V-X|^2+e_f(V)-H(X),\quad h=\E z.
+\]
+Orthogonality gives
+$\eta=\|(g-f)(V+Z)\|_2^2+h+\|(f-g_T)(T+Z)\|_2^2$.
+Since $\sqrt H$ is $\sqrt a$-Lipschitz and $\E H\le J_0$,
+\[
+ |T(x)|\le C(1+|x|),\qquad |V|\le C(1+|X|+\sqrt z).
+\]
+The convex function $P(x)=(|x|^2-H(x)/a)/2$ is a supremum of
+affine functions with slopes the candidate actions. It has uniform
+quadratic growth in absolute value. Its derivative is the unique
+response wherever it is differentiable, hence almost surely. A measurable choice at ties is immaterial to all expectations.
+The affine function of slope $V$ has deficit $z/(2a)$ at $X$.
+
+\paragraph{Polynomial weights in the supporting inequality.}
+For any positive integer $k$, put $W=(1+|X|^2)^k$ and $d=|V-T|$.
+We claim
+\[
+                     \E[Wd]\le C_k\sqrt h.
+\]
+For an independent standard Gaussian vector $N$ set
+$B_s=P(X+sN)+P(X-sN)-2P(X)$. By convexity $B_s$ increases
+from zero for $s\ge0$. Use the affine function of slope $V$ at
+the end favored by $N\cdot(V-T)$ and the support of slope $T$
+at the other end. This gives
+\[
+ s|N\cdot(V-T)|\le z/(2a)+B_s .
+\]
+For $0\le s\le1$, $\E[W^3 B_s]\le C_k s^2$. Indeed if
+$b(x)=(1+|x|^2)^{3k}\gamma_\Sigma(x)$, the integral equals
+\[
+ \int P(x)\E_N[b(x+sN)+b(x-sN)-2b(x)]\,dx.
+\]
+Taylor's formula proves the bound since
+$\int(1+|x|^2)\|D^2 b(x)\|\,dx<\infty$ and $\E|N|^4<\infty$.
+
+For $0<t\le1$ use $s=\min(1,tW)$. On $2^j\le W<2^{j+1}$,
+bound $B_s$ by $B_{\min(1,2^{j+1}t)}$. Summing the expectations
+gives $\E B_s\le C_k\sum_{j\ge0}2^{-3j}(2^{j+1}t)^2=O_k(t^2)$.
+Since $\E_N|N\cdot(V-T)|=\sqrt{2/\pi}\,d$, we have
+$\E[Wd\ind_{\{tW\le1\}}]\le C_k(h/t+t)$. The complement costs
+at most $t\E[W^2d]\le C_k t$ by the movement bounds.
+Choose $t=\min(1,\sqrt h)$ or pass to zero if $h=0$.
+
+\paragraph{The fitted report.}
+With $R=\sqrt{\operatorname{tr}\Sigma}+\sqrt{J_0/a}$ we have
+$|f(y)|\le 2|y|+R$ and $\|Df(y)\|\le (|y|+R)^2$.
+Indeed the derivative is the posterior covariance, with trace
+bounded by $\E[|V-y|^2\mid V+Z=y]$. Jensen under the posterior
+bounds this last quantity by $-2\log \E e^{-|V-y|^2/2}$, and
+Jensen under the prior gives $(|y|+R)^2$.
+
+On $z\le1+|X|^2$, the derivative bound times the growth bound gives
+\[
+ |f(V+Z)-f(T+Z)|^2+d^2\le C d(1+|X|+|Z|)^3 .
+\]
+Its expectation is $O(\sqrt h)$ by the claim. On the complement,
+the growth bounds alone give a conditional mean over $Z$ of at
+most $Cz$. Adding the two changes of fit gives the assertion
+for $p=2$. For $p=1$ use just the derivative bound on the first
+event and Cauchy--Schwarz for the fits. On the complement, the
+conditional first moment is at most $C\sqrt z\le Cz$.
+Use $r^p\le r+r^2$ for $1\le p\le2$ and $r\ge0$.
+
+With fixed linear growth bounds we can use the derivative and
+growth estimates everywhere. For the $p$th
+power use $C_p d(1+|X|+|Z|)^{p+1}$ and take $2k\ge p+1$.
+For either fit change $L$, the estimate
+$\E|L|^p\le\|L\|_2(\E|L|^{2p-2})^{1/2}$ suffices.
+
+For sharpness, take independent copies of the scalar Gaussian example
+with a jumping optimal sender (Section~6 of the article and
+Theorem~2.1 in \texttt{Supported.pdf}). Use its sender and fit coordinate
+by coordinate. These are mutual best responses by separability.
+Exchange adjacent source rank intervals of length $t$ on the two
+sides of a jump in the first coordinate only. This preserves the
+full action law and the next response restores the original pair.
+The saving is proportional to $t^2$ to first order, whereas each
+$p$th moment is proportional to $t$. Indeed both traces are finite
+and the fitted scalar report is strictly increasing, with linear
+growth. This proves sharpness for general starting pairs, including
+those with fixed linear growth bounds. The construction uses no
+optimality of the product policy.
+\end{proof}
+\begin{cor}[Uniform approach to mutual responses]
+Measure distance between pairs by the sum of the $L^2$ distances
+between the two realized decisions, using the same state and
+noise. Let $\mathcal F$ consist of mutual responses
+$(S,g_S)$ of cost at most $J_0$. Uniformly for the allowed pairs,
+\[
+ \inf_{(S,g_S)\in\mathcal F}
+ \{\|V-S(X)\|_2+\|g(V+Z)-g_S(S(X)+Z)\|_2\}\longrightarrow0
+ \qquad\text{as }\eta\to0 .
+\]
+The limit points of any sequence of successive rounds form a
+nonempty compact connected set of such pairs at one cost.
+\end{cor}
+\begin{proof}
+Given any sequence with $\eta\to0$, take a weakly convergent
+subsequence of the action laws by the movement bound.
+The fitted reports converge locally uniformly by the Gaussian
+posterior formula, and their risks converge uniformly on compact
+action sets by the common linear growth bound.
+The corresponding responses $T_j(x)$ are bounded by $C(1+|x|)$,
+and every pointwise limit along a subsequence minimizes the
+limiting risk plus movement. This minimizer $S(x)$ is unique
+almost everywhere by differentiability of the limiting convex
+potential. Hence $T_j\to S$ in $L^2$. Since $\|V_j-T_j\|_2\to0$,
+the limiting action law is that of $S$. Thus the limiting report
+is $g_S$ and the pair responds to itself. The refitted reports
+at $T_j+Z$ converge in $L^2$ by the same local convergence and
+domination. The theorem transfers both convergences to the starting
+pairs. The cost passes to the limit by $L^2$ convergence.
+This proves the uniform assertion by contradiction.
+
+For successive rounds the cost converges by monotonicity, so every
+subsequence has a further subsequence of outputs converging to such
+a pair at that cost. The steps tend to zero. If the compact set of
+limit points split into two disjoint nonempty compact sets, passages
+between small disjoint neighborhoods would give a limit point outside
+both. This proves connectedness. In particular, isolation of the
+mutual responses at the limiting cost would imply convergence.
+\end{proof}
+
+\paragraph{A suboptimal fixed pair.}
+For $a=.04$ and scalar source standard deviation $5$, the sender
+$kx$ and its fit respond to each other if $.04(1-k)=k/(1+25k^2)^2$.
+There is a root in $(.04,.05)$, with movement cost above $.9$.
+Using $4\,\mathrm{sign}$ at both controllers instead costs
+$.04(41-40\sqrt{2/\pi})+64\Prob(Z<-4)<.4$
+by $\Prob(Z<-4)\le e^{-8}$.
+\end{document}

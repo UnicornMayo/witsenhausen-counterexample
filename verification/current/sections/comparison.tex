@@ -1,0 +1,705 @@
+\section{A Bellman comparison for a common estimator}\label{sec:bridge}
+
+Local stability leaves open how many switches a minimizer has
+and where they lie. At a switch $x$, both limiting actions of
+a best response attain the minimum stage cost $H(x)$. When
+$H(x)$ is small, the receiver must estimate both actions
+accurately. We therefore look first for intervals of low risk.
+For any law of $X$ with finite second moment, fix a sender of
+finite cost and choose an ordered list of test actions at
+which its fitted estimator has low risk. The sender need not
+use them, so their spacings can differ from the jump sizes
+of a best response.
+Given two consecutive test actions, Section~\ref{sec:continuum}
+takes the infimum of a lower bound on policy cost over all
+admissible ways to complete the list. If this infimum exceeds
+the cost of a feasible policy, the pair cannot be consecutive
+in the list for a minimizer.
+
+\subsection{Risk bounds at several actions}\label{sec:risk-diagnostics}
+
+With standard Gaussian noise, the observation densities of
+two distinct actions overlap, so one estimator cannot make both
+risks arbitrarily small. Fix a measurable estimator $g$ of at
+most linear growth and write $e=e_g$. To emphasize observations
+at which the actions are hard to distinguish, take a measurable
+weight $\rho\colon\R\to[0,1]$ and define the weighted risk
+\[
+ E_\rho(t)=\int_{\R}(g(y)-t)^2\rho(y)\phi(y-t)\,dy .
+\]
+Thus $E_1=e$. At a local minimum $t$ of $e$ we also know that
+$e'(t)=0$. For any $\alpha\in\R$ we can therefore bound $e(s)$
+from below by taking the infimum of
+$e_{\tilde g}(s)+\alpha e_{\tilde g}'(t)$ over all such estimators
+$\tilde g$.
+
+\begin{thm}[Gaussian risks and their derivatives]\label{thm:gaussian-tests}
+Fix actions $t_i$, weights $\rho_i$ and nonnegative integers
+$j_i$ for $1\le i\le n$. Hold each $\rho_i$ fixed when differentiating.
+As $g$ ranges over measurable estimators of at most linear growth,
+the closure of the set of vectors $(E_{\rho_i}^{(j_i)}(t_i))_{i=1}^n$
+is convex. For real $\alpha_i$, write
+\[
+ \sum_i\alpha_i E_{\rho_i}^{(j_i)}(t_i)
+ =b+\int_{\R}\big(C_2(y)g(y)^2-2C_1(y)g(y)\big)\phi(y)\,dy .
+\]
+Here $b$ is the value at $g=0$. The infimum over $g$ is
+$b-\int (C_1^2/C_2)\phi\,dy$ if
+$C_2\ge0$ almost everywhere and $-\infty$ otherwise.
+We set $0/0=0$ and $h^2/0=\infty$ for $h\ne0$. A vector belongs
+to the closure if and only if it satisfies these lower bounds
+for every choice of the coefficients $\alpha_i$.
+\end{thm}
+\begin{proof}
+On bounded sets of actions, a polynomial in $|y|$ times
+$e^{-y^2/4}$ dominates each differentiated integrand. Thus we
+may differentiate at fixed $y$, leaving a quadratic in $g(y)$.
+To prove convexity, alternate between $g_1$ and $g_2$ on
+short intervals. For $0\le\lambda\le1$ let $A_k$ consist of
+the first fraction $\lambda$ of each interval
+$[j/k,(j+1)/k)$, $j\in\mathbb Z$. Then
+$\int_{A_k}f\to\lambda\int_\R f$ for every $f\in L^1(\R)$,
+first for indicators of bounded intervals by counting whole
+subintervals, then by $L^1$ approximation. Using $g_1$ on $A_k$
+and $g_2$ elsewhere gives the desired convex combination in
+the limit.
+
+Minimize the quadratic on $[-M,M]$ at each $y$ by comparing
+the endpoints and any interior minimum. This gives a measurable
+estimator. As $M\to\infty$, the reduction relative to $g=0$
+increases to $C_1^2/C_2$ where $C_2\ge0$ and to infinity elsewhere.
+Monotone convergence gives the infimum, and separation gives the
+characterization. To see why closure is necessary, take
+$\rho(y)=e^{-y^2}$ and scale $g_k(y)=c_k\ind_{\{|y|<1/k\}}$
+so that $E_1(0)=1$. Then $E_\rho(0)\to1$, although $\rho<1$
+almost everywhere forces $E_\rho(0)<1$ whenever $E_1(0)=1$.
+\end{proof}
+
+To bound the infimum from below, suppose $C_2\ge c\chi$
+for a constant $c>0$ and a positive function $\chi$.
+Completing the square about any polynomial $q$ and using
+$1/C_2\le1/(c\chi)$ in the remainder gives
+\begin{equation}\label{eq:major}
+ \frac{C_1^2}{C_2}\le 2qC_1-C_2q^2+\frac{(C_1-C_2q)^2}{c\chi}.
+\end{equation}
+The right side minus the left is
+$C_2(C_2/(c\chi)-1)(q-C_1/C_2)^2$. In Proposition~\ref{prop:contact-moments}
+we choose $q$ so that integrating the right side against $\phi$
+requires only Gaussian moments (Section~\extref{sup:derivative}
+of the supplement).
+
+To test whether one estimator can meet several upper bounds on
+risk, it suffices to consider nonnegative linear combinations,
+since raising a bound preserves feasibility. For $E_{\rho_i}(t_i)$
+the target is $h_i(y)=t_i$ and the weight is
+$\ell_i(y)=\rho_i(y)\phi(y-t_i)$. We also allow a target that
+depends on $y$, such as a group's fitted estimate in
+Theorem~\ref{thm:continuation}.
+
+\begin{lem}[Error budgets for a common estimator]\label{lem:project-binary}
+Let $\ell_i$ be nonnegative integrable functions on $\R$ and
+$h_i\in L^2(\nu)$ for $1\le i\le n$, where
+$d\nu(y)=\sum_i\ell_i(y)\,dy$. Write
+$R_i(g)=\int\ell_i(y)(g(y)-h_i(y))^2\,dy$.
+For budgets $\xi_i\ge0$ there exists a measurable estimator
+$g$ with $R_i(g)\le\xi_i$ for all $i$ if and only if
+\[
+ \int\min_{z\in\R}\sum_i w_i\ell_i(y)(z-h_i(y))^2\,dy
+ \le\sum_i w_i\xi_i
+ \quad\text{for every probability vector }w .
+\]
+\end{lem}
+\begin{proof}
+The left side is $\min_g\sum_i w_iR_i(g)$, attained by the
+mean of the targets with weights $w_i\ell_i(y)$ at each $y$
+(use zero if all weights vanish). This proves necessity.
+The set $A$ of feasible budgets is convex by convexity of the
+square. For a convergent sequence in $A$, the corresponding
+estimators are bounded in $L^2(\nu)$. A weakly convergent
+subsequence gives an estimator meeting the limiting bounds by
+weak lower semicontinuity of each $R_i$. Thus $A$ is closed.
+If $\xi\notin A$, separation gives $w\ne0$ with
+$w\cdot\xi<\inf_{\eta\in A}w\cdot\eta$. Each $w_i$ is nonnegative
+since any bound can be increased arbitrarily. Normalizing $w$
+to sum to one contradicts the assumed inequality.
+\end{proof}
+
+For two targets and weights $s,t\ge0$, substituting the weighted
+mean gives
+\[
+ \mathcal B_{ij}(s,t)=\min_g\{sR_i(g)+tR_j(g)\}
+ =\int\frac{s\ell_i\,t\ell_j}{s\ell_i+t\ell_j}(h_i-h_j)^2\,dy,
+\]
+with $0/0=0$. Given an error budget $r\ge0$ at $i$, let
+$T_{ij}(r)$ be the least error possible at $j$.
+In Lemma~\ref{lem:project-binary} the inequality with zero
+weight at $j$ holds automatically. Scaling the remaining
+weights to $(s,1)$ gives the first identity below. Minimizing
+the weighted cost over all budgets $r$ gives the second.
+\begin{equation}\label{eq:error-budget}
+ \begin{aligned}
+ T_{ij}(r)&=\min_{R_i(g)\le r}R_j(g)
+           =\sup_{s\ge0}\{\mathcal B_{ij}(s,1)-sr\},\\
+ \mathcal B_{ij}(s,t)&=\inf_{r\ge0}\{sr+tT_{ij}(r)\}.
+ \end{aligned}
+\end{equation}
+
+For ordered targets $h_1\le\cdots\le h_n$ we can add bounds
+for adjacent pairs. For $j=i+1$, project $g(y)$ onto
+$[h_i(y),h_j(y)]$ to obtain $g_{ij}(y)$. By \eqref{eq:error-budget},
+$R_j(g_{ij})\ge T_{ij}(R_i(g_{ij}))$. At $h_i(y)$ the left
+projection can err only if $g(y)<h_i(y)$ and the right only
+if $g(y)>h_i(y)$. Neither increases the error, so
+$R_i(g_{i-1,i})+R_i(g_{i,i+1})\le R_i(g)$ for $1<i<n$.
+
+For a partial converse, suppose separate estimators for adjacent pairs
+have risks at each target $i$ summing to at most $\xi_i$.
+The nonadjacent terms of Theorem~\ref{thm:neighbors} bound the
+extra error needed to use a common estimator. For a probability
+vector $w$, apply the theorem at each $y$ with $p_i=w_i\ell_i(y)$
+and $g_i=h_i(y)$. The adjacent terms integrate to
+$\sum_{i<n}\mathcal B_{i,i+1}(w_i,w_{i+1})$, at most
+$\sum_i w_i\xi_i$ by comparison with the separate estimators.
+If $\sum_{i+1<j}\int\Gamma_{ij}(y)\,dy\le\varepsilon$ for every $w$,
+the minimum in Lemma~\ref{lem:project-binary} is at most
+$\sum_i w_i(\xi_i+\varepsilon)$. Thus one estimator can meet
+all the bounds $\xi_i+\varepsilon$.
+
+\paragraph{Two actions in Gaussian noise.}
+For two constant targets with $\rho_i=\rho_j=1$, translate
+the actions to $0$ and $r>0$. With action weights $w=e^L$
+and $1$, where $L\in\R$, the minimum of $w e_g(0)+e_g(r)$ is
+\begin{equation}\label{eq:pair-support}
+ f(r,L)=\mathcal B_w(r)=r^2\int\frac{w\phi(y)\phi(y-r)}
+ {w\phi(y)+\phi(y-r)}\,dy .
+\end{equation}
+For isotropic Gaussian noise, measure distances in noise
+standard deviations and squared errors in units of noise
+variance. The common density in perpendicular directions
+integrates to one. The fraction in \eqref{eq:pair-support} has
+log-convex reciprocal $e^{-L}/\phi(y)+1/\phi(y-r)$ in $(y,r,L)$.
+By Prékopa's theorem~\cite[Theorem~6]{pre}, $f/r^2$ and hence
+$f$ are log-concave in $(r,L)$ for $r>0$. We can also interpolate
+in the squared distance with less weight on observations near
+an action, as in Appendix~\ref{sec:path-gap}.
+
+\begin{lem}[Interpolation in the squared distance]\label{lem:binary-comparison}
+Place the actions at $-d/2,d/2$ for $d>0$. For $L\in\R$ and $c_1,c_2\ge0$ let
+$\ell_i(y)=\phi(y)/(1+c_i e^{-y^2})$ and put
+$m(y)=e^L\ell_1(y+d/2)$, $n(y)=\ell_2(y-d/2)$.
+The minimum weighted risk is $B(d,L)=d^2\int mn/(m+n)\,dy$,
+which equals $\mathcal B_{e^L}(d)$ when $c_1=c_2=0$.
+For $q=d^2$ the function
+\[
+ \mathcal F(q,L)=\log\big(B(\sqrt q,L)/\sqrt q\big)+q/8
+\]
+is jointly concave in $(q,L)$ and increasing in $q$ on
+$q>0,\ e^{q/4}\ge\max(c_1e^{-L},c_2e^L)$.
+\end{lem}
+\begin{proof}
+Set $z=d\,y$ and $u=z^2/(2q)$. Then $e^{\mathcal F}$ is the
+integral against $dz/\sqrt{2\pi}$ of the reciprocal of
+\[
+ e^{u+z/2}(e^{-L}+c_2 e^{-q/4-2u})
+ +e^{u-z/2}(1+c_1e^{-L-q/4-2u}).
+\]
+With $u$ as a variable, the denominator is a sum of exponentials of
+affine functions, hence log-convex. Both terms have the form
+$Ae^u+Be^{-u}$ with $A\ge B\ge0$ on the stated domain, so they
+are nondecreasing for $u\ge0$. Substituting the convex function
+$z^2/(2q)$ preserves log-convexity. Prékopa's theorem gives
+concavity of $\mathcal F$. Increasing $q$ decreases $u$ and
+$e^{-q/4}$, so the reciprocal increases.
+\end{proof}
+
+At fixed $L$, concavity extends lower bounds on $\mathcal F$
+between two squared distances. For any $h$ with
+$0<\int h^2(1/m+1/n)\,dy<\infty$, Cauchy--Schwarz gives
+\begin{equation}\label{eq:one-test}
+ B(d,L)\ge \frac{d^2(\int h\,dy)^2}{\int h^2(1/m+1/n)\,dy}.
+\end{equation}
+Equality holds for $h=mn/(m+n)$. This suggests concentrating
+$h$ where the densities overlap. For a sum of Gaussians,
+completing the square gives both integrals (Section~\extref{sup:binary}).
+The next lemma compares equal and unequal action weights.
+
+\begin{lem}[Comparison with equal action weights]\label{lem:weight-change}
+For $d>0$ and $L\in\R$, the cost in \eqref{eq:pair-support} satisfies
+\[
+ \mathcal B_{e^L}(d)\ge e^{L/2-L^2/(2(d^2+4))}\mathcal B_1(d).
+\]
+More generally, let $\psi>0$ be even with
+$(\log\psi)''\ge-\kappa$ for some $\kappa>0$. Whenever
+$\mathcal Z_d(L)=\int_\R e^{-u^2/(2d^2)}\psi(u-L)\,du$ is finite,
+\[
+ \mathcal Z_d(L)\ge e^{-L^2/(2(d^2+1/\kappa))}\mathcal Z_d(0),
+\]
+with equality for $\psi(u)=e^{-\kappa u^2/2}$.
+\end{lem}
+\begin{proof}
+Setting $r=d$ and $u=d(y-d/2)$ in \eqref{eq:pair-support} gives
+$\mathcal B_{e^L}(d)=\tfrac12 d e^{L/2}\phi(d/2)\mathcal Z_d(L)$
+with $\psi(u)=\operatorname{sech}(u/2)$. Since
+$(\log\psi)''=-\psi^2/4\ge-1/4$, it suffices to prove the
+second claim. Put $K_L(u)=e^{-u^2/(2d^2)}\psi(u-L)$. For
+any shift $s$, the bound on $(\log\psi)''$ gives
+\[
+ \log\frac{K_L(u+s)}{K_0(u)}\ge -s^2/(2d^2)-\kappa(L-s)^2/2-su/d^2+(s-L)(\log\psi)'(u).
+\]
+The last two terms are odd. At $u$ and $-u$ the arithmetic
+mean of the two ratios is at least their geometric mean, hence
+at least the exponential of the constant part. Integrating
+against the even function $K_0$ gives
+$\mathcal Z_d(L)\ge e^{-s^2/(2d^2)-\kappa(L-s)^2/2}\mathcal Z_d(0)$.
+The exponent is largest at $s=Ld^2/(d^2+1/\kappa)$. For the
+stated Gaussian this shift makes the ratio constant, giving equality.
+\end{proof}
+
+\subsection{Risk curvature and the spacing of actions}\label{sec:curvature}
+
+If two actions a distance $d$ apart have risk at most $p$, then
+$\mathcal B_1(d)\le2p$ by \eqref{eq:pair-support}. For $p>0$
+this allows arbitrarily small $d$, since estimating both actions
+by the first gives $\mathcal B_1(d)\le d^2$. To separate local
+minima of $e$, we prove strict convexity between nearby actions
+of low risk.
+
+\begin{lem}[Curvature of the risk between two actions]\label{lem:separation-test}
+Let $g$ be measurable with at most linear growth. For $\lambda>1$
+set $\chi=\sqrt{\lambda-1}$, $I_j(\chi)=\int_0^\infty t^j e^{-\chi t-t^2/2}\,dt$
+for integers $j\ge0$ and $c_\lambda=-2+4\chi I_0(\chi)$.
+Then $e''+\lambda e\ge c_\lambda$. For any $\lambda>0$ and
+$E\in C^2([s,t])$ with $E''+\lambda E\ge c$, every nonnegative
+solution of $\psi''+\lambda\psi=0$ on $[s,t]$ gives
+\begin{equation}\label{eq:risk-comparison}
+ [\psi E'-\psi'E]_s^t\ge c\int_s^t\psi(u)\,du .
+\end{equation}
+Suppose $\lambda>1$, $0<\delta\le d_{\max}$,
+$\delta<\pi/\sqrt\lambda$, $c_\lambda>\lambda p$ and
+$\min\{\mathcal B_1(\delta),\mathcal B_1(d_{\max})\}>2p$.
+On every interval of length at most $d_{\max}$ with endpoint
+risks at most $p$, the risk $e$ is strictly convex.
+\end{lem}
+\begin{proof}
+With $\Delta_g=g(s+Z)-s$, differentiation at fixed observation
+and completion of the square give
+\[
+ e''(s)+\lambda e(s)=2+\E[(Z^2+\chi^2)\Delta_g^2-4Z\Delta_g]
+ \ge 2-4\E\frac{Z^2}{Z^2+\chi^2}=c_\lambda .
+\]
+Indeed, integrating $e^{-\chi t}\E\cos(tZ)$ over $t\ge0$
+in either order gives $I_0(\chi)=\E[\chi/(\chi^2+Z^2)]$ since
+$\E\cos(tZ)=e^{-t^2/2}$. Integrating
+$(\psi E'-\psi'E)'=\psi(E''+\lambda E)\ge c\psi$
+gives \eqref{eq:risk-comparison}.
+
+By log-concavity, $\mathcal B_1(d)>2p$ for $\delta\le d\le d_{\max}$.
+An interval of length at most $d_{\max}$ with both endpoint risks
+at most $p$ must therefore have length less than $\delta$.
+Let $s_0$ be its midpoint.
+Since $\delta<\pi/\sqrt\lambda$, the function
+$\psi(s)=\cos(\sqrt\lambda(s-s_0))$ is positive on this interval.
+Set $E=e-c_\lambda/\lambda$ and $w=E/\psi$.
+By \eqref{eq:risk-comparison} on each subinterval,
+$\psi^2w'=\psi E'-\psi'E$ is nondecreasing. Hence $w'$ cannot
+change from positive to negative, so $w$ attains its maximum
+at an endpoint. There $w<0$ since $p<c_\lambda/\lambda$.
+Thus $e''\ge c_\lambda-\lambda e>0$ throughout the interval.
+\end{proof}
+
+Under these hypotheses, distinct local minima of risk at most
+$p$ lie more than $d_{\max}$ apart. So do actions in different
+components of $\{e\le p\}$, since convexity would put the
+interval between them in this set. Section~\ref{sec:accurate-actions}
+uses this separation to select one test action per component,
+with estimates from Sections~\extref{sup:binary} and~\extref{sup:gaps}.
+Appendix~\ref{app:passage} bounds $I_0$ using the positivity
+of $I_3$ and $I_4$.
+
+\paragraph{An action between two others.}
+Suppose $u<t<v$ and $e(u),e(v)\le p$. To decide whether $t$
+can minimize the stage cost, we compare the risk at $t$ with
+the saving in control cost. Write $\E_t$ for expectation under
+$Y=t+Z$ and $x_+=\max(x,0)$. Projection onto $[u,t]$ cannot
+increase the error at $u$ and leaves an error of magnitude at
+most $(t-g(Y))_+$ at $t$. Applying \eqref{eq:pair-support} to
+$u,t$ and using symmetry of the noise for $t,v$ gives, for
+$w_1,w_2>0$,
+\[
+ \E_t[(t-g(Y))_+^2]\ge[\mathcal B_{w_1}(t-u)-w_1e(u)]_+
+ \quad\text{and}\quad
+ \E_t[(g(Y)-t)_+^2]\ge[\mathcal B_{w_2}(v-t)-w_2e(v)]_+ .
+\]
+The left sides sum to $e(t)$, so we can add these lower bounds.
+
+For an upper bound, put $r=t-u$ and $s=v-t$. Choosing $u$ with
+probability $s/(r+s)$ and $v$ otherwise gives mean $t$ and
+variance $rs$. The expected stage cost at $x$ is at most
+$a(x-t)^2+ars+p$. If $t$ minimizes the stage cost at $x$, it
+must cost no more, so $e(t)\le p+ars$. Taking $w_1=w_2=w>0$
+gives
+\begin{equation}\label{eq:intermediate-action}
+ \mathcal B_w(r)+\mathcal B_w(s)\le 2wp+e(t)\le(1+2w)p+ars .
+\end{equation}
+For $r+s\le2D$ the right side is largest at $r=s=D$. If the
+left side is also smallest there over the gaps under consideration,
+then $2\mathcal B_w(D)>(1+2w)p+aD^2$ excludes every such
+intermediate action, even in a tie. Proposition~\extref{prop:balance}
+verifies the minimum at equal gaps for the range used to
+exclude a third minimizing action at a switch in
+Section~\ref{sec:short}.
+
+\paragraph{Risk near a fixed action.}
+As two actions approach each other, $\mathcal B_w$ tends to
+zero. For small displacements from $z$ we use $e'(z)$ and the
+weighted risk at $z$. Set $g_z(y)=g(z+y)-z$ and, for a
+measurable weight $\rho\colon\R\to[0,1]$, write
+\[
+ E(t)=e(z+t)=\E[(g_z(t+Z)-t)^2]
+ \quad\text{and}\quad \xi=\E[\rho(Z)g_z(Z)^2].
+\]
+In the notation of Section~\ref{sec:risk-diagnostics},
+$\xi=E_{\rho(\cdot-z)}(z)$. In these coordinates the ratio
+of the observation densities for $z+t$ and $z$ is
+$D(y)=\phi(y-t)/\phi(y)=e^{ty-t^2/2}$. Put $U=D-1$ and
+$\Lambda(y)=D(y)-ty-b\rho(y)$ for $b\in\R$.
+If $\Lambda>0$ almost everywhere and $U^2/\Lambda$ is
+integrable against $\phi$, then
+\begin{equation}\label{eq:pooled-band}
+ E(t)-tE'(0)=b\xi+t^2\left(1-\int\frac{U^2}{\Lambda}\phi\,dy\right)
+                 +\int \Lambda(g_z-tU/\Lambda)^2\phi\,dy .
+\end{equation}
+Indeed $E'(0)=\int(yg_z^2-2g_z)\phi\,dy$, so subtracting
+$tE'(0)+b\xi$ from $E(t)$ leaves
+$t^2+\int(\Lambda g_z^2-2tUg_z)\phi\,dy$. Completing the
+square gives \eqref{eq:pooled-band}, whose last term is nonnegative.
+
+\begin{prop}[Risk at a nearby action]\label{prop:translation}
+For $T=t^2\le1/2$ we have $E(t)-tE'(0)\ge T-T^2$.
+\end{prop}
+\begin{proof}
+Take $b=0$ and write $\Lambda_0(y)=D(y)-ty\ge1-T/2$ by $e^x\ge1+x$.
+To approximate $U/\Lambda_0$, put $q(y)=ty/(1+T)$.
+At $y=Z$ we have $\E[Uq]=\E[\Lambda_0 q^2]=T/(1+T)$, so
+\[
+ \E\frac{U^2}{\Lambda_0}=\frac{T}{1+T}+\E\frac{(U-\Lambda_0 q)^2}{\Lambda_0}
+ \le\frac{T}{1+T}+\frac{(1-T+T^2)e^T-1}{(1-T/2)(1+T)^2}.
+\]
+To evaluate the squared remainder we used $D(y)\phi(y)=\phi(y-t)$
+and $D(y)^2\phi(y)=e^T\phi(y-2t)$. The last numerator equals
+$T^2\mathcal S(T)$, where $\mathcal S(T)=\sum_{j\ge2}(j-1)^2T^{j-2}/j!$.
+For $0\le T\le1/2$, $\mathcal S(T)\le\mathcal S(1/2)<1\le(1-T/2)(1+T)$,
+so the integral is at most $T$. Substitution in \eqref{eq:pooled-band}
+gives the result.
+\end{proof}
+
+\paragraph{Locating a minimizing action.}
+Fix $z$ with $e'(z)=0$ and set $E(u)=e(z\pm u)$ with a
+fixed sign. If $z\pm t$ minimizes the stage cost at $x$ for
+$t\ge0$, then $H(x)=E(t)+E'(t)^2/(4a)$ by \eqref{eq:station}.
+Thus a bound on $H(x)$ constrains both the risk and its slope.
+Suppose $r=\alpha-E(0)>0$ and $E''+\omega^2(E-\alpha)\ge0$ on
+$[0,t]$, where $\omega>0$ and $\theta=\omega t\in[0,\pi]$.
+Since $E'(0)=0$, applying \eqref{eq:risk-comparison} to
+$E-\alpha$ with $\psi(u)=\sin(\omega u)/\omega$ gives
+\begin{equation}\label{eq:back-contact}
+ r\le(\alpha-E(t))\cos\theta+E'(t)\sin\theta/\omega .
+\end{equation}
+If $E(t)+E'(t)^2/(4a)<\bar C$, then
+\begin{equation}\label{eq:contact-envelope}
+ \begin{array}{ll}
+ \alpha-r\cos\theta+\omega^2r^2\sin^2\theta/(4a)<\bar C,
+           & \theta\le\pi/2,\\
+ r\le\max\{\bar C-\alpha,2\sqrt{a\bar C}/\omega\},
+           & \theta\ge\pi/2.
+ \end{array}
+\end{equation}
+For $\theta\le\pi/2$, both $\sin(\omega(t-u))/\omega$ and
+$\cos(\omega(t-u))$ are nonnegative on $[0,t]$. Using them
+in \eqref{eq:risk-comparison} gives $E(t)\ge\alpha-r\cos\theta$
+and $E'(t)\ge\omega r\sin\theta\ge0$, proving the first bound.
+For $\theta\ge\pi/2$, use $\cos\theta\le0$ in
+\eqref{eq:back-contact} and apply Cauchy--Schwarz to obtain
+\[
+ r^2\le (E(t)-\alpha)_+^2+E'(t)^2/\omega^2
+ \le (E(t)-\alpha)_+^2+4a(\bar C-E(t))/\omega^2.
+\]
+The last expression is convex in $E(t)\in[0,\bar C]$.
+Since $\alpha>E(0)\ge0$, its endpoint values are
+$4a\bar C/\omega^2$ and $(\bar C-\alpha)_+^2$, proving the
+second bound. If $r$ exceeds the maximum in that bound, then
+$t<\pi/(2\omega)$ and the first bound applies.
+
+\subsection{A continuous Bellman comparison}\label{sec:continuum}
+
+Consider a gap of length $d$ between two test actions.
+At its midpoint either endpoint costs $ad^2/4$ in control
+alone. An intermediate action saves on control, but the fitted
+estimator $g$ must distinguish it from both endpoints. We use
+this tradeoff to bound $H(x)$ throughout the gap.
+
+\begin{defn}[Sites and risk bounds]
+Fix a bounded state interval $I$. A \emph{site} $v$ records
+a test action $z_v$, a local cost bound $\underline h_v\in L^1(I,dG)$,
+a measurable observation weight $\rho_v\colon\R\to[0,1]$ and a
+risk bound $\xi_v\ge0$. We select a list of sites satisfying
+\[
+ E_{\rho_v}(z_v)=\int (g(y)-z_v)^2\ell_v(y)\,dy\le\xi_v,
+ \quad\text{where}\quad \ell_v(y)=\rho_v(y)\phi(y-z_v).
+\]
+The positions $z_v$ range over a bounded interval with a uniform
+positive minimum spacing. In increasing order they divide the
+line into gaps and two exterior half-lines. The sites bordering
+the interval containing $x$ are \emph{incident} to $x$, with
+$x=z_v$ assigned to the interval on its right. For the empty
+list there are no incident sites.
+\end{defn}
+
+\paragraph{The cost between consecutive sites.}
+Section~\ref{sec:curvature} gives local bounds near $z_v$.
+To compare any action $s$ with $z_v$, project $g(y)$ onto the
+segment joining them. Call the resulting risk at $s$ the
+\emph{projected risk} toward $z_v$. Fix $a>0$, $0<c<\bar C$,
+$\lambda>0$ with $\lambda^2\ge4a(\bar C-c)$ and radii $R_v\ge0$.
+Assume that whenever $x\in I$ satisfies $H(x)<\bar C$ and
+$H(x)<\underline h_v(x)$ for every incident site $v$, there
+is a minimizing action $s$ in the same interval as $x$ with
+$e(s)\ge c$ and projected risk at least $c+\lambda(R_v-|s-z_v|)$
+toward each incident site $v$. This bound exceeds $c$ when
+$|s-z_v|<R_v$.
+
+In a gap of length $d=z_v-z_u$ the two bounds are
+$p=c+\lambda(R_u+z_u-s)$ and $q=c+\lambda(R_v+s-z_v)$.
+At $s$ the left projection can err only if $g(y)<s$, the right
+only if $g(y)>s$. Neither increases the error, so $e(s)\ge p+q$.
+Since $p+q$ is constant in $s$, put
+\[
+ m=\max\{c,\,2c+\lambda(R_u+R_v-d)\},\quad b=(m-c)/\lambda,\quad
+ I_{uv}=[z_u+R_u-b,z_v-R_v+b].
+\]
+Solving $p,q\le m$ for $s$ gives $I_{uv}$, which is nonempty
+since the two lines meet at height $(p+q)/2\le m$. Outside
+$I_{uv}$ the larger of $p,q$ exceeds $m$ by $\lambda$ times
+the distance to $I_{uv}$. Hence
+\[
+ e(s)\ge\max\{c,p,q,p+q\}=m+\lambda\operatorname{dist}(s,I_{uv}).
+\]
+
+To bound $H(x)$, add $a(x-s)^2$ and minimize over $s$.
+Projecting $s$ onto the segment from $x$ to the nearest point
+of $I_{uv}$ can only decrease both distances. Put
+$t=\operatorname{dist}(x,I_{uv})$. On the segment, at distance
+$r$ from $I_{uv}$, the bound is $m+a(t-r)^2+\lambda r$,
+minimized at $r=(t-\lambda/(2a))_+$. The minimum is $m+at^2$
+up to $t=\lambda/(2a)$ and then grows linearly from
+$m+\lambda^2/(4a)\ge\bar C$. Including the local bounds and
+the case $H(x)\ge\bar C$ gives $H(x)\ge\underline h_{uv}(x)$
+throughout the gap in $I$, where
+\begin{equation}\label{eq:gap-lower-bound}
+ \underline h_{uv}(x)=\min\{\bar C,\underline h_u(x),\underline h_v(x),m+a\operatorname{dist}(x,I_{uv})^2\}.
+\end{equation}
+On an exterior half-line use $m=c$ and the single local bound.
+Replace $I_{uv}$ by $(-\infty,z_v-R_v]$ at the first site $v$
+or $[z_u+R_u,\infty)$ at the last site $u$. For the empty list
+use $c$. When $2c\ge\bar C$, Appendix~\ref{sec:graph-application}
+uses a simpler rule for gaps. If $d\le R_u+R_v+(2c-\bar C)/\lambda$,
+then $m\ge\bar C$ and the distance term can be omitted. For
+larger $d$, dropping $p+q$ gives the weaker bound with $m=c$
+and $I_{uv}=[z_u+R_u,z_v-R_v]$. Both cases retain the local bounds.
+
+\paragraph{Minimizing over the remaining sites.}
+Integrating over $I$ gives a lower bound $\mathcal D$ on
+$\int_I H\,dG$. Other lists may give a small $\mathcal D$
+by requiring more accuracy than one estimator can achieve.
+Assign weights $w_v\ge0$ and set $U_v=w_v\ell_v$. Add the
+minimum weighted errors $\mathcal B_{uv}(w_u,w_v)$ from
+Section~\ref{sec:risk-diagnostics} for consecutive targets
+$z_u,z_v$ with weighted densities $\ell_u,\ell_v$, then subtract
+$\sum_v w_v\xi_v$. This correction can raise the cost of such
+lists but is nonpositive for the selected list. Each term
+involves at most two consecutive sites, so we can minimize
+independently on either side of a fixed pair.
+
+\begin{thm}[Continuous Bellman comparison]\label{thm:path}
+Under these hypotheses the selected list satisfies
+\begin{equation}\label{eq:bridge}
+ \mathcal C=\mathcal D-\sum_v w_v\xi_v+
+     \sum_{u,v\ {\mathrm{successive}}} (z_v-z_u)^2
+                   \int\frac{U_u U_v}{U_u+U_v}\,dy
+ \ \le\ \int_I H\,dG ,
+\end{equation}
+where $0/0=0$. Fix the data at each candidate site and draw
+an edge $u\to v$ for each allowed consecutive pair subject to
+the position and spacing bounds above. Allow all paths along
+these edges with arbitrary endpoints, including the selected
+list and possibly lists with incompatible risk bounds.
+
+Write $c_{\mathrm{left}}(v)$ and $c_{\mathrm{right}}(v)$ for the
+exterior integrals at a first or last site $v$, respectively.
+Set $c_{\mathrm{node}}(v)=-w_v\xi_v$ and let $c_{\mathrm{edge}}(u,v)$
+be the integral over the gap plus $\mathcal B_{uv}(w_u,w_v)$.
+Assume these costs are bounded. Let $V^{\mathrm{fwd}}(v)$ be the
+infimum over paths ending at $v$ of the cost without the right
+exterior integral. Define $V^{\mathrm{back}}(v)$ over paths starting
+at $v$ by omitting the left exterior integral. Both include the
+site cost at $v$. They are the pointwise greatest functions satisfying
+\begin{equation}\label{eq:bellman}
+\begin{aligned}
+ V^{\mathrm{fwd}}(v)&\le c_{\mathrm{left}}(v)+c_{\mathrm{node}}(v),&
+ V^{\mathrm{fwd}}(v)&\le V^{\mathrm{fwd}}(u)+c_{\mathrm{edge}}(u,v)+c_{\mathrm{node}}(v),\\
+ V^{\mathrm{back}}(u)&\le c_{\mathrm{right}}(u)+c_{\mathrm{node}}(u),&
+ V^{\mathrm{back}}(u)&\le c_{\mathrm{node}}(u)+c_{\mathrm{edge}}(u,v)+V^{\mathrm{back}}(v).
+\end{aligned}
+\end{equation}
+The infimum of $\mathcal C$ over paths containing the edge $u\to v$
+is $V^{\mathrm{fwd}}(u)+c_{\mathrm{edge}}(u,v)+V^{\mathrm{back}}(v)$.
+For paths starting or ending at $v$ the corresponding infima are
+$c_{\mathrm{left}}(v)+V^{\mathrm{back}}(v)$ and
+$V^{\mathrm{fwd}}(v)+c_{\mathrm{right}}(v)$, respectively.
+\end{thm}
+\begin{proof}
+Project $g$ onto each $[z_u,z_v]$. At a shared site $v$, only
+one projection can differ from $z_v$ at any given $y$. Its
+error never exceeds $|g(y)-z_v|$, so the projected risks sum
+to at most $\xi_v$. Thus the pairwise minima sum to at most
+$\sum_v w_v\xi_v$ and $\mathcal C\le\mathcal D\le\int_I H\,dG$.
+
+The spacing and position bounds limit path length, so both
+infima are finite. A path ending at $v$ either starts there or
+arrives along an edge $u\to v$, giving the first row of
+\eqref{eq:bellman}. Conversely, induction along any such path
+bounds every function satisfying that row by the cost up to $v$.
+Reversing the argument gives the second row. A fixed edge
+$u\to v$ joins any path ending at $u$ to any path starting at
+$v$, so their costs can approach their infima independently.
+Fixing just the first or last site leaves one side to minimize.
+\end{proof}
+
+\paragraph{The role of the site weights.}
+For a nonempty list of sites $1,\ldots,n$, allow a separate
+estimator for each consecutive pair. At site $i$ the risks
+for pairs containing $i$, computed with $\ell_i$, must sum
+to at most $\xi_i$. Given a remaining budget $r_i\ge0$ at $i$,
+the least risk for the pair $(i,i+1)$ at $i+1$ is
+$T_{i,i+1}(r_i)$ by \eqref{eq:error-budget}. Start with
+$r_1=\xi_1$. For $i<n$, stop if $r_i<0$ and otherwise set
+\begin{equation}\label{eq:remaining}
+ r_{i+1}=\xi_{i+1}-T_{i,i+1}(r_i).
+\end{equation}
+Since $T_{i,i+1}$ is nonincreasing, induction shows that
+$r_{i+1}$ is the largest possible remainder at $i+1$. Thus the
+separate estimators exist exactly when the recursion reaches $r_n\ge0$.
+
+For such a list put $L_i(r)=V^{\mathrm{back}}(i)+w_i(\xi_i-r)$.
+The contribution of $I\cap[z_i,\infty)$ to $\mathcal D$ is at
+least $L_i(r_i)$. At the last site, \eqref{eq:bellman} gives
+$L_n(r_n)\le c_{\mathrm{right}}(n)-w_nr_n\le c_{\mathrm{right}}(n)$
+since $w_n,r_n\ge0$. For $i<n$, put $j=i+1$ and write
+$\mathcal D_{ij}$ for the integral over the gap. The second
+row of \eqref{eq:bellman} gives
+\[
+ L_i(r_i)\le\mathcal D_{ij}+V^{\mathrm{back}}(j)
+       +\mathcal B_{ij}(w_i,w_j)-w_i r_i
+ \le\mathcal D_{ij}+L_j(r_j),
+\]
+where the last inequality follows from
+$\mathcal B_{ij}(w_i,w_j)\le w_i r_i+w_jT_{ij}(r_i)$ in
+\eqref{eq:error-budget} and the recursion \eqref{eq:remaining}.
+Backward induction proves the claim. The weight $w_i$ is the rate at
+which this lower bound decreases as the available budget grows.
+
+\paragraph{From the path cost to the policy cost.}
+For a policy $(V,\tilde g)$ of finite cost, let $g$ be the
+fitted estimator for $V$ and $p$ the density of $Y$. Since
+$\int_I H\,dG\le J(V,\tilde g)$, an edge cannot occur in the
+selected list if the infimum over paths containing it exceeds
+$J(V,\tilde g)$. Section~\ref{sec:localization} tests spacings
+and endpoints by randomly rounding the list to a path $\Gamma$
+on a finite grid. Suppose that after subtracting a rounding
+margin the adjusted cost satisfies
+$\E_{\mathrm{round}}\mathcal C(\Gamma)\le\int_I H\,dG$.
+Let $M$ bound all adjusted costs from below. Applying
+\eqref{eq:ortho} and writing the stage cost as $H(X)$ plus
+the sender's excess cost gives
+\begin{equation}\label{eq:excess-cost}
+ \begin{aligned}
+ J(V,\tilde g)-M\ \ge\
+ &\int p(\tilde g-g)^2\,dy+
+   \E[a(X-V)^2+e_g(V)-H(X)]\\
+ &+\int_{I^c} H\,dG+\E_{\mathrm{round}}[\mathcal C(\Gamma)-M].
+ \end{aligned}
+\end{equation}
+All four terms are nonnegative. In particular,
+$\E_{\mathrm{round}}\mathcal C(\Gamma)\le J(V,\tilde g)$.
+If every path failing at least one test costs more than
+$J(V,\tilde g)$, the rounded path must pass all the tests with
+positive probability, even if $V$ is not a best response.
+
+\subsection{The cost of crossing a switch}\label{sec:regret}
+
+The second term in \eqref{eq:excess-cost} measures the saving
+from replacing $V$ by a best response $S(X)$ while keeping $g$
+fixed. To relate this saving to the jumps of $S$, write
+$C(x,v)=a(x-v)^2+e_g(v)$ and fix switches $x_1<\cdots<x_n$
+of $S$, with limiting actions $\ell_j=S(x_j-)$, $r_j=S(x_j+)$
+and jump sizes $\Delta_j=r_j-\ell_j$. Since the actions tie at
+$x_j$, their cost difference at $x$ is
+$C(x,r_j)-C(x,\ell_j)=2a\Delta_j(x_j-x)$.
+Let $d_j(x,v)$ be the fraction of $[\ell_j,r_j]$ between $S(x)$
+and $v$, taking $S(x_j)=\ell_j$. By monotonicity this is the
+fraction below $v$ for $x\le x_j$ and above $v$ for $x>x_j$.
+The mean $m_j=\E[d_j(X,V)]$ bounds the probability of a full
+crossing, for which $d_j=1$.
+
+A crossing near $x_j$ can cost little, but a density bound
+$\gamma\le D_0$ gives $\Pr(|X-x_j|\le t)\le2D_0t$. More generally,
+let $\nu$ be a finite measure of mass $m$ on $[0,L]$, allowing
+$L=\infty$. If $\nu([0,t])\le Kt$ on this interval for some
+$K>0$, then for every nonnegative nonincreasing $h$,
+\begin{equation}\label{eq:initial-intervals}
+ \int h\,d\nu\le K\int_0^L h(t)\,dt
+ \quad\text{and}\quad
+ \int t\,d\nu(t)\ge\frac{m^2}{2K}.
+\end{equation}
+The superlevel sets of $h$ are initial intervals, giving the
+first bound by integration. For $b=m/K$ we have $b\le L$
+since $m\le KL$ when $L$ is finite. Applying the first bound
+to $(b-t)_+$ gives $\int t\,d\nu\ge bm-Kb^2/2=m^2/(2K)$.
+
+\begin{thm}[Cost of crossing several switches]\label{thm:mistakes}
+If $X$ has density $\gamma$ bounded by $D_0$, then
+\begin{equation}\label{eq:regret}
+ \E[C(X,V)-H(X)]\ge
+ 2a\sum_j\Delta_j\E[|X-x_j|d_j(X,V)]
+ \ge \frac{a}{2D_0}\sum_j\Delta_j m_j^2 .
+\end{equation}
+With $D=\|\sum_j\gamma(x_j+\cdot)\|_\infty$, we also have
+$\E[C(X,V)-H(X)]\ge a(\min_j\Delta_j)(\sum_j m_j)^2/(2D)$.
+\end{thm}
+\begin{proof}
+For $v>S(x)$, the product $|x-x_j|d_j(x,v)$ can be positive
+only if $x_j>x$ and $\ell_j<v$. Starting with $s=v$, replace
+$s$ by $\ell_j$ at these switches from right to left. Since
+$\ell_j$ minimizes the stage cost at $x_j$,
+\[
+ C(x,s)-C(x,\ell_j)
+ = C(x_j,s)-H(x_j)+2a(x_j-x)(s-\ell_j)
+ \ge 2a(x_j-x)\Delta_j d_j(x,v).
+\]
+At the first step $s-\ell_j\ge\Delta_j d_j(x,v)$ by definition.
+At each later step $s$ is the left limit at a switch farther
+right, so $s\ge r_j$ by monotonicity. For $v<S(x)$ take the
+switches with $x_j<x$ and $r_j>v$ from left to right, replacing
+$s$ by $r_j$. The cost differences telescope and the final
+cost is at least $H(x)$. Taking expectations proves the first
+inequality.
+
+The measure $\nu_j(A)=\E[d_j(X,V)\ind_{\{|X-x_j|\in A\}}]$
+has mass $m_j$. Since $d_j\le1$, $\nu_j([0,t])\le2D_0t$,
+so \eqref{eq:initial-intervals} gives
+$\E[|X-x_j|d_j(X,V)]\ge m_j^2/(4D_0)$, proving the second
+inequality. For the last bound replace each $\Delta_j$ by
+$\min_j\Delta_j$ and apply \eqref{eq:initial-intervals} to
+$\sum_j\nu_j$, since
+$\sum_j\nu_j([0,t])\le\int_{-t}^t\sum_j\gamma(x_j+u)\,du\le2Dt$.
+\end{proof}

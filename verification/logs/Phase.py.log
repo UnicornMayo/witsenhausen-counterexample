@@ -1,0 +1,25 @@
+Python 3.12.16 python-flint 0.9.0
+PASS authenticated inputs 176 23bd699c16e4e30f9c81975b71ce4d4cc432784002ff14ce72cd5988fe15f5bc
+PASS nine panels cut 0 lower bound on 3.8 times speed 191312176719693/50000000000000
+PASS nine panels cut 1 lower bound on 3.8 times speed 386415212754687/100000000000000
+PASS central trial ranges, speeds, eight cut tolerances
+PASS endpoint margin strictly greater than .00003105
+PASS endpoint margin strictly greater than .0000027
+Common reconstruction for shifts of at most 1e-11, including zero
+E.3 source displacement bound [1.000000000000e-11 +/- 1e-28]
+log mass bounds [-0.5537964905428 +/- 3.11e-14] [2.201481376323 +/- 2.93e-14]
+log mass bounds [0.7650068472055 +/- 2.03e-14] [4.383613164799 +/- 3.64e-13]
+log mass bounds [1.747862416952 +/- 4.30e-13] [5.764474139493 +/- 4.04e-13]
+log mass bounds [2.700953189652 +/- 8.44e-14] [8.517431215836 +/- 2.86e-14]
+tail ratio [0.01856346549671 +/- 9.61e-17]
+tail ratio [0.001166742774224 +/- 1.22e-16]
+gain, normalized gain, tie [6.928000000000e-13 +/- 3e-30] [7.274400000007e-11 +/- 7.23e-25] [8.569600000000e-12 +/- 3e-28]
+site/trial allowance, force allowance [6.688839540581e-5 +/- 4.00e-18] [0.0001337765230548 +/- 1.21e-17]
+site/trial allowance, force allowance [1.922369399989e-8 +/- 2.35e-21] [3.817963119978e-8 +/- 4.69e-21]
+short completion debit per mass [0.05760000000576 +/- 2e-19]
+PASS elementary tilted-source debits
+PASS nine panels, wing length, max e0 e1 4 [0.0032338757 +/- 1.04e-11] [0.0070312469 +/- 2.58e-11]
+PASS nine panels, wing length, max e0 e1 3 [0.0042087623 +/- 3.62e-13] [0.0085404550 +/- 4.97e-11]
+PASS central max e0 e1 e2 e3 [0.00017099152 +/- 4.43e-12] [0.00032715462 +/- 3.16e-13] [0.00050348221 +/- 2.41e-12] [0.0021468957 +/- 2.63e-11]
+PASS direct moment and trace bounds, 61 updates
+PASS four-cut phase inputs for both source comparisons

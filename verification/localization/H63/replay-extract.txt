@@ -1,0 +1,47 @@
+Wed Dec 16 15:31:33 UTC 2026
+3.12.16 (main, Dec  8 2026, 22:22:07) [Clang 23.1.3 ] 0.9.0
+PASS 405 files in SHA256SUMS
+PASS 176 files in retained/verification/manifest.sha256
+PASS 169 files in retained/verification/additional.sha256
+weight [960, -270, 30, -1] first 765 second 1549125 reciprocal bound 17/45 risk threshold 46/135
+Ordered graph table 34205 7e6b3b6f46af79f92cf9482d8adf5c738ba0634b6b79531f60d56519b2abbba0 PASS full integer input regeneration
+short transitions 40043520 + 7152640 = 47196160 charge 26884416800000
+minimum 166454620607747342 least violation 166934107857570737 in 1e-18
+
+Checking checks/SuccessorEarly.py
+SuccessorEarly.py 797bf77c20995f80f0a64f56a42773f83622b7286292ed55eed762554daa24ac flint 0.9.0 bits 208
+odds degree 16 Taylor terms 16 reciprocal terms 8 half terms 8
+PASS gap, movement, width and short-side arithmetic given H63 and extension inputs
+matched offset and price multiplier 0 [1.008488811 +/- 1.21e-10]
+matched offset and price multiplier [0.5200000000 +/- 3e-15] [1.008579084 +/- 3.32e-11]
+PASS three-action distances, relative losses and differential comparisons
+cosine ratio, slope and cap margin [0.4278581298 +/- 3.74e-12] [0.4308249851 +/- 2.12e-11] [0.0007364423438 +/- 5.01e-14]
+height on full interval [0.3446599289 +/- 3.23e-11]
+row 1 L [1.493355524 +/- 3.36e-10] [5.620776768 +/- 6.31e-11] s [3.926804399 +/- 5.69e-11] [6.043564812 +/- 2.69e-12]
+C [0.03478787199 +/- 1.26e-12]
+upper derivative of conditional location mean [0.9509231598 +/- 3.56e-11]
+node taper lower [0.4083096558 +/- 3.54e-12]
+occupation adjacent radii 2 [0.001313738236 +/- 4.13e-13]
+spacing adjacent radii 2 [0.004322827085 +/- 7.05e-14]
+row 2 L [2.908973863 +/- 3.93e-10] [8.521144615 +/- 2.80e-10] s [3.594344042 +/- 2.98e-10] [5.747994669 +/- 3.85e-10]
+C [0.02933795488 +/- 4.57e-12]
+upper derivative of conditional location mean [0.9724799529 +/- 4.55e-11]
+node taper lower [0.5556525121 +/- 1.83e-11]
+occupation adjacent radii 2 [0.0009904411172 +/- 1.88e-14]
+spacing adjacent radii 2 [0.004012459096 +/- 3.72e-13]
+PASS 3 radius nodes, charged > .00099, spacing failure > .00401
+PASS mass > .0035 and center error < .1690 with allowance, > .005 and < .1686 at a minimum
+
+Checking verification/methods/Moments.py
+row 1 degree 15 Mills 3789/10000 terms 106 remainder below 19402 billionths
+Mills input 3789/10000 row .528 0 floor in millionths 318
+Mills input 3789/10000 row .5855 -.165 floor in millionths 254
+row 2 degree 5 Mills 3789/10000 terms 84 remainder below 75216 billionths
+Mills input 3789/10000 row 0 0 floor in millionths 1799
+row 1 degree 15 Mills 379/1000 terms 106 remainder below 30136 billionths
+Mills input 379/1000 row .528 0 floor in millionths 824
+Mills input 379/1000 row .5855 -.165 floor in millionths 760
+row 2 degree 5 Mills 379/1000 terms 84 remainder below 75215 billionths
+Mills input 379/1000 row 0 0 floor in millionths 2240
+PASS exact rational coefficients, full-line remainder < 0.0001 and contact consequences
+PASS arithmetic for full

@@ -1,0 +1,164 @@
+\section{Gaussian pair measurements from finitely many moments}
+\label{sec:compactpair}
+
+For an ordinary minimum of the quadratic team, differentiation of the sender cost with the receiver held fixed gives
+\(2a(S(x)-x)+e'(S(x))=0\) almost surely.
+Here \(e(s)=\mathbb E[(s-g(s+Z))^2]\), the noise \(Z\) is standard normal and \(g\) is the posterior mean for the entire law. One can integrate this equation over all ranks on one side of a cut. The resulting force depends principally on the adjacent signal populations. We give a finite moment bound on the effects of within-population variation, then bound the error from the other populations. No stationarity hypothesis is needed for these two estimates.
+
+\subsection{A uniform comparison to two atoms}
+
+Denote the signal populations by \(\mathcal A,\mathcal B\), with masses \(M,N>0\), means \(0,d\) and conditional draws \(U,d-V\), respectively. The second displacement is reflected. Let \(e_{\mathcal D}\) use the posterior mean for measure \(\mathcal D\). Put
+\[
+ T=\int e'_{\mathcal A+\mathcal B}(s)\,d\mathcal A(s),\quad
+ L=e_{\mathcal A+\mathcal B}(0)-e_{\mathcal A}(0),\quad
+ R=e_{\mathcal A+\mathcal B}(d)-e_{\mathcal B}(d).
+\]
+A subscript \(0\) replaces both measures by atoms with unchanged masses and means.
+
+
+Take \(\ell=\log(M/N)\), \(|U|,|V|\le h=.364\) and the moment rows of Appendix~\ref{app:sources}. The quantities needed in the first contraction are \(T/T_0,L/L_0,R/R_0\). We derive both the initial bounds and the signed refinements of these ratios.
+\paragraph{Common measure.}
+Set \(x=y,\ w=d-y,\ z=y-d/2\). With \(\phi\) the standard normal density, normalize
+\[
+ \frac{M\phi(x)N\phi(w)}{M\phi(x)+N\phi(w)}\,dy
+\]
+to probability \(\nu\) and denote the original total by \(Z_0\). Brackets and norms denote expectation and root mean square under \(\nu\). In \(z\) coordinates the density is proportional to \(e^{-z^2/2}/(2\cosh((dz-\ell)/2))\).
+Use
+\[
+ \alpha=(1+e^{\ell-dz})^{-1},\quad \beta=1-\alpha,\quad
+ A=\mathbb E e^{xU-U^2/2},\quad B=\mathbb E e^{wV-V^2/2},
+\]
+and write \(a_1=A-1,\ b=A',\ c=A'',\ f=B-1,\ k=B',\ q=B''\), with primes in the respective arguments. Put
+\[
+ r=\beta a_1+\alpha f,\quad \Delta=f-a_1,\quad
+ D=d(xw-1),\quad P=1-w(x+d),\quad Q=1-x(w+d).
+\]
+The three point values, multiplied respectively by \(1,M,N\) and divided by \(Z_0\), are
+\(\langle D\rangle,\langle dw\rangle,\langle dx\rangle\).
+
+In this same normalization the differences from the point values are averages of linear terms plus exact remainders. For the first two quantities the integrands are
+\begin{align*}
+ F_T&=D(\alpha a_1+\beta f)+Pb+wc+Qk+xq,\\
+ F_L&=dw\beta\Delta-(d+w)k+q+xb-c,\\
+ (1+r)E_T&=-D\alpha\beta\Delta^2+\Delta[\beta(Pb+wc)-\alpha(Qk+xq)]+2dbk-ck-bq,\\
+ (1+r)E_L&=(xb-c)\Delta/A-rF_L .
+\end{align*}
+Obtain \(F_R,E_R\) by interchanging the populations, \(x,w\) and \(\alpha,\beta\).
+
+Indeed at a test \(s\) integrate the posterior expectations of
+\((W-s)(W-y)\) and \((W-s)[(y-s)(W-y)-1]\) against \(\phi(y-s)\) for the error and its derivative, where \(W\) is a posterior draw. The first identity follows by Gaussian integration by parts using the posterior variance derivative formula. Differentiate it for the second, dropping a term of zero integral. The derivative kernel is antisymmetric, so only the pair with the other population remains. The full integrands for \(T,L\) have common denominator \(1+r\) and numerators
+\[
+ DAB+B(Pb+wc)+A(Qk+xq)+2dbk-ck-bq,\qquad
+ dw B-(d+w)k+q+B(xb-c)/A.
+\]
+Subtracting the atoms gives the formulas above.
+
+\paragraph{Linear terms.}
+The identity \(d\langle\alpha p\rangle=\langle wp+p'\rangle\) follows by integration by parts in \(y\). It replaces \(F_T\) by the sum of
+\[
+ x(w^2-1)a_1-dwb+wc
+\]
+and its reflection. It replaces \(F_L\) by
+\[
+ -(xw+1)a_1+db-c
+\]
+minus its reflection. In particular \(\langle F_R\rangle=-\langle F_L\rangle\). The Gaussian tails justify the integrations for the given compact supports.
+
+Use \(u=1/d,\ \xi=z/d,\ X=x/d=1/2+\xi,\ Y=w/d=1/2-\xi\).
+Put \(H_0=1,\ H_1=X,\ H_{j+1}=XH_j-ju^2H_{j-1}\).
+For \(j\ge2\) the contribution with coefficient \(m_j=d^j\mathbb E U^j/j!\) to \((a_1,b/d,c/d^2)\) is
+\[
+ m_j(H_j,\ ju^2H_{j-1},\ j(j-1)u^4H_{j-2}),
+\]
+by the Hermite generating function. Thus the first population contributes \(m_j\) times the averages of
+\begin{align*}
+ T_j&=(Y^2-u^2)H_{j+1}-ju^2Y H_j-ju^4H_{j-1},\\
+ L_j&=(j-1)u^2 H_j-YH_{j+1}
+\end{align*}
+to the linear parts divided by \(d^3,d^2\). Average before multiplying by the uncertain moments. Use bounds on the moduli of the moments \(v_i,b_i,f_i h^{j-4}\) at \(j=2,3,j\ge4\), respectively, keeping even moments nonnegative. Reflect for the other population.
+
+\paragraph{Nonlinear terms.}
+The following inequalities depend on the support and the source law only through the displayed norms and the bounds \(A,B\ge e^{-\eta}\) where \(\eta=.005\) by Jensen. Set \(C=e^\eta\). For population \(A\) write
+\begin{align*}
+ a_A&=\|a_1\|,\quad t_A=\|\xi a_1\|,\quad b_A=\|b/d\|,\quad c_A=\|c/d^2\|,\\
+ I_A&=\|X b/d\|+c_A,\qquad O_A=\|(1+X)b/d\|+c_A,\\
+ P_A&=\|(u^2-Y(X+1))b/d\|+\|Y c/d^2\|,
+\end{align*}
+and reflect to define the \(B\) quantities. Use \([s,t]_2=\sqrt{s^2+t^2}\) and put
+\[
+ r_*=[a_A,a_B]_2,\quad p_*=[a_A+\eta,a_B+\eta]_2,\quad
+ t_*=[t_A+\eta\|\xi\|,t_B+\eta\|\xi\|]_2 .
+\]
+These bound \(\|r\|,\|\Delta\|,\|\xi\Delta\|\), respectively. For the last two, the difference is unchanged on adding \(\eta\) to both functions, making both nonnegative. Since \(|D|/d^3\le1/4+\xi^2\), Cauchy--Schwarz yields
+\begin{align*}
+ |\langle E_T\rangle|/d^3&\le C\left[(p_*^2/4+t_*^2)/4+p_*[P_A,P_B]_2+2b_A b_B+b_A c_B+c_A b_B\right],\\
+ |\langle E_L\rangle|/d^2&\le C\left[(Cp_*+r_*)I_A+r_*(p_*/2+t_*+O_B)\right].
+\end{align*}
+For example, the square of a pointwise convex combination of two signed functions is at most the sum of their squares. This gives the term with \(P_A,P_B\). Exchange populations for the remaining bound.
+
+\paragraph{Uniform series tail.}
+Use degree \(K=10\). On a rectangle let \(d_-,d_+\) enclose \(d\) and \(e\) bound \(|\ell|\). Each of \(a_1,b,c\), truncated by moment order \(K\), has remainder of norm at most
+\begin{equation}
+ G=\frac{f_i h^{K-3}}{1-h}\exp(d_+/2+e/d_++1/2)
+ \label{eq:cp-tail}
+\end{equation}
+also after multiplication by \(\xi\) or \(\xi^2\).
+
+To prove this, the \(\nu\) mean \(\mu\) of \(z\) has modulus at most \(|\ell|/d\), by pairing about zero and then about \(\ell/d\). Every exponential tilt \(e^{vz}\nu\) after normalization is dominated for convex expectations by a normal with the same mean and variance parameter one. Indeed its density ratio to that normal is log concave and the densities have equal mass and first moment. Hence their difference, unless zero, has two crossings with positive sign between them. Subtract the chord at the crossings from the convex function. In particular the tilted variance is at most one. Integrating the first two log moment derivatives bounds the tilted mean in modulus by \(|\mu|+|v|\) and gives \(\langle e^{vz}\rangle\le e^{v\mu+v^2/2}\).
+
+For complex \(|t|=1\), set \(v=2\Re t\). The tilted fourth moment is bounded by \(m^4+6m^2+3<d_-^4\) for \(m=e/d_-+2\) on the rectangles below. Thus \(\|\xi^j e^{tx-t^2/2}\|\le \exp(d_+/2+e/d_++1/2)\) for \(j=0,1,2\), since \(-\Re(t^2)=1-v^2/2\) and \(d_-^2>2e\). Cauchy's formula on the unit circle bounds each coefficient by the same norm. For \(b,c\), use the coefficients one or two orders earlier. Summing the moment bounds from \(K+1\) proves \eqref{eq:cp-tail}.
+
+In the norms use the triangle inequality over the \(K\) terms. Square each polynomial before taking its expectation and square root. For the tail with polynomial multiplier of degree at most two use \(G\) times the sum of absolute coefficients, taking \(3\) for \(u^2-Y(X+1)\). Include factors \(u,u^2\) for the normalized derivatives. For the integrated linear terms the tail bounds, per population, are
+\[
+ G\bigl(\|X(Y^2-u^2)\|+(u+u^2)\|Y\|\bigr),\qquad
+ G\bigl(\|XY+u^2\|+u+u^2\bigr).
+\]
+
+
+For the site bound \texttt{entry.py} uses a direct estimate of \(\|Y\Delta\|\) in place of \(p_*/2+t_*\). Indeed \(a_1+\eta,f+\eta\ge0\). Thus
+\[
+ \|Y\Delta\|^2\le
+  (\|Y a_1\|+\eta\|Y\|)^2+(\|Y f\|+\eta\|Y\|)^2 .
+\]
+One may use \(\|Y\|\le1/2+\|\xi\|\). The same calculation with \(X\) gives the other site. In computing \(I_A,O_A,P_A\) one may take the norm of each combined polynomial before applying the triangle inequality to its remainder. This keeps the signs of the two derivative terms together.
+
+The point denominators after scaling are \(\langle XY-u^2\rangle,\langle Y\rangle,\langle X\rangle\). By the bound on the mean of \(z\) and the variance bound one, the respective lowers are
+\(1/4-2/d^2-\ell^2/d^4\) and \(1/2-|\ell|/d^2\) for either site. They are positive even at \(d=4.92,|\ell|=8.71\). In the first contraction the three interval numerators for the changes all contain zero, as checked before division. Thus division by only a lower denominator is valid there. Lemma~\ref{lem:ordered63} supplies the moments of \(\xi=(s+\ell)/d^2\) after division by \(d^{2j}\) at order \(j\). Applying these bounds on the rectangles specified in the proof of Theorem~\ref{thm:measured63} gives its compact table.
+
+\subsection{Signed refinements}\label{sec:finepair}
+For this subsection and for the compact neighbor formulas in Appendix~\ref{sec:receiver-derivatives} we normalize the derivatives. Write
+\[
+ a=A-1,\quad f=B-1,\quad b=uA',\quad c=u^2A'',\quad
+ k=uB',\quad q=u^2B'',\quad D=XY-u^2 .
+\]
+Here \(a,c\) are local symbols. Keep \(r=\beta a+\alpha f,\ \Delta=f-a\). Put
+\begin{align*}
+ I&=Xb-c,& O&=(1+Y)k-q,& J&=Yk-q,\\
+ P_A&=(u^2-Y(1+X))b+Yc,&P_B&=(u^2-X(1+Y))k+Xq .
+\end{align*}
+After normalization by \(d^3,d^2,d^2\) the exact nonlinear numerators over \(1+r\) are
+\begin{align*}
+ Q_T&=-D\alpha\beta\Delta^2+\Delta(\beta P_A-\alpha P_B)+2bk-ck-bq,\\
+ Q_L&= I\Delta/A-r(\beta Y\Delta+I-O),\\
+ Q_R&=-J\Delta/B-r(-\alpha X\Delta+J-(1+X)b+c).
+\end{align*}
+For the reflected group, changing signs of the odd action moments and evaluating at \(Y\) are two separate steps. The signed calculation uses the full positive denominators. Its degree-ten linear series uses the actual centered moments through degree five, then the sixth moment upper times \(h^{j-6}\). Hence in \eqref{eq:cp-tail} replace \(f_i h^{K-3}\) by \(m_6 h^{K-5}\) with \(m_6\) the sixth moment upper.
+
+For each nonlinear numerator put a hat over a polynomial approximation formed with \(K=7\). For \(M_{ij}=\langle \xi^i\alpha^j\rangle\), integration by parts gives
+\[
+ j M_{ij}=(j-1/2)M_{i,j-1}-M_{i+1,j-1}
+             +iu^2M_{i-1,j-1},\quad j\ge1 .
+\]
+This evaluates every squared norm by polynomial multiplication. Powers of \(\alpha\) through four and pure moments through 36 suffice in the pair calculation. The derivative calculation uses pure moments through 50.
+
+Let \(g,h_1\) be the two degree-seven tail bounds. The bounds for \(\Delta,r,I,O\) are \(e_\Delta=g+h_1,\ e_r=(g^2+h_1^2)^{1/2},\ e_I=(3u/2+u^2)g,\ e_O=(5u/2+u^2)h_1\). For \(\beta P_A-\alpha P_B\) use \((3u+3u^2/2)e_r\) by convexity of the square. Given norm errors \(e_s,e_t\), the product error in mean absolute value is at most
+\([s,t]=\|\widehat s\|e_t+\|\widehat t\|e_s+e_se_t\).
+The first term of \(Q_T\) costs at most
+\([\Delta,\Delta]/16+[\xi\Delta,\xi\Delta]/4\), since \(\alpha\beta\le1/4\). Apply the product bound to the remaining terms. To replace a denominator by a scalar, subtract the quotients and use Cauchy--Schwarz. For every \(\rho>-1\),
+\begin{equation}\label{eq:fine-main}
+ \left|\left\langle\frac{Q}{1+r}\right\rangle-
+       \frac{\langle\widehat Q\rangle}{1+\rho}\right|
+ \le C\left(\langle|Q-\widehat Q|\rangle+
+  \frac{\|\widehat Q\|}{1+\rho}(\|\widehat r-\rho\|+e_r)\right).
+\end{equation}
+The same right side bounds the mean absolute difference of the two integrands. Use it first inside \(Q_L,Q_R\) with \(A,B\) respectively, then for \(1+r\). The chosen centers exceed \(-1/2\).

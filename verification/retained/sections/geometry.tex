@@ -1,0 +1,301 @@
+\subsection{Localizing an unrestricted minimizer}\label{sec:localization}
+
+We follow each branch outwards until the sender switches to the
+next branch. We call this switch the \emph{departure}. If we stop
+earlier, the mass and mean refer only to the retained part of the
+branch. At a switch we use the one-sided limits of the sender.
+
+\begin{prop}[Localization, computer-assisted]\label{prop:geometry}
+The infimum is attained. Every minimizer has thirteen successive
+occupied branches on \([-48.78,48.78]\), indexed from \(-6\) to \(6\).
+Their switching thresholds and actions satisfy the bounds below at a single trial
+parameter \(|b|<.000107\). The two end branches continue beyond this
+interval.
+\end{prop}
+
+\paragraph{From the unrestricted problem to a finite ordering.}
+
+By Wu and Verd\'u~\cite[Theorem~1, (18)--(19) and (24)--(25)]{wu},
+the minimum over action laws is attained and the increasing
+quantile coupling realizes it. In their notation take
+\(\sigma=1\) and \(P=N(0,25)\). Since the source has no atoms,
+this coupling gives a deterministic sender. For any minimizing
+law of \((X,V)\), the same rearrangement preserves the observation
+problem. The best-response condition below makes \(V\) deterministic
+almost surely, since ties between ordered contacts occur at only
+countably many states.
+
+Fix any minimizing pair and denote its action by \(S\). Positivity of the observation density
+allows us to use \(g(y)=\E[S\phi(y-S)]/\E[\phi(y-S)]\) without
+changing the cost at any fixed action. The risk \(e=e_g\) is analytic
+by Witsenhausen~\cite[Lemma~6]{wit}. Almost surely the chosen
+action minimizes \(a(s-x)^2+e(s)\), hence is a contact as defined in
+Section~\ref{sec:concentrations}. Otherwise continuity would give a single
+rational action improving the cost on a set of positive probability.
+Contact order is strict at distinct states since \(e'(s)=2a(x-s)\)
+fixes \(x\) given \(s\). Write \(H(x)=\min_s\{a(s-x)^2+e_g(s)\}\).
+We use this same MMSE estimator for all tests of the original policy.
+
+\paragraph{One dynamic program for all spacing tests.}
+On each component of \(\{e\le.34\}\), let the \emph{risk minimizer}
+be the action minimizing \(e\) there. Its error is the value of
+\(e\) at this action. Supplement I assigns a point within \(.15\)
+of every such minimizer, even if the sender never uses it.
+The cost lower bound on \([-20,20]\) is a sum over gaps between
+these points in \([-24,24]\) and the two end intervals. The bound
+for adjacent gaps uses the common estimator
+(Lemma~\ref{lem:project-binary}).
+Round \((i+\lambda)/20\), \(0\le\lambda<1\), to
+\((i+\ind_{\{U_0<\lambda\}})/20\) using one uniform \(U_0\) for all
+points. Each gap then takes only its adjacent grid values with
+the correct mean. Independently round the errors within each type to adjacent
+tabulated values, again preserving the mean. The index of the
+rounded value is the error label (\emph{Localization}, Section~1.1).
+With the pointwise cost caps and endpoint risk corrections of
+Appendix~\ref{app:geometry}, the expected path cost is at most
+\(J_*+\delta\), \(\delta=.0000268844168\).
+A vertex records the grid point and its error label. Each edge
+joins consecutive vertices. Add the two end intervals and include
+the empty path.
+
+Flag each edge that fails a test, including the end span tests.
+At each vertex keep the least cost of any prefix and the least
+cost of a prefix with a failure. On a failing edge either prefix
+already gives a failure after extension. Otherwise a failure must
+come from the prefix itself. Taking minima over the incoming edges
+therefore gives both costs by induction.
+
+Reflection preserves the prices and exchanges the two end tests.
+For a path crossing zero, split it at a gap containing zero and use
+the same prefix computation on both sides. This uses no symmetry of
+the sender. With the masked Gaussian prices of \path{Entry.pdf},
+Section~2, the least cost of a failing path after subtracting
+\(\delta\) is \(.166934107857570737>U\).
+Thus some draw passes all tests at once. We need no feasible
+policy associated with the minimizing path.
+
+Before rounding, the risk minimizers extend strictly beyond both
+ends of \([-7.50,7.50]\). For consecutive minimizers whose closed span meets
+\([-h,h]\), the bounds on their spacing and on both errors are
+\[
+\begin{array}{c|cccc}
+ h&0&4.75&6&7.50\\\midrule
+ \text{spacing}&[6.35,7]&[6.02,7.35]&[6.02,7.35]&[5.70,7.70]\\
+ \text{maximum error}&.11&.11&.13&.17 .
+\end{array}
+\]
+In particular the central window contains two or three risk minimizers.
+
+\subsection{Occupation and reconstruction on both sides}
+
+Let \(c\) be a risk minimizer with \(e(c)\le.17\). If \(|x-c|\le4.40\),
+every contact at \(x\) lies either within \(.59\) of \(c\) or more
+than \(3.16\) away. For \(|x-c|\le2.20\) only the first alternative
+occurs. Supplement I, Sections~5--6, gives one switch between
+consecutive risk minimizers whose span meets the window. At that
+switch exactly two actions minimize the pointwise cost and their
+gap exceeds \(5.03\).
+
+Consider each side of the central group in outward coordinates.
+On the left we reflect the source, action, observation and estimator
+together. Two changes to the remaining ray locate the next branch.
+The first would reduce the cost if the current branch persisted
+too far. At the resulting departure a second change, followed by
+optimization of the estimator, would reduce the cost if the next risk
+minimizer were too distant or its group carried too little mass.
+Order bounds all distant contacts from above, including unused ties.
+A lower bound from the original posterior puts them in one interval
+of strict convexity, giving a unique outgoing action
+(Appendix~\ref{app:successors}).
+
+Of the risk minimizers in the window choose the middle one of three,
+or the nearer to zero of two. Orient it to be nonnegative. Write
+\(\beta\) for the mean action on its entire branch. We retain four
+groups on its left and either four or three on its right. On either
+side stop at the last group's departure or at distance \(4.40\)
+beyond its fixed point, whichever comes first. A tie there counts
+as a departure.
+
+\paragraph{Coupling the two sides.}
+Apply \eqref{eq:reconstruct} in outward coordinates on each
+side of the middle group. Write \(A_i=\Phi_{\rm cut}(t_i)/m_{i+1}\)
+and \(D_i^\pm\) for the savings at the outward and inward ends,
+respectively. Here \(A_i\) uses the full estimator, including both exterior
+rays. Appendix~\ref{app:alignment} estimates it using the force
+\(H_i\) computed from two adjacent groups and a correction for the
+remaining population.
+
+Both sides share the middle mass. Subtract the equations at a
+moving reference, keeping the corrections at their physical values.
+By \eqref{eq:projected}, taking linear combinations before
+bounding errors locates the switches
+even when individual spacings remain uncertain. On the shorter side
+the cost of adding a missing group can exceed the entire saving. In that range the replacement forces a ninth physical group.
+Thus we have nine groups through \(\beta=1.65\), and may complete
+the shorter chain above it. A negative \(\beta\) is possible only
+with four groups on each side. We then reflect the joint law
+(Appendix~\ref{app:alignment}).
+\subsection{Matching the four central ranks}\label{sec:four}
+Each trial \(T_b\) is defined on \(2m+1\) source intervals,
+called \emph{panels}. The trial parameter \(b\), also called the
+phase, determines their boundaries and action profiles. The
+displacement \(r_2(T_b)\) is a function of \(b\). Number the internal boundaries
+from left to right starting at one. We match the displacement
+\(r_2\) in \eqref{eq:clipped} using the two switches nearest the
+middle group on each side. For comparison boundaries \(x'_j\)
+and trial boundaries \(Q_j(b)\) in signed source coordinates, choose
+\(b\) so that
+\begin{equation}\label{eq:phase}
+ f_j=G(x'_j)-G(Q_j(b)),\qquad
+ \Pi(f)=r_2(S)-r_2(T_b)=\sum_{j=m-1}^{m+2}f_j=0 .
+\end{equation}
+Clipping makes this statistic independent of how we complete a
+shorter side or add outer groups. The nine- and eleven-panel trials
+convert the same statistic to \(b\) by their own increasing maps.
+The eleven- and thirteen-panel trials share the four boundaries, so
+they also agree on \(b\).
+
+Let \(\Delta_j=T_b(Q_j+)-T_b(Q_j-)\) be the jump in the trial
+action at boundary \(j\). With \(\xi\) the action difference at matched conditional ranks and
+\(n_i\) the comparison masses, write
+\[
+ \D=\sum_j\frac{a \Delta_j f_j^2}{\gamma(Q_j)},\qquad
+ \|\xi\|_n^2=\sum_i n_i\E_i[\xi^2].
+\]
+The partitions share their exterior endpoints. We evaluate each
+policy with its own MMSE estimator on the retained interval.
+
+\subsection{Coercivity at the matched displacement}\label{sec:uniform}
+
+For each trial of \(n=9,11,13\) source panels on \(I\), take the
+parameter range of Proposition~\ref{prop:phase-chords-D}. We compare the trial with
+a policy on the same interval at the original mass, requiring
+\(|n_i/m_i-1|\le.032\) on every group. Trial and comparison
+actions must lie within \(.21\) of the moving constant coefficients
+in the original panel coordinates. We call these coefficients the reference levels. Write \(w_j=\ind_{\{m-1\le j\le m+2\}}\), so \(\Pi=\sum_j w_j f_j\), and
+\[
+ \underline J_n(b)=J_I(T_b)-345\|F_b\|^2-31.25\rho_R(b)^2 ,
+\]
+where \(F_b\) is the action gradient of Section~\ref{sec:rank}
+and \(\rho_R(b)\) is the dual norm of the linear cost of moving
+the boundaries. Both use the MMSE estimator for the trial on \(I\). Subtracting
+the two squared residuals allows the trial to have a nonzero
+first variation.
+\begin{prop}[Common bound for the retained groups, computer-assisted]\label{prop:unified}
+For all bounded competitors
+on these groups satisfying the band and mass bounds and
+\(\Pi=0\),
+\begin{equation}\label{eq:uniform}
+ J_I(S)\ \ge\ \underline J_n(b)+.08\D+.00025\|\xi\|_n^2 .
+\end{equation}
+On the stated parameter ranges the three corrected trial costs
+satisfy the affine lower bounds in \(b^2\) given in
+Proposition~\ref{prop:phase-chords-D}.
+\end{prop}
+
+\begin{proof}
+Appendix~\ref{sec:threecuts} retains the cost of moving adjacent
+group means relative to one another. Keeping one variable per group
+gives a quadratic lower estimate. Moving the four central boundaries
+together can make it negative. Adding \(.48\Pi^2\) makes the form
+positive definite by Appendix~\ref{sec:central-response}. Thus one
+scalar constraint suffices to control the negative direction.
+
+In particular, \eqref{eq:trial-support} gives the tangent estimate
+\eqref{eq:joint} with \(.088\D+.001\|\xi\|_n^2\)
+on the right. At the match \(\Pi=0\). Apply Young's inequality
+as in \eqref{eq:finaltransfer}, using \(.008\D\) for the linear
+boundary term and \(.00075\|\xi\|_n^2\) for the action gradient.
+The two losses have coefficients \(1/.032=31.25\) and at most
+\(1.032/.003=344<345\), respectively. Since \(.088-.008=.08\)
+and \(.001-.00075=.00025\), this proves \eqref{eq:uniform}.
+Reflection makes the corrected trial cost even in \(b\). Lemma~\ref{lem:phase-test-D}
+bounds it from below by the chord of a concave interpolant in
+\(b^2\) less a uniform error.
+\end{proof}
+
+\subsection{From the retained interval to the unrestricted value}\label{sec:recover13}\label{sec:thirteen}
+
+Away from \(0\le\beta\le.057\), the nine-panel bound exceeds
+\(U\) even after completion. In the remaining interval the signed
+sum for eleven panels has a unique zero \(b\) with
+\(|b-1.00493\beta|<.00025\). Use \(b\) on the right and \(-b\)
+on the left. For the eleven-panel comparison we need only enough
+of each fifth branch to continue it to the trial endpoint.
+
+\paragraph{Locating the next branch.}
+Replace a whole ray by one action \(d\). At an optimum the average
+excess cost \(\E_+D_d(X)\) in Appendix~\ref{app:occupation} must cover the gain
+per unit mass from reoptimizing the estimator.
+With \(\mathcal C=0\), Lemma~\ref{lem:suffix} rules out persistence
+beyond a proposed cutoff. At a departure choose \(\mathcal C\) to
+be the risk shortfall on a candidate component. A positive lower
+bound on its expectation forces the sender to use that component.
+Order and local convexity then identify the outgoing limit, even
+when some actions are optimal only at the switch.
+
+On either side let \(\mu,M\) be the fourth action mean and mass.
+Its retained endpoint \(T\) is a true departure by
+Appendix~\ref{app:attach}. Follow the fifth branch up
+to \(R_0=\min(R,n+4.65,T+8.65)\), where \(n\) is its fixed point
+and \(R\) its first departure, possibly infinite. Let \(v,N\) be
+the mean action and mass on this interval and \(\ell=\log(M/N)\).
+The first switch calculation locates \(T\) within \(.018\) of the
+trial boundary \(Q_4\) and gives \(R_0>39.60\) on both sides.
+
+\paragraph{What eleven groups determine.}
+On each side continue the action at \(39.50\) constantly to the trial
+endpoint and discard the rest of the ray. By \eqref{eq:branch-debit}
+the total cost increase on both sides is below \(.31\cdot10^{-15}\).
+Only this comparison uses the modified sender. Optimizing its
+estimator and subtracting the eleven-panel intercept in
+\eqref{eq:uniform} gives (Appendix~\ref{app:budget})
+\begin{equation}\label{eq:ordinary-first}
+ 7.1268\cdot10^{-8}b^2+.08\D_{10}+.00025\|\xi_{10}\|_n^2
+ <.80\cdot10^{-15}.
+\end{equation}
+In particular \(|b|<.000107\) and \(\sqrt{\D_{10}}<10^{-7}\).
+Return to the original sender, still allowing \(R_0<R\).
+The bound on \(b\) gives \(\beta<.00042\) and places \(T\)
+within \(.01814\) of the corresponding trial boundary at \(b=0\).
+Repeat the switch comparison on this smaller interval.
+For signals \(0,d=v-\mu\) of masses \(e^\ell,1\),
+the minimum estimation cost \(f\) gives force \(-f_d\) and outer risk \(f-f_\ell\).
+Lemma~\ref{lem:measured-switch} bounds the corrections for the
+physical groups and the two tails. At fixed \(v-T\), advancing
+the switch raises the force residual and lowers the cost residual.
+The minimum cost residual over values of \(v-T\) with nonnegative
+force residual therefore decreases as \(T\) increases. Two tests of its sign
+bracket the switch and mean by Corollary~\ref{cor:corners}. Thus
+\begin{equation}\label{eq:fifthwindow}
+ \begin{gathered}
+ 31.966<T<31.979,\quad 35.894<v<35.906,\quad 8.070<v-\mu<8.079,\\
+ |\ell-9.0255|<.0075,\quad .08880<e_g(v)<.09084,\quad
+ |T-Q_4|<.0064 .
+ \end{gathered}
+\end{equation}
+Here \(Q_4\) denotes the trial boundary into group 5 in outward coordinates.
+Appendix~\ref{app:project} gives the two tests.
+
+\paragraph{How the sharper bound determines coverage.}
+The refined bounds give \(3.92<v-T<3.935\) while the endpoint is
+still provisional. At either artificial stop the lower bound on
+\(H(R_0)\) from Lemma~\ref{lem:endpoint-cost} makes replacement
+of the suffix profitable. Thus \(R_0=R\). The upper cost bound
+excludes early departures and gives \(4.29<R-v<4.70\).
+
+Repeat the occupation test at \(R\). Follow the sixth branch
+to the first departure or \(m_6+4.40\), whichever comes first,
+where \(m_6\) is its fixed point. Denote this endpoint by \(P\)
+and the mean action on \((R,P)\) by \(w\). Apply the switch comparison to \(w,R\)
+(Appendix~\ref{app:next}). Averaging the two slope bounds
+about the fixed point gives \(.056<m_6-w<.152\) by
+\eqref{eq:measured-centre}, hence
+\begin{equation}\label{eq:window13}
+ \begin{gathered}
+ 40.359<R<40.386,\qquad 44.5947<w<44.625023,\\
+ 48.80<P<49.18,\qquad q(P)/(q(R)-q(P))<2.56\cdot10^{-7}.
+ \end{gathered}
+\end{equation}
+These bounds complete the switch estimates in
+Proposition~\ref{prop:geometry}.

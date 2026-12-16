@@ -1,0 +1,309 @@
+\thispagestyle{plain}
+\makeatletter
+\begin{center}
+{\LARGE\bfseries\color{ink}Optimal Transport, Signaling Structure and\\[3pt]
+Global Bounds for Witsenhausen's Counterexample\par}
+\vspace{8pt}
+\@author\par
+\@date
+\end{center}
+\makeatother
+
+\begin{abstract}
+In Witsenhausen's counterexample, one controller (the sender) moves
+the state and the other (the receiver) estimates it from a noisy
+observation. Optimal transport gives the least cost of producing
+any prescribed state distribution. Changing that distribution can
+alter the best estimate at every observation.
+To quantify the gain from refitting the estimator, we develop a
+variational framework in which an exact transport identity shows
+that the receiver cannot fully offset the second-order cost of
+moving any finite set of thresholds at which an optimal sender's
+action jumps. From the tradeoff between a single estimator's errors
+at different actions, we derive lower bounds on the cost without
+assuming symmetry or limiting the number of thresholds.
+At Witsenhausen's original parameters $k=1/5$ and $\sigma=5$, we use
+these bounds in a Bellman comparison to show that, for initial states
+near zero, every optimal sender's action rises gradually between
+large upward jumps. An analysis of the cost on
+either side of each jump then certifies a global lower bound of
+$0.166911408$, placing the cost of an explicit policy within
+$0.01\%$ of the minimum.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In standard linear-quadratic-Gaussian (LQG) control, a single controller
+with access to the full history of observations can minimize the expected
+cost using a linear strategy. Witsenhausen~\cite{wit} showed in 1968
+that this conclusion can fail when two controllers share the same
+objective but act on different information. The first controller in
+his two-stage counterexample can influence what the second observes
+and can therefore convey information through its control action.
+Neither controller can improve on the best pair of linear strategies
+by changing its strategy alone, yet the two can lower the cost by
+adopting nonlinear strategies together. For more than half a century,
+researchers in decentralized control have sought to determine how
+large this reduction in cost can be.
+
+\subsection{Formulation and background}
+
+\begin{defn}[Controllers, actions and costs]
+The first controller, or \emph{sender}, observes the initial state
+$X\sim N(0,\sigma^2)$ and chooses the controlled state $V$. We call
+$V$ the sender's \emph{action} and $V-X$ the control input.
+The second controller, or \emph{receiver}, estimates $V$ from
+$Y=V+Z$, where $Z\sim N(0,1)$ is independent of $(X,V)$.
+Keeping $V$ close to $X$ reduces the control effort but may make
+$V$ harder to estimate. With $a=k^2>0$ weighting the control
+effort and $g(Y)$ denoting the receiver's estimate, the two
+controllers seek to minimize
+\[
+ J(V,g)=\E\big[a(V-X)^2+(V-g(Y))^2\big].
+\]
+We write $J_*=\inf_{V,g}J(V,g)$, where the infimum is over all
+measurable policies of finite cost, including randomized choices
+of $V$ given $X$. For a fixed sender policy, only the second term
+depends on the receiver, and the conditional mean
+$g_V(y)=\E[V\mid Y=y]$ minimizes it~\cite{wit,doob}.
+We call this minimum mean-square error (MMSE) estimator the
+\emph{fitted estimator}. Fitting the receiver to each sender gives
+$J_*=\inf_V J(V)$, where $J(V)=J(V,g_V)$. For a deterministic
+sender $V=S(X)$, we also write $J(S,g)$ and $J(S)$.
+\end{defn}
+
+At the standard benchmark $k=1/5$ and $\sigma=5$, the best
+affine policies are linear and have cost $0.96$~\cite[Lemmas~11--12]{wit}.
+Both controllers use the same gain $\alpha$, so $V=\alpha X$ and
+$g(y)=\alpha y$, where $\alpha$ is either root of $\alpha(1-\alpha)=1/25$.
+For each root, Gaussian regression gives
+$g_V(y)=25\alpha^2 y/(1+25\alpha^2)=\alpha y$, so the receiver already
+uses the conditional mean. With this receiver fixed, the expected
+cost of choosing $s$ at state $x$ is $a(s-x)^2+(1-\alpha)^2s^2+\alpha^2$,
+which is minimized at $s=\alpha x$.
+Thus neither controller can lower the cost while the other keeps
+its policy fixed~\cite[Lemma~13]{wit}. To determine the largest
+possible saving $0.96-J_*$, we must allow the receiver to adapt
+to changes in the sender's policy.
+
+\paragraph{Optimal transport and estimation.}
+Two senders that induce the same distribution $\nu$ of $V$
+give the receiver the same estimation problem. Since $Y=V+Z$
+with independent noise, $\nu$ determines the joint distribution
+of $(V,Y)$ and hence the minimum estimation error
+$\mathcal R(\nu)=\E[(V-g_V(Y))^2]$. For fixed $\nu$, we therefore
+need only minimize the control cost. If $P_X$ is the distribution
+of $X$, the minimum of $\E[(V-X)^2]$ over joint distributions
+with marginals $P_X$ and $\nu$ is the squared Wasserstein distance~$W_2^2(P_X,\nu)$. Minimizing the sum of the two costs over the
+set $\mathcal P_2(\R)$ of distributions with finite second moment
+gives the optimal transport formulation~\cite[(24)--(25) and Theorem~1]{wu}
+\begin{equation}\label{eq:action-distribution}
+ J_*=\min_{\nu\in\mathcal P_2(\R)}
+ \big\{aW_2^2(P_X,\nu)+\mathcal R(\nu)\big\}.
+\end{equation}
+
+In one dimension the sender minimizes the control cost by matching
+quantiles of equal rank~\cite{wu,dallaglio}. Let $G$ and $F_\nu$
+be the distribution functions of $X$ and $V$, with quantile
+functions $G^{-1}$ and $F_\nu^{-1}$. Since $X$ has a continuous
+distribution, its rank $G(X)$ is uniform on $(0,1)$, so
+$V=F_\nu^{-1}(G(X))$ has distribution $\nu$. The resulting
+sender policy is nondecreasing.
+For a mixture of two action distributions, choosing at random
+between the corresponding nondecreasing policies incurs the weighted average
+of their control costs. Matching quantiles for the mixture may cost
+less. A receiver told which sender was chosen could attain the
+weighted average of the two minimum errors by using the corresponding
+fitted estimator. With only $Y$ available, it must use one estimator
+for both senders, so its error is at least this large~\cite{guo,wv}.
+Thus the control cost is convex under mixtures and the estimation
+error is concave. The increase in estimation error can outweigh the
+saving in control cost, making \eqref{eq:action-distribution} nonconvex.\footnote{At
+the benchmark, mix the constant actions
+$-1/2$ and $1/2$ in equal proportions. Matching quantiles gives
+$V=\tfrac12\operatorname{sgn}(X)$, saving $a\E|X|<0.16$ relative
+to the average control cost. Either constant alone is known exactly.
+For the mixture, $\Var(V\mid Y=y)=1/(4\cosh^2(y/2))$, so the
+estimation error is $\tfrac14 e^{-1/8}\E[1/\cosh(Z/2)]
+\ge e^{-1/8}/(2\sqrt{5})>0.19$, using $\cosh t\le e^{t^2/2}$.}
+
+\paragraph{Prior work.}
+Numerical searches at the benchmark consistently find sender policies
+with gently sloping steps separated by jumps~\cite{lee,karlsson,anneal,tseng,subra}.
+As Figure~\ref{fig:policy} illustrates, the jumps help the receiver
+distinguish successive steps despite the noise, while the slope lets
+the sender keep $V$ closer to $X$ within each step. For sufficiently
+large $\sigma$ and suitable $k$, there exist locally optimal
+policies with nearly piecewise-linear steps~\cite{ajor}. As
+$\sigma$ grows with $k=1/\sigma$, even quantizers that assign
+a single value to each step can outperform the best affine policies
+by an arbitrarily large factor~\cite{mitter}.
+Increasing $k$ at fixed $\sigma$, however, makes changes to the state
+more expensive, and a recent preprint~\cite{lu-li} identifies the
+threshold in $k$ at which linear policies become optimal. Changing
+the cost can also restore linear optimality, as in the related problem
+that omits the cross term between $V-X$ and $g(Y)$~\cite{bansal}.
+
+Policies with sloping steps achieve costs near $0.16692$ at the
+benchmark~\cite{anneal}, less than a fifth of the best linear cost.
+A feasible policy gives an upper bound $J(V,g)$ on $J_*$, and
+the gap $J(V,g)-J_*$ is the largest further saving the two
+controllers can achieve. Iteratively updating the sender's
+quantile function and the receiver's estimate can improve the upper
+bound~\cite{mh}, but a small decrease in one iteration need not
+mean that the gap is small. To approximate $J_*$ arbitrarily
+closely, one can solve a sequence of finite problems by quantizing
+both controllers' observations and actions~\cite{saldi} or restrict
+$V$ in
+\eqref{eq:action-distribution} to a growing number of values~\cite{wu,zhu-transport}.
+For the latter approximation, explicit error bounds allow one to
+enclose $J_*$ to any prescribed accuracy by enumerating
+distributions on a finite grid~\cite{he}.
+
+A lower bound $L\le J_*$ limits this saving to $J(V,g)-L$.
+Such bounds follow from rate-distortion and sphere-packing
+arguments in finite dimensions~\cite{grover} and from information
+embedding as the dimension tends to infinity~\cite{gws}.
+For the scalar problem, revealing part of $X$ to the receiver
+also gives a lower bound, since the receiver can always ignore
+the extra information. Revealing $|X|$ leaves only the sign
+unknown~\cite[Theorem~3]{wit} and gives a bound of about $0.021$
+at the benchmark~\cite[Table~I]{mergen}. More generally, one can
+decompose the law of $X$ into a mixture of two-point distributions
+and reveal which one generated $X$~\cite[Theorem~4]{wu}. Revealing
+$X$ modulo a fixed spacing leaves an infinite sequence of possible
+states and gives the stronger bound $0.151612$~\cite[Theorem~1]{mergen}.
+Such information lets the receiver fit a separate estimator to each
+pair or sequence of states. A receiver observing only $Y$ must
+use one estimator for all actions. Where two observation densities
+overlap, an estimate close to one action may be far from the other.
+
+\subsection{Main results}
+
+The success of policies with gently sloping steps leaves open
+whether a different way of conveying information could lower the
+cost much further. We prove that at the benchmark every optimal
+sender must use steps of this kind for initial states near zero.
+This structure lets us rule out any substantial improvement over
+the policy in Figure~\ref{fig:policy}, even if both controllers
+change their strategies together.
+
+\begin{thmA}[Informal optimal value bounds]
+For $k=1/5$ and $\sigma=5$, the minimum $J_*$ is attained.
+The sender policy $A$ in Figure~\ref{fig:policy} and its fitted
+estimator $g_A$ satisfy\label{thm:main}
+\[
+ 0.166911408\le J_*\le J(A,g_A)<0.166922310095540648 .
+\]
+Thus the cost of $(A,g_A)$ is within $0.01\%$ of the minimum over
+all measurable policies of finite cost.
+\end{thmA}
+
+We can therefore say how well the controllers can perform without
+knowing exactly what either should do. In fact, if we compare $A$
+with any optimal sender, the two choose different actions for
+almost every initial state (Proposition~\ref{prop:rigidity} and
+Section~\ref{sec:upper}). Theorem B shows how to use a single
+reference policy to bound the cost of many alternatives at once.
+For example, fix the mean action on a step and choose a reference
+policy with that mean. The sender can still reshape the step and
+move the jumps on either side, and the receiver can adjust its
+estimates in response. If we subtract an upper bound on their
+joint saving from the reference cost, we obtain a lower bound
+that accounts for all these choices. We need only minimize this
+bound over the possible means.
+
+\begin{thmB}[Informal reduction to one variable]
+Suppose we can match each optimal policy to a reference policy
+using a single number $b$, such as the mean action on an interval
+of initial states. Let $r$ measure how much the two policies differ
+in their actions and jump locations. If the cost is bounded below
+by a quadratic in $r$ with minimum $L(b)$, then $J_*\ge\inf_b L(b)$.
+\end{thmB}
+
+\subsection{Overview of the proof}
+
+We call a threshold at which the sender's action jumps a
+\emph{switch}. To see how moving a switch affects the cost, fix
+two actions $\ell<h$ and vary the probability assigned to the lower one, so
+$\nu_t=t\delta_\ell+(1-t)\delta_h$, $0<t<1$.
+For a continuous positive initial-state density $\gamma$, the switch is
+at $x_t=G^{-1}(t)$. Write $C_{\mathrm{tr}}(t)=aW_2^2(P_X,\nu_t)$ and let
+$p_t,g_t$ be the observation density and fitted estimator. Then
+\begin{equation}\label{eq:binary-curvature-intro}
+ \frac12\frac{d^2}{dt^2}\big[C_{\mathrm{tr}}(t)+\mathcal R(\nu_t)\big]
+ =\underbrace{\frac{a(h-\ell)}{\gamma(x_t)}}_{\text{transport curvature}}
+ -\underbrace{\int_{\R} p_t(y)\big(\partial_t g_t(y)\big)^2\,dy}
+              _{\text{second-order cost reduction from refitting}} .
+\end{equation}
+A switch must move farther to transfer the same mass where the
+initial-state density is low. With several switches, each contributes
+separately to the transport cost. The fitted estimator responds to their
+combined effect, so the changes can reinforce or cancel one another.
+
+Each maximal interval of continuity of the sender's policy is a
+\emph{branch}. When the action varies along a branch, the choice
+of interpolation matters.
+McCann's Wasserstein interpolation~\cite{mccann} pairs actions at
+equal ranks. As a switch moves, some of these pairs span the gap
+between adjacent branches. To change the probability of each branch
+while preserving its conditional action distribution, we pair equal
+ranks \emph{within each branch}. For example, the new median state
+on a branch takes the action of the old median.
+
+For smooth changes of rank supported away from $0$ and $1$,
+Theorem~\ref{thm:carry} gives the finite cost change when the sender
+minimizes the cost at each state for its own fitted estimator.
+Each jump weights an area under the initial-state quantile curve.
+Refitting reduces the cost by a squared norm. At an optimum this
+reduction is strictly smaller to second order
+than the transport cost on each compact interval of interior ranks
+(Theorem~\ref{thm:strict}).
+
+\input{sections/policy-figure}
+
+\paragraph{Locating the switches.}
+Fix the fitted estimator $g$ of a candidate minimizing policy.
+At action $s$ the receiver's mean squared error is
+$e_g(s)=\E[(s-g(s+Z))^2]$. We select one action from each maximal
+interval on which this error is at most $0.34$, whether or not the
+sender uses that action. Two nearby actions compete for the same
+observations. At an action shared by consecutive gaps, the errors
+toward the left and toward the right have opposite signs. We can
+therefore add lower bounds over the gaps without counting the same
+squared error twice. The Bellman comparison of
+Theorem~\ref{thm:path} gives the infimum of the comparison cost
+over lists containing a specified gap. If this infimum exceeds the
+cost of the policy in Figure~\ref{fig:policy}, the gap is impossible.
+Comparing each intermediate action with both endpoints shows that
+near zero every optimal sender jumps directly from one interval of
+low error to the next (Theorem~\ref{thm:central-branches}).
+
+\paragraph{Bounding the branch costs.}
+The Bellman comparison gives $J_*>0.1665$. To sharpen this bound,
+we use a local version of Theorem B at each switch
+(Proposition~\ref{prop:local}). We first fit the receiver to the
+mean actions of the two adjoining branches.
+Restoring the variation about each mean changes the observation
+density only to second order in the spread of the actions. The gain
+from refitting the estimator is quadratic in this change, hence of
+fourth order in the spread. This lets us bound the cost at a switch
+using its location, the two mean actions and the ratio of the branch
+probabilities. A separate bound at each end accounts for all
+further switches.
+
+Sections~\ref{sec:model}--\ref{sec:contacts} develop the variational
+calculus and transport identities. The computer-assisted proof of
+Theorem~\ref{thm:main} in Section~\ref{sec:original-parameters}
+combines the Bellman comparison of Section~\ref{sec:bridge} with
+the scalar bounds of Section~\ref{sec:matched}, where
+Theorem~\ref{thm:scalar} gives the precise statement of Theorem B.
+Appendices~\ref{sec:site-choices}--\ref{sec:graph-application}
+derive the finite Bellman comparison. After following the branches
+out to the ends of the comparison interval in Appendix~\ref{app:passage},
+we bound their costs in Appendix~\ref{app:branch-costs} using the
+Gaussian mixture estimates of Appendix~\ref{app:gaussian}.
+The separate supplement gives the calculations for Witsenhausen's
+original parameters. The exact coefficients of the feasible
+policy are in \texttt{Upper.py}. Section, proposition and equation numbers beginning
+with S refer to that document.

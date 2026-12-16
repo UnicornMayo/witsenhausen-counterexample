@@ -1,0 +1,522 @@
+\documentclass[10pt]{article}
+\input{sections/preamble}
+\hypersetup{pdftitle={Quadratic growth of the measured signaling cost}}
+\fancyhead[L]{\small\color{ink}The measured signaling cost}
+\fancyhead[R]{\small\color{sea}One displacement}
+\title{Quadratic growth of the measured signaling cost}
+\author{Companion to the Gaussian value calculation}
+\date{}
+\begin{document}
+\maketitle
+\section{Minimization in the last direction}
+
+The trial at zero displacement can have a small residual.
+Away from zero the rise in the corrected trial cost exceeds this
+residual. Near zero we use the same eight samples to control one
+row of the Hessian.
+
+Use the class $\mathcal V$ of \emph{Stability}, Section~8.
+For $G=N(0,25)$ with density $\gamma$ and $a=.04$, let $J_I$ be the
+cost on $I=[-48.78,48.78]$ with original mass and the MMSE estimator
+for this mass. Number the thirteen panels from left to right and put
+\begin{equation}\label{coord}
+ Y=(z_i,m_i T_i),\qquad m_i=z_i-z_{i-1},\qquad z_i=G(q_i).
+\end{equation}
+The two outside ranks are fixed. Each action $T_i$ is a function of
+conditional rank on $[0,1]$. For the trial $Y_b$ in Appendix~F of the
+article put
+\[
+ j(b)=J_I(Y_b),\qquad r(Y)=\sum_{j=5}^8 (z_j-z_j(0)),\qquad
+ R(b)=r(Y_b),\qquad P(t)=\min_{Y\in\mathcal V,\ r(Y)=t}J_I(Y).
+\]
+Here $z_j(0)$ denotes the trial rank at zero phase. The class
+$\mathcal V$ uses the constraints of \emph{Stability}, Section~6,
+with inner cut tolerance $.00005$ and action radius $.209$ about
+the original constant coefficients before restriction.
+
+\begin{thm}\label{main}
+Let $\kappa=4\cdot10^{-6}$ and $b_0=10^{-9}$. The function
+$P(t)-\kappa t^2$ is convex on $[-R(b_0),R(b_0)]$. On the entire
+feasible range,
+\begin{equation}\label{growth}
+ P(t)\ge P(0)+\kappa t^2.
+\end{equation}
+There is a unique minimizer of $J_I$ on $\mathcal V$ up to null sets,
+and it is odd.
+\end{thm}
+
+This concerns the measured problem. Refitting on the whole line
+can change even the reports used by states in $I$.
+
+\begin{proof}
+For a velocity
+$v=(f,V)$ in \eqref{coord}, set $f_0=f_{13}=0$,
+$\Delta f_i=f_i-f_{i-1}$ and $w_i=(V_i-\Delta f_iT_i)/m_i$.
+Write $K_Y=J_I''(Y)/2$ and $r(v)=\sum_{j=5}^8f_j$ for the linear
+part of the reading. With $\Gamma_j$ the maximum density on the larger
+cut window, \emph{Stability}, Section~6, gives
+\begin{equation}\label{ker}
+ K_Y[v,v]+.48 r(v)^2\ge .006\sum_j f_j^2/\Gamma_j
+                 +.001\sum_i m_i\norm{w_i}_2^2 .
+\end{equation}
+This holds for every bounded velocity at \(Y\). On each attainable
+slice the cost is strictly convex, so compactness gives a unique minimizer \(X_t\).
+
+By Section~8 of \emph{Stability}, every $Y\in\mathcal V$ has one matching $|b|\le.0001$
+with $R(b)=r(Y)$, and $.15237<R'(b)<.15238$. Write $n_i,S_i,z_j$
+for its masses, profiles and cut ranks. With the trial jumps $d_j(b)$,
+densities $\gamma_j(b)$ at the trial cuts and corrected cost
+$H=H_{13}=\underline J_{13}$, Proposition~6.3 of the article then gives
+\begin{equation}\label{tube}
+ J_I(Y)-H(b)\ge
+ .08 a\sum_j d_j(b)\frac{(z_j-z_j(b))^2}{\gamma_j(b)}
+       +.00025\sum_i n_i\norm{S_i-T_i(b)}_2^2 .
+\end{equation}
+For $|b|\le b_0$ the trial belongs to $\mathcal V$, as checked in
+Section~\ref{real}. Hence $J_I(X_{R(b)})-H(b)\le j(b)-H(b)<
+9.4\cdot10^{-28}$ by \eqref{eq:trial-prices} below.
+
+Consider the chord joining any two such minimizers, interpolating
+their phases linearly to obtain $b$ at a point $Y$ of the chord.
+Sections~\ref{app:trial} and~\ref{app:transfer} give a tangent $e$
+with $r(e)=R'(b)$ and a norm $N$ at $Y$ for which
+\begin{equation}\label{cert}
+ K_Y[e,e]\ge9.5\cdot10^{-8},\quad
+ |K_Y[e,v]|\le6.6\cdot10^{-7}N(v),\quad
+ K_Y[v,v]\ge .00094\,N(v)^2\quad(r(v)=0).
+\end{equation}
+For a chord direction \(d\) put \(\lambda=r(d)/R'(b)\) and
+\(v=d-\lambda e\). Completing the square and using \(R'(b)<.15238\) gives
+\[
+ K_Y[d,d]\ge\big(9.5\cdot10^{-8}-(6.6\cdot10^{-7})^2/.00094\big)
+              \lambda^2\ge\kappa r(d)^2 .
+\]
+Thus \(J_I-\kappa r^2\) is convex along this chord. Minimizing
+at intermediate readings proves local convexity of \(P(t)-\kappa t^2\).
+Reflection makes \(P\) even, which gives \eqref{growth} there.
+
+For every remaining $t=R(b)$ the article's lower endpoint $L$ and
+\eqref{eq:trial-prices} give
+\[
+ P(t)-\kappa t^2\ge H(b)-\kappa R(b)^2
+ > L+(1.08459\cdot10^{-7}-\kappa\, .15238^2)b_0^2
+ > L+5.573\cdot10^{-27}>j(0)\ge P(0).
+\]
+This proves \eqref{growth}. Uniqueness on the zero slice and
+reflection now give the last assertion.
+\end{proof}
+
+\section[The trial direction]{Curvature along the thirteen-panel trial}\label{app:trial}
+\label{sec:trial-tangent}
+
+The correction controls the gradient, while the corrected price
+bounds the cost from below. We use centered differences at two scales
+to estimate the derivative of the gradient and the second derivative
+of the cost. At \(Y_b\) put \(e=\dot Y_b\), \(K_b=J_I''(Y_b)/2\)
+and \(\gamma_j=\gamma(q_j)\). For \(v=(f,V)\) use \(w_i\)
+from Section~1. With profile norms on \([0,1]\) put
+\[
+ \|v\|_b^2=\sum_j f_j^2/\gamma_j+\sum_i m_i\|w_i\|_2^2,
+ \quad
+ \|(R,F)\|_{b,*}^2=\sum_j\gamma_j |R_j|^2+\sum_i m_i\|F_i\|_2^2 .
+\]
+
+\begin{lem}[Trial estimate]
+Throughout \(|b|\le4\cdot10^{-8}\),
+\begin{equation}\label{eq:trial-tangent}
+ K_b[e,e]>1.08\cdot10^{-7},
+ \quad |K_b[e,v]|\le 3.55\cdot10^{-7}\|v\|_b .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let \(D(b)=(R_j,F_i)\) be the rank and action gradients, with
+\(R_j=\mathbb E_j B_j-\mathbb E_{j+1}B_j\) and \(F_i\) the restriction
+of \(F\) to panel \(i\) in Appendix~F.3. The first variation and
+the amount subtracted from the cost are
+\begin{align*}
+ J_I'(Y_b)v&=\sum_j R_j f_j+\sum_i\int_0^1 F_i(V_i-\Delta f_i T_i)\,dt,\\
+ j(b)-H(b)&=345\sum_i m_i\|F_i\|_2^2+
+      31.25\sum_j\gamma_j R_j^2/(a d_j).
+\end{align*}
+Use the eight samples of Appendix~F.3 with \(B=.000247\) and
+\(t=2(b/B)^2-1\). Each sample gives both \(H\) and \(j-H\).
+For the two interpolants \(P(t)=\sum_k c_k T_k(t)\), put
+\(N(P)=\sum_k k^2|c_k|\). The coefficient calculation gives
+\[
+\begin{array}{c|cc}
+ &P(-1)&N(P)\text{ at most}\\\midrule
+ P_H-L &(4.66681,4.66682)\cdot10^{-27}&3.308520\cdot10^{-15}\\
+ P_{j-H} &(8.10650,8.10651)\cdot10^{-28}&1.054289\cdot10^{-18}
+\end{array}
+\]
+Linearity makes \(P_H+P_{j-H}\) the interpolant for \(j\). The
+absolute estimates of Appendix~F.3 bound the interpolation error
+for each of \(j,H,j-H\) separately by \(9.465\cdot10^{-29}\).
+Use the chord for \(H\) and
+\(|P(t)-P(-1)|\le2(b/B)^2 N(P)\) for the other two.
+With \(\lambda=1.08459\cdot10^{-7}\) this gives on \(|b|\le B\)
+\begin{align}
+ j(b)-L&<5.573\cdot10^{-27}+1.085\cdot10^{-7}b^2,\nonumber\\
+ H(b)-L&>4.57\cdot10^{-27}+\lambda b^2,\nonumber\\
+ j(b)-H(b)&\le9.054\cdot10^{-28}+3.457\cdot10^{-11}b^2 .
+ \label{eq:trial-prices}
+\end{align}
+The bounds in \path{verification/central/Gaussian.pdf}, Section~6, give
+\(d_j\le8.8+2(.15)\). Thus \(31.25/(a d_j)>80\) and
+\(80\|D(b)\|_{b,*}^2\le j(b)-H(b)\), so
+\begin{equation}\label{eq:trial-gradient}
+ \|D(b)\|_{b,*}\le3.37\cdot10^{-15}+6.58\cdot10^{-7}|b| .
+\end{equation}
+
+\paragraph{A common disk for the two remainders.}
+Fix a real
+\(|b|\le4\cdot10^{-8}\) and write \(r=.004\). Restrict the risk
+integrals defining \(j,D\) to \(|y|\le65\) while keeping the
+MMSE estimator of the full trial on \(I\). We show that on
+\(|\delta|\le r\) these truncated functions of \(b+\delta\) are analytic
+and bounded by \(30000,160000\), respectively, using the fixed dual
+norm at \(b\).
+
+At fixed affine panel coordinate \(\xi\in[-1,1]\), the source
+\(X\) and action \(S\) are affine in the parameter.
+Section~\ref{real} bounds their changes by \(1.35r,1.39r\). Write \(l\) for
+the panel length and \(\phi\) for the standard normal density.
+The weighted likelihood \(l\gamma(X)\phi(y-S)/2\) has argument
+bounded in modulus by
+\[
+ .003+50(1.35r)/25+111(1.39r)<.64 .
+\]
+Thus the posterior denominator stays nonzero and the estimator
+is bounded by \(46/\cos(.64)<60\).
+
+At fixed conditional rank \(t\) the source \(x\) instead solves
+\(G(x)=(1-t)G(q_{i-1})+tG(q_i)\). The right hand side varies by
+at most \(1.35r e^{.011}\gamma(x)\), using the unperturbed \(x\)
+and concavity of \(\gamma\circ G^{-1}\). On the circle of radius
+\(.006\) about \(x\), the change in \(G\) differs from its linear
+term by at most \(e^{.012}-1\) times that term in modulus.
+Since \(1.35r e^{.011}+.006(e^{.012}-1)<.006\), Rouch\'e's
+theorem and the nonvanishing derivative give a unique analytic
+solution within that circle. Its affine coordinate changes by less
+than \(2(.006+1.35r)/(6-2(1.35r))<.004\).
+
+A polynomial of degree at most 18 grows by a factor at most
+\(e^{18\sqrt{.008}}<5.1\) within distance .004 of \([-1,1]\).
+Indeed this neighborhood lies in the ellipse of semimajor axis
+\(1.004\), and the maximum principle applies to
+\(w^{-18}P((w+w^{-1})/2)\) for \(|w|\ge1\).
+Apply this to \(S_\xi\) at \(b\), bounded by \(.036(9/2)=.162\),
+and to the velocity polynomial. The change in the action at fixed
+rank is below \(5.1(.162+1.39)r<.033\). Thus \(|T|<46\), and
+the absolute integrals of \(\phi(y-T)\) and
+\((y-T)\phi(y-T)\) are below two since \(|\Im T|<.033\).
+The risk and its action derivative are bounded by \(2(106)^2\)
+and \(2(106)^2+4(106)\). The movement cost and the primitive in
+Appendix~F.3 each have modulus below 400, integrating along a
+straight segment in the panel coordinate. These uniform bounds
+allow integration at fixed conditional rank. They imply the stated
+dual norm bound since \(\sum\gamma_j<1\), the real masses sum to
+less than one and each rank gradient is a difference of two
+conditional means. For the cost the sum of the absolute complex
+masses is below \((1+2(1.35r)/6)e^{.011}<1.02\) by the affine
+coordinate formula.
+
+For real phases \(|b|\le1.04\cdot10^{-6}\) the omitted tails
+cost less than \(10^{-60}\) for \(j,D\), and at the center of
+the disk also for \(D'\) and \(j''\).
+Indeed put \(u=|y|-45\ge20\). At fixed affine coordinate, the first
+two derivatives of the likelihood including weight divided by
+itself have moduli below \(10u,110u^2\), by the affine speeds above
+and \(|y-S|\le5.5u\). Differentiating the posterior quotient bounds
+the first two estimator derivatives by \(1000u,10^5u^2\).
+For \(j\) use the affine coordinate and for \(D\) fixed conditional
+rank, where \(|T'|<2\) by Section~\ref{real}. The product rule bounds
+the omitted integrals by
+\(10^{12}\int_{20}^\infty u^4\phi(u)\,du<10^{-60}\).
+
+\paragraph{Two differences.}
+Set
+\[
+ B_h=\frac{D(b+h)-D(b-h)}{2h},\qquad
+ A_h=\frac{j(b+h)+j(b-h)-2j(b)}{2h^2}.
+\]
+For either \(Z_h=B_h\) or \(Z_h=A_h\), the combination
+\((k^2 Z_h-Z_{kh})/(k^2-1)\) cancels the \(h^2\) term.
+For derivative order \(p=1,2\), respectively, Cauchy's coefficient
+bound gives error at most
+\[
+ \frac{M(k^2+k^4)h^4}{(k^2-1)r^{p+4}(1-(kh/r)^2)}+10^{-42}
+\]
+from \(D'(b)\) or \(j''(b)/2\), using \(M=160000,30000\)
+respectively. The last term covers the real tails at the steps below.
+
+For \(B_h\) take \(h=10^{-7}, k=10\). On the whole interval
+\(|b|\le1.04\cdot10^{-6}\), write \(m_i=\int_{-1}^1 l\gamma(X)\,d\xi/2\).
+By positivity and the panel bounds of Appendix~F.3, the absolute
+logarithmic derivatives of masses and cut densities are at most
+\(2(1.35)/6+49(1.35)/25<3.5\). Thus the dual norms differ by
+factors below 1.001. By \eqref{eq:trial-gradient},
+\(\|B_s\|_{b,*}\le1.001(3.37\cdot10^{-15}/s+6.58\cdot10^{-7})\)
+at both steps since \(s\ge|b|\). Substitution gives \(\|D'(b)\|_{b,*}<7.08\cdot10^{-7}\).
+Differentiating the gradient pairing at fixed \(f,V\) adds
+\(-\sum_i\Delta f_i\int F_i\dot T_i\). The incident density
+bound in Section~\ref{real} gives
+\(\sum_i(\Delta f_i)^2/m_i\le 2(1.65)\|v\|_b^2\)
+by Cauchy--Schwarz, counting each cut twice. Since \(|\dot T|<2\)
+this term costs at most \(7\|D(b)\|_{b,*}\|v\|_b\), where
+\(\|D(b)\|_{b,*}<3\cdot10^{-14}\) by \eqref{eq:trial-gradient}.
+Divide by two for the mixed estimate.
+
+For \(A_h\) take \(h=4\cdot10^{-8}, k=2\). At both steps,
+\eqref{eq:trial-prices} gives
+\[
+ |A_s-\lambda|\le 4.1\cdot10^{-11}
+       +(1.003\cdot10^{-27}+2(4.1\cdot10^{-11})b^2)/s^2.
+\]
+Thus \(|j''(b)/2-\lambda|<3.2\cdot10^{-10}\).
+Cauchy's estimate gives \(|\ddot T|\le 2(.033)/r^2=4125\).
+Since \(|z_j''|\le4\gamma_j\) and the mass-corrected acceleration
+on each group is \(\ddot T+2(\dot m/m)\dot T\),
+\(\|\ddot Y_b\|_b<4200\). Subtracting
+\(J_I'(Y_b)\ddot Y_b/2\) costs below \(2100(3\cdot10^{-14})\).
+This proves the diagonal bound.
+\end{proof}
+
+\section{Real trial data}\label{real}
+We verify trial membership in $\mathcal V$ on $|b|\le4\cdot10^{-8}$
+for policy recovery. The local convexity proof needs only
+$|b|\le b_0=10^{-9}$.
+The trial cuts are affine, with speeds in $[0,1.35]$. All panel
+lengths lie between $6$ and $9$. We have $d_j>6.12$,
+$\sum_j\gamma_j<.16$, $m_i>3\cdot10^{-16}$ and
+$(\gamma_{i-1}+\gamma_i)/m_i<1.65$, using the fixed endpoint
+densities as well. On any admissible cut window the density ratio
+to the trial in either order is below $1.032$. The same upper
+bound holds for $\Gamma_j/\gamma_j$. For
+$p_j=z_j'(b)=\gamma_j q_j'(b)$ one has $p_j/\gamma(x)<1.40$
+throughout its window. For either a trial mass or any admissible
+mass $n_i$ one has $|\Delta p_i|/n_i<2.3$.
+
+The trial cut and action bounds follow by interval evaluation of
+the two coefficient files. The linear Legendre term dominates the
+sum of the absolute derivative bounds \(k(k+1)/2\) times the absolute
+coefficients of orders \(k\ge2\) on each panel. Thus the endpoints
+bound the actions. The same calculation gives \(0<S_X\le.036\).
+The polynomial velocity at fixed affine coordinate has modulus
+at most \(1.39\). At fixed conditional rank the concavity of \(\gamma\circ G^{-1}\) gives
+\(0\le x'\le1.35\), as for the affine source velocity. Their
+difference times the trial slope costs at most \(.036(1.35)\),
+so \(|T'|\le1.39+.036(1.35)<1.46\).
+This implies the inner $L^2$ constraints. On the two end panels
+the Gaussian moment recurrence of the trial calculation encloses
+the outward means in $(44.594699,44.625024)$ and the centered
+moments of orders two and four below $b_*^2$ and $24b_*^4$,
+respectively, with $b_*=.039/1.6$. In Appendix~F.3, \texttt{phase.py}
+calls \texttt{phase\_debit.py} with the eight samples for Section~2
+and the trial coefficients for the present checks.
+
+\section{Transport of the trial direction}\label{app:transfer}
+
+At a chord point in the proof of Theorem~\ref{main}, write $d,\xi$
+for the rank and conditional profile differences from the trial at
+the interpolated phase $b$. Keep $b$ fixed. To compare Hessians use
+\[
+ z_s=z(b)+s d,\quad m_s=m+s(n-m),\quad S_s=T(b)+s\xi,\quad
+ \eta=(n-m)/m_s,\qquad 0\le s\le1,
+\]
+where $m,n$ are the trial and chord masses. This interpolation
+uses conditional profiles directly. It differs from the original
+chord in \eqref{coord}. Let $\E_s$ integrate over the panels with
+masses $m_s$, uniform conditional rank and independent observation
+noise when needed. Write $|f|_s^2=\sum_j f_j^2/\gamma(q_j(s))$
+and $\|w\|_s^2=\E_s w^2$.
+
+\subsection{Distances to the trial}
+
+We claim that with $x_*=2.1\cdot10^{-12}$,
+\begin{equation}\label{size}
+ |d|_s<10^{-12},\quad \|\xi\|_s,\|\eta\|_s<x_*,
+ \qquad .9999<m_s/m<1.0001 .
+\end{equation}
+At either endpoint \eqref{tube} bounds the rank norm by
+$2.2\cdot10^{-13}$ and the action norm in its own masses by
+$1.94\cdot10^{-12}$. Density ratios on the trial interval are below
+$1.000001$ since $|(\log\gamma)'|\le 2$ and $|q_j'|\le1.35$.
+The second trial derivative of the rank vector has norm below
+$1.5$ in any of these trial norms by Section~\ref{real}.
+The linear terms cancel at the interpolated phase. Adding
+$1.5 b_0^2/2$ for the remainder gives $|d|_0<2.3\cdot10^{-13}$,
+and the density ratios give the first estimate of \eqref{size}.
+Weighted Cauchy--Schwarz and the two incident densities give
+\[
+ |n_i-m_i|\le |d|_0\sqrt{1.65 m_i},\qquad
+ \sum_i(n_i-m_i)^2/m_i\le3.30|d|_0^2 .
+\]
+The second bound counts each cut twice. These imply the mass
+ratio and $\eta$ estimates.
+
+With chord weights $1-u,u$ and endpoint masses $n^1,n^2$, the
+conditional weights are $(1-u)n_i^1/n_i,u n_i^2/n_i$. Jensen
+bounds the norm of the endpoint profile errors in masses $n$
+by $1.94\cdot10^{-12}$. Each endpoint mass differs relatively
+from its own trial mass by less than $.000018$ by the preceding
+estimate, and $|m_i'/m_i|<2.3$. Hence $|n_i^2-n_i^1|/n_i<.00004$.
+In the trial interpolation the first-order error is
+$T_i'(b)u(1-u)(b_2-b_1)(n_i^2-n_i^1)/n_i$.
+Its modulus is below $3\cdot10^{-14}$ since $|T_i'|<1.46$.
+The quadratic error is at most $2100 b_0^2$, using
+$|\ddot T|\le4125$ and the bound $1.00004b_0^2$ on the
+conditional average of the squared phase differences. Changing mass from $n$
+to $m_s$ proves \eqref{size}.
+
+Keep the cut velocities $p=z'(b)$ of the trial tangent $e$ and
+$f$ of a test direction $v$ fixed. Transport their profile
+velocities $h,w$ by keeping $m_sh=mT'(b)$ and $m_sw=mw_0$
+fixed. Thus $v=(f,m_s w+\Delta f\,S_s)$ in \eqref{coord}, and
+similarly for $e$. This is a bijection of velocities, with norm
+$N(v)^2=|f|_0^2+\|w_0\|_0^2$. By \eqref{ker}, \eqref{size}
+and Section~\ref{real}, the last assertion of \eqref{cert} holds
+at $s=1$. For $N(v)=1$, put $\epsilon=\Delta p/m_s$ and
+$\theta=\Delta f/m_s$. The same bounds give
+\[
+ |p|_s<.56,\quad \|h\|_\infty<1.5,\quad
+ \|\epsilon\|_\infty<2.3,\qquad
+ |f|_s<1.02,\quad \|w\|_s<1.01,\quad \|\theta\|_s<2 .
+\]
+
+\subsection{Movement}
+
+For the source $x$ at conditional rank let $Z_f$ be the linear
+interpolation of $f$ between adjacent cuts divided by $\gamma(x)$,
+and define $Z_p,\chi=Z_d$ similarly. Thus $\dot x=\chi$ and
+$\dot Z_f=\rho\chi Z_f$ with $\rho=x/25$ and dots denoting
+$s$-derivatives. Concavity of $\gamma\circ G^{-1}$ and
+Cauchy--Schwarz bound $\gamma(x) Z_f^2$ by the linear interpolation
+of $f_j^2/\gamma(q_j(s))$. Integration in $x$ counts each cut
+twice on panels shorter than nine. Hence
+\[
+ \gamma(x) Z_f^2\le |f|_s^2,\qquad \|Z_f\|_s^2\le18|f|_s^2,
+ \quad |Z_p|\le1.40,\qquad \|\chi\|_s\le4.3\cdot10^{-12}.
+\]
+The movement half Hessian $M$ satisfies
+\[
+ M(e,v)/a=\E_s[h w-Z_p w-Z_f h]
+           +\int\gamma(x) Z_pZ_f\diff S_s .
+\]
+Indeed the mass derivatives cancel the action acceleration when
+differentiating in \eqref{coord}. Integrating the remaining
+$-\int S_s\diff(\gamma Z_p Z_f)$ by parts includes all jumps, as
+the weight is continuous at the cuts and zero at the outside ends.
+We differentiate the Stieltjes integrals at fixed panel label
+and conditional rank, so the jumps occur at fixed boundaries.
+Differentiating in $s$ and integrating by parts for
+$\diff\xi$, gives
+\begin{align*}
+ \partial_s M(e,v)/a
+ ={}&-\E_s[\eta h w+\rho\chi(Z_p w+Z_f h)]
+ +\int\rho\chi\gamma Z_p Z_f\diff S_s\\
+ &-\E_s[\xi(\rho Z_p Z_f+\theta Z_p+\epsilon Z_f)] .
+\end{align*}
+Since $|\rho|\le2$ and the total variation is below $90$, the
+integral is bounded by $180(1.40)|d|_s|f|_s$. Cauchy--Schwarz on
+the remaining terms gives $|\partial_s M(e,v)|<10^{-10}$,
+also for $v=e$ using $w=h,\theta=\epsilon,f=p$.
+
+\subsection{Estimation after refitting}
+
+Write $y=S_s+z$ for the observation with noise $z$, and use a bar
+for conditional expectation given $y$. Set $A=S_s-\overline{S_s}
+=\bar z-z$ and
+\begin{align*}
+ B&=1+Az,& H&=2z+A(z^2-1),\\
+ D&=1+2Az+\tfrac12 A^2(z^2-1),&
+ D_3&=3z+3A(z^2-1)+\tfrac12 A^2(z^3-3z).
+\end{align*}
+Here $H$ denotes a kernel. The report velocity induced by $e$ is
+$k=\overline{Bh+A\epsilon}$. Put
+$k_v=\overline{Bw+A\theta}$ and $k_d=\overline{B\xi+A\eta}$.
+The estimation half Hessian is
+$K_R(e,v)=\E_s[Dhw-k k_v]$. The frozen second derivative has
+kernel $D$ after division by two, with mass derivatives cancelling
+the acceleration as above. Refitting subtracts the inner product of
+the report velocities. Put $l=zh+\epsilon$, $l_v=zw+\theta$.
+Differentiation at fixed $y$ gives
+\begin{align}
+ \partial_s K_R(e,v)
+ ={}&\E_s[(D_3\xi-D\eta-H k_d)h w]\nonumber\\
+ &-\E_s[((Hh+B\epsilon)\xi-l k_d) k_v]\nonumber\\
+ &-\E_s[((Hw+B\theta)\xi-l_v k_d) k]
+       +\E_s[(\eta+z\xi) k k_v].\label{diff-risk}
+\end{align}
+For instance the derivative of the observation density times $k$,
+differentiating their product and dividing by the density, is
+$\overline{(Hh+B\epsilon)\xi-l k_d}$. Here $m_s h,m_s\epsilon$
+are constant. The last term restores one copy of the differentiated
+denominator. Gaussian domination justifies differentiation for
+bounded velocities. The estimates extend by density.
+
+\paragraph{Two moment bounds.}
+Write $u=(\overline{z^2})^{1/2}$. Conditional Cauchy--Schwarz gives
+\[
+ |A|\le u+|z|,\qquad
+ |k|=|\bar h-\Cov(z,l\mid y)|\le1.5+u(1.5u+2.3).
+\]
+Under the normalized joint law $\|z\|_{10},\|u\|_{10}\le
+945^{1/10}<2$ by conditional Jensen. We also need estimates uniform
+in the signal label. Given any label on panel $i$, its observation
+has
+\[
+ u^2\le (|z|+.418)^2+2\log(1/m_{i,s}).
+\]
+To see this, fix $y$ and write $D(y)$ for the prior average of
+$\exp(-(y-S_s)^2/2)$ after normalization. The width of panel $i$
+gives $D(y)\ge m_{i,s}\exp(-(|z|+.418)^2/2)$. Under the posterior
+the mean of $\exp(z^2/2)$ equals $1/D(y)$, so Jensen proves the
+claim. In particular the conditional norm at each label satisfies
+$\|u\|_{10}^2\le (2+.418)^2+2\log(10^{16})<81$ since $m_{i,s}>10^{-16}$.
+
+The following bounds on products use only these two moments.
+For a product of total degree at most five in $|z|,u$, take
+absolute polynomial majorants and substitute $(2,2)$ jointly or
+$(2,9)$ at a given label. H\"older bounds the corresponding $L^2$
+norm by this number. Conditional means inside products obey the
+same joint rule by conditional Jensen in exponent $10/j$ for
+a factor of degree $j$. The resulting majorants are
+\[
+\begin{array}{c|rrrrrrrr}
+ & A & B & H & D & D_3 & l & k & \bar l\\ \midrule
+ \text{joint} &4&9&24&57&178&5.3&12.1&5.3\\
+ \text{at each label} &11&23&59&348&1018& &144&16
+\end{array}
+\]
+where $|\bar l|\le1.5u+2.3$. These upper bounds remain valid for
+integrals with the original mass, which is less than one.
+
+On the diagonal collect the terms in $k_d$ by conditioning.
+For $C=\overline{-H h^2+2lk}$,
+\[
+ \partial_s K_R(e,e)=\E_s[\eta(-D h^2+k^2+AC)
+       +\xi(D_3h^2-2k(Hh+B\epsilon)+zk^2+BC)].
+\]
+Use the first row of the table with $C$ bounded in the product
+rule by $24(1.5)^2+2(5.3)(12.1)$. The two parenthesized terms have
+$L^2$ norms below $1010$ and $3720$, respectively. Hence the
+diagonal change is below $4730x_*<10^{-8}$.
+
+For the mixed derivative put $W=1.01,T=2$, $P=(23+11)x_*$ and
+$Q=23W+11T$. The second row and conditional Jensen give
+$\|k_d\|_2\le P$ and $\|k_v\|_2\le Q$ in the observation measure.
+Cauchy--Schwarz in \eqref{diff-risk} gives the bound
+\begin{align*}
+ &1.5(1018+348)x_* W+59(1.5)PW\\
+ &\quad +(59(1.5)+23(2.3))x_* Q+16 P Q\\
+ &\quad +(59W+23T)144 x_*+144(2W+T)P
+             +432Q x_* < 2\cdot10^{-7}.
+\end{align*}
+For example $\E_s[l k_d k_v]=\E_s[\bar l k_d(Bw+A\theta)]$
+gives the fourth term. Integrating over $0\le s\le1$, adding the
+movement estimates and applying \eqref{eq:trial-tangent} proves
+\eqref{cert}.
+
+\end{document}

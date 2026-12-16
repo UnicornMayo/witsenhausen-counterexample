@@ -1,0 +1,163 @@
+\section{Stability and recovery from the action law}\label{sec:recovery}
+
+An optimal sender responds pointwise to its estimator. A sender
+with small excess cost may use extra actions or randomize. To
+estimate its distance from a trial policy, we first select
+minimizers of a perturbed problem and then use the action law to
+choose one trial. For a set of states \(C\), write
+\(\|W\|_{1,C}=\E[\ind_{\{X\in C\}}|W|]\).
+
+\subsection{Transferring a bound from selected minimizers}
+The perturbation favors policies that deviate from a reference
+in the same direction as the given sender. A selected minimizer
+still satisfies a pointwise optimality condition at slightly
+shifted states. This allows us to use the same comparisons
+as for the original problem.
+
+Take \(L\le J_*\le U\), a square-integrable reference \(A(X)\)
+and a sender \(V\) with \(J(V)\le U\). Put
+\(d=\|V-A(X)\|_{1,C}\), \(q=J(V)-L\). For \(0<\rho<1\)
+draw a sign \(\zeta\) on \(C\) with conditional mean
+\(\rho\operatorname{sign}(V-A(X))\) given \(X,V\), and put \(\zeta=0\)
+elsewhere. Among all joint laws of \((X,\zeta,S)\) with this
+marginal on \((X,\zeta)\), minimize
+\[
+ J(S)+\tau(\rho d-\Lambda(S))_+,\qquad \Lambda(S)=\E[\zeta(S-A(X))].
+\]
+The penalty vanishes at \(V\) since \(\Lambda(V)=\rho d\).
+With Gaussian noise a minimizer exists and is a best response
+to its own MMSE estimator at \(X+\ell\zeta/(2a)\) for a common
+\(0\le\ell\le\tau\) (\path{Supported.pdf}, Lemma~1.1).
+Indeed, holding the estimator fixed, mixing laws gives a convex
+set of pairs of test values and costs. A supporting slope \(\ell\)
+at the selected pair replaces the penalty by \(-\ell\Lambda(S)\). Completing the movement square gives
+the displaced state.
+
+Suppose that for every such selection with \(0<\tau\le\bar\tau\)
+some minimizer satisfies \(\|S-A(X)\|_{1,C}^2\le K(J(S)-L)\)
+with \(K>0\). Write \(z=J(S)-L\). Optimality gives
+\[
+ q\ge z+\tau(\rho d-\Lambda(S))\ge\tau\rho d+z-\tau\sqrt{Kz}
+ \ge\tau\rho d-K\tau^2/4 .
+\]
+Hence \(d^2\le Kq\) whenever \(q\le K\bar\tau^2/4\).
+For \(q>0\) take \(\tau=2\sqrt{q/K}\) and let \(\rho\uparrow1\).
+For \(q=0\) let \(\tau\downarrow0\). The transfer preserves
+the constant even though only the selected senders had to satisfy
+the pointwise optimality condition.
+
+\subsection{Choosing one member of a family}
+Different tests can favor different trials. Theorem~1.2 of
+\path{Supported.pdf} obtains a common distribution \(\pi\) over
+the trials and bounds the distance to their average. An average
+of steps can be a ramp. To select a single trial, we use a
+statistic that is stable under changes in the actions.
+
+Take an ordered response \(T\) with switches \(\xi_j\) between
+groups labeled \(j\) and \(j+1\), \(-K\le j<K\).
+Suppose a bounded Lipschitz function \(\ell\) of the action equals
+the clipped label \(\ell_K\) of \eqref{eq:clipped} on these groups
+and takes the extreme labels farther out. For separated action
+bands one can interpolate linearly across the gaps. If \(G\)
+is continuous then
+\[
+ r(V)=-\E\ell(V),\qquad
+ r(T(X))=\sum_{j=-K}^{K-1}G(\xi_j)-K .
+\]
+Only the second equality requires the ordered groups.
+
+\begin{lem}[Recovering the displacement from the action law]\label{lem:read-action}
+Let the trial boundaries be \(Q_j(b)\) on a compact parameter interval
+\(I_b\). Suppose \(R(b)=\sum_j G(Q_j(b))-K\) is continuous
+and increases at rate at least \(\nu>0\).
+Project \(r(V)\) onto \(R(I_b)\) and invert \(R\) there to obtain
+\(\widehat b\). For any probability \(\pi\) on \(I_b\),
+\[
+ \nu\int|\widehat b-b|\,d\pi(b)
+ \le \operatorname{Lip}(\ell)\E|V-T(X)|
+      +\sum_j\int|G(\xi_j)-G(Q_j(b))|\,d\pi(b).
+\]
+\end{lem}
+\begin{proof}
+Projection cannot increase distance to \(R(b)\). Insert
+\(r(T(X))\) between \(r(V)\) and \(R(b)\) and integrate.
+\end{proof}
+
+\paragraph{Locating individual jumps.}
+Work in rank \(u=G(x)\) on \(C\). Take disjoint triples of
+consecutive intervals, all three in triple \(i\) of rank length
+\(m_i\). Let \(W_i\) be the middle interval. Each \(T_b\) is
+nondecreasing on each triple with a jump of height at least
+\(a_i>0\) at \(z_i(b)=G(Q_i(b))\in W_i\). Write
+\(d=\|T-\int T_b\,d\pi\|_{1,C}\), assuming the average exists in
+\(L^1(C)\).
+
+\begin{lem}[Comparison at equal rank distance]\label{lem:neighbor}
+Suppose \(T\) has at most one jump per triple and is
+\(L_i\)-Lipschitz in rank on the continuous pieces. If the jump lies inside \(W_i\),
+let \(t_i\) be its rank. Otherwise choose a suitable endpoint
+of \(W_i\). Then
+\[
+ \sum_i a_i\int |t_i-z_i(b)|\,d\pi(b)
+       \le d+\sum_i L_i m_i^2 .
+\]
+Thus \(T\) must jump inside each \(W_i\) if every \(z_i(b)\)
+is farther from both ends than the right side divided by \(a_i\).
+\end{lem}
+\begin{proof}
+On \(W_i\) integrate \(P(u)-P(u-m_i)\) to the left of \(t_i\)
+and \(P(u+m_i)-P(u)\) to its right. Choose any required endpoint
+so the increments avoid the jump of \(T\). For \(P=T\) the
+integral is at most \(L_i m_i^2\). For \(P=T_b\) the increments
+are nonnegative and count the full jump between \(t_i\) and
+\(z_i(b)\). The translated pieces are disjoint and outside the
+middle intervals. Thus the sum of integrals has norm at most one
+on \(L^1(C)\). Apply it to the average trial minus \(T\).
+\end{proof}
+
+Only the proof uses the neighboring intervals. With trial speed
+bounded by \(v_*\) in \(L^1(C)\), the resulting policy estimate is
+\[
+ \|V-T_{\widehat b}\|_{1,C}\le
+ \|V-T\|_{1,C}+d+v_*\int|\widehat b-b|\,d\pi(b).
+\]
+
+\subsection{Returning to the same state}
+
+The comparison in Section~\ref{sec:rank} pairs equal conditional
+ranks within groups. The controllers being compared act at the same
+source state. The difference between these comparisons depends on
+the variation of a single policy.
+
+\begin{lem}[Returning to the original ranks]\label{lem:rank-control}
+Use the notation of Section~\ref{sec:rank} with \(T\) nondecreasing.
+Let \(\psi_j\) be the piecewise linear function of trial rank equal
+to one at boundary \(j\) and zero at all other boundaries,
+including the endpoints.
+Put \(a_j=\int\psi_j\,dT\). Then
+\begin{equation}\label{eq:transfer-rank}
+ \|S-T\|_{1,I}\le \sqrt M\|\xi\|_{L^2(\mu)}+\sum_j a_j|f_j| .
+\end{equation}
+In particular, if the cost excess \(E\) bounds
+\(\alpha\|\xi\|_{L^2(\mu)}^2+\sum_j\beta_j f_j^2\) from above
+for positive coefficients, then
+\begin{equation}\label{eq:rank-control}
+ \|S-T\|_{1,I}^2\le
+ \left(M/\alpha+\sum_j a_j^2/\beta_j\right) E .
+\end{equation}
+\end{lem}
+\begin{proof}
+At rank \(v(u)\) insert the action \(T(u)\).
+Cauchy--Schwarz bounds the first difference by the first term in
+\eqref{eq:transfer-rank}. For the second, count crossings by
+Lemma~\ref{lem:cross-count} without the distance weight to get
+\(\int_0^M|T(v^{-1}(u))-T(u)|\,du=\int_{(0,M)}|v(u)-u|\,dT(u)\).
+Now \(v(u)-u=\sum_j f_j\psi_j(u)\). Apply the triangle inequality
+and then weighted Cauchy--Schwarz.
+\end{proof}
+
+When \(T=S_t^*\) minimizes at the displacement of \(S\), the
+remainder in Theorem~\ref{thm:slice} supplies the required cost
+bound whenever it dominates the indicated squares. Each \(a_j\)
+counts the full jump at boundary \(j\) and part of the variation on
+its two incident groups.

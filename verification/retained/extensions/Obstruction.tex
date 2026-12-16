@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\setlength{\parskip}{.28em}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\Large\bfseries The scalar curvature bounds do not force short contacts}\par
+\medskip
+Take \(a=.04\), \(Z\) standard normal and
+\[
+ C(z)=-2+4\E\frac{z}{Z^2+z},\qquad
+ F''+(1+z)F\ge C(z)\qquad(z>0).
+ \tag{D}
+\]
+The full family (D) is stronger than retaining just the four
+constant-coefficient inequalities used in Appendix D.
+Each example below is an even, strictly convex, real analytic function
+of at most quadratic growth with \(F(0)=.17\), \(F'(0)=0\), satisfying
+(D) everywhere. Each has a contact violating the single-center test
+of E.2.1 at some state \(0<x<4.40\).
+These are counterexamples to an implication between inequalities.
+They cannot be the risks of a single Gaussian report. The
+references to Appendices D and E are to the article. For the
+derivative comparisons use \texttt{Entry.pdf}, Section~6.
+
+\paragraph{Reducing the continuum of bounds.}
+It suffices to have \(F\ge.17\), \(F''>0\) and \(F''+3F>1.081\).
+Indeed \(C\) is concave and
+\(C'(z)=(1+z)(C(z)+2)/(2z)-2\), by Gaussian integration by parts.
+Appendix D's recurrence with \(I_8,I_9>0\) gives
+\[
+ C(3/2)>.84,\qquad 1.02<C(2)<1.04,\qquad C(3)<1.242.
+\]
+Write \(M(v)=\sup_{z>0}\{C(z)-(1+z)v\}\).
+Since \(C'(2)>.17>C'(3)\), restrict to \(z\ge2\) and take the
+tangent at 3. Similarly \(C'(3/2)>.36>C'(2)\) allows the tangent
+at 2 on \(z\ge3/2\). Thus
+\[
+ M(.17)\le C(3)-C'(3)-.51<.571,\qquad
+ M(.36)\le C(2)-C'(2)/2-.90<0 .
+\]
+Now \(M\) is convex and decreasing. Interpolate on \([.17,.36]\)
+and use monotonicity afterwards.
+
+\paragraph{Two explicit profiles.}
+For either row set
+\[
+ R_b(t)=.17+.2t^2+b(1-\cos(3.5t)).
+\]
+The last two columns are strict bounds.
+\[
+\begin{array}{cc|cc|cc}
+ b&y&\alpha&c&R_b(y)>&R_b'(y)<\\\midrule
+ .021&.590&.25&.56&.2705&.301\\
+ .024&.575&.22&.45&.2703&.30594
+\end{array}
+\]
+In both rows \(\cos v\ge c-\alpha v^2\). For \(s=v^2\le7\)
+minimize \(1+(\alpha-.5)s+s^2/24-s^3/720\) at
+\(10-\sqrt{240\alpha-20}\). For \(s\ge7\) use \(\cos v\ge-1\).
+Consequently \(R_b''>0\) and
+\[
+ R_b''+3R_b=.91+3b+.6t^2+9.25 b\cos(3.5t)>1.081 .
+\]
+The first row alone already refutes the desired displacement bound.
+Set \(x=y+R_b'(y)/.08<4.40\). Then \(y=.59\) uniquely minimizes
+\(.04(t-x)^2+R_b(t)\) by strict convexity.
+
+\paragraph{Preserving more of the valid inequalities.}
+One can even impose every nonnegative weighted risk comparison
+for one report. In the second row one can additionally impose both
+published derivative lower bounds of Entry, Section~6.
+Write \(Q\) for standard Gaussian survival and set
+\[
+ L(t)=Q(5001-t)+Q(5001+t),\qquad
+ B''(t)=10^{-5}L(t)/L(y),\quad B(0)=B'(0)=0,\quad F=R_b+B .
+\]
+Here \(B\) is nonnegative, even, analytic and of at most quadratic
+growth since its second derivative is bounded. It preserves (D).
+For \(t\ge0\), \(B''\) increases. Thus \(B'(y)<.000006\).
+For \(t\ge y+.004\), \(B''(t)>100\), since translating a tail gives
+\[
+ \frac{L(y+.004)}{L(y)}
+ \ge \tfrac12\exp\big(.004(5001-y)-.004^2/2\big)>\tfrac12 e^{20}.
+\]
+In both rows \(x=y+F'(y)/.08<4.40\) and \(y\) is the unique
+contact. The first fails the strict displacement bound and both
+fail the risk bound \(F(y)<.27\).
+
+In the second row \(R_b'(t)/t\) decreases through \(t=.58\)
+by monotonicity of \(\sin v/v\) on \((0,\pi)\).
+Its endpoint value exceeds .529. At .58 the correction has
+\(B'(.58)>.1\), so by convexity
+\[
+ F'(t)>.528 t\quad(0<t\le.59),\qquad
+ F'(t)>.310\quad(.59\le t\le1.52).
+\]
+These are the two derivative estimates at the worst value \(p=.17\).
+Nevertheless, in both rows the mixed estimate fails by more than .002,
+\[
+ (1-.7y^2)F(y)-(1+1.4y^2)p+y^2(.625+.115y^2)-yF'(y)>.002 .
+\]
+
+For either row \(F(t)\ge .26^2+.74^2 t^2\), the risk of the one
+linear report \(g(s)=.26s\). On \([0,.60]\) subtract this quadratic
+from \(R_{.021}\). The difference is decreasing by \(\sin v\le v\)
+for \(v\ge0\) and positive at .60 by \(\cos(2.1)<-.5\).
+At .60 the derivative of \(F\) exceeds that of the quadratic
+since \(B'(.60)>.6\), and \(F''>100\) thereafter. Reflect.
+Thus any lower bound obtained by minimizing a nonnegative weighted
+sum of risks over shared reports is respected by \(F\), even for an
+arbitrary finite set of actions.
+
+\paragraph{The information missing from (D).}
+For a genuine risk \(E(t)=\E(g(t+Z)-t)^2\) let
+\(L_t(v)=\exp(tv-t^2/2)\).
+Take a linear combination \(\mathcal A\) of values and derivatives
+in \(t\) at finitely many actions. Put \(w(v)=\mathcal A L_t(v)\),
+and use primes on \(w\) for derivatives in \(v\).
+For reports of at most linear growth, or with finite risk at
+every shift, differentiation here is valid. A polynomial times
+one translated Gaussian is bounded in modulus by a constant
+times the sum of two slightly more distant translates.
+If \(w>0\) and the terms are integrable, Gaussian translation gives
+\[
+ \mathcal A E
+ =\E\left[w(Z)\left(g(Z)-\frac{w'(Z)}{w(Z)}\right)^2
+               +w''(Z)-\frac{w'(Z)^2}{w(Z)}\right].
+\]
+Indeed the integrand before square completion is
+\(w g^2-2w'g+w''\), since \(\partial_v L_t=tL_t\).
+The same report must occur at every site in this identity.
+The scalar tests use only
+\(w(v)=((v-t)^2+z)L_t(v)\). Entry, Section~6 uses the additional
+two-site tests, with dots for derivatives in \(t\),
+\[
+ w_1=(\dot L_t-b\dot L_0)/t+kL_0,\qquad
+ w_2=\frac{t\dot L_t-(1-.7t^2)L_t+(1+1.4t^2)L_0}{t^2}.
+\]
+Here \(b=(1-.4t^2)^3\) and \(k=3.9-.6t^2\).
+The first test supplies the derivative comparison. The second
+compares that derivative to the endpoint risk at the same time.
+The examples show why bounds carrying additional information of
+these kinds are needed. They do not establish that these particular
+weights are the only possible choices.
+\end{document}

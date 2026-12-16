@@ -1,0 +1,493 @@
+\documentclass[10pt]{article}
+\input{Preamble}
+\hypersetup{pdftitle={Sensitivity of a Gaussian conditional mean}}
+\fancyhead[L]{\small\color{ink}Gaussian conditional means}
+\fancyhead[R]{\small\color{ink}Research extension}
+\title{Sensitivity of a Gaussian conditional mean}
+\author{A second-order calculation}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+How much can a small change to an input change its posterior mean
+under Gaussian noise? The first section recalls the three estimates
+in Section~10 of \path{Stability.pdf} so that this note can be read
+independently. The next two sections study the second term. They
+are research extensions and play no role in the value or stability
+bounds for the control problem.
+\section{The sharp small-error bound for Gaussian posterior means}
+\label{sec:posterior-sharp}
+
+Let \(U,A\) be integrable real actions on one probability space.
+Take a standard Gaussian \(Z\) independent of the pair, and write
+\(g_U,g_A\) for the posterior means given \(U+Z,A+Z\).
+We separate a change of fit at one observation from a change of
+observation at one fit. Put
+\[
+\begin{aligned}
+ R_0&=\E|g_U(U+Z)-g_A(U+Z)|,\\
+ R_1&=\E|g_A(U+Z)-g_A(A+Z)|,\\
+ R&=\E|g_U(U+Z)-g_A(A+Z)|.
+\end{aligned}
+\]
+Write \(\omega_0(D),\omega_1(D),\omega(D)\) for their respective
+suprema over all pairs with \(\E|U-A|\le D\).
+
+\begin{thm}\label{thm:posterior-sharp}
+For \(D\ge0,\ t>0\) and \(b=\sqrt{2/\pi}\),
+\begin{equation}\label{eq:posterior-modulus}
+ \max\{\omega_0(D),\omega_1(D)\}
+ \le (2+bt)D+\frac{b}{t^2}e^{-t^2/2}.
+\end{equation}
+In particular \(\omega(7.6\cdot10^{-8})<9.88\cdot10^{-7}\). Moreover
+\[
+ \lim_{D\downarrow0}
+ \frac{(\omega_0(D),\omega_1(D),\omega(D))}
+      {D\sqrt{\log(1/D)}}
+ =\frac{1}{\sqrt\pi}(2,2,4).
+\]
+The same limits hold even when both \(L^2\) norms are bounded
+by any fixed positive constant and the actions must be
+nondecreasing functions of a common uniform rank.
+\end{thm}
+\begin{proof}
+Let \(p,q\) be the densities of \(U+Z,A+Z\). Differentiating
+the Gaussian convolutions gives
+\[
+ r(y)=g_A(y)-y=q'(y)/q(y),\qquad
+ g_A'(y)=\Var(A\mid A+Z=y)\ge0 .
+\]
+All posterior moments exist at each \(y\) by Gaussian weighting.
+In particular \(r(A+Z)=-\E[Z\mid A+Z]\).
+
+\paragraph{An integrated score bound.}
+For fixed \(u,a\) write \(\phi_a(y)=\phi(y-a)\),
+\(d=|u-a|\), \(k=|\phi_u-\phi_a|\), \(M(u,a)=\int k|r|\).
+For \(s=(|r|-t)_+\) one has
+\[
+ ks\le(\phi_u-\phi_a)_+|y-a|+\phi_a s e^{s^2/2}.
+\]
+Indeed if \(\phi_u>\phi_a\) and \(s\le|y-a|\), the first term
+suffices. Otherwise \(k\le\phi_a e^{s^2/2}\).
+
+The densities cross at the midpoint for \(d>0\). Integrating to
+either side with \(P=\int_0^{d/2}\phi(z)\diff z\) gives
+\[
+ \int k=4P\le bd,\qquad
+ \int(\phi_u-\phi_a)_+|y-a|=d(1/2+P)\le d .
+\]
+In the second integral the boundary terms cancel since
+\(\phi(d/2)=\phi(-d/2)\). As
+\(F_t(r)=s e^{s^2/2}\) is convex in \(r\), averaging over the
+pair and using conditional Jensen gives
+\[
+ \E M(U,A)\le(bt+1)D+\E F_t(Z)
+ =(bt+1)D+b e^{-t^2/2}/t^2 ,
+\]
+where the last integral reduces to
+\(\int_0^\infty x e^{-tx}\diff x=1/t^2\).
+\paragraph{Both contributions.}
+The score identity for each density yields
+\[
+ R_0=\int|p'-q'-(p-q)r|
+ \le D\int|\phi''|+\E M(U,A)
+ \le D+\E M(U,A),
+\]
+by translation of \(\phi'\) and \(\int|\phi''|=4\phi(1)<1\).
+Since \(\int q|r|\le b\) and \(\int|p-q||r|\le\E M(U,A)\),
+both evaluations of \(g_A\) are integrable. At almost every
+pair the difference at common noise has a fixed sign by
+monotonicity. Hence
+\[
+ \E_Z|g_A(u+Z)-g_A(a+Z)|
+ =\left|u-a+\int(\phi_u-\phi_a)r\right|
+ \le d+M(u,a).
+\]
+Averaging proves \eqref{eq:posterior-modulus}.
+For the numerical bounds use \(R\le R_0+R_1\),
+\(t=\sqrt{30}<5.48\), \(b<.8\) and \(e^{15}>20^5\).
+For the upper limits take \(t=\sqrt{2\log(1/D)}\) as \(D\downarrow0\).
+
+\paragraph{Three ordered actions.}
+Fix \(\epsilon>0\) and let \(a\) grow. Put
+\(m=e^{-a^2/2}\). Give \(A\) mass \(m\) at \(a\),
+mass \(a^{-4}\) at \(2a\), and the remaining mass at zero.
+On the middle event \(B=\{A=a\}\) put \(U=a+\epsilon\) and
+elsewhere \(U=A\). For every sufficiently small \(D\) choose
+\(a\) by \(D=\epsilon m\). Both second moments tend to zero,
+and the pair is ordered on the same three intervals of a
+uniform rank.
+
+On \(B\), at noise \(z\), the observation is \(a+t+z\), with
+\(t=0\) or \(\epsilon\). Divide the three likelihoods including
+their masses by \(\phi(t+z)e^{-a^2/2}\). They become
+\[
+ (1-m-a^{-4})e^{-a(t+z)},\qquad
+ e^{tz+t^2/2},\qquad
+ a^{-4}e^{a(t+z)} .
+\]
+Thus for \(z\ne-t\) the report divided by \(a\) tends to
+\(2\,\ind_{\{z>-t\}}\), and is bounded by two for large \(a\).
+For \(V=g_U(U+Z)-g_A(A+Z)\), dominated convergence gives
+\[
+ \frac{\E[V\mid B]}a\ \longrightarrow\
+ 2\int_{-\epsilon}^0\phi(z)\diff z .
+\]
+Since \(\E V=\E(U-A)=D\), testing with \(2\,\ind_B-1\) yields
+\(R\ge2m\E[V\mid B]-D\). As \(\log(1/D)\sim a^2/2\),
+\[
+ \liminf_{D\downarrow0}\frac{\omega(D)}{D\sqrt{\log(1/D)}}
+ \ge\frac{4\sqrt2}{\epsilon}\int_{-\epsilon}^0\phi(z)\diff z .
+\]
+Letting \(\epsilon\downarrow0\) gives \(4/\sqrt\pi\).
+Since \(\omega\le\omega_0+\omega_1\), the lower limit for
+each contribution is at least \(4/\sqrt\pi-2/\sqrt\pi\).
+The ordered examples
+obey the additional restrictions for every fixed positive
+norm bound once \(D\) is small enough.
+\end{proof}
+\section{The second term for a common observation noise}
+
+Use the variables and moduli of Section~\ref{sec:posterior-sharp}.
+Write \(T=\sqrt{2\log(1/D)}\), \(b=\sqrt{2/\pi}\).
+The next estimate concerns the two contributions for the same pair.
+
+\begin{thm}
+As \(D\downarrow0\), with \(E_T=D(\log T)^2/T\),
+\[
+ \omega_1(D)=bTD+O(E_T),\qquad
+ \omega(D)=(2bT-1)D+O(E_T).
+\]
+The second formula also holds for \(\sup(R_0+R_1)\) over
+\(\E|U-A|\le D\). These statements hold under the additional
+rank and norm restrictions of Theorem~\ref{thm:posterior-sharp}.
+\end{thm}
+
+\begin{proof}
+We give the upper bounds first. Constants are absolute and
+\(T\) is sufficiently large. Put \(g=g_A\), \(r(y)=g(y)-y\).
+The restriction \(\E|U-A|\le D\) remains in force.
+At each fixed pair \(u,a\), define
+\[
+ B_0=\int|\phi'_u-\phi'_a-(\phi_u-\phi_a)r|,\qquad
+ B_1=\E_Z|g(u+Z)-g(a+Z)|.
+\]
+Thus \(R_0\le\E B_0\), \(R_1=\E B_1\).
+With \(d=|u-a|,\ h=d/2,\ m=(u+a)/2\), put
+\[
+ k(x)=\phi(x-h)-\phi(x+h),\quad
+ L(x)=h[\phi(x-h)+\phi(x+h)],\quad
+ M=\int_0^\infty k=2\int_0^h\phi .
+\]
+The integrated score bound at \(t=T\), before averaging, gives
+\[
+ B_i\le2d+2TM+e_a,\qquad
+ e_a=\int\phi_a F_T(r),\qquad \E e_A\le bD/T^2 .
+\]
+Indeed the derivative or translation term and the positive
+midpoint integral are each at most \(d\).
+As \(2M/d\) decreases strictly from \(b\), for \(d>1\) each
+\(B_i\le(bT-1)d+e_a\). The case \(d=0\) is trivial.
+
+\paragraph{An integral bound on each side.}
+Take \(0<d\le1\). Outside a set of \(a\)'s of probability
+\(O(D/T)\), we claim that for
+\(Y_\pm(x)=\pm(g(m\pm x)-m)\),
+\[
+ \int_0^T(Y_\pm)_+\,dx\le H:=T^2+C(Td+\log T).
+\]
+Both functions increase weakly. To prove the claim partition
+the line into intervals \(I\) of length \(1/T\) and mass
+\(p_I=\Pr(A\in I)\). For either sign,
+\[
+ \sum_I\sup_{z\in I+[-1,1]}q(z\pm T)=O(T).
+\]
+Indeed each supremum is at most the average over the enlarged
+interval plus the integral of \(|q'|\) there. The overlap is
+\(O(T)\) and \(\int |q'|\le b\). Discard intervals where
+either supremum exceeds \(T^2p_I/D\), of total mass \(O(D/T)\).
+On the others with \(p_I>0,\ a\in I\), for \(0\le s\le T\)
+we have \(q(m\pm s)\ge p_I\phi(s+h+1/T)\). Hence
+\[
+ \int_s^T Y_\pm(x)\,dx
+ =\frac{T^2-s^2}{2}+\log\frac{q(m\pm T)}{q(m\pm s)}
+ \le H .
+\]
+Maximizing over \(s\) proves the claim.
+
+\paragraph{One signed comparison.}
+For \(x>0\), the two Gaussian differences have the same
+orientation as \(u-a\) to the right of \(m\) and the opposite
+orientation to the left. Thus, by monotonicity of \(g\),
+\[
+ B_1=\sum_\pm\int_0^\infty kY_\pm,\qquad
+ B_0=\sum_\pm\int_0^\infty |L-kY_\pm|,\qquad
+ B_0+B_1=d+2\sum_\pm\int_0^\infty(kY_\pm-L)_+ .
+\]
+For the middle identity use
+\(\phi'_u-\phi'_a=(u-a)(\phi_u+\phi_a)/2-(y-m)(\phi_u-\phi_a)\).
+Beyond \(T/2\) the sum over both signs of the integrals of
+\(k|Y_\pm|\) is \(O(d/T)+e_a\). Indeed the pointwise score
+bound gives
+\[
+ k|Y_\pm|\le k(T+2x+h)+\phi_a(m\pm x)F_T(r(m\pm x)),
+\]
+and \(k\le d(x+1)\phi(x-1)\) there by the mean value theorem.
+
+For either \(Y=Y_\pm\) and \(0\le s\le T/2\), integrate the
+positive superlevel intervals of \(Y\) to get
+\[
+ \int_s^{T/2} k(Y)_+\le H\sup_{s\le z\le T/2}
+   \frac{M K(z)}{T-z},\qquad K(z)=\frac1M\int_z^\infty k .
+\]
+In fact a level starting before \(s\) can be shortened to
+start at \(s\), and a level starting after \(T/2\) contributes
+nothing. We have \(M\asymp d\), \(zK(z)\le h/M=O(1)\) since
+\(\int_0^\infty x k=h\), and
+\(K(z)\le1-c\min(z^2,1)\) for an absolute \(c>0\), since
+\(k(x)=2\phi(x)e^{-h^2/2}\sinh(hx)\ge cdx\) on \([0,1]\).
+Consequently
+\[
+ \frac{TK(z)}{T-z}\le K(z)+2zK(z)/T
+ \le1-c'\min(z^2,1)+O(T^{-2})
+ \qquad(0\le z\le T/2)
+\]
+by completing a square for \(z\le1\). Write \(J=MH/T\).
+Using \(2M/d\le b-c''d^2\) on \((0,1]\) by the Gaussian
+integral, and absorbing \(O(d)\) into the quadratic in \(d\),
+\[
+ J\le d\left(bT/2+O((\log T)/T)\right).
+\]
+
+Taking \(s=0\) bounds the integral of \(kY\) by \(J+O(d/T)\)
+on this half interval. For \((kY-L)_+\), take the first
+point \(s\) of positivity, or \(T/2\) if none. Indeed
+\(L/k=h\coth(hx)\) decreases on \(x>0\). Subtraction of the integral
+of \(L\) on \([s,T/2]\) saves at least
+\(h-O(d\min(s,1)+d/T)\).
+Since \(J\asymp dT\), the loss \(O(d\min(s,1))\) is absorbed
+by the gain \(c'J\min(s^2,1)\) up to \(O(d/T)\).
+This gives the bound \(J-h+O(d/T)\) for the positive part.
+
+It follows that \(B_1\le bTd+O(d(\log T)/T)+e_a\) and
+\(B_0+B_1\le (2bT-1)d+O(d(\log T)/T)+2e_a\).
+On discarded intervals with \(d\le1\) the earlier bound adds
+at most \(O(1)\) per pair, hence \(O(D/T)\) on averaging.
+Together with the large distances this proves both upper bounds.
+
+\paragraph{Three ordered actions again.}
+Take masses \(1-TD-T^{-4},TD,T^{-4}\) at \(0,T+t,2T\) for
+\(0\le t\le1/T\). Use \(A\) at \(t=0\) and \(U\) at \(t=1/T\)
+on the same ranks. The middle event \(B\) has mass \(TD\).
+Write \(G_t(x)\) for the posterior report at \(T+x\), and
+\(P_t(x)\) for the middle posterior probability. The three
+weights after division by \(D\phi(x)\) are
+\[
+ (1-TD-T^{-4})e^{-Tx},\quad T e^{tx-t^2/2},\quad T^{-4}e^{Tx}.
+\]
+Outside \(|x|\le12(\log T)/T\), these give
+\(P_t(x)+|G_t(x)/T-2\ind_{\{x>0\}}|=O(T^{-5})\).
+Moreover
+\[
+ \partial_tG_t(x)=P_t(x)[1+(x-t)(T+t-G_t(x))].
+\]
+Consequently, uniformly over the indicated \(t\),
+\[
+ \frac d{dt}\int G_t(x)\phi(x-t)\diff x
+ =2T\phi(t)+O((\log T)^2/T)=bT+O((\log T)^2/T).
+\]
+Indeed outside the interval substitute the step and its zero
+parameter derivative, with error \(O(T^{-4})\) after integration.
+Inside, the derivative term and the step replacement against
+\((x-t)\phi(x-t)\) are both \(O(\log T)\) on an interval of
+length \(O((\log T)/T)\). The same calculation holds with
+\(G_t\) replaced by \(G_0\).
+
+Integrating these two estimates gives
+\(R_1\ge bTD-O(E_T)\) and
+\(R\ge(2bT-1)D-O(E_T)\), the latter by testing the signed
+difference with \(2\ind_B-1\) as before. The second moments
+tend to zero. Finally \(R\le R_0+R_1\).
+\end{proof}
+
+\section{The second term at a fixed observation}
+
+With \(T,b\) as before and \(Q\) the standard Gaussian upper
+tail, define
+\[
+ C(s)=-2Q(s)-bs[1-(1-\log2)e^{-s^2/2}],\qquad s\ge0 .
+\]
+\begin{thm}
+For real actions,
+\[
+ \omega_0(D)=D\left(bT+\max_{s\ge0} C(s)+o(1)\right).
+\]
+The formula remains true with the rank and norm restrictions of
+Theorem~\ref{thm:posterior-sharp}.
+\end{thm}
+The maximum is strictly above \(C(0)=-1\) and occurs at the
+positive solution of
+\[
+ [2-\log2-(1-\log2)s^2]e^{-s^2/2}=1.
+\]
+Indeed the left side decreases strictly while positive.
+
+\begin{proof}
+Use the good intervals, pair notation and tail bounds of the
+preceding proof. It suffices to prove, uniformly on those intervals
+for \(0<d\le1\),
+\[
+ B_0-e_a\le d(bT+\max C+o(1)).
+\]
+The large and discarded pairs are treated as before. Consider any
+sequence along which \((B_0-e_a)/d-bT\) is bounded below.
+Set \(F(x)=g(m+x)-m\). For both orientations let
+\(Y(x)=\pm F(\pm x)\) on the entire interval \([-T,T]\).
+The argument with \(\log q\) gives
+\[
+ W=\int_{-T}^T (Y)_+\le H=T^2+O(Td+\log T).
+\]
+Indeed the lower bound on \(q(m\pm x)\) uses
+\(\phi(|x|+h+1/T)\) for either sign of \(x\).
+Reflect if necessary, so \(F\) changes from nonpositive to
+nonnegative at \(s\ge0\), using \(s=T\) if it remains
+nonpositive. The two positive parts start no earlier than \(s,-s\),
+respectively, allowing a zero interval.
+
+\paragraph{Location of the change of sign.}
+For \(-T\le z\le T/2\) put
+\[
+ K(z)=M^{-1}\int_z^\infty k(|x|)\diff x,\qquad
+ J(z)=\frac{TK(z)}{T-z}.
+\]
+Extending \(K\) by the same integral to all real \(z\),
+put \(J=0\) on \((T/2,T]\). Thus \(K(-z)=2-K(z)\).
+For \(Y\) starting at \(z_0=s\) or \(-s\), write the positive
+part as a superposition of upper intervals with starting measure
+\(\mu=d(Y)_+\), including any initial value at \(-T\).
+Then \(W=\int(T-z)\,d\mu\) and
+\[
+ \int_{-T/2}^{T/2} k(|x|)(Y(x))_+\diff x
+ \le \frac MT\int J(z)(T-z)\,d\mu(z).
+\]
+The two such integrals sum to at least \(d(bT-O(1))\), by the
+tail bound and \(\int_{\mathbb R}L(|x|)\diff x=d\).
+
+For \(p\ge s\), \(J(p)\le K(s)+O(1/T)\), using
+\(pK(p)\le h/M\). For \(z=-r\) with \(0\le r\le s\),
+\(J(z)\le2-K(r)-r/(2T)\). For \(z\ge0\),
+\(J(z)\le1+O(1/T)\). Thus the sum of the two suprema of \(J\)
+is at most \(2+O(1/T)\), forcing \(d\to0\) since
+\(2M/d\le b-cd^2\). It also forces \(s=O(1)\). Otherwise,
+along \(s\to\infty\), \(K(s)\to0\), and
+\[
+ \inf_{0\le r\le s}\{T(K(r)-K(s))+r/2\}\to\infty .
+\]
+Indeed bounded \(r\) leaves \(K(r)\) bounded below, and
+unbounded \(r\) costs \(r/2\). This contradicts the required
+sum of suprema at least \(2-O(1/T)\).
+
+Pass to \(s\to\sigma\ge0\). On compact sets
+\(k(|x|)/M\to |x|e^{-x^2/2}\) uniformly, so \(J\) converges
+there with its first derivative to the strictly decreasing tail
+of this density (of total mass two). Also \(J(z)\to0\) if
+\(z\to+\infty\). Consequently for each orientation the measures
+\((T-z)d\mu/T^2\) have mass tending to one and concentrate at
+their starting points. Indeed each limiting supremum is positive,
+their sum is two, and any fixed loss of mass or any mass a fixed
+distance to the right would cause a strict loss in that sum.
+In particular \(|F(x)|\to\infty\) for fixed \(x\ne\sigma\)
+on the respective sides, with sign that of \(x-\sigma\).
+
+Write \(I=\int_{-T/2}^{T/2} k(|x|)|F(x)|\diff x\).
+The expression for \(B_0\) in the preceding proof now gives
+\[
+ B_0-e_a\le I-2d Q(\sigma)+o(d).
+\]
+In fact \(|L-kY|=L+k|Y|-2\min(L,k(Y)_+)\) on each
+positive half axis. After division by \(d\), the sum of the
+minimum integrals tends to \(1/2+Q(\sigma)\). Indeed the
+respective active intervals tend to \((\sigma,\infty)\) and
+\((0,\infty)\), with \(k(x)/d\to x\phi(x)>0\) there, while
+\(L/d\to\phi\) with a Gaussian envelope.
+
+\paragraph{Width of the change of sign.}
+If \(\sigma=0\), each supremum over \(z\ge z_0\) is at most
+\(K(z_0)+o(1/T)\), since maximizing points tend to zero and
+\(J(z)-K(z)=zK(z)/(T-z)\) there. Thus
+\(I\le2MT+o(d)\), as \(H=T^2+o(T)\). This proves the desired
+bound at zero.
+
+Suppose \(\sigma>0\), and put \(c_\sigma=\sigma e^{-\sigma^2/2}\).
+For fixed \(A_0>0\), in either orientation,
+\[
+ J(z)\le J(z_0)-(c_\sigma-o(1))\min\{z-z_0,A_0/T\}
+ \quad(z\ge z_0).
+\]
+This follows by derivative convergence near \(z_0\) and strict
+loss away from it. To control the superlevel mass near \(z_0\),
+observe that for bounded \(x\) the posterior at \(m+x\) satisfies
+\[
+ \E[e^{(\pm T-x)(A-m)}\mid A+Z=m+x]
+ =e^{(T^2-x^2)/2}\frac{q(m\pm T)}{q(m+x)}
+ \le e^{T^2+O(\log T)}.
+\]
+This is the same good-interval estimate. Exponential tails beyond
+\((1+\epsilon)T\), for any fixed \(\epsilon>0\), give posterior
+second moment about \(m\) at most \((1+o(1))T^2\), uniformly
+on compact \(x\)-sets. Hence \(Y'\le (1+o(1))T^2-Y^2\).
+Starting at \(Y(z_0)=0\), scalar comparison gives
+\(Y(z_0+v/T)/T\le\tanh v+o(1)\) uniformly on \([0,A_0]\).
+Therefore
+\[
+ \begin{aligned}
+ &\int \min\{z-z_0,A_0/T\}(T-z)\,d\mu(z)\\
+ &\qquad\ge\int_0^{A_0/T}
+       [W-(T-z_0)Y(z_0+x)]\diff x
+ \ge T\left(\int_0^{A_0}(1-\tanh v)\diff v-o(1)\right).
+ \end{aligned}
+\]
+Here \(W/T^2\to1\). Apply the two superlevel bounds and then
+let \(A_0\to\infty\), using \(\int_0^\infty(1-\tanh v)\diff v=\log2\).
+Since \(K(s)\to e^{-\sigma^2/2}\) and
+\(J(s)+J(-s)=2-2s(1-K(s))/T+O(T^{-2})\), this gives
+\[
+ \limsup\frac{I-2MT}{M}
+ \le -2\sigma(1-e^{-\sigma^2/2})-2c_\sigma\log2 .
+\]
+Together with \(2M/d\le b\), \(2M/d\to b\), and the
+minimum integrals above this is the upper bound \(C(\sigma)\).
+
+\paragraph{Four ordered actions.}
+Fix \(s\ge0\). Put \(m=4T,\ d=1/T,\ h=d/2,\ a=m-h\),
+\(\lambda=T-12(\log T)/T\). Give \(A\) mass \(TD\) at \(a\),
+mass \(T^{-4}\) at each of \(m+s\pm\lambda\), and put the
+remaining mass at zero. Move only \(a\) to \(m+h\) to define
+\(U\). Both second moments tend to zero. Here \(R_0=TD B_0\)
+exactly, since only one mass moves.
+
+On \(|x|\le T/2\) the full posterior has
+\[
+ F(x)=s+\lambda\tanh(\lambda(x-s))+O(T^{-6}).
+\]
+Indeed the nearer of the two flanking signals contributes at
+least a constant times \(T^8D\phi(x+h)\), using
+\(sx+\lambda|x-s|\ge s^2\) and \(|hx|\le1/4\).
+The middle contributes \(TD\phi(x+h)\) and zero is negligible.
+For the two flanking signals alone the formula is exact.
+It follows that
+\[
+ I=2M\lambda-2Ms(1-K(s))-2k(s)\log2+o(d).
+\]
+To see this, first use the step \(s+\lambda\operatorname{sgn}(x-s)\).
+The omitted Gaussian tails are negligible. For the change to the
+hyperbolic tangent put \(v=\lambda(x-s)\), dividing the absolute
+value difference by \(\lambda\). The resulting loss tends to
+\(1-|\tanh v|\) and is dominated by it. Also \(k(|x|)/d\)
+is uniformly bounded and tends to \(s\phi(s)\) at this scale.
+On the central interval the minimum integrals have the same
+limit as above, now with \(\sigma=s\). Thus this interval alone gives
+\(B_0/d\ge bT+C(s)+o(1)\), since \(2M/d=b+O(T^{-2})\).
+The common-rank construction proves the lower bound.
+\end{proof}
+
+\end{document}

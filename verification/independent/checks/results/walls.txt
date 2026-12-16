@@ -1,0 +1,7 @@
+c 2 [0.622718169675194 +/- 1.14e-16]
+c 3 [1.03148862456525 +/- 1.58e-15]
+c 3.5 [1.14975627330498 +/- 2.07e-15]
+c 4 [1.24027780078785 +/- 3.28e-15]
+unweighted minimum surplus [0.00049666085963246 +/- 4.17e-18] start in thousandths 4199
+weighted minimum surplus [0.0018467333751808 +/- 2.48e-17] start in thousandths 5505
+PASS binary walls

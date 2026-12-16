@@ -1,0 +1,40 @@
+\usepackage[a4paper,left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,graphicx}
+\definecolor{ink}{RGB}{19,47,67}
+\definecolor{sea}{RGB}{1,95,96}
+\definecolor{pale}{RGB}{184,202,214}
+\definecolor{umber}{RGB}{151,74,0}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Signaling and optimal control}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.26em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.25em}
+\allowdisplaybreaks[2]\raggedbottom
+\widowpenalty=5000\clubpenalty=4000
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{thmA}{Theorem}
+\renewcommand{\thethmA}{A}
+\newtheorem*{thmB}{Theorem B}
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\supp}{supp}
+
+% Printed references to the other PDF do not require a URL or a prior build.
+\newcommand{\companionlabel}[2]{\expandafter\def\csname companion@#1\endcsname{#2}}
+\newcommand{\extref}[1]{\ifcsname companion@#1\endcsname
+  \csname companion@#1\endcsname
+  \else\PackageWarning{companion}{Refresh the number for #1}??\fi}
+\newcommand{\exteqref}[1]{\textup{(\extref{#1})}}

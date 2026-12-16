@@ -1,0 +1,16 @@
+Lower bound on the sum of four rank speeds [0.15237324979935 +/- 3.51e-15]
+Trial and selected sender coefficients, distance to mixture [4816.9934640523 +/- 1.25e-11] [4887.4334640523 +/- 1.25e-11] [8.3458971956285e-10 +/- 2.04e-24]
+Displacement, core, whole line, report [3.6258399849304e-8 +/- 3.83e-22] [2.5463460740126e-9 +/- 1.91e-23] [6.0470020000000e-9 +/- 3e-27] [9.6675012757073e-9 +/- 2.09e-23]
+PASS one reading from the action law conditional on inherited estimates
+Slice residual, action change, whole line, report [4.6457943300000e-26 +/- 3e-44] [1.4966302017480e-11 +/- 1.83e-25] [6.0650000000000e-9 +/- 3e-27] [9.9850000000000e-9 +/- 3e-26]
+PASS slice recovery from the matched trial and residual
+Example cost and radius [0.00032272668508581 +/- 3.48e-18] [0.47414755311462 +/- 3.75e-15]
+Maximum switch deviation [0.61982625482625 +/- 4.83e-15]
+PASS asymmetric example
+Curvature parameter and lower bound 2.0000000000000 [0.62190301893524 +/- 2.80e-17]
+Curvature parameter and lower bound 3.0000000000000 [1.0314581032836 +/- 4.01e-14]
+Curvature parameter and lower bound 3.5000000000000 [1.1497480370896 +/- 3.29e-14]
+Curvature parameter and lower bound 4.0000000000000 [1.2402752540242 +/- 4.49e-14]
+Upper force coefficient [1.1504532496083 +/- 4.25e-14]
+Upper force coefficient [1.1904659180504 +/- 1.88e-14]
+PASS curvature, component growth, force and truncated mean

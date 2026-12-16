@@ -1,0 +1,132 @@
+\section{Ordered signaling and reconstruction}\label{sec:branches}
+
+A low risk at an action does not ensure that the sender uses it.
+To infer a switch we need positive mass on both sides. A \emph{switch} is a jump
+of the ordered sender. A \emph{branch} is a maximal interval of
+continuity, with the appropriate one-sided limits at its ends.
+When a partition divides the source into cells, each \emph{group}
+is the population in one cell. A cell boundary need not be a switch.
+
+\subsection{Separation and occupation}\label{sec:concentrations}
+
+Suppose two distant states have low cost. Between them a third
+group must compete with both endpoint actions under one estimator.
+Overlap of observation laws can exclude such a group. Local
+convexity then rules out further switches near either endpoint.
+
+Fix an estimator \(g\) with finite continuous risk \(e_g\). The
+sender's pointwise minimum cost is
+\(H(x)=\min_s\{a(x-s)^2+e_g(s)\}\), \(a>0\).
+We call a best-response action at \(x\) a \emph{contact} because
+the parabola \(s\mapsto H(x)-a(x-s)^2\) touches \(e_g\) there.
+Adding two minimizing inequalities orders the contacts. They form
+a closed, locally bounded graph by continuity and coercivity.
+For each action \(s\), the length
+of \((x-s,\sqrt{e_g(s)/a})\) is \(1\)-Lipschitz in \(x\), as is
+the infimum \(R(x)=\sqrt{H(x)/a}\). Thus for a contact \(s\) at \(t\),
+\[
+ a(R(t)-|v|)_+^2\le H(t+v)\le a(t+v-s)^2+e_g(s)\le a(R(t)+|v|)^2 .
+\]
+Testing a random action \(U\) of mean \(s\) adds \(a\Var U\) to movement,
+so \(e_g(s)\le\E e_g(U)+a\Var U\). Testing a single action \(w\)
+and using stationarity when differentiable gives
+\(e_g(s)+e_g'(s)(w-s)\le e_g(w)+a(w-s)^2\).
+
+\begin{thm}[One switch between successive concentrations]\label{thm:concentrations}
+Suppose \(H(x_i)\le a r_i^2\) at \(x_1<\cdots<x_n\), with
+\(r_i\ge0\) and \(n\ge2\). For each consecutive pair put
+\[
+ d=x_{i+1}-x_i-r_i-r_{i+1},\qquad
+ D=x_{i+1}-x_i+r_i+r_{i+1},\qquad p=a\max(r_i,r_{i+1})^2 .
+\]
+Choose \(0<r<d/2\). On \([x_i-r_i,x_{i+1}+r_{i+1}]\) assume
+that for \(h=|s-t|\in[r,D/2]\),
+\begin{equation}\label{eq:overlap-test}
+ h^2\int\frac{k_s k_t}{k_s+k_t}\,dy>2p+ah(D-h)
+\end{equation}
+with zero integrand at common zeros. Assume also that
+\(as^2+e_g(s)\) is strictly convex between any two points in this
+interval at distance at most \(r\) with both risks at most
+\(p+ar(D-r)\).
+Then each \((x_i,x_{i+1})\) contains exactly one switch \(\xi_i\),
+with two contacts. Elsewhere on \([x_1,x_n]\) the contact is unique
+and varies continuously. If the source has positive density there,
+all \(n\) branches have positive mass.
+\end{thm}
+\begin{proof}
+Take the least contact \(u\) at \(x_i\) and greatest \(v\) at
+\(x_{i+1}\). The cost bounds give \(d\le v-u\le D\). Order puts every
+intermediate contact \(t\) in \([u,v]\). Testing a mixture of
+\(u,v\) of mean \(t\) gives
+\[
+ e_g(t)\le p+a(t-u)(v-t)\le p+ah(D-h),\qquad
+ h=\min(t-u,v-t).
+\]
+If \(h\ge r\), the sum of the risks at \(t\) and its nearer
+endpoint is at most \(2p+ah(D-h)\). Completing the square in
+the common estimator bounds this sum below by the left side of
+\eqref{eq:overlap-test}, a contradiction.
+
+Thus the contacts lie in \([u,u+r]\) or \([v-r,v]\), with risks
+at most \(p+ar(D-r)\). Strict convexity permits at most one per
+interval at any state. At \(x_i\) all contacts are at distance at
+least \(d\) from \(v\), and conversely at \(x_{i+1}\). The states
+using each action interval form closed sets by compactness and
+continuity. These sets cover \([x_i,x_{i+1}]\), so they meet,
+and order permits only one meeting. The same compactness gives
+continuity on each branch up to its one-sided limit at the switch.
+\end{proof}
+
+\paragraph{Obtaining the local bounds.}
+Apply the Lipschitz bound on \(R\).
+For a submeasure \(\mu_i\) of the source of mass \(M_i>0\) and
+mean square distance \(\sigma_i^2\) from \(x_i\) after normalization,
+the triangle inequality in \(L^2(\mu_i/M_i)\) gives
+\begin{equation}\label{eq:local-radius}
+ \sqrt{H(x_i)/a}\le \sigma_i+
+ \sqrt{\int H\,d\mu_i/(aM_i)} .
+\end{equation}
+The numerator can be bounded by the whole cost. For a rare
+population it can be important to keep a local estimate instead.
+
+\paragraph{Tests using the channel alone.}
+Suppose we may differentiate twice under the integral in \(s\).
+If \(k_s''+\lambda k_s>0\) for \(\lambda>0\), square completion gives
+\begin{equation}\label{eq:channel-curvature}
+ e_g''+\lambda e_g\ge 2-4\int\frac{(k_s')^2}{k_s''+\lambda k_s}\,dy .
+\end{equation}
+For vector squared loss in any unit direction, complete the square
+along that direction and discard the nonnegative transverse term.
+If the right side is at least \(B>0\), it suffices for convexity
+that \(p+ar(D-r)<B/\lambda\) and \(r<\pi/\sqrt\lambda\).
+Indeed, on a segment of length at most \(r\) with midpoint \(m\),
+\begin{equation}\label{eq:curvature-principle}
+ c(s)=\cos(\sqrt\lambda(s-m))>0,\quad
+ w=(e_g-B/\lambda)/c,\quad
+ (c^2w')'=c(e_g''+\lambda e_g-B)\ge0 .
+\end{equation}
+Thus \(w\) takes its maximum at an endpoint. Negative endpoint
+values imply \(e_g<B/\lambda\) throughout, whence \(e_g''>0\).
+
+For additive Gaussian noise of standard deviation \(\tau\), take
+\(\lambda=2/\tau^2\). With \(Z\) standard normal the right side
+of \eqref{eq:channel-curvature} is
+\(\E[(Z^2-1)^2/(1+Z^2)]\ge 2^2/12=1/3\) by Cauchy--Schwarz,
+since \(\E[(Z^2-1)^2(1+Z^2)]=12\).
+For the MMSE estimator \(g\) of a square-integrable signal \(V\),
+\((g(y)-y)^2\le\E[(V-y)^2]\) because the likelihood decreases
+with the squared distance. This growth bound justifies differentiation.
+
+\paragraph{Two endpoint tests.}
+Half the lesser likelihood gives the lower bound
+\(B(h)=h^2\Phi(-h/(2\tau))\) in \eqref{eq:overlap-test}. More generally,
+if \(B(h)/h^2\) is log concave, comparison with \(A+ah(D-h)\),
+\(A\ge0\), requires only the two endpoints of any interval in
+\((0,D/2]\). Indeed the ratio is log concave. Factor the denominator
+as \(a(h+b)(D+b-h)\) with \(b\ge0\) and use
+\[
+ \frac{d^2}{dh^2}\log\frac{h^2}{(h+b)(D+b-h)}
+ =-\frac2{h^2}+\frac1{(h+b)^2}+\frac1{(D+b-h)^2}\le0
+ \quad(0<h\le D/2).
+\]
+The standard normal tail \(\Phi(-h/(2\tau))\) is log concave.

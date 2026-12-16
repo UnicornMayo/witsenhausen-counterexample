@@ -1,0 +1,48 @@
+\section{Cost bounds between sites}\label{sec:path-gap}
+Take an initial state $x\in[-20,20]$ and a minimizing action $s$ with $H(x)<\bar C$.
+By \eqref{eq:localsite} we need only consider $s$ more than $2$
+from every incident site. Then $e(s)>c$. Otherwise the site of
+its component lies within $1.50$ of $s$. An omitted site is
+over $4$ from $x$, contradicting \eqref{eq:localsite} there.
+For a retained nonincident site an incident site separates $s$
+from $x$, giving a control cost above $a(3.60)^2>\bar C$.
+Thus $|x-s|<\sqrt{(\bar C-c)/a}<2$ and no incident site separates
+them. This also gives the bound $c$ on the empty list.
+
+As in Section~\ref{sec:risk-diagnostics}, project the estimate onto each segment
+from $s$ to an incident site. At $s$ the two errors
+use opposite signs. At a site projection cannot increase error even
+under its observation weight. Hence the minimum pair cost minus the weighted site error
+bounds the corresponding projected error at $s$ from below.
+
+For a Type 1 site we can use both the full and the weighted
+risk. To compare the corresponding binary costs, translate the
+site to zero and orient the other action at $d>0$. The weight
+$\rho(y)=(1+e^{5-y^2})^{-1}$ at zero has a simple effect on the
+reciprocal in \eqref{eq:pair-support}. For $w>0$ and
+$r=e^{5-d^2/4}/w$,
+\begin{equation}\label{eq:weight-transfer}
+\frac{1}{w\rho(y)\phi(y)}+\frac1{\phi(y-d)}
+ =\frac1{w\phi(y)}+\frac{1+r e^{-(y-d/2)^2}}{\phi(y-d)} .
+\end{equation}
+Replacing $1+r e^{-(y-d/2)^2}$ by $1+r$ gives a lower bound on
+the cost. In particular the minimum cost $B_\rho(d)$ for densities
+$6\rho\phi$ and $\phi(\cdot-d)$ is at least
+$\mathcal B_{6(1+r)}(d)/(1+r)$ with $w=6$. Section~\extref{sup:gaps}
+uses this comparison to derive lower bounds with the same slope
+for the two types of site.
+With $\lambda=0.36$ use
+\[
+ b_i=\begin{cases}
+ \max(1.864,2.30-6\xi_i)&\text{for Type 1},\\
+ 1.984-\xi_i&\text{for Type 2},
+ \end{cases}
+ \qquad R_i=\min\{5,(b_i-c)/\lambda\}.
+\]
+For a site $i$ at distance $d\ge2$, the error projected
+toward $i$ is at least $\min(\bar C,b_i-\lambda d)$. Subtract the full site error
+in \exteqref{eq:one-wall}, at most $0.12$ for Type 1 and equal to $\xi_i$
+for Type 2. For Type 1 this gives $\bar C$ through $3.75$, and from there the
+weighted bound \exteqref{eq:weighted-wall} applies after subtracting $6\xi_i$.
+As $H(x)<\bar C$ the cap does not interfere with the hypothesis of
+Theorem~\ref{thm:path}.

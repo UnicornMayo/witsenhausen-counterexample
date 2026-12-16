@@ -1,0 +1,17 @@
+python3 -B audit/LabelAudit.py .
+PASS both orientations, |b| <= .06, source speed < 1.335, action speed < 1.387, length > 6.58, log density speed < 2.84
+PASS RMS reflection, reweighting, center coverage and absolute tail integral
+PASS 31.51 coverage for both labels and physical states, all nine coefficient sums, center cover, movement deductions
+PASS joint tail charge 589094371311/156250000000000000000 < 3.8e-9
+PASS signed overlap at D = 371/5000000000 rational upper 103030259/625000000000000 < 1.7e-7
+PASS signed overlap at D = 83/10000000000 rational upper 366340117/25000000000000000 < 1.5e-8
+
+python3 -B audit/DescentAudit.py
+R < 7.0432816742 sender times 10^10 < 1.0020556828
+Signed comparison
+M < 1.9843126697
+K < 0.8902134155
+C0 < 19.7276057014
+sqrt(C0^2+2) < 19.7782311320
+receiver times 10^10 < 2.3615207972
+PASS response estimates at the article ceiling

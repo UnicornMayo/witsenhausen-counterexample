@@ -1,0 +1,180 @@
+\section{Derivatives of the full Gaussian receiver error}
+\label{sec:receiver-derivatives}
+
+The signal distribution can have an arbitrary number of further components in either tail. In this section we reduce the derivatives at each measured mean to moments of the adjacent pairs, with explicit uniform error bounds. This gives a way of recovering the shapes of continuous action branches without sampling a receiver function.
+
+For finite signal measure \(M\) write \(p_M\) for its observation density, \(g_M\) for its posterior mean, and \(e_M(s)=\mathbb E[(s-g_M(s+Z))^2]\). Here \(Z\) is standard normal with density \(\phi\). Write \(H_j=\operatorname{He}_j\) for the probabilists' Hermite polynomial and put
+\[
+ \mathcal D_j(M,z)=\frac{e_M^{(j)}(z)}{(j-1)!},\qquad 2\le j\le6.
+\]
+All formulas below are for ordinary Bayes fitting. The derivative varies the test action, holding fixed the receiver for the indicated measure.
+
+\begin{theorem}[Local measurements with ordered tails]\label{thm:receiver-derivatives}
+Assume the compact population and ray hypotheses of the remote error lemma with mean spacing at least \(6.07\), and the variance bounds of Appendix~\ref{app:sources}. For each compact population centered at \(z\) form
+\begin{enumerate}
+ \item its separate derivative \(\mathcal D_j\), including its attached ray, if any,
+ \item for each neighbor, the increment in this derivative on adjoining that neighbor, retaining the rays of both populations.
+\end{enumerate}
+The sum differs from \(\mathcal D_j\) for the entire law at \(z\) by at most
+\[
+ \frac{8.4}{(j-1)!}
+ \left(6B_2(2g+1)^{j-1}+22B_3(3g+1)^{j-1}\right),
+ \quad g=5.706 ,
+\]
+where \(B_n=1.08(gn+1)^3\exp(L_n-g^2(n-1))\), \(L_2=5.765,\ L_3=25.554\).
+Each summand admits the finite moment bounds below, allowing all signals on either of the specified continuation rays.
+\end{theorem}
+
+\begin{proof}
+At observation \(y=z+x\) write \(W\) for a posterior draw relative to \(z\). Differentiating the error representation of Section~\ref{sec:compactpair} gives the following kernel to average against \(\phi(x)\), before division by \((j-1)!\),
+\[
+ H_j(x) W(W-x)-jH_{j-1}(x)(W-x).
+\]
+This follows by differentiating \((W-t)(W-x)\phi(x-t)\) at \(t=0\). The posterior second moment about its observation is bounded by a quadratic in the observation, by Jensen on any positive compact mass. This justifies differentiating the Gaussian integral also for the full law.
+
+Use the same triples and Gaussian change of density as in the remote error proof. For span in signal units \(D\ge 2g\), after the change let \(X_*=D+1+|Z|\). Then \(|x|\le X_*\), and \(|H_j(x)|\le X_*^j\exp(j(j-1)/(2X_*^2))\) by the absolute coefficient formula. The two posterior differences in the kernel are bounded by \(2X_*^2\) and \(X_*\). Thus the kernel difference is at most \(2.7X_*^{j+2}\), whose expectation is at most \(8.4(D+1)^{j+2}\) since \(\mathbb E e^{11|Z|/12}\le 2e^{(11/12)^2/2}\). The Gaussian exponential in the triple bound still dominates the increased power in each distance. The bound decreases for integer spans \(n\ge3\), since \(8.518+11/3<g^2\). The same counts as before prove the error estimate. We give the asserted bounds for the summands next.
+\end{proof}
+
+\subsection{Separate compact error}
+
+Let \(U\) be a compact centered draw with \(|U|\le h\), variance at most \(V\). In this subsection use \(A(x)=\mathbb E e^{xU-U^2/2}\), with derivatives in \(x\) without normalization. Define
+\[
+ C_j(t)=\sum_{i=0}^j\binom{j}{i}^2 i!\,t^{2(j-i)},\quad
+ a_j^2=e^{h^2} C_j(2h),\qquad
+ b_j^2=a_j^2+\frac{C_j(2h)-2C_j(h)+j!}{h^2}.
+\]
+The separate error derivative before factorial division lies within
+\[
+ V^2 e^{V/2}\sqrt{e^{h^2}/2}\,(a_j+b_{j+1}+2j b_{j-1})
+\]
+of \(2{\bf1}_{j=2}-2j\mathbb E U^j\).
+
+Indeed the integral besides the constant term is the Gaussian average of
+\[
+ \left[H_j A''-(H_{j+1}+2jH_{j-1})A'\right]/A.
+\]
+Replacing the denominator by one gives exactly the stated main terms by Hermite orthogonality. We have \(1/A\le e^{V/2}\) and \(\|A-1\|_{L^2(\phi)}\le V\sqrt{e^{h^2}/2}\), the latter by expanding \(\mathbb E e^{UU'}-1\) for an independent copy. Also \(\|H_j A''\|_{L^2(\phi)}\le Va_j,\ \|H_j A'\|_{L^2(\phi)}\le Vb_j\). To see this, \(C_j(t)=\mathbb E H_j(Z+t)^2\). The squared norms are the expectations of \((UU')^k e^{UU'} C_j(U+U')\) for \(k=2,1\) respectively. For the second split off the factor \(e^{UU'}-1\), and in each remaining power \((U+U')^{2l}\) with \(l\ge1\) use centering to remove both extreme monomials. The others together cost at most \((2^{2l}-2)V^2 h^{2l-2}\). This proves the bounds by Cauchy--Schwarz.
+
+\subsection{Compact neighbor and pressure normalization}
+
+Measure in the direction of the neighbor. Use the notation of Section~\ref{sec:finepair}, with the tested population first. In particular \(x=dX,\ w=dY\), and here \(b,c,k,q\) are normalized tilt derivatives. Set
+\[
+ p=\frac{H_j(x)}{(j-1)!},\qquad t=\frac{juH_{j-1}(x)}{(j-1)!},\qquad
+ U_0=Yp-t,\qquad W_0=\frac{d^2 Z_0}{M}.
+\]
+The compact pair increment, oriented as above, is
+\begin{equation}
+ W_0\left\langle U_0+\frac{F+(pI+t b)\Delta/(1+a)}{1+r}\right\rangle,
+ \quad F=(1-\alpha)U_0\Delta+p(I-O)+t(k+b).
+ \label{eq:rd-pair}
+\end{equation}
+This follows by inserting the two posterior averages in the derivative kernel. For its second difference the point term is \(d\) and the correction after division by \(d\) is
+\(((1-\alpha)\Delta-k-b-b\Delta/(1+a))/(1+r)\).
+For a neighbor in the negative direction multiply the result by \((-1)^j\).
+
+Use the polynomial hats of Section~\ref{sec:finepair} through order seven and \eqref{eq:fine-main} on the fraction in \eqref{eq:rd-pair}. In the numerator replace \(1+a\) by \(1+\rho_A\). A bound on the mean absolute numerator error is
+\begin{align*}
+ &\|U_0\|e_\Delta+\|p\|(e_I+e_O)+\|t\|u e_\Delta
+ +uh\bigl(\|Xp\|+uh\|p\|+\|t\|\bigr)e_\Delta\\
+ &\quad+C\left(\|p\widehat\Delta\|e_I+\|t\widehat\Delta\|ug
+ +\|(p\widehat I+t\widehat b)\widehat\Delta\|
+        (\|\widehat a-\rho_A\|+g)/(1+\rho_A)\right),
+\end{align*}
+where \(g\) denotes the first series tail, \(e_O=(5u/2+u^2)h_1\). In fact first replace \(\Delta\) in the product using \(|b|/A\le uh,\ |c|/A\le u^2h^2\). Then replace \(I,b\), and last the reciprocal. Cauchy--Schwarz proves each step. Moments through order 50 suffice for all squared norms.
+
+For \(W_0\) use \(d\phi(d/2)e^{-\ell/2}\) times the point integral \(I_0\) of Lemma~\ref{lem:ordered63}, intersecting that integral with
+\([\pi e^{-(\ell^2+\pi^2)/(2d^2)},\pi]\) by Jensen. A useful additional constraint is obtained whenever the integrated force \(H=T_{\rm full\ pair}/m_{\rm out}\) has already been enclosed, where \(m_{\rm out}\) is the outward compact mass in the chain. If \(\tau=T_{\rm full\ pair}/T_0\) includes any attached ray, then
+\[
+ W_0=\frac{m_{\rm out}}{M}\frac{H}{\tau d\langle XY-u^2\rangle}.
+\]
+This follows from the point identity, reversing the force orientation when required. It keeps the scale of the observation integral tied to the actual source ranks on the remote populations.
+\subsection{A continuation in a pair increment}
+
+Orient the pair from the inner mean \(0\) to the outer mean \(d\). A ray of mass \(R\) times the outer compact mass starts at \(d+s_0\). Both compact populations have centered absolute displacements bounded by \(h\), variances bounded by \(V\), and \(0\le\ell=\log(m_{\rm in}/m_{\rm out})\le E\). Use
+\[
+ m=d_+/2+E/d_+,\quad G=d_-/2-E/d_--h>0,\quad
+ A_*=e^V\left(1+\frac V{h^2}(e^{mh}-1-mh)\right)
+\]
+on a spacing interval \([d_-,d_+]\) with \(d_-^2>2E\). This last inequality makes \(d/2+E/d\) increasing throughout the interval. Let \(P_j\) be the polynomial formed by taking absolute coefficients of \(H_j\). Put \((c,b)=(m,2)\) at the inner test, \((d_+/2,1)\) at the outer test. With \(\lambda=s_0+t\), define a polynomial in \(t\) by
+\begin{align*}
+ B_j(t)&=b(d_++3h+\lambda)\mathbb E\left[P_j(X_*)Y_*+jP_{j-1}(X_*)\right],\\
+ X_*&=c+h+\lambda+|Z|,\qquad Y_*=m+2h+\lambda+|Z|.
+\end{align*}
+Then the change in the pair increment at the test with compact mass \(M\) is bounded in absolute value by
+\begin{equation}
+ R\,\frac{Z_0}{M}\frac{A_*e^{-Gs_0}}{(j-1)!}
+       \max_{k\ge0}\frac{k!\,[t^k]B_j(t)}{G^k}.
+ \label{eq:rd-cross}
+\end{equation}
+
+To prove this write \(p_A,p_B,p_C\) for the two compact observation densities and that of the ray. At the inner site subtract the old pair from the enlarged pair. At the outer site also subtract the change of own error. For either posterior expectation in the derivative kernel, writing \(Z_I\) for that expectation in population \(I\), the outer integrand difference before the test density is
+\[
+ -\frac{p_Ap_C}{p_A+p_B+p_C}
+ \left[\frac{Z_A-Z_B}{p_A+p_B}+\frac{Z_C-Z_B}{p_B+p_C}\right].
+\]
+Use \(M\phi(y-\text{site})/p_{\rm site}(y)\le e^{V/2}\).
+After multiplication by \(M\) both differences are dominated using the common measure
+\[
+ e^{V/2}\frac{p_A}{p_A+p_B}\phi(w+\lambda)\,dy\,dC(d+\lambda).
+\]
+For the first kernel difference the inner polynomial bound is
+\((d+\lambda)|w+\lambda|+(d+h)(|w|+h)+h(|x|+h)\).
+The outer bound is \((d+h)(|x|+h)+2h(|w|+h)+\lambda|w+\lambda|\).
+For the second kernel difference use \(b(d+3h+\lambda)\), by subtracting the posterior means.
+
+At fixed \(\lambda\) divide the common observation factor by \(Z_0/m_{\rm out}\). By Jensen in the denominator this gives at most the harmonic probability measure multiplied by
+\[
+ e^V\mathbb E_U\exp(xU-U^2/2-w\lambda-\lambda^2/2)
+\]
+with \(U\) the centered inner draw. For fixed \(U\) the tilt of the midpoint coordinate is \(U+\lambda\). As in the proof of \eqref{eq:cp-tail}, its mean moves between zero and \(U+\lambda\) in either order relative to the original mean \(\mu\in[0,\ell/d]\), and the centered tilted law is dominated by the standard Gaussian for convex expectations. Its mass factor is at most
+\[
+ e^V\exp((d/2+\mu)U-(d/2-\mu-U)\lambda).
+\]
+Averaging in \(U\) bounds this by \(A_*e^{-G\lambda}\), by the second-order Taylor upper for \(e^{vU}\) on \(U\le h,\ 0\le v\le m\). Under the tilt, the absolute test coordinate is bounded by \(X_*\), and \(|x|+h,|w|+h,|w+\lambda|\) by \(Y_*\), with \(|Z|\) first standing for the absolute centered tilted coordinate. Replace it by the absolute standard Gaussian after multiplying the nonnegative polynomials. Finally \(e^{-Gt}B_j(t)\le\max_k k![t^k]B_j(t)/G^k\) for \(t\ge0\), proving \eqref{eq:rd-cross}. All constants are uniform in the farthest action.
+
+\subsection{Derivatives of a separately fitted terminal population}
+
+Here the tested mean is zero, the original compact signal law is \(P\), and \(Q\) is a probability law on the outward ray beyond the compact support, at signals \(v\ge s_0\ge0\). Its mass relative to the compact population is at most \(R\). Here \(h\) and \(V\) bound the compact radius and variance respectively. Write \(G=g_P\) and \(D\ge0\) for the change of the report. For \(E=R e^{V/2}<1\), let \(L_k,M_k\) be uppers for
+\[
+ \int_0^\infty x^k\phi(x)D(x)\,dx,\qquad
+ \int_0^\infty x^k\phi(x)D(x)^2\,dx .
+\]
+We give formulas for all \(k=0,\ldots,9\). On \(x\le0\) one has \(D\le D_-=E(h+.607)\), improved to \(E(s_0+h)e^{-s_0^2/2}\) for \(s_0>1\).
+
+\paragraph{Linear change.}
+For \(T>0\) the following suffices,
+\[
+ L_k=E\phi(0)\left[(h+.607)\frac{T^{k+1}}{k+1}+\frac{T^{k+2}}{k+2}\right]
+ +2\int_T^\infty x^{k+1}\phi(x)\,dx+(h+1)\int_T^\infty x^k\phi(x)\,dx.
+\]
+If \(s_0>T+1\) replace the first term by \(E(s_0+h)T^k\overline\Phi(s_0-T)\). Indeed \(\phi(x)D(x)\le E\int(v+h)\phi(x-v)\,dQ(v)\). On \([0,T]\) the integrand is at most \(\phi(0)(x+h+.607)\), or \((s_0+h)\phi(x-s_0)\) in the separated case. On \(x>T\), the posterior average of \(v+h\) over the ray contributes at most \(2x+h\) plus the average excess over \(2x+h\), which is at most \(.607 E\) by the same likelihood estimate. These arguments also prove the negative half bounds.
+
+\paragraph{Squared change.}
+For any \(0<\theta<1\) use
+\begin{align}
+ M_k&=\phi(0) E^{1-\theta}\frac{\pi\theta}{\sin(\pi\theta)}
+ \sup_{x\ge0,\ v\ge s_0} x^k(v+h)
+          \exp\left(-\frac{\theta x^2+(1-\theta)(x-v)^2}{2}\right)
+ \label{eq:rd-weight}
+\end{align}
+or any larger number. To verify it, write \(\eta\) for the posterior probability of the ray. Then \(D=\eta(g_Q-G)\) and \(\eta'=\eta(1-\eta)(g_Q-G)\). Use
+\(\eta/(1-\eta)\le E p_Q/\phi\). Also
+\(p_Q^{1-\theta}(g_Q-G)\le\sup_{v\ge s_0}(v+h)\phi(x-v)^{1-\theta}\)
+by concavity of the power \(\theta\). After taking out the supremum this leaves the beta integral of \((\eta/(1-\eta))^\theta\) over \([0,1]\). This step needs only an ordered new population, without bounds on its width.
+
+In general replace the supremum by
+\(P_{k+1}^*+(h+.607/\sqrt{1-\theta})P_k^*\)
+where \(P_0^*=1,\ P_i^*=(i/(e\theta))^{i/2}\) for \(i>0\), by bounding \(v-x\) after Gaussian damping. When separated, put
+\[
+ x_*=\frac{(1-\theta)s_0+\sqrt{(1-\theta)^2s_0^2+4k}}2 .
+\]
+If \(1/(s_0+h)+(1-\theta)(x_*-s_0)\le0\), the supremum occurs at \((x_*,s_0)\) by joint log concavity.
+
+\paragraph{Assembly.}
+For a polynomial \(P\), enclose \(\int P D^m\phi\) by summing each coefficient of order \(k\) times
+\[
+ [0,B_k]+(-1)^k[0,D_-^m\,\mathbb E|Z|^k/2],
+ \quad B_k=L_k\ (m=1),\qquad B_k=M_k\ (m=2).
+\]
+The change of derivative before factorial division is the Gaussian average of \(H_j D^2-2jH_{j-1}D+2H_j G D\) by differentiation of the squared error. Bound the absolute integral of its last term by
+\(2e^{V/2}V b_j\sqrt{M_0+D_-^2/2}\) from the separate compact estimate. With \eqref{eq:rd-cross} this completes the bounds on every summand of Theorem~\ref{thm:receiver-derivatives}.
