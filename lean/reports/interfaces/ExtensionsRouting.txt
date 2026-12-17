@@ -1,0 +1,32 @@
+PASS proof dependency on WitsExt.Site.shift
+PASS proof dependency on WitsExt.Site.Data.Below.action
+PASS proof dependency on WitsExt.Binary.centered_binary
+PASS proof dependency on WitsExt.Binary.W_negative
+PASS proof dependency on WitsExt.Continuation.Field.reference_continuation
+PASS proof dependency on WitsExt.Curvature.reserve
+PASS proof dependency on WitsExt.Chart.coverage
+PASS proof dependency on AppendixE.Odds.Arc.actual_gradient_wide
+PASS proof dependency on WitsExt.Radius.comparison
+PASS checked 104386 transitive constants, no dependency on any of 13 listed old proofs
+WitsExt.minimizer_lower {S g : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : AppendixD.Minimizes S g) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g
+WitsExt.all_policies (attained : ∃ T k, Measurable T ∧ Measurable k ∧ AppendixD.Minimizes T k) {S g : ℝ → ℝ}
+  (hs : Measurable S) (hg : Measurable g) : ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g
+WitsExt.cor_mid_rms {S g A f : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : AppendixD.Minimizes S g)
+  (ha : Measurable A) (hf : Measurable f) (hu : AppendixD.J A f < ENNReal.ofReal 0.166922310095540648) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g ∧
+    (∃ m, AppendixD.NearestZero (AppendixABCD.receiver S) m) ∧
+      ∃ T,
+        AppendixD.RegularVersion S T (AppendixABCD.receiver S) ∧
+          ∀ (m : ℝ),
+            AppendixD.NearestZero (AppendixABCD.receiver S) m →
+              ∃ p q z l r,
+                AppendixE.Observed T (AppendixABCD.receiver S) m p q z l r ∧
+                  AppendixE.Price.Conclusions S p q z l r ∧
+                    √(AppendixE.total (fun e => e.density * (e.d - WitsExt.benchmark.ref e.mid) ^ 2) (l ++ r) /
+                          AppendixE.total AppendixE.Edge.density (l ++ r)) <
+                      40e-3
+'WitsRechecked.AppendixA.price_concave_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitsRechecked.AppendixA.clipped_concave_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+WitsExt.mean_test {e : AppendixE.Edge} {f : AppendixE.Face} (hf : f.Valid e) (hd : e.d ∈ Set.Icc e.floor 8.26) :
+  WitsExt.Chart.Conclusion e f

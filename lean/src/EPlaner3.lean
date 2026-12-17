@@ -1,0 +1,48 @@
+import EHeatTransfer
+noncomputable section
+namespace AppendixE.Laplace
+set_option maxHeartbeats 3900000
+set_option maxRecDepth 9000
+private def pr32 : Sign.Grid :=
+  [[405425850204723, 190054976997180, 6161661075702600, 1448656800624000, 1289402434200000, 348973020000000, 176249000000000],
+   [5586954501616326, 2568839922223440, 6256812613862400, 1788137754480000, 1354649814000000, 0, 0],
+   [6887265887178234, 2488181506294080, 3963794185260000, 146568668400000, 111036870000000, 0, 0],
+   [4053116053767312, 375508928440800, 568952921880000, 0, 0, 0, 0],
+   [775534131556380, 15389710182000, 23317742700000, 0, 0, 0, 0],
+   [59740056797400, 0, 0, 0, 0, 0, 0],
+   [1632241989000, 0, 0, 0, 0, 0, 0]]
+
+theorem planer32 : Plane A 6.1 (-4.5) 0.3 2.61 35.2498 := by
+  apply of_grid 2.16 pr32 240000000000000 (by norm_num) (by decide +kernel)
+  intro x y
+  simp only [pr32,HalfPlane.eval,Sign.read,Int.cast_ofNat,Int.cast_zero,cubic,energy,A]
+  ring
+
+theorem charger32 : Rate 0.3 2.61 35.2498 2 0.604790692 := by
+  apply rate (r:=0.07353860920) (by norm_num) (by norm_num) (by norm_num)
+  · apply AppendixA.Finish.exp_upper <;> norm_num [AppendixA.Finish.trial]
+  · norm_num [moment,U,F,E]
+  · norm_num [moment,U,F,E]
+
+private def pr33 : Sign.Grid :=
+  [[303627290071294235419, 369412054244202062400, 1313420292859165530000, 1000843296185632000000, 495526071526500000000, 151461156000000000000, 20489875000000000000],
+   [214686045608205981252, 551349758237946892800, 1083838191739561680000, 560478265664640000000, 110689583130000000000, 0, 0],
+   [303653399258750847732, 490963058670368294400, 283615879882998000000, 44711333251200000000, 9072916650000000000, 0, 0],
+   [170085000449235324384, 76570592012100864000, 32675564939976000000, 0, 0, 0, 0],
+   [31686211802711342160, 3299696393938560000, 1339162497540000000, 0, 0, 0, 0],
+   [2411456692570228800, 0, 0, 0, 0, 0, 0],
+   [65886794878968000, 0, 0, 0, 0, 0, 0]]
+
+theorem planer33 : Plane B 6.1 (-4.5) 0.18 2.7 65.5676 := by
+  apply of_grid 2.33 pr33 15000000000000000000 (by norm_num) (by decide +kernel)
+  intro x y
+  simp only [pr33,HalfPlane.eval,Sign.read,Int.cast_ofNat,Int.cast_zero,cubic,energy,B,A]
+  ring
+
+theorem charger33 : Rate 0.18 2.7 65.5676 6 0.309994954 := by
+  apply rate (r:=0.06720975836) (by norm_num) (by norm_num) (by norm_num)
+  · apply AppendixA.Finish.exp_upper <;> norm_num [AppendixA.Finish.trial]
+  · norm_num [moment,U,F,E]
+  · norm_num [moment,U,F,E]
+
+end AppendixE.Laplace

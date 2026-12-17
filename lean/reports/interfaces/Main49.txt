@@ -1,0 +1,185 @@
+def MainPaper.Cross.Jump.frac : MainPaper.Cross.Jump → ℝ → ℝ → ℝ :=
+fun j x v => if x ≤ j.x then max 0 (min 1 ((v - j.l) / j.size)) else max 0 (min 1 ((j.r - v) / j.size))
+def MainPaper.Cross.Jump.Valid : MainPaper.Cross.Jump → ℝ → (ℝ → ℝ) → Prop :=
+fun j a e =>
+  j.l < j.r ∧
+    (∀ (v : ℝ), MainPaper.Cross.cost a e j.x j.l ≤ MainPaper.Cross.cost a e j.x v) ∧
+      ∀ (v : ℝ), MainPaper.Cross.cost a e j.x j.r ≤ MainPaper.Cross.cost a e j.x v
+structure MainPaper.Cross.Density.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] (P : MeasureTheory.Measure Ω) (X : Ω → ℝ)
+  (γ : ℝ → ℝ) : Prop
+number of parameters: 5
+fields:
+  MainPaper.Cross.Density.meas : Measurable X
+  MainPaper.Cross.Density.density : Measurable γ
+  MainPaper.Cross.Density.nonneg : ∀ (x : ℝ), 0 ≤ γ x
+  MainPaper.Cross.Density.law : MeasureTheory.Measure.map X P =
+      MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (γ x)
+constructor:
+  MainPaper.Cross.Density.mk.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω} {X : Ω → ℝ}
+    {γ : ℝ → ℝ} (meas : Measurable X) (density : Measurable γ) (nonneg : ∀ (x : ℝ), 0 ≤ γ x)
+    (law : MeasureTheory.Measure.map X P = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (γ x)) :
+    MainPaper.Cross.Density P X γ
+structure MainPaper.Cross.Bounds.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] {ι : Type u_2} [Fintype ι]
+  (P : MeasureTheory.Measure Ω) (X V : Ω → ℝ) (J : ι → MainPaper.Cross.Jump) (a D₀ D r : ℝ) : Prop
+number of parameters: 12
+fields:
+  MainPaper.Cross.Bounds.telescoping : 2 * a * ∑ i, (J i).size * MainPaper.Cross.distance P X V (J i) ≤ r
+  MainPaper.Cross.Bounds.individual : a / (2 * D₀) * ∑ i, (J i).size * MainPaper.Cross.share P X V (J i) ^ 2 ≤
+      2 * a * ∑ i, (J i).size * MainPaper.Cross.distance P X V (J i)
+  MainPaper.Cross.Bounds.shifted : ∀ (δ : ℝ),
+      0 ≤ δ → (∀ (i : ι), δ ≤ (J i).size) → a * δ * (∑ i, MainPaper.Cross.share P X V (J i)) ^ 2 / (2 * D) ≤ r
+constructor:
+  MainPaper.Cross.Bounds.mk.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] {ι : Type u_2} [Fintype ι]
+    {P : MeasureTheory.Measure Ω} {X V : Ω → ℝ} {J : ι → MainPaper.Cross.Jump} {a D₀ D r : ℝ}
+    (telescoping : 2 * a * ∑ i, (J i).size * MainPaper.Cross.distance P X V (J i) ≤ r)
+    (individual :
+      a / (2 * D₀) * ∑ i, (J i).size * MainPaper.Cross.share P X V (J i) ^ 2 ≤
+        2 * a * ∑ i, (J i).size * MainPaper.Cross.distance P X V (J i))
+    (shifted :
+      ∀ (δ : ℝ),
+        0 ≤ δ → (∀ (i : ι), δ ≤ (J i).size) → a * δ * (∑ i, MainPaper.Cross.share P X V (J i)) ^ 2 / (2 * D) ≤ r) :
+    MainPaper.Cross.Bounds P X V J a D₀ D r
+structure MainPaper.Cross.Conclusion (P : MeasureTheory.Measure (ℝ × ℝ)) (g : ℝ → ℝ) (opt : ℝ) {n : ℕ}
+  (L : Fin n → MainPaper.Cross.Jump) : Prop
+number of parameters: 5
+fields:
+  MainPaper.Cross.Conclusion.bound : MainPaper.Cross.refitLoss P g + MainPaper.Cross.spent P L ≤
+      (AppendixABCD.jointJ P g).toReal - opt
+  MainPaper.Cross.Conclusion.gap : (AppendixABCD.jointJ P g).toReal - opt < 13211e-9
+  MainPaper.Cross.Conclusion.norm : √(∑ i, MainPaper.Cross.share P Prod.fst Prod.snd (L i) ^ 2) < 321e-5
+  MainPaper.Cross.Conclusion.individual : ∀ (i : Fin n),
+      P.real (MainPaper.Cross.crosses (L i)) ≤ MainPaper.Cross.share P Prod.fst Prod.snd (L i) ∧
+        MainPaper.Cross.share P Prod.fst Prod.snd (L i) < 321e-5
+  MainPaper.Cross.Conclusion.total : ∑ i, MainPaper.Cross.share P Prod.fst Prod.snd (L i) < 500e-5
+  MainPaper.Cross.Conclusion.any_switch : P.real (⋃ i, MainPaper.Cross.crosses (L i)) < 500e-5
+constructor:
+  MainPaper.Cross.Conclusion.mk {P : MeasureTheory.Measure (ℝ × ℝ)} {g : ℝ → ℝ} {opt : ℝ} {n : ℕ}
+    {L : Fin n → MainPaper.Cross.Jump}
+    (bound : MainPaper.Cross.refitLoss P g + MainPaper.Cross.spent P L ≤ (AppendixABCD.jointJ P g).toReal - opt)
+    (gap : (AppendixABCD.jointJ P g).toReal - opt < 13211e-9)
+    (norm : √(∑ i, MainPaper.Cross.share P Prod.fst Prod.snd (L i) ^ 2) < 321e-5)
+    (individual :
+      ∀ (i : Fin n),
+        P.real (MainPaper.Cross.crosses (L i)) ≤ MainPaper.Cross.share P Prod.fst Prod.snd (L i) ∧
+          MainPaper.Cross.share P Prod.fst Prod.snd (L i) < 321e-5)
+    (total : ∑ i, MainPaper.Cross.share P Prod.fst Prod.snd (L i) < 500e-5)
+    (any_switch : P.real (⋃ i, MainPaper.Cross.crosses (L i)) < 500e-5) : MainPaper.Cross.Conclusion P g opt L
+structure MainPaper.Cross.CentralJumps (S g : ℝ → ℝ) {n : ℕ} (J : Fin n → MainPaper.Cross.Jump) : Prop
+number of parameters: 4
+fields:
+  MainPaper.Cross.CentralJumps.count : n = 3 ∨ n = 4
+  MainPaper.Cross.CentralJumps.valid : ∀ (i : Fin n), (J i).Valid (1 / 25) (AppendixA.risk g)
+  MainPaper.Cross.CentralJumps.sep : ∀ (i k : Fin n), i < k → 5 < (J k).x - (J i).x
+  MainPaper.Cross.CentralJumps.inj : Function.Injective fun i => (J i).x
+  MainPaper.Cross.CentralJumps.size : ∀ (i : Fin n), 5.34 < (J i).size
+  MainPaper.Cross.CentralJumps.flank : ∃ m, AppendixD.NearestZero g m ∧ MainPaper.Cross.Flanking J m
+  MainPaper.Cross.CentralJumps.limits : ∀ (i : Fin n),
+      Filter.Tendsto S (nhdsWithin (J i).x (Set.Iio (J i).x)) (nhds (J i).l) ∧
+        Filter.Tendsto S (nhdsWithin (J i).x (Set.Ioi (J i).x)) (nhds (J i).r) ∧
+          ∀ (u : ℝ), AppendixA.Minimum g (J i).x u ↔ u = (J i).l ∨ u = (J i).r
+  MainPaper.Cross.CentralJumps.covers : ∃ l r,
+      AppendixB.Center g l ∧
+        AppendixB.Center g r ∧
+          l < -7.50 ∧
+            7.50 < r ∧
+              (∀ (x : ℝ), AppendixB.Center g x → x ∈ Set.Ioo l r → |x| ≤ 7.50) ∧ MainPaper.Cross.JumpCover S g l r J
+constructor:
+  MainPaper.Cross.CentralJumps.mk {S g : ℝ → ℝ} {n : ℕ} {J : Fin n → MainPaper.Cross.Jump} (count : n = 3 ∨ n = 4)
+    (valid : ∀ (i : Fin n), (J i).Valid (1 / 25) (AppendixA.risk g))
+    (sep : ∀ (i k : Fin n), i < k → 5 < (J k).x - (J i).x) (inj : Function.Injective fun i => (J i).x)
+    (size : ∀ (i : Fin n), 5.34 < (J i).size) (flank : ∃ m, AppendixD.NearestZero g m ∧ MainPaper.Cross.Flanking J m)
+    (limits :
+      ∀ (i : Fin n),
+        Filter.Tendsto S (nhdsWithin (J i).x (Set.Iio (J i).x)) (nhds (J i).l) ∧
+          Filter.Tendsto S (nhdsWithin (J i).x (Set.Ioi (J i).x)) (nhds (J i).r) ∧
+            ∀ (u : ℝ), AppendixA.Minimum g (J i).x u ↔ u = (J i).l ∨ u = (J i).r)
+    (covers :
+      ∃ l r,
+        AppendixB.Center g l ∧
+          AppendixB.Center g r ∧
+            l < -7.50 ∧
+              7.50 < r ∧
+                (∀ (x : ℝ), AppendixB.Center g x → x ∈ Set.Ioo l r → |x| ≤ 7.50) ∧
+                  MainPaper.Cross.JumpCover S g l r J) :
+    MainPaper.Cross.CentralJumps S g J
+MainPaper.Cross.fraction_length {a : ℝ} {e : ℝ → ℝ} {x w : ℝ} {j : MainPaper.Cross.Jump} (ha : 0 < a) (hj : j.Valid a e)
+  (hw : ∀ (s : ℝ), MainPaper.Cross.cost a e x w ≤ MainPaper.Cross.cost a e x s) (ht : x = j.x → w = j.l) (v : ℝ) :
+  j.frac x v = MeasureTheory.volume.real (Set.Icc j.l j.r ∩ Set.uIcc w v) / j.size
+'MainPaper.Cross.fraction_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Cross.mistakes.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X V : Ω → ℝ} {γ : ℝ → ℝ} {ι : Type u_2} [Fintype ι] {a D₀ D : ℝ} {S e : ℝ → ℝ}
+  (J : ι → MainPaper.Cross.Jump) (ha : 0 < a) (he : Measurable e) (hne : ∀ (v : ℝ), 0 ≤ e v)
+  (hj : ∀ (i : ι), (J i).Valid a e) (hinj : Function.Injective fun i => (J i).x)
+  (best : ∀ (x s : ℝ), MainPaper.Cross.cost a e x (S x) ≤ MainPaper.Cross.cost a e x s)
+  (h : MainPaper.Cross.Density P X γ) (hv : Measurable V) (hX : MeasureTheory.Integrable (fun ω => X ω ^ 2) P)
+  (hc : MeasureTheory.Integrable (fun ω => MainPaper.Cross.cost a e (X ω) (V ω)) P) (hd₀ : 0 < D₀)
+  (h₀ : ∀ᵐ (x : ℝ), γ x ≤ D₀) (hd : 0 < D) (hD : ∀ᵐ (t : ℝ), ∑ i, γ ((J i).x + t) ≤ D) :
+  MainPaper.Cross.Bounds P X V J a D₀ D (MainPaper.Cross.regret P X V a e S)
+'MainPaper.Cross.mistakes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Cross.Bounds.min_jump.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  {X V : Ω → ℝ} {ι : Type u_2} [Fintype ι] {a D₀ D : ℝ} [Nonempty ι] {J : ι → MainPaper.Cross.Jump} {r : ℝ}
+  (h : MainPaper.Cross.Bounds P X V J a D₀ D r) (hs : ∀ (i : ι), 0 ≤ (J i).size) :
+  (a * Finset.univ.inf' ⋯ fun i => (J i).size) * (∑ i, MainPaper.Cross.share P X V (J i)) ^ 2 / (2 * D) ≤ r
+'MainPaper.Cross.Bounds.min_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Cross.joint_refit (P : MeasureTheory.Measure (ℝ × ℝ)) [MeasureTheory.IsProbabilityMeasure P] {g : ℝ → ℝ}
+  (hg : Measurable g) (hf : AppendixABCD.jointJ P g < ⊤) :
+  AppendixABCD.jointJ P (AppendixABCD.jointReceiver P) ≤ AppendixABCD.jointJ P g ∧
+    MeasureTheory.Integrable
+        (fun y =>
+          AppendixD.Bayes.den (MeasureTheory.Measure.map Prod.snd P) id y * (g y - AppendixABCD.jointReceiver P y) ^ 2)
+        MeasureTheory.volume ∧
+      (AppendixABCD.jointJ P g).toReal =
+        (AppendixABCD.jointJ P (AppendixABCD.jointReceiver P)).toReal +
+          ∫ (y : ℝ),
+            AppendixD.Bayes.den (MeasureTheory.Measure.map Prod.snd P) id y * (g y - AppendixABCD.jointReceiver P y) ^ 2
+'MainPaper.Cross.joint_refit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Cross.response_cost {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P] {g S : ℝ → ℝ}
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) (hg : AppendixA.Estimator g)
+  (hf : AppendixABCD.jointJ P g < ⊤) (hs : ∀ (x : ℝ), AppendixA.Minimum g x (S x)) :
+  Measurable S ∧
+    AppendixD.J S g ≤ AppendixABCD.jointJ P g ∧
+      MeasureTheory.Integrable
+          (fun p =>
+            MainPaper.Cross.cost (1 / 25) (AppendixA.risk g) p.1 p.2 -
+              MainPaper.Cross.cost (1 / 25) (AppendixA.risk g) p.1 (S p.1))
+          P ∧
+        ∫ (p : ℝ × ℝ),
+            MainPaper.Cross.cost (1 / 25) (AppendixA.risk g) p.1 p.2 -
+              MainPaper.Cross.cost (1 / 25) (AppendixA.risk g) p.1 (S p.1) ∂P =
+          (AppendixABCD.jointJ P g).toReal - (AppendixD.J S g).toReal
+'MainPaper.Cross.response_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Cross.central_jumps_left {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source)
+  (hb : AppendixABCD.jointJ P (AppendixABCD.jointReceiver P) ≤ ENNReal.ofReal 0.16692231009566) :
+  ∃ S,
+    (∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (S x)) ∧
+      ∃ n J, MainPaper.Cross.CentralJumps S (AppendixABCD.jointReceiver P) J ∧ ∀ (i : Fin n), S (J i).x = (J i).l
+'MainPaper.Cross.central_jumps_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Cross.benchmark_budget {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  {S g U k : ℝ → ℝ} (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) (hg : Measurable g)
+  (hb : AppendixABCD.jointJ P g ≤ ENNReal.ofReal 0.16692231009566)
+  (hs : ∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (S x)) (hu : Measurable U) (hk : Measurable k)
+  (ho : AppendixD.Minimizes U k) :
+  MainPaper.Cross.refitLoss P g + MainPaper.Cross.charge P S ≤
+      (AppendixABCD.jointJ P g).toReal - (AppendixD.J U k).toReal ∧
+    (AppendixABCD.jointJ P g).toReal - (AppendixD.J U k).toReal < 13211e-9
+'MainPaper.Cross.benchmark_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Cross.near_optimal {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P] {g U k : ℝ → ℝ}
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) (hg : Measurable g)
+  (hb : AppendixABCD.jointJ P g ≤ ENNReal.ofReal 0.16692231009566) (hu : Measurable U) (hk : Measurable k)
+  (ho : AppendixD.Minimizes U k) :
+  ∃ S,
+    (∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (S x)) ∧
+      ∃ n L,
+        MainPaper.Cross.CentralJumps S (AppendixABCD.jointReceiver P) L ∧
+          (∀ (i : Fin n), S (L i).x = (L i).l) ∧ MainPaper.Cross.Conclusion P g (AppendixD.J U k).toReal L
+'MainPaper.Cross.near_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Cross.any_best_response {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  {S g U k : ℝ → ℝ} (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) (hg : Measurable g)
+  (hb : AppendixABCD.jointJ P g ≤ ENNReal.ofReal 0.16692231009566) (hu : Measurable U) (hk : Measurable k)
+  (ho : AppendixD.Minimizes U k) (hs : ∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (S x)) {m : ℝ}
+  (hm : AppendixD.NearestZero (AppendixABCD.jointReceiver P) m) :
+  ∃ n L,
+    MainPaper.Cross.CentralJumps S (AppendixABCD.jointReceiver P) L ∧
+      MainPaper.Cross.Flanking L m ∧ MainPaper.Cross.Conclusion P g (AppendixD.J U k).toReal L
+'MainPaper.Cross.any_best_response' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,873 @@
+def AppendixABCD.Jfail : ℝ :=
+0.1670340399629289185
+def AppendixABCD.receiver : (ℝ → ℝ) → ℝ → ℝ :=
+fun S => AppendixD.Bayes.fit AppendixD.Bayes.source S
+def AppendixABCD.objective : (ℝ → ℝ) → ℝ :=
+fun S => ∫ (x : ℝ), AppendixA.cost (AppendixABCD.receiver S) x (S x) ∂AppendixD.Bayes.source
+def AppendixABCD.jointReceiver : MeasureTheory.Measure (ℝ × ℝ) → ℝ → ℝ :=
+fun P => AppendixD.Bayes.fit (MeasureTheory.Measure.map Prod.snd P) id
+def AppendixABCD.jointJ : MeasureTheory.Measure (ℝ × ℝ) → (ℝ → ℝ) → ENNReal :=
+fun P g => ∫⁻ (p : (ℝ × ℝ) × ℝ), ENNReal.ofReal (AppendixB.raw g p) ∂P.prod AppendixD.Bayes.noise
+def AppendixB.raw : (ℝ → ℝ) → (ℝ × ℝ) × ℝ → ℝ :=
+fun g p => 1 / 25 * (p.1.2 - p.1.1) ^ 2 + (p.1.2 - g (p.1.2 + p.2)) ^ 2
+def AppendixD.ExteriorLow : (ℝ → ℝ) → Prop :=
+fun g =>
+  ∀ (x y : ℝ),
+    AppendixD.Consecutive g x y →
+      x ≤ 7.50 →
+        -7.50 ≤ y →
+          (7.50 < y → y ≤ 11.85 → AppendixA.risk g y ≤ 0.13) ∧ (x < -7.50 → -11.85 ≤ x → AppendixA.risk g x ≤ 0.13)
+AppendixABCD.original {S : ℝ → ℝ} (hs : Measurable S) (ho : AppendixD.Minimizes S (AppendixABCD.receiver S))
+  (hb : AppendixD.J S (AppendixABCD.receiver S) < ENNReal.ofReal AppendixABCD.Jfail) :
+  (∃ m, AppendixD.NearestZero (AppendixABCD.receiver S) m) ∧ ∃ T, AppendixD.RegularVersion S T (AppendixABCD.receiver S)
+'AppendixABCD.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.original_any {S T : ℝ → ℝ} {m : ℝ} (hs : Measurable S)
+  (ho : AppendixD.Minimizes S (AppendixABCD.receiver S))
+  (hb : AppendixD.J S (AppendixABCD.receiver S) < ENNReal.ofReal AppendixABCD.Jfail)
+  (he : T =ᵐ[AppendixD.Bayes.source] S) (ht : ∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.receiver S) x (T x))
+  (hm : AppendixD.NearestZero (AppendixABCD.receiver S) m) :
+  AppendixD.CentralBranches T (AppendixABCD.receiver S) m ∧ AppendixD.Continued T (AppendixABCD.receiver S) m
+'AppendixABCD.original_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.of_feasible {S T g : ℝ → ℝ} (hs : Measurable S) (ho : AppendixD.Minimizes S (AppendixABCD.receiver S))
+  (ht : Measurable T) (hg : Measurable g) (hb : AppendixD.J T g ≤ ENNReal.ofReal 0.16692231009566) :
+  (∃ m, AppendixD.NearestZero (AppendixABCD.receiver S) m) ∧ ∃ U, AppendixD.RegularVersion S U (AppendixABCD.receiver S)
+'AppendixABCD.of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.low_cost_branches {S T : ℝ → ℝ} {m : ℝ} (hs : Measurable S)
+  (hb : AppendixD.J S (AppendixABCD.receiver S) < ENNReal.ofReal AppendixABCD.Jfail)
+  (ht : ∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.receiver S) x (T x))
+  (hm : AppendixD.NearestZero (AppendixABCD.receiver S) m) : AppendixD.CentralBranches T (AppendixABCD.receiver S) m
+'AppendixABCD.low_cost_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.joint_branches {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source)
+  (hb : AppendixABCD.jointJ P (AppendixABCD.jointReceiver P) < ENNReal.ofReal AppendixABCD.Jfail) :
+  AppendixD.Location (AppendixABCD.jointReceiver P) ∧
+    AppendixD.ExteriorLow (AppendixABCD.jointReceiver P) ∧
+      (∃ m, AppendixD.NearestZero (AppendixABCD.jointReceiver P) m) ∧
+        (∃ T, ∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (T x)) ∧
+          ∀ (T : ℝ → ℝ),
+            (∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (T x)) →
+              ∀ (m : ℝ),
+                AppendixD.NearestZero (AppendixABCD.jointReceiver P) m →
+                  AppendixD.CentralBranches T (AppendixABCD.jointReceiver P) m
+'AppendixABCD.joint_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.joint_location {g : ℝ → ℝ} {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) (hg : AppendixA.Estimator g)
+  (hc : MeasureTheory.Integrable (AppendixB.raw g) (P.prod AppendixD.Bayes.noise))
+  (hb : ∫ (p : (ℝ × ℝ) × ℝ), AppendixB.raw g p ∂P.prod AppendixD.Bayes.noise < AppendixABCD.Jfail) :
+  AppendixD.Location g ∧ AppendixD.ExteriorLow g
+'AppendixABCD.joint_location' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.location_of_cost {S : ℝ → ℝ} (hs : Measurable S)
+  (hb : AppendixD.J S (AppendixABCD.receiver S) < ENNReal.ofReal AppendixABCD.Jfail) :
+  AppendixD.Location (AppendixABCD.receiver S) ∧ AppendixD.ExteriorLow (AppendixABCD.receiver S)
+'AppendixABCD.location_of_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.verified {S : ℝ → ℝ} (hs : Measurable S) (ho : AppendixD.Force.Optimal S (AppendixABCD.receiver S))
+  (hb : AppendixABCD.objective S < AppendixABCD.Jfail) :
+  ∃ T,
+    AppendixD.Version S T (AppendixABCD.receiver S) ∧
+      (∃ m, AppendixB.Center (AppendixABCD.receiver S) m ∧ |m| < 3.50) ∧
+        ∀ (m : ℝ),
+          AppendixB.Center (AppendixABCD.receiver S) m → |m| < 3.50 → AppendixD.Continued T (AppendixABCD.receiver S) m
+'AppendixABCD.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.all_representatives {S : ℝ → ℝ} {m : ℝ} (hs : Measurable S)
+  (ho : AppendixD.Force.Optimal S (AppendixABCD.receiver S)) (hb : AppendixABCD.objective S < AppendixABCD.Jfail)
+  {T : ℝ → ℝ} (he : T =ᵐ[AppendixD.Bayes.source] S)
+  (ht : ∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.receiver S) x (T x))
+  (hc : AppendixB.Center (AppendixABCD.receiver S) m) (hm : |m| < 3.50) :
+  AppendixD.Continued T (AppendixABCD.receiver S) m
+'AppendixABCD.all_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.feasible_bound {S : ℝ → ℝ} (hs : Measurable S) (ho : AppendixD.Force.Optimal S (AppendixABCD.receiver S))
+  (hb : AppendixABCD.objective S ≤ 0.16692231009566) :
+  ∃ T,
+    AppendixD.Version S T (AppendixABCD.receiver S) ∧
+      (∃ m, AppendixB.Center (AppendixABCD.receiver S) m ∧ |m| < 3.50) ∧
+        ∀ (m : ℝ),
+          AppendixB.Center (AppendixABCD.receiver S) m → |m| < 3.50 → AppendixD.Continued T (AppendixABCD.receiver S) m
+'AppendixABCD.feasible_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.centers {S : ℝ → ℝ} (hs : Measurable S) (ho : AppendixD.Force.Optimal S (AppendixABCD.receiver S))
+  (hb : AppendixABCD.objective S < AppendixABCD.Jfail) :
+  AppendixD.Location (AppendixABCD.receiver S) ∧ AppendixD.ExteriorLow (AppendixABCD.receiver S)
+'AppendixABCD.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCD.localization {g : ℝ → ℝ} (hg : AppendixA.Estimator g)
+  (hb : AppendixB.restrictedValue g < AppendixABCD.Jfail) : AppendixD.Location g ∧ AppendixD.ExteriorLow g
+'AppendixABCD.localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Passing.locate {n : ℕ} {g : ℝ → ℝ} {Z : AppendixB.Family g (Fin (n + 1))}
+  {B : AppendixC.Source.Book (Fin (n + 1))} (hg : AppendixA.Estimator g) (hz : StrictMono Z.z) (hr : Z.Realizes B)
+  (o : B.Outcome) (ho : ¬B.Violates 0 (Fin.last n) o) : AppendixD.Location g ∧ AppendixD.ExteriorLow g
+'AppendixD.Passing.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABC.alternatives {g : ℝ → ℝ} (hg : AppendixA.Estimator g) :
+  0.1670340399629289185 ≤ AppendixB.restrictedValue g ∨ AppendixABC.Certificate g
+'AppendixABC.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure AppendixA.Estimator (g : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  AppendixA.Estimator.measurable : Measurable g
+  AppendixA.Estimator.growth : ∃ K, 0 ≤ K ∧ ∀ (x : ℝ), |g x| ≤ K * (1 + |x|)
+constructor:
+  AppendixA.Estimator.mk {g : ℝ → ℝ} (measurable : Measurable g)
+    (growth : ∃ K, 0 ≤ K ∧ ∀ (x : ℝ), |g x| ≤ K * (1 + |x|)) : AppendixA.Estimator g
+def AppendixA.phi : ℝ → ℝ :=
+fun y => Real.exp (-y ^ 2 / 2) / √(2 * Real.pi)
+def AppendixA.err : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun g s y => g (s + y) - s
+def AppendixA.riskAt : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun g s y => AppendixA.err g s y ^ 2 * AppendixA.phi y
+def AppendixA.risk : (ℝ → ℝ) → ℝ → ℝ :=
+fun g s => ∫ (y : ℝ), AppendixA.riskAt g s y
+def AppendixA.cost : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun g x s => 1 / 25 * (s - x) ^ 2 + AppendixA.risk g s
+def AppendixA.Minimum : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun g x s => ∀ (v : ℝ), AppendixA.cost g x s ≤ AppendixA.cost g x v
+def AppendixB.low : (ℝ → ℝ) → Set ℝ :=
+fun g => {s | AppendixA.risk g s ≤ 0.34}
+def AppendixB.component : (ℝ → ℝ) → ℝ → Set ℝ :=
+fun g s => connectedComponentIn (AppendixB.low g) s
+def AppendixB.Center : (ℝ → ℝ) → ℝ → Prop :=
+fun g m => m ∈ AppendixB.low g ∧ IsMinOn (AppendixA.risk g) (AppendixB.component g m) m
+@[reducible] def AppendixD.Bayes.source : MeasureTheory.Measure ℝ :=
+ProbabilityTheory.gaussianReal 0 25
+@[reducible] def AppendixD.Bayes.noise : MeasureTheory.Measure ℝ :=
+ProbabilityTheory.gaussianReal 0 1
+def AppendixD.Bayes.group : ℝ → ℝ → MeasureTheory.Measure ℝ :=
+fun L U => AppendixD.Bayes.source[|Set.Icc L U]
+def AppendixD.groupMean : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun S L U => ∫ (x : ℝ), S x ∂AppendixD.Bayes.group L U
+def AppendixD.Bayes.actionVar : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun S L U => ∫ (x : ℝ), (S x - ∫ (v : ℝ), S v ∂AppendixD.Bayes.group L U) ^ 2 ∂AppendixD.Bayes.group L U
+def AppendixD.Bayes.stateVar : ℝ → ℝ → ℝ :=
+fun L U => ∫ (x : ℝ), (x - ∫ (v : ℝ), v ∂AppendixD.Bayes.group L U) ^ 2 ∂AppendixD.Bayes.group L U
+def AppendixD.Bayes.lk : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun S y x => AppendixA.phi (y - S x)
+def AppendixD.Bayes.den : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun ν S y => ∫ (x : ℝ), AppendixD.Bayes.lk S y x ∂ν
+def AppendixD.Bayes.posterior : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → MeasureTheory.Measure ℝ :=
+fun ν S y => ν.withDensity fun x => ENNReal.ofReal (AppendixD.Bayes.lk S y x / AppendixD.Bayes.den ν S y)
+def AppendixD.Bayes.fit : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun ν S y => ∫ (x : ℝ), S x ∂AppendixD.Bayes.posterior ν S y
+def AppendixD.lossAt : (ℝ → ℝ) → (ℝ → ℝ) → ℝ × ℝ → ℝ :=
+fun S g p => 1 / 25 * (S p.1 - p.1) ^ 2 + (S p.1 - g (S p.1 + p.2)) ^ 2
+def AppendixD.J : (ℝ → ℝ) → (ℝ → ℝ) → ENNReal :=
+fun S g => ∫⁻ (p : ℝ × ℝ), ENNReal.ofReal (AppendixD.lossAt S g p) ∂AppendixD.Bayes.source.prod AppendixD.Bayes.noise
+def AppendixD.Minimizes : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun S g => ∀ (T h : ℝ → ℝ), Measurable T → Measurable h → AppendixD.J S g ≤ AppendixD.J T h
+structure AppendixD.Force.Optimal (S g : ℝ → ℝ) : Prop
+number of parameters: 2
+fields:
+  AppendixD.Force.Optimal.finite : MeasureTheory.Integrable (fun x => AppendixA.cost g x (S x)) AppendixD.Bayes.source
+  AppendixD.Force.Optimal.compare : ∀ (T h : ℝ → ℝ),
+      Measurable T →
+        Measurable h →
+          (∀ᵐ (x : ℝ) ∂AppendixD.Bayes.source,
+              MeasureTheory.Integrable (AppendixA.riskAt h (T x)) MeasureTheory.volume) →
+            MeasureTheory.Integrable (fun x => AppendixA.cost h x (T x)) AppendixD.Bayes.source →
+              ∫ (x : ℝ), AppendixA.cost g x (S x) ∂AppendixD.Bayes.source ≤
+                ∫ (x : ℝ), AppendixA.cost h x (T x) ∂AppendixD.Bayes.source
+constructor:
+  AppendixD.Force.Optimal.mk {S g : ℝ → ℝ}
+    (finite : MeasureTheory.Integrable (fun x => AppendixA.cost g x (S x)) AppendixD.Bayes.source)
+    (compare :
+      ∀ (T h : ℝ → ℝ),
+        Measurable T →
+          Measurable h →
+            (∀ᵐ (x : ℝ) ∂AppendixD.Bayes.source,
+                MeasureTheory.Integrable (AppendixA.riskAt h (T x)) MeasureTheory.volume) →
+              MeasureTheory.Integrable (fun x => AppendixA.cost h x (T x)) AppendixD.Bayes.source →
+                ∫ (x : ℝ), AppendixA.cost g x (S x) ∂AppendixD.Bayes.source ≤
+                  ∫ (x : ℝ), AppendixA.cost h x (T x) ∂AppendixD.Bayes.source) :
+    AppendixD.Force.Optimal S g
+structure AppendixD.Response (S g : ℝ → ℝ) : Prop
+number of parameters: 2
+fields:
+  AppendixD.Response.fit : AppendixD.Bayes.Fitted AppendixD.Bayes.source S g
+  AppendixD.Response.best : ∀ (x : ℝ), AppendixA.Minimum g x (S x)
+  AppendixD.Response.analytic : AppendixD.analyticRisk g
+  AppendixD.Response.refit : ∀ (a b : ℝ), a < b → ∃ g₀, AppendixD.Bayes.Fitted (AppendixD.Bayes.group a b) S g₀
+constructor:
+  AppendixD.Response.mk {S g : ℝ → ℝ} (fit : AppendixD.Bayes.Fitted AppendixD.Bayes.source S g)
+    (best : ∀ (x : ℝ), AppendixA.Minimum g x (S x)) (analytic : AppendixD.analyticRisk g)
+    (refit : ∀ (a b : ℝ), a < b → ∃ g₀, AppendixD.Bayes.Fitted (AppendixD.Bayes.group a b) S g₀) :
+    AppendixD.Response S g
+def AppendixD.Trunc.conditionalVar : NNReal → ℝ → ℝ → ℝ :=
+fun v b c => ∫ (x : ℝ), (x - ∫ (y : ℝ), y ∂AppendixD.Trunc.conditional v b c) ^ 2 ∂AppendixD.Trunc.conditional v b c
+def AppendixD.Gap.order : ℝ → ℝ → Prop :=
+fun k l => k = 18 / 5 ∧ l = 19 / 4 ∨ k = 19 / 4 ∧ l = 18 / 5
+structure AppendixD.Bayes.Short (S g σ σ' : ℝ → ℝ) (L U y : ℝ) : Prop
+number of parameters: 7
+fields:
+  AppendixD.Bayes.Short.interval : L < U
+  AppendixD.Bayes.Short.center : y ∈ Set.Icc L U
+  AppendixD.Bayes.Short.radii : y - L ≤ 4.40 ∧ U - y ≤ 4.40
+  AppendixD.Bayes.Short.length : U - L ≤ 8.76
+  AppendixD.Bayes.Short.agreement : Set.EqOn S σ (Set.Ioo L U)
+  AppendixD.Bayes.Short.ordered : MonotoneOn σ (Set.Icc L U)
+  AppendixD.Bayes.Short.smooth : ∀ x ∈ Set.Icc L U, HasDerivWithinAt σ (σ' x) (Set.Icc L U) x
+  AppendixD.Bayes.Short.cont : ContinuousOn σ' (Set.Icc L U)
+  AppendixD.Bayes.Short.stationary : ∀ x ∈ Set.Icc L U, AppendixA.slope g (σ x) = 8e-2 * (x - σ x)
+  AppendixD.Bayes.Short.low : AppendixA.risk g y ≤ 0.17
+  AppendixD.Bayes.Short.short : ∀ x ∈ Set.Icc L U, AppendixA.risk g (σ x) ≤ 0.30
+  AppendixD.Bayes.Short.displacement : ∀ x ∈ Set.Icc L U, |σ x - y| ≤ 0.133 * |x - y|
+constructor:
+  AppendixD.Bayes.Short.mk {S g σ σ' : ℝ → ℝ} {L U y : ℝ} (interval : L < U) (center : y ∈ Set.Icc L U)
+    (radii : y - L ≤ 4.40 ∧ U - y ≤ 4.40) (length : U - L ≤ 8.76) (agreement : Set.EqOn S σ (Set.Ioo L U))
+    (ordered : MonotoneOn σ (Set.Icc L U)) (smooth : ∀ x ∈ Set.Icc L U, HasDerivWithinAt σ (σ' x) (Set.Icc L U) x)
+    (cont : ContinuousOn σ' (Set.Icc L U)) (stationary : ∀ x ∈ Set.Icc L U, AppendixA.slope g (σ x) = 8e-2 * (x - σ x))
+    (low : AppendixA.risk g y ≤ 0.17) (short : ∀ x ∈ Set.Icc L U, AppendixA.risk g (σ x) ≤ 0.30)
+    (displacement : ∀ x ∈ Set.Icc L U, |σ x - y| ≤ 0.133 * |x - y|) : AppendixD.Bayes.Short S g σ σ' L U y
+def AppendixD.Bayes.Separated : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun S L U a b k l =>
+  AppendixD.Gap.order k l ∧ ∀ᵐ (x : ℝ) ∂AppendixD.Bayes.source.restrict (Set.Icc L U)ᶜ, b + k ≤ S x ∨ S x ≤ a - l
+structure AppendixD.Accurate (g : ℝ → ℝ) (m : ℝ) : Prop
+number of parameters: 2
+fields:
+  AppendixD.Accurate.stat : AppendixA.slope g m = 0
+  AppendixD.Accurate.low : AppendixA.risk g m ≤ 0.17
+constructor:
+  AppendixD.Accurate.mk {g : ℝ → ℝ} {m : ℝ} (stat : AppendixA.slope g m = 0) (low : AppendixA.risk g m ≤ 0.17) :
+    AppendixD.Accurate g m
+structure AppendixD.Short (g : ℝ → ℝ) (m x s : ℝ) : Prop
+number of parameters: 4
+fields:
+  AppendixD.Short.best : AppendixA.Minimum g x s
+  AppendixD.Short.near : |s - m| < 0.59
+  AppendixD.Short.low : AppendixA.risk g s < 0.30
+  AppendixD.Short.shift : |s - m| ≤ 0.133 * |x - m|
+  AppendixD.Short.strong : AppendixA.risk g m ≤ 0.11 → |s - m| ≤ 98e-3 * |x - m|
+constructor:
+  AppendixD.Short.mk {g : ℝ → ℝ} {m x s : ℝ} (best : AppendixA.Minimum g x s) (near : |s - m| < 0.59)
+    (low : AppendixA.risk g s < 0.30) (shift : |s - m| ≤ 0.133 * |x - m|)
+    (strong : AppendixA.risk g m ≤ 0.11 → |s - m| ≤ 98e-3 * |x - m|) : AppendixD.Short g m x s
+structure AppendixD.Tie (g : ℝ → ℝ) (m n q s t : ℝ) : Prop
+number of parameters: 6
+fields:
+  AppendixD.Tie.pair : AppendixD.Adjacent g m n
+  AppendixD.Tie.inside : q ∈ Set.Ioo m n
+  AppendixD.Tie.left : AppendixD.Short g m q s
+  AppendixD.Tie.right : AppendixD.Short g n q t
+constructor:
+  AppendixD.Tie.mk {g : ℝ → ℝ} {m n q s t : ℝ} (pair : AppendixD.Adjacent g m n) (inside : q ∈ Set.Ioo m n)
+    (left : AppendixD.Short g m q s) (right : AppendixD.Short g n q t) : AppendixD.Tie g m n q s t
+structure AppendixD.CentralTie (g : ℝ → ℝ) (m n U s t : ℝ) : Prop
+number of parameters: 6
+parents:
+  AppendixD.CentralTie.toTie : AppendixD.Tie g m n U s t
+fields:
+  AppendixD.Tie.pair : AppendixD.Adjacent g m n
+  AppendixD.Tie.inside : U ∈ Set.Ioo m n
+  AppendixD.Tie.left : AppendixD.Short g m U s
+  AppendixD.Tie.right : AppendixD.Short g n U t
+  AppendixD.CentralTie.located : AppendixD.Located g m n
+constructor:
+  AppendixD.CentralTie.mk {g : ℝ → ℝ} {m n U s t : ℝ} (toTie : AppendixD.Tie g m n U s t)
+    (located : AppendixD.Located g m n) : AppendixD.CentralTie g m n U s t
+field notation resolution order:
+  AppendixD.CentralTie, AppendixD.Tie
+structure AppendixD.Consecutive (g : ℝ → ℝ) (m n : ℝ) : Prop
+number of parameters: 3
+fields:
+  AppendixD.Consecutive.left : AppendixB.Center g m
+  AppendixD.Consecutive.right : AppendixB.Center g n
+  AppendixD.Consecutive.ordered : m < n
+  AppendixD.Consecutive.empty : ∀ x ∈ Set.Ioo m n, ¬AppendixB.Center g x
+constructor:
+  AppendixD.Consecutive.mk {g : ℝ → ℝ} {m n : ℝ} (left : AppendixB.Center g m) (right : AppendixB.Center g n)
+    (ordered : m < n) (empty : ∀ x ∈ Set.Ioo m n, ¬AppendixB.Center g x) : AppendixD.Consecutive g m n
+structure AppendixD.Departure (g : ℝ → ℝ) (y q s t : ℝ) : Prop
+number of parameters: 5
+fields:
+  AppendixD.Departure.est : AppendixA.Estimator g
+  AppendixD.Departure.center : AppendixD.Accurate g y
+  AppendixD.Departure.lower : 2.20 < q - y
+  AppendixD.Departure.upper : q - y ≤ 4.40
+  AppendixD.Departure.old : AppendixD.Short g y q s
+  AppendixD.Departure.new : AppendixA.Minimum g q t
+  AppendixD.Departure.far : 3.0225 < t - y
+  AppendixD.Departure.least : ∀ (v : ℝ), AppendixA.Minimum g q v → v = s ∨ t ≤ v
+constructor:
+  AppendixD.Departure.mk {g : ℝ → ℝ} {y q s t : ℝ} (est : AppendixA.Estimator g) (center : AppendixD.Accurate g y)
+    (lower : 2.20 < q - y) (upper : q - y ≤ 4.40) (old : AppendixD.Short g y q s) (new : AppendixA.Minimum g q t)
+    (far : 3.0225 < t - y) (least : ∀ (v : ℝ), AppendixA.Minimum g q v → v = s ∨ t ≤ v) : AppendixD.Departure g y q s t
+structure AppendixD.Incoming (S g : ℝ → ℝ) (y L : ℝ) : Prop
+number of parameters: 4
+fields:
+  AppendixD.Incoming.acc : AppendixD.Accurate g y
+  AppendixD.Incoming.range : 7.50 < y ∧ y ≤ 25.22
+  AppendixD.Incoming.span : 2.08 ≤ y - L ∧ y - L ≤ 4.35
+  AppendixD.Incoming.start : AppendixD.Short g y L (AppendixD.branch g y L)
+  AppendixD.Incoming.inside : ∀ x ∈ Set.Ioo L y, AppendixD.Short g y x (S x)
+  AppendixD.Incoming.earlier : ∀ x < L, S x ≤ AppendixD.branch g y L - 4.88
+  AppendixD.Incoming.small : y ≤ 10.90 → 2.70 ≤ y - L ∧ AppendixA.risk g y ≤ 0.11
+constructor:
+  AppendixD.Incoming.mk {S g : ℝ → ℝ} {y L : ℝ} (acc : AppendixD.Accurate g y) (range : 7.50 < y ∧ y ≤ 25.22)
+    (span : 2.08 ≤ y - L ∧ y - L ≤ 4.35) (start : AppendixD.Short g y L (AppendixD.branch g y L))
+    (inside : ∀ x ∈ Set.Ioo L y, AppendixD.Short g y x (S x)) (earlier : ∀ x < L, S x ≤ AppendixD.branch g y L - 4.88)
+    (small : y ≤ 10.90 → 2.70 ≤ y - L ∧ AppendixA.risk g y ≤ 0.11) : AppendixD.Incoming S g y L
+def AppendixD.Overlap.kappa : ℝ → ℝ → ℝ → ℝ :=
+fun a b d => a * b * d - 1 / d
+def AppendixD.Overlap.extMoment : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → ℝ → ENNReal :=
+fun μ S k z => ∫⁻ (x : ℝ), ENNReal.ofReal (Real.exp (k * (S x - z))) ∂μ
+def AppendixD.Overlap.charge : MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun μ ν S T y =>
+  (AppendixD.Overlap.mean ν T y - AppendixD.Overlap.mean μ S y) ^ 2 *
+    (AppendixD.Bayes.den μ S y * AppendixD.Bayes.den ν T y / (AppendixD.Bayes.den μ S y + AppendixD.Bayes.den ν T y))
+def AppendixD.Overlap.penalty : MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ :=
+fun μ ν S T => ∫ (y : ℝ), AppendixD.Overlap.charge μ ν S T y
+def AppendixD.Switch.cutoff : ℝ → ℝ :=
+fun v => v + AppendixD.Switch.ratio v
+def AppendixD.Switch.normSq : ℝ → ℝ → ℝ :=
+fun u v => (∫ (x : ℝ) in Set.Ioc u v, 1 / NormalTail.φ x) + AppendixD.Switch.ratio v / NormalTail.φ v
+def AppendixD.Switch.FittedAt.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℝ) → ℝ → (ℝ → ℝ) → Prop :=
+fun {Ω} [MeasurableSpace Ω] μ b s g =>
+  ∀ (y : ℝ), g y * ∫ (i : Ω), AppendixA.phi (y - (s - b i)) ∂μ = ∫ (i : Ω), (s - b i) * AppendixA.phi (y - (s - b i)) ∂μ
+structure AppendixD.Segment (S g : ℝ → ℝ) (y L U : ℝ) : Prop
+number of parameters: 5
+parents:
+  AppendixD.Segment.toArc : AppendixD.Arc g y L U
+fields:
+  AppendixD.Arc.est : AppendixA.Estimator g
+  AppendixD.Arc.center : AppendixD.Accurate g y
+  AppendixD.Arc.left : L < y
+  AppendixD.Arc.right : y < U
+  AppendixD.Arc.short : ∀ x ∈ Set.Icc L U, AppendixD.Short g y x (AppendixD.branch g y x)
+  AppendixD.Segment.agrees : Set.EqOn S (AppendixD.branch g y) (Set.Ioo L U)
+  AppendixD.Segment.radii : y - L ≤ 4.40 ∧ U - y ≤ 4.40
+  AppendixD.Segment.length : U - L ≤ 8.76
+constructor:
+  AppendixD.Segment.mk {S g : ℝ → ℝ} {y L U : ℝ} (toArc : AppendixD.Arc g y L U)
+    (agrees : Set.EqOn S (AppendixD.branch g y) (Set.Ioo L U)) (radii : y - L ≤ 4.40 ∧ U - y ≤ 4.40)
+    (length : U - L ≤ 8.76) : AppendixD.Segment S g y L U
+field notation resolution order:
+  AppendixD.Segment, AppendixD.Arc
+structure AppendixD.Link (z x w : ℝ) : Prop
+number of parameters: 3
+fields:
+  AppendixD.Link.mean : -3.75 ≤ z ∧ z < 17
+  AppendixD.Link.spacing : 4.90 ≤ w - z ∧ w - z ≤ 8.50
+  AppendixD.Link.switch : -0.96 ≤ x ∧ x ≤ 21.81
+  AppendixD.Link.left : 1.90 ≤ x - z ∧ x - z ≤ 4.81
+  AppendixD.Link.right : 1.90 ≤ w - x ∧ w - x ≤ 4.81
+constructor:
+  AppendixD.Link.mk {z x w : ℝ} (mean : -3.75 ≤ z ∧ z < 17) (spacing : 4.90 ≤ w - z ∧ w - z ≤ 8.50)
+    (switch : -0.96 ≤ x ∧ x ≤ 21.81) (left : 1.90 ≤ x - z ∧ x - z ≤ 4.81) (right : 1.90 ≤ w - x ∧ w - x ≤ 4.81) :
+    AppendixD.Link z x w
+structure AppendixD.Last (S g : ℝ → ℝ) (y U z : ℝ) : Prop
+number of parameters: 5
+fields:
+  AppendixD.Last.stop : z < 17 → ¬∃ n, AppendixD.Eligible g y n
+  AppendixD.Last.mean : 7.30 ≤ z ∧ z ≤ 26
+  AppendixD.Last.radius : 1.90 ≤ U - z ∧ U - z ≤ 4.81
+  AppendixD.Last.discarded : ∀ (x : ℝ), U < x → z + 3.80 < S x
+  AppendixD.Last.failed : z < 17 →
+      ∀ (x : ℝ), U < x → AppendixA.risk g (S x) < 0.17 → 4e-2 * max 0 (7.93 - (x - z)) ^ 2 ≤ AppendixA.cost g x (S x)
+constructor:
+  AppendixD.Last.mk {S g : ℝ → ℝ} {y U z : ℝ} (stop : z < 17 → ¬∃ n, AppendixD.Eligible g y n)
+    (mean : 7.30 ≤ z ∧ z ≤ 26) (radius : 1.90 ≤ U - z ∧ U - z ≤ 4.81) (discarded : ∀ (x : ℝ), U < x → z + 3.80 < S x)
+    (failed :
+      z < 17 →
+        ∀ (x : ℝ),
+          U < x → AppendixA.risk g (S x) < 0.17 → 4e-2 * max 0 (7.93 - (x - z)) ^ 2 ≤ AppendixA.cost g x (S x)) :
+    AppendixD.Last S g y U z
+def AppendixD.Eligible : (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun g y m => y < m ∧ m - y ≤ 8.06 ∧ AppendixD.Accurate g m
+structure AppendixD.Retained (S g : ℝ → ℝ) (y L U z : ℝ) : Prop
+number of parameters: 6
+fields:
+  AppendixD.Retained.seg : AppendixD.Segment S g y L U
+  AppendixD.Retained.isolated : AppendixD.Isolated S g y L U
+  AppendixD.Retained.mean : z = AppendixD.groupMean S L U
+  AppendixD.Retained.spread : ∀ x ∈ Set.Icc L U, |AppendixD.branch g y x - z| ≤ 0.375
+  AppendixD.Retained.variance : AppendixD.Bayes.actionVar S L U < 107e-4
+  AppendixD.Retained.length : 4.25 ≤ U - L ∧ U - L ≤ 8.76
+constructor:
+  AppendixD.Retained.mk {S g : ℝ → ℝ} {y L U z : ℝ} (seg : AppendixD.Segment S g y L U)
+    (isolated : AppendixD.Isolated S g y L U) (mean : z = AppendixD.groupMean S L U)
+    (spread : ∀ x ∈ Set.Icc L U, |AppendixD.branch g y x - z| ≤ 0.375)
+    (variance : AppendixD.Bayes.actionVar S L U < 107e-4) (length : 4.25 ≤ U - L ∧ U - L ≤ 8.76) :
+    AppendixD.Retained S g y L U z
+structure AppendixD.Exterior (S g : ℝ → ℝ) (y L U z : ℝ) : Prop
+number of parameters: 6
+parents:
+  AppendixD.Exterior.toRetained : AppendixD.Retained S g y L U z
+fields:
+  AppendixD.Retained.seg : AppendixD.Segment S g y L U
+  AppendixD.Retained.isolated : AppendixD.Isolated S g y L U
+  AppendixD.Retained.mean : z = AppendixD.groupMean S L U
+  AppendixD.Retained.spread : ∀ x ∈ Set.Icc L U, |AppendixD.branch g y x - z| ≤ 0.375
+  AppendixD.Retained.variance : AppendixD.Bayes.actionVar S L U < 107e-4
+  AppendixD.Retained.length : 4.25 ≤ U - L ∧ U - L ≤ 8.76
+  AppendixD.Exterior.range : 7.50 < y ∧ y ≤ 25.22
+  AppendixD.Exterior.shift : -0.160 < z - y ∧ z - y < 35e-3
+  AppendixD.Exterior.radii : (2.08 ≤ y - L ∧ y - L ≤ 4.35) ∧ 2.20 < U - y ∧ U - y ≤ 4.40
+constructor:
+  AppendixD.Exterior.mk {S g : ℝ → ℝ} {y L U z : ℝ} (toRetained : AppendixD.Retained S g y L U z)
+    (range : 7.50 < y ∧ y ≤ 25.22) (shift : -0.160 < z - y ∧ z - y < 35e-3)
+    (radii : (2.08 ≤ y - L ∧ y - L ≤ 4.35) ∧ 2.20 < U - y ∧ U - y ≤ 4.40) : AppendixD.Exterior S g y L U z
+field notation resolution order:
+  AppendixD.Exterior, AppendixD.Retained
+inductive AppendixD.Chain : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℕ → Prop
+number of parameters: 2
+constructors:
+AppendixD.Chain.stop : ∀ {S g : ℝ → ℝ} {y L U z s t : ℝ},
+  AppendixD.Exterior S g y L U z →
+    AppendixD.Departure g y U s t → 4.03 < t - y → AppendixD.Last S g y U z → AppendixD.Chain S g y L U z 0
+AppendixD.Chain.append : ∀ {S g : ℝ → ℝ} {y L U z s t n V w : ℝ} {k : ℕ},
+  AppendixD.Exterior S g y L U z →
+    AppendixD.Departure g y U s t →
+      AppendixD.Eligible g y n →
+        AppendixD.Tie g y n U s t →
+          5.10 < t - y →
+            4.88 < t - s → AppendixD.Link z U w → AppendixD.Chain S g n U V w k → AppendixD.Chain S g y L U z (k + 1)
+structure AppendixD.Portion (S g : ℝ → ℝ) (m L U : ℝ) : Prop
+number of parameters: 5
+fields:
+  AppendixD.Portion.fixed : S m = m
+  AppendixD.Portion.interval : m ∈ Set.Icc L U
+  AppendixD.Portion.ordered : StrictMonoOn (AppendixD.branch g m) (Set.Icc L U)
+  AppendixD.Portion.analytic : AnalyticOnNhd ℝ (AppendixD.branch g m) (Set.Icc L U)
+  AppendixD.Portion.derivative : ∀ x ∈ Set.Icc L U,
+      HasDerivAt (AppendixD.branch g m) (AppendixD.rate g m x) x ∧
+        0 < AppendixD.rate g m x ∧ AppendixD.rate g m x < 0.266
+  AppendixD.Portion.actions : ∀ x ∈ Set.Icc L U,
+      AppendixD.Short g m x (AppendixD.branch g m x) ∧ AppendixA.risk g (AppendixD.branch g m x) < 0.27
+constructor:
+  AppendixD.Portion.mk {S g : ℝ → ℝ} {m L U : ℝ} (fixed : S m = m) (interval : m ∈ Set.Icc L U)
+    (ordered : StrictMonoOn (AppendixD.branch g m) (Set.Icc L U))
+    (analytic : AnalyticOnNhd ℝ (AppendixD.branch g m) (Set.Icc L U))
+    (derivative :
+      ∀ x ∈ Set.Icc L U,
+        HasDerivAt (AppendixD.branch g m) (AppendixD.rate g m x) x ∧
+          0 < AppendixD.rate g m x ∧ AppendixD.rate g m x < 0.266)
+    (actions :
+      ∀ x ∈ Set.Icc L U,
+        AppendixD.Short g m x (AppendixD.branch g m x) ∧ AppendixA.risk g (AppendixD.branch g m x) < 0.27) :
+    AppendixD.Portion S g m L U
+structure AppendixD.Junction (S g : ℝ → ℝ) (m n U : ℝ) : Prop
+number of parameters: 5
+fields:
+  AppendixD.Junction.adjacent : AppendixD.Consecutive g m n
+  AppendixD.Junction.left : AppendixD.Portion S g m m U
+  AppendixD.Junction.right : AppendixD.Portion S g n U n
+  AppendixD.Junction.before : Set.EqOn S (AppendixD.branch g m) (Set.Ico m U)
+  AppendixD.Junction.after : Set.EqOn S (AppendixD.branch g n) (Set.Ioc U n)
+  AppendixD.Junction.only : ∀ x ∈ Set.Icc m n, x ≠ U → ∃! s, AppendixA.Minimum g x s
+  AppendixD.Junction.limits : ∃ s t,
+      AppendixD.CentralTie g m n U s t ∧
+        (∀ (u : ℝ), AppendixA.Minimum g U u ↔ u = s ∨ u = t) ∧
+          Filter.Tendsto S (nhdsWithin U (Set.Iio U)) (nhds s) ∧
+            Filter.Tendsto S (nhdsWithin U (Set.Ioi U)) (nhds t) ∧ 5.03 < t - s ∧ (m ≤ 4.75 → -4.75 ≤ n → 5.43 < t - s)
+constructor:
+  AppendixD.Junction.mk {S g : ℝ → ℝ} {m n U : ℝ} (adjacent : AppendixD.Consecutive g m n)
+    (left : AppendixD.Portion S g m m U) (right : AppendixD.Portion S g n U n)
+    (before : Set.EqOn S (AppendixD.branch g m) (Set.Ico m U)) (after : Set.EqOn S (AppendixD.branch g n) (Set.Ioc U n))
+    (only : ∀ x ∈ Set.Icc m n, x ≠ U → ∃! s, AppendixA.Minimum g x s)
+    (limits :
+      ∃ s t,
+        AppendixD.CentralTie g m n U s t ∧
+          (∀ (u : ℝ), AppendixA.Minimum g U u ↔ u = s ∨ u = t) ∧
+            Filter.Tendsto S (nhdsWithin U (Set.Iio U)) (nhds s) ∧
+              Filter.Tendsto S (nhdsWithin U (Set.Ioi U)) (nhds t) ∧
+                5.03 < t - s ∧ (m ≤ 4.75 → -4.75 ≤ n → 5.43 < t - s)) :
+    AppendixD.Junction S g m n U
+inductive AppendixD.CentralRun : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℕ → Prop
+number of parameters: 3
+constructors:
+AppendixD.CentralRun.one : ∀ {S g : ℝ → ℝ} {m n U : ℝ},
+  AppendixD.Junction S g m n U → AppendixD.CentralRun S g m n U U 1
+AppendixD.CentralRun.two : ∀ {S g : ℝ → ℝ} {m n r U V : ℝ},
+  AppendixD.Junction S g m n U → |n| ≤ 7.50 → AppendixD.Junction S g n r V → AppendixD.CentralRun S g m r U V 2
+def AppendixD.CentralBranches : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop :=
+fun S g m =>
+  ∃ l r a L U b i j,
+    AppendixB.Center g l ∧
+      AppendixB.Center g r ∧
+        l < -7.50 ∧
+          7.50 < r ∧
+            (∀ (x : ℝ), AppendixB.Center g x → x ∈ Set.Ioo l r → |x| ≤ 7.50) ∧
+              AppendixD.CentralRun S g l m a L i ∧
+                AppendixD.CentralRun S g m r U b j ∧
+                  (i + j + 1 = 4 ∨ i + j + 1 = 5) ∧
+                    L < m ∧ m < U ∧ AppendixD.LargeJump S g L ∧ AppendixD.LargeJump S g U
+def AppendixD.NearestZero : (ℝ → ℝ) → ℝ → Prop :=
+fun g m => AppendixB.Center g m ∧ ∀ (x : ℝ), AppendixB.Center g x → |m| ≤ |x|
+def AppendixD.centralCenters : (ℝ → ℝ) → Set ℝ :=
+fun g => {x | AppendixB.Center g x ∧ |x| ≤ 7.50}
+structure AppendixD.Central (g : ℝ → ℝ) (l m r : ℝ) : Prop
+number of parameters: 4
+fields:
+  AppendixD.Central.nearest : AppendixD.NearestZero g m
+  AppendixD.Central.nonneg : 0 ≤ m
+  AppendixD.Central.small : |m| < 3.50
+  AppendixD.Central.left : AppendixD.Consecutive g l m
+  AppendixD.Central.right : AppendixD.Consecutive g m r
+  AppendixD.Central.negative : -7.50 ≤ l ∧ l < 0
+  AppendixD.Central.positive : 0 < r
+  AppendixD.Central.gap_left : 6.02 < m - l ∧ m - l < 7.35
+  AppendixD.Central.gap_right : 6.02 < r - m ∧ r - m < 7.35
+  AppendixD.Central.cases : AppendixD.centralCenters g = {l, m, r} ∧ m < 1.48 ∧ r ≤ 7.50 ∨
+      AppendixD.centralCenters g = {l, m} ∧ 0.15 < m ∧ 3.05 < |l| ∧ 7.50 < r ∧ r < 10.85
+constructor:
+  AppendixD.Central.mk {g : ℝ → ℝ} {l m r : ℝ} (nearest : AppendixD.NearestZero g m) (nonneg : 0 ≤ m)
+    (small : |m| < 3.50) (left : AppendixD.Consecutive g l m) (right : AppendixD.Consecutive g m r)
+    (negative : -7.50 ≤ l ∧ l < 0) (positive : 0 < r) (gap_left : 6.02 < m - l ∧ m - l < 7.35)
+    (gap_right : 6.02 < r - m ∧ r - m < 7.35)
+    (cases :
+      AppendixD.centralCenters g = {l, m, r} ∧ m < 1.48 ∧ r ≤ 7.50 ∨
+        AppendixD.centralCenters g = {l, m} ∧ 0.15 < m ∧ 3.05 < |l| ∧ 7.50 < r ∧ r < 10.85) :
+    AppendixD.Central g l m r
+def AppendixD.RegularVersion : (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun S T g =>
+  AppendixD.Version S T g ∧
+    ∀ (m : ℝ), AppendixD.NearestZero g m → AppendixD.CentralBranches T g m ∧ AppendixD.Continued T g m
+structure AppendixD.Interior (S g : ℝ → ℝ) (m L U z : ℝ) : Prop
+number of parameters: 6
+parents:
+  AppendixD.Interior.toRetained : AppendixD.Retained S g m L U z
+fields:
+  AppendixD.Retained.seg : AppendixD.Segment S g m L U
+  AppendixD.Retained.isolated : AppendixD.Isolated S g m L U
+  AppendixD.Retained.mean : z = AppendixD.groupMean S L U
+  AppendixD.Retained.spread : ∀ x ∈ Set.Icc L U, |AppendixD.branch g m x - z| ≤ 0.375
+  AppendixD.Retained.variance : AppendixD.Bayes.actionVar S L U < 107e-4
+  AppendixD.Retained.length : 4.25 ≤ U - L ∧ U - L ≤ 8.76
+  AppendixD.Interior.range : |m| ≤ 7.50
+  AppendixD.Interior.shift : |z - m| < 0.114
+  AppendixD.Interior.positive : 0 ≤ m → z - m < 45e-3 * 2.095
+constructor:
+  AppendixD.Interior.mk {S g : ℝ → ℝ} {m L U z : ℝ} (toRetained : AppendixD.Retained S g m L U z) (range : |m| ≤ 7.50)
+    (shift : |z - m| < 0.114) (positive : 0 ≤ m → z - m < 45e-3 * 2.095) : AppendixD.Interior S g m L U z
+field notation resolution order:
+  AppendixD.Interior, AppendixD.Retained
+inductive AppendixD.Ray : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℕ → Prop
+number of parameters: 6
+constructors:
+AppendixD.Ray.one : ∀ {S g : ℝ → ℝ} {m L U z n V w : ℝ} {j : ℕ},
+  AppendixD.Interior S g m L U z →
+    AppendixD.Junction S g m n U →
+      AppendixD.Link z U w → AppendixD.Chain S g n U V w j → j ≤ 2 → AppendixD.Ray S g m L U z 1
+AppendixD.Ray.two : ∀ {S g : ℝ → ℝ} {m L U z n r V W w v : ℝ} {j : ℕ},
+  AppendixD.Interior S g m L U z →
+    AppendixD.Junction S g m n U →
+      AppendixD.Link z U w →
+        AppendixD.Interior S g n U V w →
+          AppendixD.Junction S g n r V →
+            AppendixD.Link w V v → AppendixD.Chain S g r V W v j → j ≤ 2 → AppendixD.Ray S g m L U z 2
+def AppendixD.Continued : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop :=
+fun S g m =>
+  ∃ L U z k j,
+    AppendixD.Interior S g m L U z ∧
+      AppendixD.Ray S g m L U z k ∧
+        AppendixD.Ray (AppendixD.reflect S) (AppendixD.reflect g) (-m) (-U) (-L) (-z) j ∧
+          (k + j + 1 = 4 ∨ k + j + 1 = 5)
+def AppendixD.Version : (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun S T g =>
+  StrictMono T ∧
+    T =ᵐ[AppendixD.Bayes.source] S ∧
+      AppendixD.Bayes.fit AppendixD.Bayes.source T = g ∧
+        (∀ (x : ℝ), AppendixA.Minimum g x (S x) → T x = S x) ∧ AppendixD.Force.Optimal T g ∧ AppendixD.Response T g
+def AppendixD.Row : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun g h a b c =>
+  ∀ (m n : ℝ),
+    AppendixD.Consecutive g m n →
+      m ≤ h → -h ≤ n → a < n - m ∧ n - m < b ∧ AppendixA.risk g m ≤ c ∧ AppendixA.risk g n ≤ c
+structure AppendixD.Location (g : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  AppendixD.Location.left : ∃ l < -7.50, AppendixB.Center g l
+  AppendixD.Location.right : ∃ r, 7.50 < r ∧ AppendixB.Center g r
+  AppendixD.Location.zero : AppendixD.Row g 0 6.10 7 0.11
+  AppendixD.Location.middle : AppendixD.Row g 4.75 6.03 7.35 0.11
+  AppendixD.Location.six : AppendixD.Row g 6 6.02 7.35 0.13
+  AppendixD.Location.outer : AppendixD.Row g 7.50 5.70 7.70 0.17
+  AppendixD.Location.low : ∀ (m : ℝ), AppendixB.Center g m → |m| ≤ 10.90 → AppendixA.risk g m ≤ 0.11
+constructor:
+  AppendixD.Location.mk {g : ℝ → ℝ} (left : ∃ l < -7.50, AppendixB.Center g l)
+    (right : ∃ r, 7.50 < r ∧ AppendixB.Center g r) (zero : AppendixD.Row g 0 6.10 7 0.11)
+    (middle : AppendixD.Row g 4.75 6.03 7.35 0.11) (six : AppendixD.Row g 6 6.02 7.35 0.13)
+    (outer : AppendixD.Row g 7.50 5.70 7.70 0.17)
+    (low : ∀ (m : ℝ), AppendixB.Center g m → |m| ≤ 10.90 → AppendixA.risk g m ≤ 0.11) : AppendixD.Location g
+AppendixD.contact_claim {g : ℝ → ℝ} {m : ℝ} (hg : AppendixA.Estimator g) (hm : deriv (AppendixA.risk g) m = 0)
+  (hp : AppendixA.risk g m ≤ 0.17) :
+  (∀ t ∈ Set.Ioc 0 0.59, 0.5223 + 3.68 * (0.17 - AppendixA.risk g m) < deriv (AppendixA.risk g) (m + t) / t) ∧
+    (∀ t ∈ Set.Icc 0.59 1.10, 0.308 < deriv (AppendixA.risk g) (m + t)) ∧ 0.4226 < deriv (AppendixA.risk g) (m + 1.10)
+'AppendixD.contact_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.center_floor {g : ℝ → ℝ} {m s : ℝ} (hg : AppendixA.Estimator g) (hm : AppendixA.slope g m = 0)
+  (h : |s - m| ≤ 0.59) : (s - m) ^ 2 - ((s - m) ^ 2) ^ 2 ≤ AppendixA.risk g s
+'AppendixD.center_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.movement {g : ℝ → ℝ} {m s x : ℝ} (hg : AppendixA.Estimator g) (hm : AppendixA.slope g m = 0)
+  (h : |s - m| ≤ 0.59) : 384e-4 * min |x - m| 4.75 ^ 2 ≤ AppendixA.cost g x s
+'AppendixD.movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.radius_le {P h k : ℝ} (hh : 0 ≤ h) (hk : 0 ≤ k) (hf : Radii.fits P h k) : AppendixD.radius P (h + k) ≤ h
+'AppendixD.radius_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.radius_growth {P d e : ℝ} (hp : 0 ≤ P) (hq : P ≤ 0.17) (hl : 5.10 ≤ d) (hu : d < e) :
+  AppendixD.radius P d < AppendixD.radius P e ∧ d - AppendixD.radius P d < e - AppendixD.radius P e
+'AppendixD.radius_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.low_jump {s t h k : ℝ} (hh : 0 ≤ h) (hf : Radii.fits 0.11 h k) (hl : 5.70 ≤ h + k) (hs : s ≤ 98e-3 * h)
+  (ht : t ≤ 0.133 * k) : 0.45 * (h + k) < h ∧ 5.03 < h + k - s - t
+'AppendixD.low_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.dichotomy {g : ℝ → ℝ} {m s x : ℝ} (hg : AppendixA.Estimator g) (hm : AppendixA.slope g m = 0)
+  (hp : AppendixA.risk g m ≤ 0.17) (hs : AppendixA.Minimum g x s) (ht : m ≤ s)
+  (hx : x - m ≤ 4.4 ∨ ∃ w, 3.6 < w - m ∧ w - m ≤ 8.06 ∧ AppendixA.risk g w ≤ 0.17) :
+  s - m < 0.59 ∧
+      AppendixA.risk g s < 0.30 ∧ s - m ≤ 0.133 * (x - m) ∧ (AppendixA.risk g m ≤ 0.11 → s - m ≤ 98e-3 * (x - m)) ∨
+    3.0225 < s - m
+'AppendixD.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.dichotomy_left {g : ℝ → ℝ} {m s x : ℝ} (hg : AppendixA.Estimator g) (hm : AppendixA.slope g m = 0)
+  (hp : AppendixA.risk g m ≤ 0.17) (hs : AppendixA.Minimum g x s) (ht : s ≤ m)
+  (hx : m - x ≤ 4.4 ∨ ∃ w, 3.6 < m - w ∧ m - w ≤ 8.06 ∧ AppendixA.risk g w ≤ 0.17) :
+  m - s < 0.59 ∧
+      AppendixA.risk g s < 0.30 ∧ m - s ≤ 0.133 * (m - x) ∧ (AppendixA.risk g m ≤ 0.11 → m - s ≤ 98e-3 * (m - x)) ∨
+    3.0225 < m - s
+'AppendixD.dichotomy_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.nearby {g : ℝ → ℝ} {m s x : ℝ} (hg : AppendixA.Estimator g) (hm : AppendixA.slope g m = 0)
+  (hp : AppendixA.risk g m ≤ 0.17) (hs : AppendixA.Minimum g x s) (ht : m ≤ s) (hx : x - m ≤ 2.2) :
+  s - m < 0.59 ∧
+    AppendixA.risk g s < 0.30 ∧ s - m ≤ 0.133 * (x - m) ∧ (AppendixA.risk g m ≤ 0.11 → s - m ≤ 98e-3 * (x - m))
+'AppendixD.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.short_sharp {g : ℝ → ℝ} {m s x w : ℝ} (hg : AppendixA.Estimator g) (_hm : AppendixA.slope g m = 0)
+  (hp : AppendixA.risk g m ≤ 0.17) (hs : AppendixA.Minimum g x s) (ht : m ≤ s) (hu : s - m ≤ 0.59) (hw : 3.6 < w - m)
+  (hD : w - m ≤ 7.7) (hr : AppendixA.risk g w ≤ 0.17) : AppendixA.risk g s < 0.27
+'AppendixD.short_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.no_third {g : ℝ → ℝ} {m n s x : ℝ} (hg : AppendixA.Estimator g) (hp : AppendixA.risk g m ≤ 0.17)
+  (hq : AppendixA.risk g n ≤ 0.17) (hs : AppendixA.Minimum g x s) (hd : n - m ≤ 8.06) (hl : 3.0225 ≤ s - m)
+  (hr : 3.0225 ≤ n - s) : False
+'AppendixD.no_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.single_switch {g : ℝ → ℝ} {m n : ℝ} (hg : AppendixA.Estimator g) (hm : AppendixA.slope g m = 0)
+  (hn : AppendixA.slope g n = 0) (hp : AppendixA.risk g m ≤ 0.17) (hq : AppendixA.risk g n ≤ 0.17) (ho : m < n)
+  (hd : n - m ≤ 8.06) :
+  ∃ q s t,
+    q ∈ Set.Ioo m n ∧
+      s < t ∧
+        (∀ (u : ℝ), AppendixA.Minimum g q u ↔ u = s ∨ u = t) ∧
+          (∀ x ∈ Set.Icc m n, x ≠ q → ∃! u, AppendixA.Minimum g x u) ∧
+            (∀ x ∈ Set.Icc m n,
+                ∀ (u : ℝ), AppendixA.Minimum g x u → (|u - m| < 0.59 ∨ |u - n| < 0.59) ∧ AppendixA.risk g u < 0.31) ∧
+              (5.70 ≤ n - m →
+                n - m ≤ 7.70 →
+                  |q - (m + n) / 2| < 0.45 ∧
+                    ∀ x ∈ Set.Icc m n,
+                      ∀ (u : ℝ),
+                        AppendixA.Minimum g x u →
+                          AppendixA.risk g u < 0.27 ∧
+                            (AppendixD.Short g m x u ∧ (AppendixA.risk g m ≤ 0.11 → |u - m| < 0.43) ∨
+                              AppendixD.Short g n x u ∧ (AppendixA.risk g n ≤ 0.11 → |u - n| < 0.43)))
+'AppendixD.single_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Tie.limits {g S : ℝ → ℝ} {m n q s t : ℝ} (h : AppendixD.Tie g m n q s t)
+  (hS : ∀ (x : ℝ), AppendixA.Minimum g x (S x)) :
+  Filter.Tendsto S (nhdsWithin q (Set.Iio q)) (nhds s) ∧ Filter.Tendsto S (nhdsWithin q (Set.Ioi q)) (nhds t)
+'AppendixD.Tie.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Tie.jump {g : ℝ → ℝ} {m n q s t : ℝ} (h : AppendixD.Tie g m n q s t) (hl : 5.70 ≤ n - m)
+  (hp : AppendixA.risk g m ≤ 0.11 ∨ AppendixA.risk g n ≤ 0.11) : 5.03 < t - s
+'AppendixD.Tie.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Tie.jump_middle {g : ℝ → ℝ} {m n q s t : ℝ} (h : AppendixD.Tie g m n q s t) (hl : 6.03 < n - m)
+  (hp : AppendixA.risk g m ≤ 0.11) (hq : AppendixA.risk g n ≤ 0.11) : 5.43 < t - s
+'AppendixD.Tie.jump_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.analytic_of_estimator {g : ℝ → ℝ} (hg : AppendixA.Estimator g) : AppendixD.analyticRisk g
+'AppendixD.analytic_of_estimator' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Short.smooth {g : ℝ → ℝ} {m s x : ℝ} (hs : AppendixD.Short g m x s) (hg : AppendixA.Estimator g)
+  (ha : AppendixD.analyticRisk g) :
+  AnalyticAt ℝ (AppendixD.branch g m) x ∧
+    HasDerivAt (AppendixD.branch g m) (AppendixD.speed g s) x ∧
+      0 < AppendixD.speed g s ∧ (AppendixA.risk g s < 0.27 → AppendixD.speed g s < 0.266)
+'AppendixD.Short.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Trunc.tilted_tail_strict {b : ℝ} {v : NNReal} (hv : 0 < v) (hb : 0 < b) :
+  StrictAntiOn (AppendixD.Trunc.conditionalVar v b) (Set.Ici 0) ∧
+    AppendixD.Trunc.conditionalVar v b 0 ≤ b ^ 2 / (3 + 2 * b ^ 2 / (5 * ↑v))
+'AppendixD.Trunc.tilted_tail_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Bayes.fitted {S : ℝ → ℝ} (ν : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure ν]
+  (hs : Measurable S) : AppendixD.Bayes.Fitted ν S (AppendixD.Bayes.fit ν S)
+'AppendixD.Bayes.fitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Bayes.slow_restricted {S : ℝ → ℝ} {L U k l a b s : ℝ} (hl : L < U) (hs : Measurable S)
+  (h : AppendixD.Bayes.Band (AppendixD.Bayes.group L U) S a b) (hc : s ∈ Set.Icc a b) (hw : b - a ≤ 1.17)
+  (hd : AppendixD.Bayes.Separated S L U a b k l) :
+  2 - 4 * AppendixD.Bayes.n (AppendixD.Bayes.group L U) S (AppendixD.Bayes.fit (AppendixD.Bayes.group L U) S) s -
+      32e-3 ≤
+    AppendixA.curve (AppendixD.Bayes.fit AppendixD.Bayes.source S) s +
+      1.25 * AppendixA.risk (AppendixD.Bayes.fit AppendixD.Bayes.source S) s
+'AppendixD.Bayes.slow_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Bayes.slope_separated {S σ σ' : ℝ → ℝ} {L U y k l : ℝ} (hs : Measurable S)
+  (h : AppendixD.Bayes.Short S (AppendixD.Bayes.fit AppendixD.Bayes.source S) σ σ' L U y)
+  (hd : AppendixD.Bayes.Separated S L U (σ L) (σ U) k l) :
+  sSup (σ' '' Set.Icc L U) < 41e-3 + 33e-3 * AppendixA.risk (AppendixD.Bayes.fit AppendixD.Bayes.source S) y
+'AppendixD.Bayes.slope_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Overlap.ordered_laws {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] (hm : μ ≠ 0) (hn : ν ≠ 0) (h : ∀ s ∈ μ.support, ∀ t ∈ ν.support, s ≤ t) {a d : ℝ}
+  (ha : 0 < a) (hu : a < 1) (hd : 0 < d) :
+  MeasureTheory.Integrable (AppendixD.Overlap.charge μ ν id id) MeasureTheory.volume ∧
+    ENNReal.ofReal (AppendixD.Overlap.penalty μ ν id id) ≤
+      ENNReal.ofReal (Real.pi * d * AppendixA.phi 0 / Real.sin (Real.pi * a) * Real.exp (-(a * (1 - a) * d ^ 2) / 2)) *
+        (AppendixD.Overlap.extMoment μ id (AppendixD.Overlap.kappa a (1 - a) d / a) 0 ^ a *
+          AppendixD.Overlap.extMoment ν id (-AppendixD.Overlap.kappa a (1 - a) d / (1 - a)) d ^ (1 - a))
+'AppendixD.Overlap.ordered_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.two_mills_strict {x : ℝ} (hx : 0 < x) :
+  x * (x ^ 2 + 5) * NormalTail.φ x < (x ^ 4 + 6 * x ^ 2 + 3) * NormalTail.Q x ∧
+    x * (x ^ 2 + 3) * NormalTail.Q x < (x ^ 2 + 2) * NormalTail.φ x
+'AppendixD.two_mills_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Tilt.lower (x : ℝ) : AppendixD.Tilt.P7 x ≤ Real.exp x
+'AppendixD.Tilt.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Tilt.upper {x : ℝ} (hu : x ≤ 4.1) : Real.exp x ≤ AppendixD.Tilt.P6 x + 2 * max x 0 ^ 7 / 5040
+'AppendixD.Tilt.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.tilt_integral {y : ℝ} (h : y = 7.50 ∨ y = 25.22) :
+  ∫ (x : ℝ) in Set.Icc (-4.35) 4.40, Real.exp (0.64 * max x 0 - y * x / 25 - x ^ 2 / 50) ≤
+    if y = 7.50 then 16.22 else 64.4
+'AppendixD.tilt_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Force.excluded {S g : ℝ → ℝ} {a y : ℝ} (hg : AppendixA.Estimator g) (hy : AppendixD.Accurate g y)
+  (hs : Measurable S) (hm : ∀ (x : ℝ), AppendixA.Minimum g x (S x)) (ht : AppendixD.Force.Optimal S g) (hl : 7.50 ≤ y)
+  (hu : y ≤ 25.22) (ha : y - a ≤ 4.35) (hb : ∀ x < a, S x ≤ y - 4.75)
+  (hshort : ∀ x ∈ Set.Ioo y (y + 4.40), AppendixD.Short g y x (S x)) (he : ∃ s, AppendixD.Short g y (y + 4.40) s) :
+  False
+'AppendixD.Force.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.forced_switch {S g : ℝ → ℝ} {y L : ℝ} (hg : AppendixA.Estimator g) (hy : AppendixD.Accurate g y)
+  (hs : Measurable S) (hm : ∀ (x : ℝ), AppendixA.Minimum g x (S x)) (ht : AppendixD.Force.Optimal S g) (hl : 7.50 ≤ y)
+  (hu : y ≤ 25.22) (ha : y - L ≤ 4.35) (hb : ∀ x < L, S x ≤ y - 4.75) : ∃ U s t, AppendixD.Departure g y U s t
+'AppendixD.forced_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Switch.score_optimal {u v K : ℝ} (hu : 0 ≤ u) (hv : u < v) :
+  (∀ (f : ℝ → ℝ),
+      Monotone f →
+        MeasureTheory.Integrable (fun x => f x ^ 2 * NormalTail.φ x) MeasureTheory.volume →
+          ∫ (x : ℝ) in u..AppendixD.Switch.cutoff v, f x ≤ K * √(∫ (x : ℝ), f x ^ 2 * NormalTail.φ x)) ↔
+    √(AppendixD.Switch.normSq u v) ≤ K
+'AppendixD.Switch.score_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Switch.mass_measurable.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ ν : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsFiniteMeasure μ] [MeasureTheory.IsFiniteMeasure ν] {b w : Ω → ℝ} {g : ℝ → ℝ} {u v m s K A : ℝ}
+  (hp : μ + ν ≠ 0) (hb : Measurable b) (hg : AppendixA.Estimator g) (hfit : AppendixD.Switch.FittedAt (μ + ν) b s g)
+  (hu : 0 ≤ u) (hv : u < v) (hk : 0 ≤ K) (hn : AppendixD.Switch.normSq u v ≤ K ^ 2) (hm : m ≤ AppendixD.Switch.cutoff v)
+  (ht : K * √(AppendixA.risk g s) ≤ A) (hw : Measurable w)
+  (hl : ∀ᵐ (i : Ω) ∂μ, 0 ≤ b i ∧ 0 ≤ w i ∧ Real.exp (A + (u - m) * b i) + w i * Real.exp (b i ^ 2 / 2 - m * b i) ≤ 1)
+  (hr : ∀ᵐ (i : Ω) ∂ν, b i ≤ 0) : ∫ (i : Ω), w i ∂μ ≤ ν.real Set.univ * Real.exp (K * √(AppendixA.risk g s))
+'AppendixD.Switch.mass_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.recognize {S g : ℝ → ℝ} {y L U s t : ℝ} (h : AppendixD.Incoming S g y L) (hS : AppendixD.Response S g)
+  (hd : AppendixD.Departure g y U s t) :
+  4.03 < t - y ∧
+    3.60 < t - s ∧
+      (∀ x ∈ Set.Icc L U, AppendixD.rate g y x < 47e-3) ∧
+        ∀ (n : ℝ), AppendixD.Eligible g y n → AppendixD.Tie g y n U s t ∧ 5.10 < t - y ∧ 4.88 < t - s
+'AppendixD.recognize' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.recognition_energy {g : ℝ → ℝ} {y n q s t : ℝ} (h : AppendixD.Departure g y q s t)
+  (hn : AppendixD.Accurate g n) (hl : y < n) (hu : n - y ≤ 8.06) (hd : 4.03 < t - y) (hr : 0.212 < AppendixA.risk g t) :
+  5.10 < t - y
+'AppendixD.recognition_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Bayes.interior_moments {L U y : ℝ} (hy : |y| ≤ 7.50) (hl : L < y) (hu : y < U) (ha : y - L ≤ 4.19)
+  (hb : U - y ≤ 4.19) :
+  AppendixD.Bayes.momentN L U y ≤ 2.53 ∧
+    AppendixD.Bayes.momentP L U y ≤ 2.53 ∧ (0 ≤ y → AppendixD.Bayes.momentP L U y ≤ 2.095)
+'AppendixD.Bayes.interior_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Bayes.exterior_moments {L U y : ℝ} (hy : 7.50 ≤ y) (hy' : y ≤ 25.22) (ha : 2.08 ≤ y - L) (hb : y - L ≤ 4.35)
+  (hc : y < U) (hd : U - y ≤ 4.40) : AppendixD.Bayes.momentN L U y ≤ 3.42 ∧ AppendixD.Bayes.momentP L U y ≤ 0.73
+'AppendixD.Bayes.exterior_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Bayes.exterior_state {L U : ℝ} (h : L < U) (ha : 3.15 ≤ L) (hb : U - L ≤ 8.75) :
+  AppendixD.Bayes.stateVar L U ≤ 4.78
+'AppendixD.Bayes.exterior_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Segment.inner {S g : ℝ → ℝ} {y L U : ℝ} (h : AppendixD.Segment S g y L U) (hS : AppendixD.Response S g)
+  (hg : AppendixD.Isolated S g y L U) (hy : |y| ≤ 7.50) (hp : AppendixA.risk g y ≤ 0.11)
+  (hl : 2.38 < y - L ∧ y - L < 4.19) (hu : 2.38 < U - y ∧ U - y < 4.19) :
+  AppendixD.Retained S g y L U (AppendixD.groupMean S L U) ∧
+    |AppendixD.groupMean S L U - y| < 0.114 ∧ (0 ≤ y → AppendixD.groupMean S L U - y < 45e-3 * 2.095)
+'AppendixD.Segment.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Incoming.exterior {S g : ℝ → ℝ} {y L U s t : ℝ} (h : AppendixD.Incoming S g y L) (hS : AppendixD.Response S g)
+  (hd : AppendixD.Departure g y U s t) : AppendixD.Exterior S g y L U (AppendixD.groupMean S L U)
+'AppendixD.Incoming.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.successor_unique {g : ℝ → ℝ} {y n m : ℝ} (hg : AppendixA.Estimator g) (hy : AppendixD.Accurate g y)
+  (hm : AppendixD.Accurate g m) (hn : AppendixD.Accurate g n) (hl : y < m) (hr : y < n) (hu : m - y ≤ 8.06)
+  (hv : n - y ≤ 8.06) : m = n
+'AppendixD.successor_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.failed_step {g : ℝ → ℝ} {v y z X : ℝ} (hg : AppendixA.Estimator g) (hy : AppendixD.Accurate g y)
+  (hz : z - y < 35e-3) (hs : ¬∃ m, AppendixD.Eligible g y m) (hx : y ≤ X) (ha : AppendixA.Minimum g X v)
+  (hd : 4.03 < v - y) (hr : AppendixA.risk g v < 0.17) : 4e-2 * max 0 (7.93 - (X - z)) ^ 2 ≤ AppendixA.cost g X v
+'AppendixD.failed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.retain {S g : ℝ → ℝ} {y L : ℝ} (hS : AppendixD.Response S g) (ht : AppendixD.Force.Optimal S g)
+  (h : AppendixD.Incoming S g y L) : ∃ U z, ∃ j ≤ 2, AppendixD.Chain S g y L U z j
+'AppendixD.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Chain.terminal {S g : ℝ → ℝ} {y L U z : ℝ} {j : ℕ} (h : AppendixD.Chain S g y L U z j) :
+  ∃ n a b w, U ≤ b ∧ AppendixD.Exterior S g n a b w ∧ AppendixD.Last S g n b w
+'AppendixD.Chain.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Ray.flank {S g : ℝ → ℝ} {m L U z : ℝ} {k : ℕ} (h : AppendixD.Ray S g m L U z k) (hm : |m| < 3.50) :
+  ∃ n s t, AppendixD.CentralTie g m n U s t ∧ 5.43 < t - s
+'AppendixD.Ray.flank' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Ray.end_group {S g : ℝ → ℝ} {m L U z : ℝ} {k : ℕ} (h : AppendixD.Ray S g m L U z k) :
+  ∃ y c q u, U ≤ q ∧ AppendixD.Exterior S g y c q u ∧ AppendixD.Last S g y q u
+'AppendixD.Ray.end_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.continuation {S g : ℝ → ℝ} {m : ℝ} (hS : AppendixD.Response S g) (ho : AppendixD.Force.Optimal S g)
+  (hw : AppendixD.Location g) (hc : AppendixB.Center g m) (hm : |m| < 3.50) : AppendixD.Continued S g m
+'AppendixD.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Force.Optimal.best_ae {S g : ℝ → ℝ} (ht : AppendixD.Force.Optimal S g) (hs : Measurable S)
+  (hg : AppendixA.Estimator g) : ∀ᵐ (x : ℝ) ∂AppendixD.Bayes.source, AppendixA.Minimum g x (S x)
+'AppendixD.Force.Optimal.best_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.response {S g : ℝ → ℝ} (hs : Measurable S)
+  (hm : ∀ (y : ℝ), g y = ∫ (x : ℝ), S x ∂AppendixD.Bayes.posterior AppendixD.Bayes.source S y)
+  (hx : ∀ (x : ℝ), AppendixA.Minimum g x (S x)) : AppendixD.Response S g
+'AppendixD.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.representative {S g : ℝ → ℝ} (hs : Measurable S)
+  (hm : ∀ (y : ℝ), g y = ∫ (x : ℝ), S x ∂AppendixD.Bayes.posterior AppendixD.Bayes.source S y)
+  (hx : ∀ᵐ (x : ℝ) ∂AppendixD.Bayes.source, AppendixA.Minimum g x (S x)) :
+  ∃ T,
+    StrictMono T ∧
+      T =ᵐ[AppendixD.Bayes.source] S ∧ (∀ (x : ℝ), AppendixA.Minimum g x (S x) → T x = S x) ∧ AppendixD.Response T g
+'AppendixD.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.response_limits {S g : ℝ → ℝ} (hs : Monotone S)
+  (hm : ∀ (y : ℝ), g y = ∫ (x : ℝ), S x ∂AppendixD.Bayes.posterior AppendixD.Bayes.source S y)
+  (hx : ∀ᵐ (z : ℝ) ∂AppendixD.Bayes.source, AppendixA.Minimum g z (S z)) :
+  Function.leftLim S =ᵐ[AppendixD.Bayes.source] S ∧
+    Function.rightLim S =ᵐ[AppendixD.Bayes.source] S ∧
+      AppendixD.Response (Function.leftLim S) g ∧ AppendixD.Response (Function.rightLim S) g
+'AppendixD.response_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.switch_obstruction {S g : ℝ → ℝ} {x a b : ℝ} (hr : AppendixD.Response S g) (ha : AppendixA.Minimum g x a)
+  (hb : AppendixA.Minimum g x b) (hab : a < b) :
+  ∃ T,
+    StrictMono T ∧
+      T =ᵐ[AppendixD.Bayes.source] S ∧
+        AppendixD.Bayes.Fitted AppendixD.Bayes.source T g ∧
+          (∀ᵐ (v : ℝ) ∂AppendixD.Bayes.source, AppendixA.Minimum g v (T v)) ∧
+            (∀ (v : ℝ), v ≠ x → T v = S v) ∧ T x ∈ Set.Ioo a b ∧ ¬AppendixA.Minimum g x (T x)
+'AppendixD.switch_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Minimizes.optimal {S g : ℝ → ℝ} (ht : AppendixD.Minimizes S g) (hs : Measurable S)
+  (hg : AppendixA.Estimator g) (hb : AppendixD.J S g < ⊤) : AppendixD.Force.Optimal S g
+'AppendixD.Minimizes.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Location.central_lists {g : ℝ → ℝ} (h : AppendixD.Location g) (hg : AppendixA.Estimator g) :
+  (∃ a b, AppendixD.centralCenters g = {a, b} ∧ a < 0 ∧ 0 < b) ∨
+    ∃ a b c, AppendixD.centralCenters g = {a, b, c} ∧ a < b ∧ b < c ∧ a < 0 ∧ 0 < c
+'AppendixD.Location.central_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Location.middle_centers {g : ℝ → ℝ} {m : ℝ} (h : AppendixD.Location g) (hg : AppendixA.Estimator g)
+  (hm : AppendixD.NearestZero g m) (hn : 0 ≤ m) : ∃ l r, AppendixD.Central g l m r
+'AppendixD.Location.middle_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.central_branches {S g : ℝ → ℝ} {m : ℝ} (hg : AppendixA.Estimator g) (hw : AppendixD.Location g)
+  (hs : ∀ (x : ℝ), AppendixA.Minimum g x (S x)) (hc : AppendixB.Center g m) (hm : |m| < 3.50) :
+  AppendixD.CentralBranches S g m
+'AppendixD.central_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.original {S : ℝ → ℝ} (hs : Measurable S)
+  (ho : AppendixD.Minimizes S (AppendixD.Bayes.fit AppendixD.Bayes.source S))
+  (hf : AppendixD.J S (AppendixD.Bayes.fit AppendixD.Bayes.source S) < ⊤)
+  (hw : AppendixD.Location (AppendixD.Bayes.fit AppendixD.Bayes.source S)) :
+  (∃ m, AppendixD.NearestZero (AppendixD.Bayes.fit AppendixD.Bayes.source S) m) ∧
+    ∃ T, AppendixD.RegularVersion S T (AppendixD.Bayes.fit AppendixD.Bayes.source S)
+'AppendixD.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.original_any {S T : ℝ → ℝ} (hs : Measurable S)
+  (ho : AppendixD.Minimizes S (AppendixD.Bayes.fit AppendixD.Bayes.source S))
+  (hf : AppendixD.J S (AppendixD.Bayes.fit AppendixD.Bayes.source S) < ⊤)
+  (hw : AppendixD.Location (AppendixD.Bayes.fit AppendixD.Bayes.source S)) (he : T =ᵐ[AppendixD.Bayes.source] S)
+  (ht : ∀ (x : ℝ), AppendixA.Minimum (AppendixD.Bayes.fit AppendixD.Bayes.source S) x (T x)) (m : ℝ)
+  (hm : AppendixD.NearestZero (AppendixD.Bayes.fit AppendixD.Bayes.source S) m) :
+  AppendixD.CentralBranches T (AppendixD.Bayes.fit AppendixD.Bayes.source S) m ∧
+    AppendixD.Continued T (AppendixD.Bayes.fit AppendixD.Bayes.source S) m
+'AppendixD.original_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.verified {S : ℝ → ℝ} (hs : Measurable S)
+  (ho : AppendixD.Force.Optimal S (AppendixD.Bayes.fit AppendixD.Bayes.source S))
+  (hw : AppendixD.Location (AppendixD.Bayes.fit AppendixD.Bayes.source S)) :
+  ∃ T,
+    AppendixD.Version S T (AppendixD.Bayes.fit AppendixD.Bayes.source S) ∧
+      (∃ m, AppendixB.Center (AppendixD.Bayes.fit AppendixD.Bayes.source S) m ∧ |m| < 3.50) ∧
+        ∀ (m : ℝ),
+          AppendixB.Center (AppendixD.Bayes.fit AppendixD.Bayes.source S) m →
+            |m| < 3.50 → AppendixD.Continued T (AppendixD.Bayes.fit AppendixD.Bayes.source S) m
+'AppendixD.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.all_representatives {S : ℝ → ℝ} {m : ℝ} (hs : Measurable S)
+  (ho : AppendixD.Force.Optimal S (AppendixD.Bayes.fit AppendixD.Bayes.source S))
+  (hw : AppendixD.Location (AppendixD.Bayes.fit AppendixD.Bayes.source S)) {T : ℝ → ℝ}
+  (he : T =ᵐ[AppendixD.Bayes.source] S)
+  (hb : ∀ (x : ℝ), AppendixA.Minimum (AppendixD.Bayes.fit AppendixD.Bayes.source S) x (T x))
+  (hc : AppendixB.Center (AppendixD.Bayes.fit AppendixD.Bayes.source S) m) (hm : |m| < 3.50) :
+  AppendixD.Continued T (AppendixD.Bayes.fit AppendixD.Bayes.source S) m
+'AppendixD.all_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.terminal_estimate {S g : ℝ → ℝ} {m x z : ℝ} (h : AppendixD.Last S g m x z) (X : ℝ) :
+  x < X →
+    z + 3.80 < S X ∧
+      (z < 17 → AppendixA.risk g (S X) < 0.17 → 4e-2 * max 0 (7.93 - (X - z)) ^ 2 ≤ AppendixA.cost g X (S X))
+'AppendixD.terminal_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]

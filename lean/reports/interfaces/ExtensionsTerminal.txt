@@ -1,0 +1,3 @@
+PASS 47332 transitive constants, with no dependency on the old terminal or translated-tail bounds
+PASS identical theorem types for WitsExt.Binary.binary_end380 and AppendixE.End.binary_end
+PASS identical theorem types for WitsExt.Binary.centered380 and AppendixE.End.Centered.binary_end

@@ -1,0 +1,70 @@
+Bellman.nonattainment :
+  ∃ g u v,
+    g.Bounds ∧
+      g.link u v ∧
+        g.edgeCosts u v = Set.Ioc 0 1 ∧
+          sInf (g.edgeCosts u v) = 0 ∧ g.fwd u + g.edge u v + g.back v = 0 ∧ sInf (g.edgeCosts u v) ∉ g.edgeCosts u v
+'Bellman.nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Bellman.Graph.{u_1} (V : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  Bellman.Graph.link : V → V → Prop
+  Bellman.Graph.node : V → ℝ
+  Bellman.Graph.edge : V → V → ℝ
+  Bellman.Graph.left : V → ℝ
+  Bellman.Graph.right : V → ℝ
+constructor:
+  Bellman.Graph.mk.{u_1} {V : Type u_1} (link : V → V → Prop) (node : V → ℝ) (edge : V → V → ℝ) (left right : V → ℝ) :
+    Bellman.Graph V
+structure Bellman.Graph.Consecutive.{u_1} {V : Type u_1} (g : Bellman.Graph V) : Prop
+number of parameters: 2
+parents:
+  Bellman.Graph.Consecutive.toOptimality : g.Optimality
+fields:
+  Bellman.Graph.Optimality.forward : IsGreatest {f | g.FwdSub f} g.fwd
+  Bellman.Graph.Optimality.backward : IsGreatest {f | g.BackSub f} g.back
+  Bellman.Graph.Optimality.edge : ∀ (u v : V), g.link u v → sInf (g.edgeCosts u v) = g.fwd u + g.edge u v + g.back v
+  Bellman.Graph.Optimality.first : ∀ (u : V), sInf (g.startCosts u) = g.left u + g.back u
+  Bellman.Graph.Optimality.last : ∀ (v : V), sInf (g.endCosts v) = g.fwd v + g.right v
+  Bellman.Graph.Consecutive.forward_eq : ∀ (v : V), g.fwd v = sInf (g.fwdOffers g.fwd v)
+  Bellman.Graph.Consecutive.backward_eq : ∀ (u : V), g.back u = sInf (g.backOffers g.back u)
+  Bellman.Graph.Consecutive.forward_unique : ∀ (f : V → ℝ), (∀ (v : V), f v = sInf (g.fwdOffers f v)) → f = g.fwd
+  Bellman.Graph.Consecutive.backward_unique : ∀ (f : V → ℝ), (∀ (u : V), f u = sInf (g.backOffers f u)) → f = g.back
+constructor:
+  Bellman.Graph.Consecutive.mk.{u_1} {V : Type u_1} {g : Bellman.Graph V} (toOptimality : g.Optimality)
+    (forward_eq : ∀ (v : V), g.fwd v = sInf (g.fwdOffers g.fwd v))
+    (backward_eq : ∀ (u : V), g.back u = sInf (g.backOffers g.back u))
+    (forward_unique : ∀ (f : V → ℝ), (∀ (v : V), f v = sInf (g.fwdOffers f v)) → f = g.fwd)
+    (backward_unique : ∀ (f : V → ℝ), (∀ (u : V), f u = sInf (g.backOffers f u)) → f = g.back) : g.Consecutive
+field notation resolution order:
+  Bellman.Graph.Consecutive, Bellman.Graph.Optimality
+Bellman.theorem_4_8.{u_1} {V : Type u_1} {π : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure π]
+  {G : MeasureTheory.Measure ℝ} {I : Set ℝ} {D : Bellman.Sites V (G.restrict I)} {g : ℝ → ℝ} {l : List V} {U : ℝ}
+  (hG : MeasureTheory.Measure.map Prod.fst π = G) (hnoise : D.law = Bellman.normalAt) (hg : Bellman.LinearEstimator g)
+  (hc : MeasureTheory.Integrable (D.policyCost g) π) (sel : D.Admitted g l) (hb : D.graph.Bounds)
+  (hU : ∫ (p : ℝ × ℝ), D.policyCost g p ∂π ≤ U) :
+  D.graph.Consecutive ∧
+    D.comparisonCost l ≤ ∫ (x : ℝ) in I, D.H g x ∂G ∧
+      ∫ (x : ℝ) in I, D.H g x ∂G ≤ ∫ (p : ℝ × ℝ), D.policyCost g p ∂π ∧
+        ∀ (u v : V), D.link u v → U < sInf (D.graph.edgeCosts u v) → ¬[u, v] <:+: l
+'Bellman.theorem_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.algorithm_one.{u_1} {V : Type u_1} [DecidableEq V] {g : Bellman.Graph V} (p : g.Plan) (U : ℝ) :
+  p.forward = g.fwd ∧
+    p.backward = g.back ∧
+      (∀ (u v : V), g.link u v → IsLeast (g.edgeCosts u v) (p.score u v)) ∧
+        (∀ (v : V), IsLeast (g.startCosts v) (g.left v + p.backward v)) ∧
+          (∀ (v : V), IsLeast (g.endCosts v) (p.forward v + g.right v)) ∧
+            ∀ (u v : V),
+              (u, v) ∈ p.surviving U ↔ ∃ x xs, List.IsChain g.link (x :: xs) ∧ [u, v] <:+: x :: xs ∧ g.cost x xs ≤ U
+'Bellman.Graph.algorithm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.finite_test.{u_1} {V : Type u_1} {g : Bellman.Graph V} [Fintype V] (hb : g.Bounds) {u v : V}
+  (he : g.link u v) (U : ℝ) :
+  g.fwd u + g.edge u v + g.back v ≤ U ↔ ∃ x xs, List.IsChain g.link (x :: xs) ∧ [u, v] <:+: x :: xs ∧ g.cost x xs ≤ U
+'Bellman.Graph.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.selected_survives.{u_1} {V : Type u_1} {π : MeasureTheory.Measure (ℝ × ℝ)}
+  [MeasureTheory.IsProbabilityMeasure π] {G : MeasureTheory.Measure ℝ} {I : Set ℝ} {D : Bellman.Sites V (G.restrict I)}
+  {g : ℝ → ℝ} {l : List V} {U : ℝ} [DecidableEq V] (p : D.graph.Plan) (hG : MeasureTheory.Measure.map Prod.fst π = G)
+  (hnoise : D.law = Bellman.normalAt) (hg : Bellman.LinearEstimator g)
+  (hc : MeasureTheory.Integrable (D.policyCost g) π) (sel : D.Admitted g l)
+  (hU : ∫ (a : ℝ × ℝ), D.policyCost g a ∂π ≤ U) {u v : V} (he : [u, v] <:+: l) : (u, v) ∈ p.surviving U
+'Bellman.selected_survives' depends on axioms: [propext, Classical.choice, Quot.sound]

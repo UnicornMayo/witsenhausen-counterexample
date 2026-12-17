@@ -1,0 +1,389 @@
+\section{Continuation of the central branches}\label{sup:continuation}
+
+The Bellman comparison locates the risk centers near zero.
+To follow an optimal sender beyond the central branches, we need
+to know where it switches next and whether the next branch passes
+through another center. As in Appendix~\extref{app:passage}, we
+first bound how far a minimizing action can lie from its center.
+We then compare the state masses on the two sides of a switch
+to bound the jump and decide whether to continue.
+
+\subsection{Risk derivatives and displacements of minimizing actions}\label{sup:derivative}
+Fix an estimator $g$ of at most linear growth and a risk center $y$
+with $e_0=e(y)\le0.17$. Write the state as $y+h$ and a minimizing
+action as $y+t$. Reflect about $y$ if necessary so that $t\ge0$,
+and put $E(t)=e(y+t)$. Suppose $h\le4.40$ or
+$E(d)\le0.17$ for some $3.60<d\le8.06$. We exclude
+$0.59\le t\le1.50$ by comparing a lower bound on $E'(t)$ with
+the stationarity condition $E'(t)=0.08(h-t)$. For
+$1.50\le t\le t_0=3(4.03)/4=3.0225$ we use Section~\ref{sup:binary}.
+
+\paragraph{A lower bound on the risk derivative.}
+For $0<t\le1.10$ the proof of Proposition~\extref{prop:contact-moments}
+requires an upper bound on $\E[tC_1^2/C_2]$. With $z=Z$, $u=t^2$,
+$\chi=e^{-tz-u/2}$ and $b=(1-u/2)^2$, we have
+$C_1=1+tz-b\chi$ and $C_2=z+(3t-bz)\chi\ge2.4t\chi$.
+To reduce the expectation to Gaussian moments, use \exteqref{eq:major} with
+$q=(0.52+0.06u)t+(0.49+0.09u)z-0.053z^3+0.0017z^5$
+and collect powers of $\chi$ in the upper bound,
+\[
+ t(2qC_1-C_2q^2)+(C_1-C_2q)^2/(2.4\chi)=P_0+\chi P_1+P_{-1}/\chi .
+\]
+Write $\E_s$ for expectation at $z=s+Z$. Since
+$\chi\phi(z)=\phi(z+t)$ and $\phi(z)/\chi=e^u\phi(z-t)$,
+the last two terms average to $\E_{-t}P_1$ and $e^u\E_tP_{-1}$.
+Here $P_{-1}=(1+tz-zq)^2/2.4\ge0$ and the tail of $e^u$ from
+degree four is at most $u^4/[24(1-1.21/5)]<u^4/16$.
+Since $E'(0)=0$, we obtain $E'(t)/t\ge P(u)+(3+b)(0.17-e_0)$ with
+\[
+ P(u)=2-0.17(3+b)-
+ \frac{\E_0 P_0+\E_{-t} P_1+(1+u+u^2/2+u^3/6+u^4/16)\E_t P_{-1}}{u}.
+\]
+Using $\E_s z^{j+1}=s\E_s z^j+j\E_s z^{j-1}$ through order twelve
+gives the coefficients of $28\,800\,000\,000P$ in ascending order,
+\[
+\begin{array}{rrrrr}
+15902370960&-1969256340&-1346833060&-319673945&213663830\\
+-46515897&-19079032&-14994887&-463250&-4335 .
+\end{array}
+\]
+For $\Psi(t)=tP(t^2)$, the only positive coefficient of
+$\Psi''(t)/(2t)=3P'(u)+2uP''(u)$ is at degree three.
+The terms of degrees two through four sum to a nonpositive
+quantity since $(36\cdot213663830)^2<4(21\cdot319673945)(55\cdot46515897)$.
+Thus $\Psi$ is concave with $\Psi(0)=0$, so $\Psi(t)/t$ decreases.
+Up to $t=0.59$, $P(t^2)\ge P(0.59^2)>0.5223$ and $b\ge0.68$.
+On $[0.59,1.10]$ the minimum of $\Psi$ occurs at an endpoint,
+with $\Psi(0.59)>0.308$ and $\Psi(1.10)>1.10(0.3888)>0.4226$.
+
+\paragraph{Excluding intermediate displacements.}
+For $t\le t_0$, testing $y$ when $h\le4.40$ gives
+$E(t)\le Q(t)=0.17+at(8.80-t)$. When $E(d)\le0.17$, testing
+$y$ and $y+d$ gives $E(t)\le0.17+at(d-t)$ by
+Section~\extref{sec:short}. For $t\le1.50$, stationarity and
+comparison with $y+d$ give the respective bounds
+\[
+ E'(t)\le Q'(t)=0.352-0.08t\quad\text{and}\quad
+ E'(t)\le a(d-t)+\frac{0.17-E(t)}{d-t}
+         \le a(D-t)+\frac{0.17-E(t)}{D-t},
+\]
+where $D=8.06$. The second bound increases in $d$ since
+$a(3.60-1.50)^2>0.17$. If $0.59\le t\le1.50$, then $E(t)>0.17$.
+Otherwise Lemma~\extref{lem:gaussian-separation} gives convexity
+on $[0,t]$, contradicting $E(0.59)\ge0.59^2-0.59^4>0.17$ by
+Proposition~\extref{prop:translation}. Thus the upper bounds on
+$E'(t)$ are below $0.305$ and $0.299$, respectively, contradicting
+$E'(t)>0.308$ on $[0.59,1.10]$.
+
+For $1.10\le t\le1.50$ compare $E'(t)$ with $E'(s)$ at $s=1.10$.
+By \exteqref{eq:risk-comparison} and \eqref{eq:mills-tests},
+with $\lambda=2$, $\psi(u)=\cos(\sqrt2(u-s))$ and $c=0.62$,
+\[
+ 0.4226<E'(s)\le\psi(t)E'(t)-\psi'(t)(E(t)-c/2).
+\]
+In the first case replace $E,E'$ by $Q,Q'$ since $\psi\ge0$
+and $\psi'\le0$. In the second, substituting the derivative bound
+with $D$ gives an affine function of $E(t)$ on
+$[0.17,0.17+at(D-t)]$. At the lower endpoint it is at most
+$a(D-s)$ since $0.17<c/2$. At the upper endpoint the derivative
+bound is $a(D-2t)\le Q'(t)$, so the same comparison with $Q$ applies.
+The resulting expression increases since its derivative is
+$\psi(Q''+2Q-c)>0$, yet at $1.50$ it is below $0.421747$.
+
+For $1.50\le t\le t_0$ use Section~\ref{sup:binary} with $w=9/4$.
+A minimizing action would require $\mathcal B_w(t)\le we_0+E(t)\le0.5525+at(8.80-t)$.
+After division by $t$, the left side is log-concave in $t^2$
+by Lemma~\extref{lem:binary-comparison}, while both summands
+on the right are log-convex in $t^2$. We need only contradict the
+inequality at the endpoints. By \eqref{eq:binary-short},
+$\mathcal B_1(1.50)>0.6963$. Interpolating in $t^2$ between
+$1.80$ and $97/30$ in \eqref{eq:fixed-tests} gives
+$\mathcal B_1(t_0)>0.857$. Lemma~\extref{lem:weight-change}
+with $\log w<0.811$ gives $\mathcal B_w(1.50)>0.9908$ and
+$\mathcal B_w(t_0)>1.253$, both above the required upper bounds.
+
+\paragraph{Risk on the branch through the center.}
+For $0\le t\le0.59$, stationarity and the derivative bound give
+$t\le0.133h$, or $t\le0.098h$ if $e_0\le0.11$. We show $E(t)<R$
+for $R=0.30$, improved to $R=0.27$ if $E(d)\le0.17$ and $d\le7.70$.
+If $E(t)\ge R$, the respective derivative bounds give $E'(t)\le b-mt$
+with $(b,m)=(0.352,0.08)$ for $R=0.30$ and $(0.296,0.04)$ for
+$R=0.27$, since
+$a(7.70)-0.10/7.70<0.296$. Apply \exteqref{eq:risk-comparison}
+from zero with $\lambda=3$, $c=1.031$ and $\psi(u)=\sin(\sqrt3\,u)/\sqrt3$.
+Since $\psi'>0$, either choice requires
+\[
+ T(t)=0.17+\psi(t)(b-mt)-R\psi'(t)-c(1-\psi'(t))/3\ge0 .
+\]
+But $T'=(b-mt)\psi'-(m+c-3R)\psi$ decreases and at $0.59$
+exceeds $0.0550$ and $0.0135$, respectively. Thus $T(t)\le T(0.59)$,
+whose two values are below $-0.000757$ and $-0.001063$.
+For both trigonometric comparisons we bound cosine by the alternating
+sums through degrees ten and twelve and sine by those through
+degrees eleven and thirteen.
+
+\subsection{Branch slopes and the location of the next switch}\label{sup:slopes}
+Consider a branch of an optimal sender $S$ through a risk center $y$.
+In Lemma~\extref{lem:slope-separated}, a gap $\Delta$ separating its
+actions from the others reduces the curvature bound by at most
+$\delta_\Delta$, the sum of
+$\sup_{0\le d\le W}(\mathcal I_\Delta(d)-1.25d^2)$ and a tail term.
+In \exteqref{eq:slow-loss} take $\lambda=5/4$, $W=1.17>0.133(8.76)$,
+$q=z^2+1/4$ and $D(z)=z+2z/q$, with $z=Z$ in expectations.
+Since $D$ increases, for
+$T\ge D(b)$ and $b\ge0$ we have
+\[
+ I(T)=\E[q(D-T)_+]\le
+ (b^2+4.25-bD(b))\phi(b)-1.25D(b)\bar\Phi(b).
+\]
+Use $\bar\Phi(b)\ge\max\{0.5-0.4b,b\phi(b)/(1+b^2)\}$.
+The bound increases in $\phi(b)$ since $b^2+4.25-bD(b)>2.25$
+and $D(b)b/(1+b^2)<1.8$. Here and below use
+$0.3989<\phi(0)<0.3990$, $p_j(u)=\sum_{i=0}^j u^i/i!$ and
+Section~\ref{sup:binary} for exponentials. In each column
+$D(b)\le T=\Delta-d-W^2/(4(\Delta+d))$. Substituting
+$\phi(b)<0.4/p_{11}(b^2/2)$ bounds $\mathcal I_\Delta(d)=(\Delta+d)I(T)$.
+\[
+\begin{array}{c|cccc|cc}
+ \Delta&\multicolumn{4}{c|}{3.60}&\multicolumn{2}{c}{4.75}\\
+ d&0&0.19&0.38&W&0&W\\
+ b&2.81&2.56&2.3&0.4&4&2.8\\
+ \mathcal I_\Delta(d)<&0.026&0.054&0.11&1.37&0.001&0.05
+\end{array}
+\]
+For each gap join consecutive entries in the last row. By convexity,
+each chord $a_0+hd$ bounds $\mathcal I_\Delta$ above on its interval.
+Subtracting $1.25d^2$ leaves at most $a_0+h^2/5$, below $0.0304$
+and $0.0014$ for the two gaps, respectively. Since $D(6)<7.20$,
+the remaining terms $\E[q(D/2-\Delta)_+^2]$ sum to at most
+$2\int_6^\infty z^4\phi(z)\,dz<0.0001$. Thus $\delta_{3.60}+\delta_{4.75}<0.032$.
+
+With $\bar s=\sup S'$, $r=\min(\bar s,0.133)$, $P=e(y)$ and
+$R=8.76$, the proof of Lemma~\extref{lem:slope-separated} now requires
+$0.08/\bar s+4\sup\bar u+1.25\sup e\ge2.048$.
+To bound the mean posterior variance $\bar u$ on the branch,
+first use the width bound $Rr$. Once $\bar s<0.06$, use the state
+variance bound $5.81$ from Lemma~\extref{lem:tilted-tail} at $b=R/2$.
+Since $4(5.81)e^{(0.06R)^2}<32$, the two successive upper bounds are
+\[
+\begin{aligned}
+ 0.08/r+2(\sqrt{1+R^2r^2}-1)+0.375&<2.0473
+ &&(0.06\le r\le0.133),\\
+ 0.08/\bar s+32\bar s^2+\bar s+1.25P&<2.047
+ &&(0.041+0.033P\le\bar s\le0.06).
+\end{aligned}
+\]
+Convexity reduces the first check to the two endpoints and the
+second to the four vertices for $0\le P\le0.17$. This excludes
+both ranges, giving $\bar s<0.041+0.033P$.
+
+\paragraph{Forcing an outward switch.}
+If the branch in Lemma~\extref{lem:forced-switch} reaches $x_0=y+R$
+with $R=4.40$, assigning $y+d$ with $d=8.20$ to $X\ge x_0$ saves
+more than the overlap penalty. To prove this for $7.50\le y\le25.22$,
+put $b=d-R$, $w=4.311<\sqrt{0.96}\,R$, $x=x_0/5$ and $N=\bar G(x_0)$.
+For $U=X-x_0$ conditional on $X\ge x_0$, \exteqref{eq:two-mills}
+gives $\E U=5(1/M(x)-x)\le m(x)=3/x+2x/(x^2+5)$, where
+$M(x)=\bar\Phi(x)/\phi(x)$. Translating the tail gives
+$\Pr(U>t)\le e^{-xt/5}$ for $t\ge0$, so
+$\E(U-w)_+^2\le50e^{-xw/5}/x^2$.
+Let $\mu$ be the law of $S(X)-y$ on $X<x_0$ with its original
+mass. With $H(x_0)\ge0.0384R^2>aw^2$, Section~\extref{sec:depart}
+gives the necessary condition
+\[
+ a\big[(w-b)(w+b-2m(x))-50e^{-xw/5}/x^2\big]
+ \le a\E[(w-U)_+^2-(b-U)^2]\le B(\mu,N\delta_d)/N .
+\]
+Since $m''>0$ for $x\ge2$ and $e^{-xw/5}/x^2$ is log-convex,
+the left side is concave in $y$. A convex upper bound on the
+penalty thus reduces the comparison to the endpoints.
+
+Apply Lemma~\extref{lem:point-addition} with $\alpha=3/8$ and
+$\lambda=\kappa_d/\alpha$. The second integral equals $N$. In $\int e^{\lambda s}\,d\mu(s)$, earlier actions
+$s\le-4.75$ contribute at most $e^{-22}$ since $4.75\lambda>22$.
+On the branch $S(y+h)-y\le0.133\max(h,0)<d$ and $0.133\lambda<0.64$.
+For $0\le h\le R$, $v-v^3<0.4$ at $v=e^{-0.32h}$ gives
+$(e^{0.64h}-1)\gamma(y+h)\le0.4\gamma(y)e^{R(0.96-y/25)_+}$.
+The hazard rate $\gamma(y+R)/N$ increases and at $y=25.22$ is at
+most $x/5+m(x)/25<1.22$. Since the branch starts at or after
+$y-4.35$, we obtain
+\[
+ \frac1N\int e^{\lambda s}\,d\mu(s)\le T(y):=\frac{1.22}{\gamma(y+R)}
+ \left[e^{-22}+\bar G(y-4.35)+0.4R\gamma(y)e^{R(0.96-y/25)_+}\right].
+\]
+The ratio $\gamma(y+h)/\gamma(y+R)$ is exponential in $y$ for
+fixed $h$. Its integral over $h\ge-4.35$ is therefore log-convex,
+as are the other two terms after division. Thus $T^{3/8}$ is convex.
+At the endpoints put $u=(y-4.35)/5$. Since $x^2/2-22<-4$, \exteqref{eq:two-mills} gives the bounds
+\[
+ 0.25,\quad 5\frac{u^2+2}{u(u^2+3)} e^{(x^2-u^2)/2},\quad
+ 1.76 e^{R^2/50+R\max(0.96,y/25)} .
+\]
+The factor $\pi\phi(0)/\sin(3\pi/8)=\sqrt{2\pi/(2+\sqrt2)}$
+is below $1.357$. Hence the coefficient of $T(y)^{3/8}$ in the
+penalty bound is at most $1.357d e^{-15d^2/128}<0.004211$.
+Per unit tail mass we obtain
+\[
+\begin{array}{c|cc|cc}
+ y&T(y)<&e^{-xw/5}<&\text{saving}>&\text{penalty}<\\\midrule
+ 7.50&320&0.129&0.050&0.037\\
+ 25.22&9850&0.0061&0.1326&0.1325
+\end{array}
+\]
+Thus the replacement strictly improves the cost throughout the
+interval, forcing a switch by $y+4.40$.
+
+\subsection{Two applications of the mass bound at a switch}\label{sup:mass}
+At the switch $y+r$ in Lemma~\extref{lem:recognize}, let $s=y+t$
+be the smallest minimizing action with $t>t_0=3.0225$.
+If $t$ is too small, Lemma~\extref{lem:switch-mass} requires
+more mass beyond the switch than the Gaussian law allows.
+The first comparison gives a jump above $3.60$. Together with the
+incoming jump of at least $4.88$, this gives a slope below $0.047$
+by Section~\ref{sup:slopes}. If another center lies nearby, the
+sharper slope bound lets us prove that the outgoing jump exceeds $4.88$.
+
+\paragraph{Parameters and weights.}
+Put $h=X-y$, $h_-=\max\{-h,0\}$ and $r_-=2.20<r\le r_+=4.40$.
+Let $c$ be the distance from $y$ to the preceding switch and
+suppose $t\le d$.
+In the first comparison use $y\ge y_0$, $c\ge c_0$, $e(y)\le P$
+and $|S(X)-y|\le L|h|$ on the branch, with the following choices.
+\[
+\begin{array}{c|ccc|cccc}
+ &y_0&c_0&P&L&\ell&d&c_1\\\midrule
+ y\le10.90&7.50&2.70&0.11&0.098&2.58&4.04&1.50\\
+ y>10.90&10.90&2.08&0.17&0.133&2.43&4.19&1
+\end{array}
+\]
+Once $t>4.03$ and $S'<0.047$, take $(L,\ell,d,c_1)=(0.047,3.82,5.10,2.20)$
+in both rows. By order, $b=s-S(X)\ge t-Lr_+>\ell$
+on the earlier states $X<y+r$ in both comparisons. On $-c_0<h\le r_-$ we also have
+$b\le d+Lh_-$. Take $w=e^{c_1-h_-/6}$ there and zero elsewhere.
+
+In Lemma~\extref{lem:switch-mass} use $(u,v,m_{\mathrm{low}},K,A_0)$
+equal to $(5/8,2,2.418,4.29,4.18)$ and $(7/4,8/3,3,7.90,3.64)$
+in the first and second comparisons, respectively. As $b\ge0$, using a lower bound
+$m_{\mathrm{low}}$ on $m=v+M(v)$ increases the left side of
+\exteqref{eq:one-sign}. To check the constants, put $F(z)=16z^3-112z^2+236z-84$.
+Then $(F/\phi)'=\{115+(4z^2-14z+11)^2\}/\phi$. Thus \exteqref{eq:two-mills}
+gives $m_{\mathrm{low}}<v+M(v)$ and bounds
+$\int_u^v dz/\phi(z)+M(v)/\phi(v)$ by
+$[F/\phi]_u^v/115+M(v)/\phi(v)$, below $18.27$ and $62.34$,
+respectively, hence below $K^2$.
+
+Where $w>0$, the left side of \exteqref{eq:one-sign} becomes
+$e^{-A_1}+e^{-A_2}$ with $A_1=(m_{\mathrm{low}}-u)b-A_0$ and
+$A_2=m_{\mathrm{low}}b-b^2/2-c_1+h_-/6$. By convexity in
+$(b,h_-)$ and decrease in $h_-$ it suffices to test
+$(\ell,0),(d,0),(d+Lc_0,c_0)$. At each vertex $(A_1,A_2)$
+is bounded below coordinatewise by one of
+$(0.44,1.41),(0.176,1.92),(2.73,0.093)$.
+For the corresponding pair $(a_1,a_2)$ we have
+$(e^{A_1}-1)(e^{A_2}-1)\ge(p_4(a_1)-1)(p_4(a_2)-1)>1.06$,
+so the sum is below one. Where $w=0$ use $b>\ell$.
+
+\paragraph{The mass comparison.}
+Suppose $K\sqrt{e(s)}\le T(r)\le A_0$. Lemma~\extref{lem:switch-mass} bounds the
+weighted mass before the switch by $e^{T(r)}\bar G(y+r)$. Replacing $y$ by
+$y_0$ multiplies the density at $h$ by a constant times
+$e^{(y-y_0)h/25}$, favoring later states. After division by $e^{c_1}$ this gives
+\begin{equation}\label{eq:fixed-old-mass}
+ \int_{-c_0}^{r_-} e^{-h_-/6}\gamma(y_0+h)\,dh\le e^{T(r)-c_1}\bar G(y_0+r).
+\end{equation}
+Divide by $\gamma(y_0)$. Using $e^x\ge1+x$ on the left gives
+$c_0+r_-+(y_0/25-1/6)c_0^2/2-y_0r_-^2/50-(c_0^3+r_-^3)/150$,
+above $4.45$ and $3.67$ in the two rows, respectively.
+
+First, testing $y$ gives $e(s)\le P+ar^2$, so take
+$T(r)=K\sqrt{P+ar^2}$. Its chord on
+$[r_-,r_+]$ has slope above $0.70$, greater than the hazard bound
+$(y_0+r)/25+1/(y_0+r)$. Replacing the convex $T$ by its chord
+therefore makes the right side of \eqref{eq:fixed-old-mass}
+increasing without changing its value at $r_+$. There $T$ is
+below $4.04$ and $4.18$, respectively. By \exteqref{eq:two-mills}
+the normalized upper bounds are $4.28$ and $3.61$, contradicting
+both lower bounds. Hence $t>d$ and the jump exceeds $d-Lr_+>3.60$.
+Lemma~\extref{lem:slope-separated} now gives $S'<0.047$.
+
+Next suppose $n>y$ is a risk center with $e(n)\le0.17$ and
+$n-y\le8.06$. If $t\le5.10$ and $7.90\sqrt{e(s)}\le3.64$,
+the second comparison applies with $T=3.64$. The normalized right side
+is largest at $r_-$, where it falls below $4.40$ and $2.58$,
+respectively. Thus $t\le5.10$ would force $e(s)>(3.64/7.90)^2>0.212$.
+Here $s$ lies within $0.59$ of $n$ by Theorem~\extref{thm:single-switch},
+so $e(s)<0.30$ by Section~\ref{sup:derivative}. Since $2.062v-3v^2$ increases on $[0,0.30]$,
+the proof of Lemma~\extref{lem:recognize} would give
+\[
+ 0<-e'(s)\le a(5.10)-0.042/5.10<0.196\quad\text{and}\quad
+ e'(s)^2>0.042(2.062-3(0.212+0.17))>0.196^2 .
+\]
+Thus $t>5.10$ and the jump exceeds $5.10-0.047r_+>4.88$.
+
+\subsection{From switch radii to mean actions and stopping}\label{sup:means}
+Section~\ref{sup:costs} measures switch locations from the mean
+action on each branch. To pass from a risk center $y$ to this mean
+$z$, condition on the branch through $y$. With $h=X-y$,
+$h_\pm=\max\{\pm h,0\}$ and $\bar s=\sup S'$, we have
+$\pm(z-y)\le\bar s\,\E h_\pm$ since $S(y)=y$.
+For two centers a distance $d$ apart with risks at most $P\le0.17$
+and $0.17$, respectively, the distance from the first center to
+their switch lies between $\ell_P(d)=\sqrt{600d^2-625P}-24d$ and $d-\ell_{0.17}(d)$
+by Section~\extref{sec:contact-slopes}. Both bounds increase with
+$d$, so spacings in $[5.70,7.70]$ and $[5.10,8.06]$ give radii
+in $(2.38,4.19)$ and $(2.08,4.35)$, respectively.
+Also $\ell_{0.11}(6.02)>2.70$ and $\ell_{0.17}(6.02)>2.54$.
+
+For $|y|\le7.50$, Section~\ref{sup:spacing} gives $e(y)\le0.11$,
+so Lemma~\extref{lem:slope-separated} gives $\bar s<0.04463$.
+With $M_c(R)$ the mean on $[0,R]$ under density proportional to
+$e^{ch}$, Proposition~\extref{prop:retain} gives
+$\E h_\pm\le M_{0.30}(4.19)<2.53$ and hence $|z-y|<0.114$.
+For $y\ge0$, $\E h_+\le M_0(4.19)=2.095$ gives $z-y<0.045(2.095)$. The action width is below
+$0.04463(8.38)<0.375$ and Lemma~\extref{lem:tilted-tail} gives
+$\Var X<5.36$.
+
+\paragraph{Exterior branches.}
+Orient outward, with $7.50<y\le25.22$. Since $y/25<1.01$,
+$\E h_-\le M_{1.01}(4.35)<3.42$. To bound $\Var X$, translate
+the interval left to start at $3.15=7.50-4.35$, then extend it
+to $11.90=3.15+4.35+4.40$. Translation increases the variance
+by Lemma~\extref{lem:tilted-tail}. On $[p,p+W]$ with $p>0$, the
+derivative of the variance in $W$ has the sign of
+$(p+W-\E X)^2-\Var X$, which is positive since the mean is
+below the midpoint and $\Var X\le W^2/4$.
+Thus we bound $\Var X$ by $\E(h+1.5)^2$ at $y=7.50$ on
+$[-4.35,4.40]$. For $\E h_+$ tilt to $y=7.50$ and shift the endpoints
+right to $[-2.08,4.40]$, both changes favoring larger $h$.
+On both intervals the density is proportional to $e^u$, where
+$u=-0.30h-h^2/50<1$. Taylor expansion gives
+$p_7(u)\le e^u\le p_6(u)+2/7!$. Integrate these bounds,
+using the lower polynomial for mass and the upper for each
+numerator. The denominators exceed $9.87$ and $5.03$, and the
+ratios are below $4.451$ and $0.724$, respectively. Thus
+$\Var X<4.78$ and $\E h_+<0.73$. The slope bound $0.04661$ gives
+$-0.160<z-y<0.035$. Averaging from either endpoint gives
+$|S(X)-z|\le0.047\max(4.35+0.73,4.40+3.42)<0.374$.
+For both kinds of branch the action variance is at most
+$\bar s^2\Var X\le\max(0.04463^2(5.36),0.047^2(4.78))<0.0107$.
+
+\paragraph{Spacings and stopping.}
+Adding the two switch radii gives a branch length in $[4.25,8.76]$.
+Replacing centers by mean actions changes each radius by less than
+$0.16$ and each initial spacing by less than $0.32$. For appended branches both centers are exterior,
+so the change in spacing is below $0.160+0.035=0.195$,
+giving $5.10-0.195>4.90$ and $8.06+0.195<8.26$ in
+\exteqref{eq:recon-33}. The first switch exceeds $-3.50+2.54=-0.96$.
+The first exterior center is at most $7.50+7.70$.
+
+By Proposition~\extref{prop:retain}, we append a branch precisely
+when $z<17$ and there is a risk center $n>y$ with $e(n)\le0.17$
+and $n-y\le8.06$. Then $n<17+0.160+8.06=25.22$.
+After two additions $z>7.50+2(5.10)-0.160>17$, so we must stop.
+If we stop with $z<17$, take a discarded action of risk below
+$0.17$. With $h=X-y$, $x=X-z$ and $t=S(X)-z$, put
+$W=\sqrt{(t-x)^2+e(z+t)/a}$. The proof of the proposition gives
+$0.96\min\{(8.06-h)_+,4.40\}^2\le W^2\le4.25+h^2$.
+This excludes $h\le3.66$ since $0.96(4.40)^2-4.25-3.66^2=0.94$.
+Since $x=h-(z-y)$ and $z-y<0.035$, we obtain
+$x+W\ge8.06-(1-\sqrt{0.96})4.40-0.035>7.9361$, giving \exteqref{eq:failed-step}.

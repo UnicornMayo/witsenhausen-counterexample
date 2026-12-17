@@ -1,0 +1,443 @@
+def AppendixA.phi : ℝ → ℝ :=
+fun y => Real.exp (-y ^ 2 / 2) / √(2 * Real.pi)
+def AppendixA.risk : (ℝ → ℝ) → ℝ → ℝ :=
+fun g s => ∫ (y : ℝ), AppendixA.riskAt g s y
+def AppendixA.riskAt : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun g s y => AppendixA.err g s y ^ 2 * AppendixA.phi y
+def AppendixA.err : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun g s y => g (s + y) - s
+def AppendixD.Bayes.lk : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun S y x => AppendixA.phi (y - S x)
+def AppendixD.Bayes.den : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun ν S y => ∫ (x : ℝ), AppendixD.Bayes.lk S y x ∂ν
+def AppendixD.Bayes.fit : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun ν S y => ∫ (x : ℝ), S x ∂AppendixD.Bayes.posterior ν S y
+def AppendixF.Mix.p : MeasureTheory.Measure ℝ → ℝ → ℝ :=
+fun μ y => AppendixD.Bayes.den μ id y
+def AppendixF.Mix.q : MeasureTheory.Measure ℝ → ℝ → ℝ :=
+fun μ y => ∫ (s : ℝ), AppendixA.phi (y - s) * s ∂μ
+def AppendixF.Mix.g : MeasureTheory.Measure ℝ → ℝ → ℝ :=
+fun μ y => AppendixF.Mix.q μ y / AppendixF.Mix.p μ y
+def AppendixF.Mix.u : MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → ℝ → ℝ :=
+fun μ ν y => AppendixF.Mix.p ν y / AppendixF.Mix.p μ y - 1
+def AppendixF.Mix.gain : MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → ℝ :=
+fun μ ν => ∫ (s : ℝ), AppendixA.risk (AppendixF.Mix.g μ) s ∂ν - ∫ (s : ℝ), AppendixA.risk (AppendixF.Mix.g ν) s ∂ν
+def AppendixF.Mix.signedP : MeasureTheory.SignedMeasure ℝ → ℝ → ℝ :=
+fun σ y => AppendixF.Mix.p σ.toJordanDecomposition.posPart y - AppendixF.Mix.p σ.toJordanDecomposition.negPart y
+def AppendixF.Mix.relative : MeasureTheory.Measure ℝ → MeasureTheory.SignedMeasure ℝ → ℝ → ℝ :=
+fun μ σ y => AppendixF.Mix.signedP σ y / AppendixF.Mix.p μ y
+def AppendixF.Mix.signedU : MeasureTheory.Measure ℝ → MeasureTheory.SignedMeasure ℝ → ℝ → ℝ :=
+fun μ σ y =>
+  ∫ (s : ℝ), (s - AppendixF.Mix.g μ y) * AppendixA.phi (y - s) ∂σ.toJordanDecomposition.posPart -
+    ∫ (s : ℝ), (s - AppendixF.Mix.g μ y) * AppendixA.phi (y - s) ∂σ.toJordanDecomposition.negPart
+def AppendixF.Post.p.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] m s y => ∑ i, m i * AppendixA.phi (y - s i)
+def AppendixF.Post.πw.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → ι → ℝ → ℝ :=
+fun {ι} [Fintype ι] m s i y => m i * AppendixA.phi (y - s i) / AppendixF.Post.p m s y
+def AppendixF.Post.g.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] m s => AppendixF.Post.T m s fun i x => s i
+def AppendixF.Post.T.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → (ι → ℝ → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] m s f y => (∑ i, m i * AppendixA.phi (y - s i) * f i y) / AppendixF.Post.p m s y
+def AppendixF.Post.Var.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → (ι → ℝ → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] m s f y => AppendixF.Post.T m s (fun i x => f i x ^ 2) y - AppendixF.Post.T m s f y ^ 2
+def AppendixF.Post.C.{u_1} : {ι : Type u_1} → (ι → ℝ) → (ι → ℝ → ℝ) → ι → ℝ → ℝ :=
+fun {ι} s f i y => (y - s i) * f i y - deriv (f i) y
+def AppendixF.Post.diameter.{u_1} : {ι : Type u_1} → [Fintype ι] → [Nonempty ι] → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] [Nonempty ι] s => Finset.univ.sup' ⋯ s - Finset.univ.inf' ⋯ s
+def AppendixF.Post.cD.{u_1} : {ι : Type u_1} → [Fintype ι] → [Nonempty ι] → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] [Nonempty ι] s => max 1 (AppendixF.Post.diameter s ^ 2 / 4)
+def AppendixF.Spread.atom.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → ℝ) → (ι → ℝ) → MeasureTheory.Measure ℝ :=
+fun {ι} [Fintype ι] m s => ∑ i, ENNReal.ofReal (m i) • MeasureTheory.Measure.dirac (s i)
+def AppendixF.Spread.cloud.{u_1} : {ι : Type u_1} →
+  [Fintype ι] → (ι → ℝ) → (ι → ℝ) → (ι → MeasureTheory.Measure ℝ) → MeasureTheory.Measure ℝ :=
+fun {ι} [Fintype ι] m s W => ∑ i, ENNReal.ofReal (m i) • MeasureTheory.Measure.map (fun w => s i + w) (W i)
+def AppendixF.Spread.f : MeasureTheory.Measure ℝ → ℝ → ℝ :=
+fun W x => ∫ (w : ℝ), Real.exp (x * w - w ^ 2 / 2) ∂W - 1
+def AppendixF.Spread.moment : MeasureTheory.Measure ℝ → ℕ → ℝ :=
+fun W j => ∫ (w : ℝ), w ^ j ∂W
+def AppendixF.Spread.segment : MeasureTheory.Measure ℝ → ℕ → ℕ → Polynomial ℝ :=
+fun W n k =>
+  ∑ j ∈ Finset.range k,
+    Polynomial.C (AppendixF.Spread.moment W (j + n + 2) / ↑(j + n + 2).factorial) * AppendixF.Spread.HP (j + n + 2)
+def AppendixF.Spread.term : ℝ → ℝ → ℕ → ℝ :=
+fun b c j => (↑(j + 2) + c) * b ^ (2 * j) / ↑(j + 2).factorial
+def AppendixF.Spread.tail : ℝ → ℝ → ℕ → ℝ :=
+fun b c n => ∑' (j : ℕ), AppendixF.Spread.term b c (j + n)
+def AppendixE.Space.K : ℝ → ℝ :=
+fun t => Real.exp (-t / 2) / (1 + Real.exp (-t / 2) ^ 2)
+def AppendixE.End.Heat.w : ℝ → ℝ → ℝ → ℝ :=
+fun d L y => AppendixA.phi y / (1 + AppendixE.End.Heat.ratio d L y)
+def AppendixE.Price.atomic : ℝ → ℝ → ℝ :=
+fun d L => d * ∫ (y : ℝ), (d - y) * AppendixE.End.Heat.w d L y
+def AppendixE.Series.μ : ℕ → ℝ :=
+fun n => ∫ (y : ℝ), AppendixA.phi y * |y| ^ n
+def AppendixE.Series.H : ℕ → ℝ → ℝ :=
+fun x x_1 => Nat.brecOn (motive := fun x => ℝ → ℝ) x AppendixE.Series.H._f x_1
+def AppendixF.Even.G : ℝ → ℝ → ℝ :=
+fun d L => ∫ (z : ℝ), AppendixA.phi z * AppendixE.Space.K (d * z - L)
+def AppendixF.Even.Gk : ℝ → ℝ → ℕ → ℝ :=
+fun d L k => (-1) ^ k * iteratedDeriv k (AppendixF.Even.G d) L
+def AppendixF.Even.value : ℝ → ℝ → ℝ :=
+fun d L => ∫ (y : ℝ), AppendixE.End.Heat.w d L y
+def AppendixF.Even.tail : ℝ → ℝ :=
+fun x => ∫ (y : ℝ) in Set.Ioi x, AppendixA.phi y
+def AppendixF.Even.transform : ℝ → ℝ :=
+fun u => Real.pi / Real.cos (Real.pi * u) - 1 / (1 / 4 - u ^ 2)
+def AppendixF.Even.bCoeff : ℕ → ℝ :=
+fun j => iteratedDeriv (2 * j) AppendixF.Even.transform 0 / ↑(2 * j).factorial
+def AppendixF.Even.error : ℝ → ℕ → ℝ → ℝ :=
+fun d n L => (AppendixE.Series.Thermal.remainder d (L / d) 0 - AppendixE.Series.Thermal.approx d (L / d) 0 (2 * n)) / d
+def AppendixF.Even.m : ℝ → ℝ → ℕ → ℝ :=
+fun D ℓ i => D ^ (i + 1) * AppendixF.Even.Gk D ℓ i
+def AppendixF.Even.kernel : ℝ → ℝ → ℝ → ℝ → ℕ → ℝ → ℝ → ℂ :=
+fun D ℓ a b k t ξ =>
+  ↑(AppendixE.Space.K t) *
+    (AppendixE.Series.Thermal.A a b (AppendixE.Series.pole ξ) * AppendixE.Series.freq k ((t + ℓ) / D) ξ)
+def AppendixE.Series.Thermal.P : ℝ → ℝ → ℕ → ℝ :=
+fun a b x => Nat.brecOn x (AppendixE.Series.Thermal.P._f a b)
+def AppendixE.Series.Thermal.U : ℝ → ℕ → ℕ → ℝ :=
+fun A₀ n k => A₀ * √(↑n + 1 + ↑k) / (↑n + 1)
+def AppendixE.Series.Thermal.W : ℝ → ℕ → ℕ → ℝ :=
+fun B₀ n k => B₀ * max (↑n + 1) (↑n + ↑k) / (↑n + 1)
+structure AppendixE.Series.Thermal.Small (a b A₀ B₀ : ℝ) (n k : ℕ) : Prop
+number of parameters: 6
+fields:
+  AppendixE.Series.Thermal.Small.shift : |a| ≤ A₀
+  AppendixE.Series.Thermal.Small.var : |b| ≤ B₀
+  AppendixE.Series.Thermal.Small.contraction : AppendixE.Series.Thermal.U A₀ n k + AppendixE.Series.Thermal.W B₀ n k < 1
+  AppendixE.Series.Thermal.Small.depth : 1 ≤ n
+constructor:
+  AppendixE.Series.Thermal.Small.mk {a b A₀ B₀ : ℝ} {n k : ℕ} (shift : |a| ≤ A₀) (var : |b| ≤ B₀)
+    (contraction : AppendixE.Series.Thermal.U A₀ n k + AppendixE.Series.Thermal.W B₀ n k < 1) (depth : 1 ≤ n) :
+    AppendixE.Series.Thermal.Small a b A₀ B₀ n k
+def AppendixE.Series.Thermal.wait : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun u w s t => ((u + w) * t + w * s) / (1 - u - w)
+def AppendixE.Series.Thermal.tail : ℝ → ℝ → ℝ → ℝ → ℕ → ℕ → ℝ :=
+fun a b A₀ B₀ n k =>
+  AppendixE.Series.Thermal.wait (AppendixE.Series.Thermal.U A₀ n k) (AppendixE.Series.Thermal.W B₀ n k)
+    (AppendixE.Series.Thermal.cost a b k (n - 1)) (AppendixE.Series.Thermal.cost a b k n)
+def AppendixF.Tail.Rec : (ℕ → ℝ) → ℝ → ℝ → Prop :=
+fun f A B => (∀ (j : ℕ), 0 ≤ f j) ∧ ∀ (j : ℕ), (↑j + 2) * f (j + 2) ≤ A * f (j + 1) + B * f j
+def AppendixF.Tail.Concludes : (ℕ → ℝ) → ℕ → ℝ → ℝ → Prop :=
+fun v n α β => Summable v ∧ ∑' (i : ℕ), v (i + (n + 1)) ≤ ((α + β) * v n + β * v (n - 1)) / (1 - α - β)
+def AppendixF.Tail.moments : (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun f k j => f j * AppendixE.Series.μ (j + k)
+def AppendixF.Tail.beta : ℝ → ℕ → ℕ → ℝ :=
+fun b n k => b * max 1 ((↑n + ↑k) / (↑n + 1))
+def AppendixF.Tail.Both : (ℕ → ℝ) → ℝ → ℝ → Prop :=
+fun v a b =>
+  ∀ (n : ℕ),
+    1 ≤ n →
+      (a / (↑n + 1) + b / (↑n + 1) < 1 → AppendixF.Tail.Concludes v n (a / (↑n + 1)) (b / (↑n + 1))) ∧
+        ∀ (k : ℕ),
+          AppendixE.Series.Thermal.U a n k + AppendixF.Tail.beta b n k < 1 →
+            AppendixF.Tail.Concludes (AppendixF.Tail.moments v k) n (AppendixE.Series.Thermal.U a n k)
+              (AppendixF.Tail.beta b n k)
+@[reducible] def AppendixF.Cheb.Coeff : Type :=
+AppendixF.Cheb.Mode →₀ ℝ
+def AppendixF.Cheb.size : AppendixF.Cheb.Coeff → ℝ :=
+fun p => Finsupp.sum p fun x c => |c|
+def AppendixF.Cheb.eval : AppendixF.Cheb.Coeff → ℝ → ℝ → ℝ :=
+fun p x y => Finsupp.sum p fun i c => c * AppendixE.Cheb.T i.1 x * AppendixE.Cheb.T i.2 y
+def AppendixF.Cheb.mul : AppendixF.Cheb.Coeff → AppendixF.Cheb.Coeff → AppendixF.Cheb.Coeff :=
+fun p q => ∑ i ∈ p.support, ∑ j ∈ q.support, AppendixF.Cheb.pair i j (p i * q j)
+def AppendixF.Cheb.expansion : AppendixF.Cheb.Coeff → AppendixF.Cheb.Coeff → ℕ → AppendixF.Cheb.Coeff :=
+fun a b x => Nat.brecOn x (AppendixF.Cheb.expansion._f a b)
+def AppendixF.Cheb.ofGrid : AppendixE.Sign.Grid → ℝ → AppendixF.Cheb.Coeff :=
+fun p D => D⁻¹ • AppendixF.Cheb.grid 0 p
+AppendixF.Mix.refitting {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] (hm : μ ≠ 0) (hn : ν ≠ 0) (h2 : MeasureTheory.Integrable (fun x => x ^ 2) ν) :
+  (∀ (y : ℝ), AppendixF.Mix.g ν y - AppendixF.Mix.g μ y = deriv (fun t => Real.log (1 + AppendixF.Mix.u μ ν t)) y) ∧
+    (∀ (y : ℝ),
+        AppendixF.Mix.signedU μ (ν.toSignedMeasure - μ.toSignedMeasure) y =
+          AppendixF.Mix.p μ y * deriv (AppendixF.Mix.u μ ν) y) ∧
+      MeasureTheory.Integrable (AppendixA.risk (AppendixF.Mix.g μ)) ν ∧
+        MeasureTheory.Integrable (AppendixA.risk (AppendixF.Mix.g ν)) ν ∧
+          MeasureTheory.Integrable
+              (fun y => AppendixF.Mix.p μ y * deriv (AppendixF.Mix.u μ ν) y ^ 2 / (1 + AppendixF.Mix.u μ ν y))
+              MeasureTheory.volume ∧
+            AppendixF.Mix.gain μ ν =
+              ∫ (y : ℝ), AppendixF.Mix.p μ y * deriv (AppendixF.Mix.u μ ν) y ^ 2 / (1 + AppendixF.Mix.u μ ν y)
+'AppendixF.Mix.refitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Mix.estimator {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hm : μ ≠ 0) :
+  AppendixA.Estimator (AppendixF.Mix.g μ)
+'AppendixF.Mix.estimator' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Mix.g_eq (μ : MeasureTheory.Measure ℝ) : AppendixF.Mix.g μ = AppendixD.Overlap.mean μ id
+'AppendixF.Mix.g_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Mix.log_deriv {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] (hm : μ ≠ 0) (hn : ν ≠ 0) (y : ℝ) :
+  HasDerivAt (fun t => Real.log (1 + AppendixF.Mix.u μ ν t)) (AppendixF.Mix.g ν y - AppendixF.Mix.g μ y) y
+'AppendixF.Mix.log_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Mix.injective {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] (h : AppendixF.Mix.p μ = AppendixF.Mix.p ν) : μ = ν
+'AppendixF.Mix.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Mix.relative_deriv {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hm : μ ≠ 0)
+  (σ : MeasureTheory.SignedMeasure ℝ) (y : ℝ) :
+  HasDerivAt (AppendixF.Mix.relative μ σ) (AppendixF.Mix.signedU μ σ y / AppendixF.Mix.p μ y) y
+'AppendixF.Mix.relative_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Mix.signed_identity {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hm : μ ≠ 0)
+  (σ : MeasureTheory.SignedMeasure ℝ) (y : ℝ) :
+  AppendixF.Mix.signedU μ σ y = AppendixF.Mix.p μ y * deriv (AppendixF.Mix.relative μ σ) y
+'AppendixF.Mix.signed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Mix.kernel_iff {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hm : μ ≠ 0)
+  (σ : MeasureTheory.SignedMeasure ℝ) : AppendixF.Mix.signedU μ σ = 0 ↔ ∃ c, σ = c • μ.toSignedMeasure
+'AppendixF.Mix.kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Mix.refit {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] [MeasureTheory.IsFiniteMeasure ν]
+  (hm : μ ≠ 0) (hn : ν ≠ 0) (h2 : MeasureTheory.Integrable (fun s => s ^ 2) ν) :
+  AppendixF.Mix.gain μ ν =
+    ∫ (y : ℝ), AppendixF.Mix.p μ y * deriv (AppendixF.Mix.u μ ν) y ^ 2 / (1 + AppendixF.Mix.u μ ν y)
+'AppendixF.Mix.refit' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.p_atom.{u_1} {ι : Type u_1} [Fintype ι] {m : ι → ℝ} (s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i) (y : ℝ) :
+  AppendixF.Mix.p (AppendixF.Spread.atom m s) y = AppendixF.Post.p m s y
+'AppendixF.Spread.p_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.g_atom.{u_1} {ι : Type u_1} [Fintype ι] {m : ι → ℝ} (s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i) :
+  AppendixF.Mix.g (AppendixF.Spread.atom m s) = AppendixF.Post.g m s
+'AppendixF.Spread.g_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Post.dg.{u_1} {ι : Type u_1} [Fintype ι] (m s : ι → ℝ) [Nonempty ι] (hm : ∀ (i : ι), 0 < m i) (y : ℝ) :
+  HasDerivAt (AppendixF.Post.g m s) (AppendixF.Post.Var m s (fun i x => s i) y) y
+'AppendixF.Post.dg' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Post.var_range.{u_1} {ι : Type u_1} [Fintype ι] (m s : ι → ℝ) [Nonempty ι] (hm : ∀ (i : ι), 0 < m i) (y : ℝ) :
+  AppendixF.Post.Var m s (fun i x => s i) y ≤ AppendixF.Post.diameter s ^ 2 / 4
+'AppendixF.Post.var_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Post.dg_le.{u_1} {ι : Type u_1} [Fintype ι] (m s : ι → ℝ) [Nonempty ι] (hm : ∀ (i : ι), 0 < m i) (y : ℝ) :
+  deriv (AppendixF.Post.g m s) y ≤ AppendixF.Post.cD s
+'AppendixF.Post.dg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Post.dT.{u_1} {ι : Type u_1} [Fintype ι] (m s : ι → ℝ) [Nonempty ι] (hm : ∀ (i : ι), 0 < m i) (f : ι → ℝ → ℝ)
+  (y : ℝ) (hf : ∀ (i : ι), DifferentiableAt ℝ (f i) y) :
+  HasDerivAt (AppendixF.Post.T m s f)
+    ((y - AppendixF.Post.g m s y) * AppendixF.Post.T m s f y - AppendixF.Post.T m s (AppendixF.Post.C s f) y) y
+'AppendixF.Post.dT' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Post.polynomial_identity.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i)
+  (P : ι → Polynomial ℝ) :
+  have f := fun i y => Polynomial.eval y (P i);
+  ∫ (y : ℝ), AppendixF.Post.p m s y * deriv (AppendixF.Post.T m s f) y ^ 2 =
+    (∑ i, m i * ∫ (y : ℝ), AppendixA.phi (y - s i) * deriv (f i) y ^ 2) +
+      ∫ (y : ℝ),
+        AppendixF.Post.p m s y *
+          (deriv (AppendixF.Post.g m s) y * AppendixF.Post.T m s f y ^ 2 + AppendixF.Post.Var m s f y -
+            AppendixF.Post.Var m s (AppendixF.Post.C s f) y)
+'AppendixF.Post.polynomial_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Post.polynomial_bound_unshifted.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ)
+  (hm : ∀ (i : ι), 0 < m i) (P : ι → Polynomial ℝ) :
+  have f := fun i y => Polynomial.eval y (P i);
+  MeasureTheory.Integrable (fun y => AppendixF.Post.p m s y * deriv (AppendixF.Post.T m s f) y ^ 2)
+      MeasureTheory.volume ∧
+    ∫ (y : ℝ), AppendixF.Post.p m s y * deriv (AppendixF.Post.T m s f) y ^ 2 ≤
+      ∑ i,
+        m i *
+          ((∫ (y : ℝ), AppendixA.phi (y - s i) * deriv (f i) y ^ 2) +
+            AppendixF.Post.cD s * ∫ (y : ℝ), AppendixA.phi (y - s i) * f i y ^ 2)
+'AppendixF.Post.polynomial_bound_unshifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Post.polynomial_bound.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i)
+  (P : ι → Polynomial ℝ) :
+  have f := fun i y => Polynomial.eval (y - s i) (P i);
+  MeasureTheory.Integrable (fun y => AppendixF.Post.p m s y * deriv (AppendixF.Post.T m s f) y ^ 2)
+      MeasureTheory.volume ∧
+    ∫ (y : ℝ), AppendixF.Post.p m s y * deriv (AppendixF.Post.T m s f) y ^ 2 ≤
+      ∑ i,
+        m i *
+          ((∫ (y : ℝ), AppendixA.phi y * deriv (fun x => Polynomial.eval x (P i)) y ^ 2) +
+            AppendixF.Post.cD s * ∫ (y : ℝ), AppendixA.phi y * Polynomial.eval y (P i) ^ 2)
+'AppendixF.Post.polynomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.hermite_orthogonal (n m : ℕ) :
+  ∫ (x : ℝ), AppendixE.Series.ψ n x * AppendixE.Series.H m x = if n = m then ↑n.factorial else 0
+'AppendixF.Spread.hermite_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.generating (x w : ℝ) :
+  HasSum (fun n => AppendixE.Series.H n x / ↑n.factorial * w ^ n) (Real.exp (x * w - w ^ 2 / 2))
+'AppendixF.Spread.generating' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.dH (n : ℕ) (x : ℝ) : HasDerivAt (AppendixE.Series.H (n + 1)) ((↑n + 1) * AppendixE.Series.H n x) x
+'AppendixF.Spread.dH' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.moment_bound {W : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure W] {b : ℝ}
+  (hb : ∀ᵐ (w : ℝ) ∂W, |w| ≤ b) (j : ℕ) : |AppendixF.Spread.moment W (j + 2)| ≤ AppendixF.Spread.moment W 2 * b ^ j
+'AppendixF.Spread.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.u_lower.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i)
+  {W : ι → MeasureTheory.Measure ℝ} (hw : ∀ (i : ι), MeasureTheory.IsProbabilityMeasure (W i)) {b v : ℝ}
+  (hb : ∀ (i : ι), ∀ᵐ (w : ℝ) ∂W i, |w| ≤ b) (hc : ∀ (i : ι), ∫ (w : ℝ), w ∂W i = 0)
+  (hv : ∀ (i : ι), AppendixF.Spread.moment (W i) 2 ≤ v) (y : ℝ) :
+  Real.exp (-v / 2) ≤ 1 + AppendixF.Mix.u (AppendixF.Spread.atom m s) (AppendixF.Spread.cloud m s W) y
+'AppendixF.Spread.u_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.u_eq.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i)
+  {W : ι → MeasureTheory.Measure ℝ} (hw : ∀ (i : ι), MeasureTheory.IsProbabilityMeasure (W i)) :
+  AppendixF.Mix.u (AppendixF.Spread.atom m s) (AppendixF.Spread.cloud m s W) =
+    AppendixF.Post.T m s (AppendixF.Spread.shifted s fun i => AppendixF.Spread.f (W i))
+'AppendixF.Spread.u_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.expansion {W : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure W] {b : ℝ}
+  (hb : ∀ᵐ (w : ℝ) ∂W, |w| ≤ b) (hc : ∫ (w : ℝ), w ∂W = 0) (x : ℝ) :
+  HasSum (fun j => AppendixF.Spread.moment W (j + 2) / ↑(j + 2).factorial * AppendixE.Series.H (j + 2) x)
+    (AppendixF.Spread.f W x)
+'AppendixF.Spread.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.dexpansion {W : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure W] {b : ℝ}
+  (hb : ∀ᵐ (w : ℝ) ∂W, |w| ≤ b) (hc : ∫ (w : ℝ), w ∂W = 0) (x : ℝ) :
+  HasSum (fun j => AppendixF.Spread.moment W (j + 2) / ↑(j + 1).factorial * AppendixE.Series.H (j + 1) x)
+    (deriv (AppendixF.Spread.f W) x)
+'AppendixF.Spread.dexpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.L2_shifted (a : ℝ) {W : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure W] {b : ℝ}
+  (hb : ∀ᵐ (w : ℝ) ∂W, |w| ≤ b) (hc : ∫ (w : ℝ), w ∂W = 0) :
+  Filter.Tendsto (fun n => ∫ (y : ℝ), AppendixA.phi (y - a) * AppendixF.Spread.remain W n (y - a) ^ 2) Filter.atTop
+      (nhds 0) ∧
+    Filter.Tendsto
+      (fun n => ∫ (y : ℝ), AppendixA.phi (y - a) * deriv (fun t => AppendixF.Spread.remain W n (t - a)) y ^ 2)
+      Filter.atTop (nhds 0)
+'AppendixF.Spread.L2_shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.posterior_L2.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i)
+  {W : ι → MeasureTheory.Measure ℝ} (hw : ∀ (i : ι), MeasureTheory.IsProbabilityMeasure (W i)) {b : ℝ}
+  (hb : ∀ (i : ι), ∀ᵐ (w : ℝ) ∂W i, |w| ≤ b) (hc : ∀ (i : ι), ∫ (w : ℝ), w ∂W i = 0) :
+  have U := AppendixF.Mix.u (AppendixF.Spread.atom m s) (AppendixF.Spread.cloud m s W);
+  have P := fun n => AppendixF.Post.T m s fun i y => Polynomial.eval (y - s i) (AppendixF.Spread.segment (W i) 0 n);
+  Filter.Tendsto (fun n => ∫ (y : ℝ), AppendixF.Mix.p (AppendixF.Spread.atom m s) y * (deriv U y - deriv (P n) y) ^ 2)
+    Filter.atTop (nhds 0)
+'AppendixF.Spread.posterior_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.limiting_identity.{u_1} {b : ℝ} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ)
+  (hm : ∀ (i : ι), 0 < m i) {Q : ι → MeasureTheory.Measure ℝ} (hw : ∀ (i : ι), MeasureTheory.IsProbabilityMeasure (Q i))
+  (hb : ∀ (i : ι), ∀ᵐ (w : ℝ) ∂Q i, |w| ≤ b) :
+  have F := AppendixF.Spread.shifted s fun i => AppendixF.Spread.f (Q i);
+  have u := AppendixF.Mix.u (AppendixF.Spread.atom m s) (AppendixF.Spread.cloud m s Q);
+  ∫ (y : ℝ), AppendixF.Post.p m s y * deriv u y ^ 2 =
+    (∑ i, m i * ∫ (y : ℝ), AppendixA.phi (y - s i) * deriv (F i) y ^ 2) +
+      ∫ (y : ℝ),
+        AppendixF.Post.p m s y *
+          (deriv (AppendixF.Post.g m s) y * u y ^ 2 + AppendixF.Post.Var m s F y -
+            AppendixF.Post.Var m s (AppendixF.Post.C s F) y)
+'AppendixF.Spread.limiting_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.summable_term (b : ℝ) {c : ℝ} (hc : 0 ≤ c) : Summable (AppendixF.Spread.term b c)
+'AppendixF.Spread.summable_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.refit_bound.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i)
+  {W : ι → MeasureTheory.Measure ℝ} (hw : ∀ (i : ι), MeasureTheory.IsProbabilityMeasure (W i)) {b v : ℝ}
+  (hb : ∀ (i : ι), ∀ᵐ (w : ℝ) ∂W i, |w| ≤ b) (hc : ∀ (i : ι), ∫ (w : ℝ), w ∂W i = 0)
+  (hv : ∀ (i : ι), AppendixF.Spread.moment (W i) 2 ≤ v) :
+  AppendixF.Mix.gain (AppendixF.Spread.atom m s) (AppendixF.Spread.cloud m s W) ≤
+    (Real.exp (v / 2) * ∑ i, m i * AppendixF.Spread.moment (W i) 2 ^ 2) *
+      AppendixF.Spread.tail b (AppendixF.Post.cD s) 0
+'AppendixF.Spread.refit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Spread.score_tail.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i)
+  {W : ι → MeasureTheory.Measure ℝ} (hw : ∀ (i : ι), MeasureTheory.IsProbabilityMeasure (W i)) {b : ℝ}
+  (hb : ∀ (i : ι), ∀ᵐ (w : ℝ) ∂W i, |w| ≤ b) (hc : ∀ (i : ι), ∫ (w : ℝ), w ∂W i = 0) (n : ℕ) :
+  have R :=
+    AppendixF.Mix.u (AppendixF.Spread.atom m s) (AppendixF.Spread.cloud m s W) -
+      AppendixF.Post.T m s fun i y => Polynomial.eval (y - s i) (AppendixF.Spread.segment (W i) 0 n);
+  MeasureTheory.Integrable (fun y => AppendixF.Mix.p (AppendixF.Spread.atom m s) y * deriv R y ^ 2)
+      MeasureTheory.volume ∧
+    ∫ (y : ℝ), AppendixF.Mix.p (AppendixF.Spread.atom m s) y * deriv R y ^ 2 ≤
+      (∑ i, m i * AppendixF.Spread.moment (W i) 2 ^ 2) * AppendixF.Spread.tail b (AppendixF.Post.cD s) n
+'AppendixF.Spread.score_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.value_eq (d L : ℝ) : AppendixF.Even.value d L = Real.exp (-d ^ 2 / 8 - L / 2) * AppendixF.Even.G d L
+'AppendixF.Even.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.atomic_eq {d : ℝ} (hd : 0 < d) (L : ℝ) :
+  AppendixE.Price.atomic d L = d ^ 2 * (AppendixF.Even.value d L + deriv (AppendixF.Even.value d) L)
+'AppendixF.Even.atomic_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.G_integral {d : ℝ} (hd : 0 < d) (L : ℝ) : AppendixF.Even.G d L = AppendixE.Series.center d L 0 / d
+'AppendixF.Even.G_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.Gk_eq {d : ℝ} (hd : 0 < d) (L : ℝ) (k : ℕ) : AppendixF.Even.Gk d L k = AppendixE.Series.heat d L k
+'AppendixF.Even.Gk_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.transform_kernel {u : ℝ} (hu : |u| < 1 / 2) :
+  ∫ (t : ℝ), AppendixE.Space.K t * Real.exp (u * t) = Real.pi / Real.cos (Real.pi * u)
+'AppendixF.Even.transform_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.transform_residual {u : ℝ} (hu : |u| < 1 / 2) :
+  ∫ (t : ℝ), AppendixE.Series.Thermal.residual t * Real.exp (u * t) = AppendixF.Even.transform u
+'AppendixF.Even.transform_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.residual_exact (t : ℝ) :
+  |AppendixE.Series.Thermal.residual t| = Real.exp (-3 * |t| / 2) / (1 + Real.exp (-|t|))
+'AppendixF.Even.residual_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.residual_even (t : ℝ) : AppendixE.Series.Thermal.residual (-t) = AppendixE.Series.Thermal.residual t
+'AppendixF.Even.residual_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.coefficient (j : ℕ) : AppendixF.Even.bCoeff j = AppendixE.Series.Thermal.remCoeff (2 * j)
+'AppendixF.Even.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.even_moment (j : ℕ) :
+  ∫ (t : ℝ), t ^ (2 * j) * AppendixE.Series.Thermal.residual t = ↑(2 * j).factorial * AppendixF.Even.bCoeff j
+'AppendixF.Even.even_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.gaussian_bound (j : ℕ) (x : ℝ) :
+  |iteratedDeriv j AppendixA.phi x| ≤ AppendixA.phi 0 * AppendixE.Series.μ j
+'AppendixF.Even.gaussian_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.expansion {d : ℝ} (hd : 0 < d) (L : ℝ) (n : ℕ) :
+  AppendixF.Even.value d L =
+    AppendixF.Even.tail (d / 2 + L / d) + Real.exp (-L) * AppendixF.Even.tail (d - (d / 2 + L / d)) +
+        AppendixA.phi (d / 2 + L / d) *
+          ∑ j ∈ Finset.range n, AppendixF.Even.bCoeff j * AppendixE.Series.H (2 * j) (L / d) / d ^ (2 * j + 1) +
+      Real.exp (-d ^ 2 / 8 - L / 2) * AppendixF.Even.error d n L
+'AppendixF.Even.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.error_bound {d : ℝ} (hd : 0 < d) {n : ℕ} (hn : 0 < n) (k : ℕ) (L : ℝ) :
+  |iteratedDeriv k (AppendixF.Even.error d n) L| ≤
+    2 * AppendixA.phi 0 * AppendixE.Series.μ (2 * n + k) / ((3 / 2) ^ (2 * n + 1) * d ^ (2 * n + k + 1))
+'AppendixF.Even.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.coefficient_exp (a b : ℝ) (z : ℂ) :
+  HasSum (fun j => ↑(AppendixE.Series.Thermal.P a b j) * z ^ j) (Complex.exp (↑a * z + ↑b * z ^ 2 / 2))
+'AppendixF.Even.coefficient_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.kernel_int {D d : ℝ} (hD : 0 < D) (hd : 0 < d) (ℓ L : ℝ) (k : ℕ) :
+  MeasureTheory.Integrable (Function.uncurry (AppendixF.Even.kernel D ℓ ((ℓ - L) / D) (d ^ 2 / D ^ 2 - 1) k))
+    (MeasureTheory.volume.prod MeasureTheory.volume)
+'AppendixF.Even.kernel_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.fourier {D d : ℝ} (hD : 0 < D) (hd : 0 < d) (ℓ L : ℝ) (k : ℕ) :
+  ↑(D ^ (k + 1) * AppendixF.Even.Gk d L k) =
+    1 / (2 * ↑Real.pi) *
+      ∫ (ξ : ℝ) (t : ℝ),
+        ↑(AppendixE.Space.K t) * Complex.exp (Complex.I * ↑ξ * (↑t + ↑ℓ) / ↑D - ↑ξ ^ 2 / 2) * (-Complex.I * ↑ξ) ^ k *
+          Complex.exp (-Complex.I * ↑((ℓ - L) / D) * ↑ξ - ↑(d ^ 2 / D ^ 2 - 1) * ↑ξ ^ 2 / 2)
+'AppendixF.Even.fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.contraction (a : ℝ) {b : ℝ} (hb : |b| < 1) (k : ℕ) : ∃ n, AppendixE.Series.Thermal.Small a b |a| |b| n k
+'AppendixF.Even.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.weighted_sum (a : ℝ) {b : ℝ} (hb : |b| < 1) (k : ℕ) : Summable (AppendixE.Series.Thermal.cost a b k)
+'AppendixF.Even.weighted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.shift {D d : ℝ} (hD : 0 < D) (hd : 0 < d) (ℓ L : ℝ) (hb : |d ^ 2 / D ^ 2 - 1| < 1) (k : ℕ) :
+  HasSum (fun j => AppendixE.Series.Thermal.P ((ℓ - L) / D) (d ^ 2 / D ^ 2 - 1) j * AppendixF.Even.m D ℓ (k + j))
+    (D ^ (k + 1) * AppendixF.Even.Gk d L k)
+'AppendixF.Even.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.m_bound {D : ℝ} (hD : 0 < D) (ℓ : ℝ) (i : ℕ) :
+  |AppendixF.Even.m D ℓ i| ≤ √(Real.pi / 2) * AppendixE.Series.μ i
+'AppendixF.Even.m_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Tail.scalar (a b : ℝ) : AppendixF.Tail.Rec (fun j => |AppendixE.Series.Thermal.P a b j|) |a| |b|
+'AppendixF.Tail.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Tail.normed.{u_1} {R : Type u_1} [NormedRing R] [NormedAlgebra ℝ R] (r s : R) (q : ℕ → R)
+  (h : ∀ (j : ℕ), (↑j + 2) • q (j + 2) = r * q (j + 1) + s * q j) : AppendixF.Tail.Rec (fun j => ‖q j‖) ‖r‖ ‖s‖
+'AppendixF.Tail.normed' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Tail.plain {f : ℕ → ℝ} {a b : ℝ} {n : ℕ} (h : AppendixF.Tail.Rec f a b) (ha : 0 ≤ a) (hb : 0 ≤ b) (hn : 1 ≤ n)
+  (hs : a / (↑n + 1) + b / (↑n + 1) < 1) : AppendixF.Tail.Concludes f n (a / (↑n + 1)) (b / (↑n + 1))
+'AppendixF.Tail.plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Tail.with_moments {f : ℕ → ℝ} {a b : ℝ} {n k : ℕ} (h : AppendixF.Tail.Rec f a b) (ha : 0 ≤ a) (hb : 0 ≤ b)
+  (hn : 1 ≤ n) (hs : AppendixE.Series.Thermal.U a n k + AppendixF.Tail.beta b n k < 1) :
+  AppendixF.Tail.Concludes (AppendixF.Tail.moments f k) n (AppendixE.Series.Thermal.U a n k) (AppendixF.Tail.beta b n k)
+'AppendixF.Tail.with_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.common_tail {v : ℕ → ℝ} {a b : ℝ} (h : AppendixF.Tail.Rec v a b) (ha : 0 ≤ a) (hb : 0 ≤ b) :
+  AppendixF.Tail.Both v a b
+'AppendixF.common_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.scalar_tails (a b : ℝ) : AppendixF.Tail.Both (fun j => |AppendixE.Series.Thermal.P a b j|) |a| |b|
+'AppendixF.scalar_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Cheb.eval_mul (p q : AppendixF.Cheb.Coeff) (x y : ℝ) :
+  AppendixF.Cheb.eval (AppendixF.Cheb.mul p q) x y = AppendixF.Cheb.eval p x y * AppendixF.Cheb.eval q x y
+'AppendixF.Cheb.eval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Cheb.size_mul (p q : AppendixF.Cheb.Coeff) :
+  AppendixF.Cheb.size (AppendixF.Cheb.mul p q) ≤ AppendixF.Cheb.size p * AppendixF.Cheb.size q
+'AppendixF.Cheb.size_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Cheb.expansion_generating (a b : AppendixF.Cheb.Coeff) (x y : ℝ) (z : ℂ) :
+  HasSum (fun j => ↑(AppendixF.Cheb.eval (AppendixF.Cheb.expansion a b j) x y) * z ^ j)
+    (Complex.exp (↑(AppendixF.Cheb.eval a x y) * z + ↑(AppendixF.Cheb.eval b x y) * z ^ 2 / 2))
+'AppendixF.Cheb.expansion_generating' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Cheb.ofGrid_eval (p : AppendixE.Sign.Grid) (D x y : ℝ) :
+  AppendixF.Cheb.eval (AppendixF.Cheb.ofGrid p D) x y = AppendixE.Fit.Ball.value p D x y
+'AppendixF.Cheb.ofGrid_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Cheb.ofGrid_size (p : AppendixE.Sign.Grid) {D : ℝ} (hD : 0 < D) :
+  AppendixF.Cheb.size (AppendixF.Cheb.ofGrid p D) = AppendixE.Fit.Ball.size p D
+'AppendixF.Cheb.ofGrid_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Cheb.grid_rec (p q : AppendixE.Sign.Grid) {D : ℝ} (hD : 0 < D) :
+  AppendixF.Tail.Rec
+    (fun j => AppendixF.Cheb.size (AppendixF.Cheb.expansion (AppendixF.Cheb.ofGrid p D) (AppendixF.Cheb.ofGrid q D) j))
+    (AppendixE.Fit.Ball.size p D) (AppendixE.Fit.Ball.size q D)
+'AppendixF.Cheb.grid_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.coefficient_tails (a b : AppendixF.Cheb.Coeff) :
+  AppendixF.Tail.Both (fun j => AppendixF.Cheb.size (AppendixF.Cheb.expansion a b j)) (AppendixF.Cheb.size a)
+    (AppendixF.Cheb.size b)
+'AppendixF.coefficient_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.translated_enclosure {D d L ℓ a b A₀ B₀ : ℝ} {k N n : ℕ} (hD : 0 < D) (hd : 0 < d) (ha : a = (ℓ - L) / D)
+  (hb : b = d ^ 2 / D ^ 2 - 1) (hn : 0 < n) (hs : AppendixE.Series.Thermal.Small a b A₀ B₀ N k) :
+  |D ^ (k + 1) * AppendixF.Even.Gk d L k -
+        ∑ j ∈ Finset.range (N + 1),
+          AppendixE.Series.Thermal.P a b j * AppendixE.Series.Thermal.proposed D ℓ (k + j) n| ≤
+    √(Real.pi / 2) * AppendixE.Series.Thermal.tail a b A₀ B₀ N k +
+      ∑ j ∈ Finset.range (N + 1), |AppendixE.Series.Thermal.P a b j| * AppendixE.Series.Thermal.radius D (k + j) (2 * n)
+'AppendixF.Even.translated_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixF.Even.translation_15_76 {D d L ℓ a b : ℝ} {k : ℕ} (hD : 0 < D) (hd : 0 < d) (ha : a = (ℓ - L) / D)
+  (hb : b = d ^ 2 / D ^ 2 - 1) (hs : AppendixE.Series.Thermal.U |a| 76 k + AppendixE.Series.Thermal.W |b| 76 k < 1) :
+  |D ^ (k + 1) * AppendixF.Even.Gk d L k -
+        ∑ j ∈ Finset.range 77, AppendixE.Series.Thermal.P a b j * AppendixE.Series.Thermal.proposed D ℓ (k + j) 15| ≤
+    √(Real.pi / 2) * AppendixE.Series.Thermal.tail a b |a| |b| 76 k +
+      ∑ j ∈ Finset.range 77, |AppendixE.Series.Thermal.P a b j| * AppendixE.Series.Thermal.radius D (k + j) 30
+'AppendixF.Even.translation_15_76' depends on axioms: [propext, Classical.choice, Quot.sound]

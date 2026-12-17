@@ -1,0 +1,55 @@
+WitsExt.Site.finite_weighted_bounded {P : WitsExt.Site.Data} {b J : ℝ → ℝ} {B K : ℝ}
+  (hW : P.W = WitsExt.Site.weightedW P.a b J) (hb : ∀ t ∈ Set.Ioc 0 P.T, |b t| ≤ B) (hJ : ∀ t ∈ Set.Ioc 0 P.T, J t ≤ K)
+  (ξ : ℝ) : P.FiniteAt ξ
+'WitsExt.Site.finite_weighted_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+WitsExt.Predictor.minimizes.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X : Ω → ℝ} {D b : ℝ}
+  [MeasureTheory.IsFiniteMeasure μ] (hX : MeasureTheory.MemLp X 2 μ) (hb : ∫ (x : Ω), X x ∂μ = μ.real Set.univ * b)
+  (hD : 0 < D) (a z : ℝ) :
+  WitsExt.Predictor.centered μ (WitsExt.Predictor.line X b (a / D)) ∧
+    IsMinOn (WitsExt.Predictor.cost μ X a D z) {h | WitsExt.Predictor.centered μ h} (WitsExt.Predictor.line X b (a / D))
+'WitsExt.Predictor.minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+WitsExt.Predictor.unique_ae.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {X h : Ω → ℝ}
+  {a D z b : ℝ} [MeasureTheory.IsFiniteMeasure μ] (hX : MeasureTheory.MemLp X 2 μ)
+  (hb : ∫ (x : Ω), X x ∂μ = μ.real Set.univ * b) (hh : WitsExt.Predictor.centered μ h) (hD : 0 < D)
+  (heq : WitsExt.Predictor.cost μ X a D z h = WitsExt.Predictor.cost μ X a D z (WitsExt.Predictor.line X b (a / D))) :
+  h =ᵐ[μ] WitsExt.Predictor.line X b (a / D)
+'WitsExt.Predictor.unique_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+WitsExt.Motion.cut_motion_hessian_stopped.{u_1} {G γ : ℝ → ℝ} {ι : Type u_1} [Fintype ι] {J : (ι → ℝ) → ℝ}
+  {g r a b z l u C : ι → ℝ} (h : AppendixE.End.Cdf G γ) (hs : AppendixE.End.HessianLower G γ J l u r)
+  (hg : ∀ (v : ι → ℝ), (fderiv ℝ J (G ∘ a)) v = ∑ i, g i * v i) (ha : ∀ (i : ι), a i ∈ Set.Icc (l i) (u i))
+  (hb : ∀ (i : ι), b i ∈ Set.Icc (l i) (u i)) (hr : ∀ (i : ι), 0 < r i)
+  (hp : ∀ (i : ι), z i = AppendixE.End.proj (l i) (u i) (a i) (g i) (r i))
+  (hi : ∀ (i : ι), AppendixE.End.Initial G (a i) (z i) (C i)) :
+  J (G ∘ a) - ∑ i, (if z i = a i then 0 else C i) * g i ^ 2 / (2 * r i) + ∑ i, r i * AppendixE.End.D γ (b i) (z i) ≤
+    J (G ∘ b)
+'WitsExt.Motion.cut_motion_hessian_stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+WitsExt.Motion.cut_motion_hessian_max.{u_1} {G γ : ℝ → ℝ} {ι : Type u_1} [Fintype ι] {J : (ι → ℝ) → ℝ}
+  {g r a b z l u C : ι → ℝ} (h : AppendixE.End.Cdf G γ) (hs : AppendixE.End.HessianLower G γ J l u r)
+  (hg : ∀ (v : ι → ℝ), (fderiv ℝ J (G ∘ a)) v = ∑ i, g i * v i) (ha : ∀ (i : ι), a i ∈ Set.Icc (l i) (u i))
+  (hb : ∀ (i : ι), b i ∈ Set.Icc (l i) (u i)) (hr : ∀ (i : ι), 0 < r i)
+  (hp : ∀ (i : ι), z i = AppendixE.End.proj (l i) (u i) (a i) (g i) (r i))
+  (hi : ∀ (i : ι), AppendixE.End.Initial G (a i) (z i) (C i)) :
+  J (G ∘ a) - ∑ i, max (C i) 0 * g i ^ 2 / (2 * r i) + ∑ i, r i * AppendixE.End.D γ (b i) (z i) ≤ J (G ∘ b)
+'WitsExt.Motion.cut_motion_hessian_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+WitsExt.Hermite.posterior_tail_moments.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ)
+  (hm : ∀ (i : ι), 0 < m i) {Q : ι → MeasureTheory.Measure ℝ} (hw : ∀ (i : ι), MeasureTheory.IsProbabilityMeasure (Q i))
+  {B : ι → ℝ} (hb : ∀ (i : ι), ∀ᵐ (w : ℝ) ∂Q i, |w| ≤ B i) (hc : ∀ (i : ι), ∫ (w : ℝ), w ∂Q i = 0) (n : ι → ℕ) :
+  have R := AppendixF.Spread.shifted s fun i => AppendixF.Spread.remain (Q i) (n i);
+  have c := AppendixF.Post.cD s;
+  have U := ∑ i, m i * ∑' (j : ℕ), WitsExt.Hermite.energy (Q i) c (j + n i + 2);
+  MeasureTheory.Integrable (fun y => AppendixF.Post.p m s y * deriv (AppendixF.Post.T m s R) y ^ 2)
+      MeasureTheory.volume ∧
+    ∫ (y : ℝ), AppendixF.Post.p m s y * deriv (AppendixF.Post.T m s R) y ^ 2 ≤ U ∧
+      U ≤ ∑ i, m i * (AppendixF.Spread.moment (Q i) 2 ^ 2 * AppendixF.Spread.tail (B i) c (n i))
+'WitsExt.Hermite.posterior_tail_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+WitsExt.Hermite.gain_moments.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (m s : ι → ℝ) (hm : ∀ (i : ι), 0 < m i)
+  {Q : ι → MeasureTheory.Measure ℝ} (hw : ∀ (i : ι), MeasureTheory.IsProbabilityMeasure (Q i)) {b : ℝ}
+  (hb : ∀ (i : ι), ∀ᵐ (w : ℝ) ∂Q i, |w| ≤ b) (hc : ∀ (i : ι), ∫ (w : ℝ), w ∂Q i = 0) {v : ℝ}
+  (hv : ∀ (i : ι), AppendixF.Spread.moment (Q i) 2 ≤ v) :
+  have U := ∑ i, m i * ∑' (j : ℕ), WitsExt.Hermite.energy (Q i) (AppendixF.Post.cD s) (j + 2);
+  AppendixF.Mix.gain (AppendixF.Spread.atom m s) (AppendixF.Spread.cloud m s Q) ≤ Real.exp (v / 2) * U ∧
+    U ≤ (∑ i, m i * AppendixF.Spread.moment (Q i) 2 ^ 2) * AppendixF.Spread.tail b (AppendixF.Post.cD s) 0
+'WitsExt.Hermite.gain_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.entire_risk {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0) :
+  ∃ F, Differentiable ℂ F ∧ ∀ (s : ℝ), F ↑s = ↑(AppendixA.risk (AppendixF.Mix.g μ) s)
+'MainPaper.Rigid.entire_risk' depends on axioms: [propext, Classical.choice, Quot.sound]

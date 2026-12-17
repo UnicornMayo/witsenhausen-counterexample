@@ -1,0 +1,240 @@
+\section{Gaussian risk bounds}\label{sup:risks}
+
+\subsection{Two actions in Gaussian noise}\label{sup:binary}
+Write $\mathcal B_w(d)=\min_g\{w e_g(0)+e_g(d)\}$ for $w,d>0$
+as in \exteqref{eq:pair-support}. If $\mathcal B_1(d)>2p$, no estimator
+has risk at most $p$ at both actions. For the observation weight
+in Appendix~\extref{sec:path-gap}, translate to $\pm D$, $D=d/2$.
+Put $L=\log w$, $m(y)=w\phi(y+D)/(1+c_1e^{-(y+D)^2})$ and
+$n(y)=\phi(y-D)$, $c_1\ge0$. For any test function $h$ in
+\exteqref{eq:one-test}, the minimum weighted error satisfies
+$B=d^2\int mn/(m+n)\,dy\ge d^2(\int h\,dy)^2/\int h^2(1/m+1/n)\,dy$.
+
+For $c_1=0$, $B=\mathcal B_w(d)$ and equality holds for
+$h=mn/(m+n)\propto\phi(y)/\cosh(Dy-t)$ with $t=L/2$.
+A Gaussian sum in place of the hyperbolic secant allows exact integration.
+Here and in Section~\ref{sup:terminal} we take $h=2f_{1/4}+5f_1$
+with $f_u(y)=\phi(y)e^{-u(Dy-t)^2/2}$ for $u\ge0$.
+For each product $f_u f_v$ put $\beta=u+v$, $\alpha=1+\beta D^2$,
+$R_\pm=(\beta t\pm1)D$, $C=(D^2-\beta t^2)/2$ and
+$\Psi(\alpha,R,C)=e^{C+R^2/(2\alpha)}/\sqrt\alpha$.
+Completing the square gives
+\begin{align*}
+ \int f_u\,dy&=\frac{\exp[-ut^2/(2+2uD^2)]}{\sqrt{1+uD^2}},\\
+ \int f_u f_v(1/m+1/n)\,dy
+ &=\Psi(\alpha,R_-,C)+e^{-L}\big[\Psi(\alpha,R_+,C)+c_1\Psi(\alpha+2,R_-,C-D^2)\big].
+\end{align*}
+In each column below, the quotient in \exteqref{eq:one-test}
+exceeds $d e^{b-d^2/8}$, so $\mathcal F(d^2,L)=\log(B/d)+d^2/8>b$.
+\begin{equation}\label{eq:fixed-tests}
+\begin{array}{c|ccc|c|c}
+ (w,c_1) & \multicolumn{3}{c|}{(1,0)} & (2,0) & (6,e^5)\\
+ d & 1.80 & 97/30 & 4.20 & 4 & 5.433\\ \midrule
+ b & -0.365 & -0.0625 & 0.0281 & 0.349 & 0.9394
+\end{array}
+\end{equation}
+For $w=1$ and $c_1=0$ the same calculation gives
+\begin{equation}\label{eq:binary-short}
+ \mathcal B_1(1.50)>0.6963 .
+\end{equation}
+To verify the bounds, enclose square roots to eight decimal places
+by squaring and use $0.69314717<\log 2<0.69314719$ and
+$1.79175946<\log 6<1.79175948$. For $|u|\le32$ the degree-twelve
+Taylor sum for $e^{|u|/32}$ underestimates it by at most twice
+the next term. Square both bounds five times and invert if $u<0$.
+Five terms per series in Machin's identity
+$\pi/4=4\arctan(1/5)-\arctan(1/239)$ give $3.14159<\pi<3.14160$.
+
+\paragraph{Curvature of the risk.}
+For estimators of at most linear growth, Lemma~\extref{lem:separation-test}
+gives $e''+\lambda e\ge c_\lambda=4\chi I_0(\chi)-2$ with
+$\lambda>1$, $\chi=\sqrt{\lambda-1}$ and
+$I_j(\chi)=\int_0^\infty t^j e^{-\chi t-t^2/2}\,dt$.
+Completing the square gives $I_0(\chi)=\bar\Phi(\chi)/\phi(\chi)$.
+Integration by parts gives $I_1=1-\chi I_0$ and
+$I_{j+1}=jI_{j-1}-\chi I_j$ for $j\ge1$. The coefficient of $I_0$
+in $I_j$ has sign $(-1)^j$, so $I_{2n}>0$ and $I_{2n+1}>0$ give
+lower and upper bounds on $I_0$, respectively~\cite[Theorem~1 and Lemma~3]{mills}.
+For sharper bounds integrate $t^j[t(t-1)(t-2)]^2$ against
+$e^{-\chi t-t^2/2}$ on $[0,\infty)$ to obtain
+$4I_{j+2}-12I_{j+3}+13I_{j+4}-6I_{j+5}+I_{j+6}>0$.
+All five contributions to the coefficient of $I_0$ have sign
+$(-1)^j$. Taking $j=0$ for the lower bounds and $j=1$ for the
+upper bound gives
+\begin{equation}\label{eq:mills-tests}
+ c_2>0.62,\quad c_3>1.031,\quad c_{7/2}>1.149,\quad c_4>1.24,\quad
+ I_0(2)<0.421403.
+\end{equation}
+
+\subsection{Lower bounds between sites}\label{sup:gaps}
+In each component of $\{e\le0.34\}$ the \emph{risk center} $m$
+minimizes $e$ (Section~\extref{sec:accurate-actions}). If $e(m)\le0.11$,
+we use a Type~1 test action, or site, shifted toward zero from $m$,
+and weight observations at offset $y$ by $\rho(y)=(1+e^{5-y^2})^{-1}$.
+Otherwise we use $m$ itself as a Type~2 site with unit weight.
+Write $B_\rho(d)=B_{\rho,6}(d)=\min_g\{6\E[\rho(Z)g(Z)^2]+e_g(d)\}$.
+For Appendix~\extref{sec:path-gap} and Lemma~\extref{lem:forced-switch}
+we prove
+\begin{align}
+ \mathcal B_1(d)&>\min\{0.82,1.984-0.36d\} &&(d\ge2),\label{eq:one-wall}\\
+ \mathcal B_1(d)&>0.34+0.04d(4.40-d) &&(d\ge4.20),\label{eq:distant-quadratic}\\
+ B_\rho(d)&>2.30-0.36d &&(d\ge3.75).\label{eq:weighted-wall}
+\end{align}
+Write $\mathcal F_1$ and $\mathcal F_\rho$ for $\mathcal F$ with
+$(w,c_1)=(1,0)$ and $(6,e^5)$, respectively. Both are increasing
+and concave in $d^2$ by Lemma~\extref{lem:binary-comparison}.
+For $\mathcal F_\rho$ the lemma applies since
+$r=e^{5-d^2/4}/6<1$ for $d\ge3.75$. We interpolate linearly in $d^2$
+and retain the last bound thereafter. From \eqref{eq:fixed-tests}
+at $97/30$ and $4.20$ we get $\mathcal F_1>-0.018$ at $3.75$ and
+$\mathcal F_1>0.0202$ at $4.125$. For $w=6$ the last numerator
+in \exteqref{eq:weight-transfer} is $1+r e^{-(y-d/2)^2}\le1+r$,
+so $B_\rho\ge\mathcal B_{6(1+r)}/(1+r)$. With $\ell=\log(1+r)$,
+Lemma~\extref{lem:weight-change} gives
+\[
+ \mathcal F_\rho\ge\mathcal F_1+
+ \frac{\log6-\ell}{2}-\frac{(\log6+\ell)^2}{2(d^2+4)} .
+\]
+At $3.75$ and $4.125$, the bounds $\ell<0.56$ and $\ell<0.3013$
+give $\mathcal F_\rho>0.40$ and $\mathcal F_\rho>0.661$, respectively.
+At $5.433$ we use $\mathcal F_\rho>0.9394$ from \eqref{eq:fixed-tests}.
+
+Each bound $\mathcal F>b+md^2$ gives $B>f(d)=d\exp(b-\lambda d^2)$
+with $\lambda=1/8-m>0$. In \eqref{eq:one-wall} the line meets $0.82$
+at $d=97/30$. On $[1.80,97/30]$, log concavity and
+\eqref{eq:fixed-tests} give $\mathcal B_1>0.82$.
+On $[3.75,4.125]$, log concavity of $f$ and its endpoint values give
+$B_\rho>0.952>2.30-0.36d$. For the other intervals we use these tangents to $f$.
+\[
+\begin{array}{c|cc|cc}
+ \text{Line}&\multicolumn{2}{c|}{1.984-0.36d}&\multicolumn{2}{c}{2.30-0.36d}\\ \midrule
+ \text{Interval}&[97/30,4.20]&[4.20,\infty)&[4.125,5.433]&[5.433,\infty)\\
+ \text{Point of tangency}&3.90&4.36&5.269&5.5635
+\end{array}
+\]
+At each finite endpoint the tangent exceeds the line by more
+than $0.00002$, and on the unbounded intervals its slope exceeds
+$-0.36$. Thus the tangent stays above the line. Each point of
+tangency satisfies $2\lambda d^2\ge3$, the range where $f''\ge0$
+and $f$ lies above its tangent. If $f$ is initially concave, it
+exceeds the line by more than $0.00002$ at the left endpoint.
+Concavity extends the comparison to the inflection point, where
+the tangent bound applies. For \eqref{eq:distant-quadratic} use
+$d\exp(0.028-d^2/8)$, a convex lower bound for $d\ge4.20$.
+Completing the square shows its tangent at $5$ exceeds the
+quadratic by more than $0.004$. Finally, use \eqref{eq:binary-short}
+at $1.50$, \eqref{eq:one-wall} at $3.60$ and \eqref{eq:fixed-tests}
+at $4.20$. Log-concavity and the bound on $[1.80,97/30]$ give
+\begin{equation}\label{eq:site-binary}
+\begin{aligned}
+ \mathcal B_1(d)&>0.688 &&(1.50\le d\le3.60),\\
+ \mathcal B_1(d)&>0.82  &&(1.80\le d\le2),\\
+ \mathcal B_1(d)&>0.476 &&(3.60\le d\le4.20).
+\end{aligned}
+\end{equation}
+
+\paragraph{Radii for the Bellman comparison.}
+In the notation of Appendix~\extref{sec:path-gap} take
+$c=0.34$, $\bar C=0.48$, $d_0=2$, $I=[-20,20]$ and $\lambda=0.36$.
+By Lemma~\extref{lem:gaussian-separation}, the components of $\{e\le c\}$
+have diameter below $1.50<d_0$ and separation above
+$3.60>\sqrt{\bar C/a}$. We omit sites outside $[-24,24]$,
+all more than $4$ from $I$. Both $ad_0^2$ and $\lambda^2/(4a)$
+exceed $\bar C-c$. Let $\xi_i$ be the weighted risk at site $i$,
+with unit weight for Type~2. For an action at distance $d>d_0$
+from that site, project the estimate onto the segment between
+them. We seek a lower bound
+$\min\{\bar C,b_i-\lambda d\}$ on the resulting risk at that action.
+For Type~2, subtracting the site risk $\xi_i\le c$ from
+\eqref{eq:one-wall} gives $b_i=1.984-\xi_i$. For Type~1, the
+full risk is at most $0.12$ by Appendix~\extref{sec:site-choices}.
+Subtracting $0.12$ from \eqref{eq:one-wall} gives a bound above
+$\bar C$ through $d=3.75$. For $d\ge3.75$ we can also subtract
+six times the weighted risk $\xi_i$ from \eqref{eq:weighted-wall}.
+Taking the better bound gives $b_i=\max\{1.864,2.30-6\xi_i\}$.
+In either case the line reaches $c$ at $d=(b_i-c)/\lambda$,
+so we may take $R_i=\min\{5,(b_i-c)/\lambda\}\ge3.62$.
+Section~\ref{sup:arithmetic} uses these radii after rounding.
+
+\subsection{Excluding an action far from both neighbors}\label{sup:balance}
+\begin{prop}[Balancing two gaps]\label{prop:balance}
+If $D\ge4$, $1/2\le w\le2$, $r,s\ge3D/4$ and $r+s\le2D$, then
+\[
+ \mathcal B_w(r)+\mathcal B_w(s)\ge2\mathcal B_w(D)
+\]
+with equality only at $r=s=D$. Consequently, if $t$ is a
+minimizer of $a(x-t)^2+e(t)$ at some state $x$ and $e(t-r),e(t+s)\le p$, then
+$2\mathcal B_w(D)\le(1+2w)p+aD^2$. For $D=4.03$ and $p=0.17$ in
+Section~\extref{sec:short}, taking $w=2$ excludes such a minimizer
+since $5(0.17)+a(4.03)^2<1.50$ and $\mathcal B_2(4.03)>0.750$.
+\end{prop}
+\begin{proof}
+In \exteqref{eq:intermediate-action}, the upper bound $(1+2w)p+ars$
+is largest at $r=s=D$ since $rs\le D^2$. We show that the sum on
+the left is smallest there. As in Lemma~\extref{lem:weight-change},
+put $L=\log w$, $\psi(u)=\operatorname{sech}(u/2)$ and let $U$
+have density proportional to $e^{-u^2/(2D^2)}\psi(u-L)$, with
+normalizing integral $\mathcal Z_D(L)$. Set $b=\E[(U/D)^2]$ and
+$\alpha_D=D^2/4$. For $v>0$ the integral formula for $\mathcal B_w$
+and Jensen's inequality give
+\[
+ \frac{\mathcal B_w(Dv)}{\mathcal B_w(D)}
+ =v e^{\alpha_D(1-v^2)/2}\E e^{(1-v^{-2})(U/D)^2/2}
+ \ge v\exp\left(\frac{\alpha_D(1-v^2)+b(1-v^{-2})}{2}\right)
+ =:M(v).
+\]
+
+To bound $b$ uniformly, put $c=\sinh^2(L/2)\le1/8$ and
+$h_c(u)=\cosh(u/2)/(\cosh^2(u/2)+c)$. Since
+$[\psi(u-L)+\psi(u+L)]/2=\cosh(L/2)h_c(u)$, the density of
+$z=|U|/D$ is proportional to $e^{-z^2/2}h_c(Dz)$.
+Differentiating $b=\E z^2$ in $c$ or $D$ gives the covariance of
+$z^2$ with the corresponding derivative of $\log h_c(Dz)$.
+The derivative in $c$ increases with $z$. The derivative in
+$D$ decreases with $z$ because
+$-2(\log h_c)'(u)=\tanh(u/2)(1-2c/(\cosh^2(u/2)+c))$
+is nonnegative and increasing for $u\ge0$. Thus $b$ increases
+with $c$ and decreases with $D$. Its maximum occurs at $D=4$
+and $c=1/8$, attained for $w=2$.
+
+By \eqref{eq:fixed-tests} at $d=4$,
+$\mathcal Z_4(\log2)>2\sqrt\pi e^{0.349}>5.02$.
+Since $\mathcal Z_d(\log 2)$ increases with $d$, this also gives
+$\mathcal B_2(4.03)>4.03 e^{0.349-4.03^2/8}>0.750$.
+For $u\ge0$ we have $h_c(u)\le\psi(u)\le2e^{-u/2}(1-e^{-u}/2)$.
+Pairing $u$ and $-u$ in the second moment integral and setting
+$u=4t$ gives
+\[
+ b\le16\cosh((\log 2)/2)\big(I_2(2)-I_2(6)/2\big)/5.02<0.35 .
+\]
+Indeed the recurrence in Section~\ref{sup:binary} gives
+$I_2(2)=5I_0(2)-2$ with $I_0(2)$ bounded in \eqref{eq:mills-tests},
+and $I_4(6)>0$ gives $I_2(6)>0.00792$.
+
+It remains to show that $M(r/D)+M(s/D)\ge2$.
+For $v\ge3/4$, $v^3(\log M)'(v)=v^2-\alpha_Dv^4+b<0$ since
+$\alpha_D\ge4$ and $b<0.35$. Increasing either gap strictly decreases
+the sum, so we may take $r+s=2D$. By symmetry write
+$r=D(1-\zeta)$ and $s=D(1+\zeta)$ with $0\le\zeta\le1/4$.
+Since $M(1)=1$, only $\zeta>0$ remains.
+Set $h=\alpha_D-b/(1-\zeta^2)^2-\operatorname{arctanh}(\zeta)/\zeta$.
+The ratio $M(1-\zeta)/M(1+\zeta)$ is $e^{2\zeta h}$. Factoring
+the geometric mean out of the arithmetic mean gives
+\[
+ \frac1{\zeta^2}\log\frac{M(1-\zeta)+M(1+\zeta)}2
+ =\frac{\log(1-\zeta^2)}{2\zeta^2}-\frac{\alpha_D}2-\frac{b(3-\zeta^2)}{2(1-\zeta^2)^2}
+     +\frac{\log\cosh(\zeta h)}{\zeta^2}.
+\]
+Here $h$ decreases with $\zeta$ and stays above $2$ since
+$\operatorname{arctanh}(\zeta)/\zeta\le1/(1-\zeta^2)$. Concavity of $\tanh$ gives
+$t\tanh t\le2\log\cosh t$ for $t>0$, so $\log\cosh(t)/t^2$
+decreases. Hence the last term decreases with $\zeta$ at fixed
+$h$ and decreases further as $h$ falls. The other terms are
+nonincreasing in $\zeta$. Increasing $b$ decreases both $h$
+and the right side, while the derivative in $\alpha_D$ is
+$\tanh(\zeta h)/\zeta-1/2>0$. Thus it suffices to take $\zeta=1/4$, $b=0.35$
+and $\alpha_D=4$, where
+$[M(3/4)+M(5/4)]/2>1.001$. This proves strict inequality
+unless $r=s=D$.
+\end{proof}
+\clearpage

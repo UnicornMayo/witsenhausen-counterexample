@@ -1,0 +1,105 @@
+Checked the axiom dependencies of 596 declarations, including 349 theorem declarations, in 20 project modules.
+Bellman.gaussian_continuous_comparison.{u_1} {V : Type u_1} {G : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsFiniteMeasure G] {I : Set ℝ} {p q : ℝ} {D : Sites V (G.restrict I)} {g : ℝ → ℝ} {l : List V}
+  (hI : I ⊆ Set.Icc p q) (hnoise : D.law = normalAt) (hg : LinearEstimator g) (sel : D.Admitted g l)
+  (hb : D.graph.Bounds) : D.comparisonCost l ≤ ∫ (t : ℝ) in I, D.H g t ∂G ∧ D.graph.Optimality
+Bellman.continuous_comparison.{u_1} {V : Type u_1} {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  {D : Sites V μ} {g : ℝ → ℝ} {l : List V} (hg : D.Estimates g) (hm : MeasureTheory.Integrable (fun t => t ^ 2) μ)
+  (sel : D.Admitted g l) (hb : D.graph.Bounds) : D.comparisonCost l ≤ ∫ (t : ℝ), D.H g t ∂μ ∧ D.graph.Optimality
+Bellman.Sites.bridge.{u_1} {V : Type u_1} {μ : MeasureTheory.Measure ℝ} {D : Sites V μ} {g : ℝ → ℝ} {u : V}
+  {us : List V} [MeasureTheory.IsFiniteMeasure μ] (sel : D.Selected g u us) (hg : D.Estimates g)
+  (hi : MeasureTheory.Integrable (D.H g) μ) : D.corrected u us ≤ ∫ (x : ℝ), D.H g x ∂μ
+Bellman.Sites.Selected.tests.{u_1} {V : Type u_1} {μ : MeasureTheory.Measure ℝ} {D : Sites V μ} {g : ℝ → ℝ} {x : V}
+  {xs : List V} [MeasureTheory.IsFiniteMeasure μ] (sel : D.Selected g x xs) (hg : D.Estimates g)
+  (hi : MeasureTheory.Integrable (D.H g) μ) (hb : D.graph.Bounds) {J : ℝ} (hJ : ∫ (t : ℝ), D.H g t ∂μ ≤ J) :
+  D.graph.left x + D.graph.back x ≤ J ∧
+    D.graph.fwd (endSite x xs) + D.graph.right (endSite x xs) ≤ J ∧
+      ∀ (u v : V), [u, v] <:+: x :: xs → D.graph.fwd u + D.graph.edge u v + D.graph.back v ≤ J
+Bellman.Graph.edge_lower_iff.{u_1} {V : Type u_1} {G : Graph V} {u v : V} (hb : G.Bounds) (huv : G.link u v) (M : ℝ) :
+  M ∈ lowerBounds (G.edgeCosts u v) ↔ ∃ f b, G.FwdSub f ∧ G.BackSub b ∧ M ≤ f u + G.edge u v + b v
+Bellman.Graph.all_paths_iff.{u_1} {V : Type u_1} {G : Graph V} (hb : G.Bounds) (M : ℝ) :
+  (∀ (x : V) (xs : List V), List.IsChain G.link (x :: xs) → M ≤ G.cost x xs) ↔
+    ∃ b, G.BackSub b ∧ ∀ (x : V), M ≤ G.left x + b x
+'Bellman.gaussian_continuous_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.continuous_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Sites.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Sites.certified_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Sites.Selected.exclude_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Graph.edge_lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Graph.all_paths_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.binaryPrice_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Sites.gaussian_pair_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Sites.gaussian_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Sites.PairMinimum.at_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.Sites.Admitted.rounded_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.excess_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.passing_probability_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bellman.nonattainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.fwd_recursion.{u_1} {V : Type u_1} (g : Graph V) (hb : g.Bounds) (v : V) :
+  IsGLB (g.fwdOffers g.fwd v) (g.fwd v)
+'Bellman.Graph.fwd_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.back_recursion.{u_1} {V : Type u_1} (g : Graph V) (hb : g.Bounds) (u : V) :
+  IsGLB (g.backOffers g.back u) (g.back u)
+'Bellman.Graph.back_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.fwd_unique.{u_1} {V : Type u_1} (g : Graph V) (hb : g.Bounds) {f : V → ℝ}
+  (hf : ∀ (v : V), f v = sInf (g.fwdOffers f v)) : f = g.fwd
+'Bellman.Graph.fwd_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.back_unique.{u_1} {V : Type u_1} (g : Graph V) (hb : g.Bounds) {f : V → ℝ}
+  (hf : ∀ (u : V), f u = sInf (g.backOffers f u)) : f = g.back
+'Bellman.Graph.back_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.consecutive.{u_1} {V : Type u_1} {g : Graph V} (hb : g.Bounds) : g.Consecutive
+'Bellman.Graph.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Sites.Selected.exclude_policy_edge.{u_1} {V : Type u_1} {G : MeasureTheory.Measure ℝ} {I : Set ℝ}
+  {D : Sites V (G.restrict I)} {g : ℝ → ℝ} {π : MeasureTheory.Measure (ℝ × ℝ)} {x u v : V} {xs : List V}
+  [MeasureTheory.IsFiniteMeasure π] (sel : D.Selected g x xs) (hg : D.Estimates g)
+  (hG : MeasureTheory.Measure.map Prod.fst π = G) (hc : MeasureTheory.Integrable (D.policyCost g) π)
+  (hb : D.graph.Bounds) {U : ℝ} (hU : ∫ (p : ℝ × ℝ), D.policyCost g p ∂π ≤ U) (huv : D.link u v)
+  (ht : U < sInf (D.graph.edgeCosts u v)) : ¬[u, v] <:+: x :: xs
+'Bellman.Sites.Selected.exclude_policy_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.theorem_4_8.{u_1} {V : Type u_1} {π : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure π]
+  {G : MeasureTheory.Measure ℝ} {I : Set ℝ} {D : Sites V (G.restrict I)} {g : ℝ → ℝ} {l : List V} {U : ℝ}
+  (hG : MeasureTheory.Measure.map Prod.fst π = G) (hnoise : D.law = normalAt) (hg : LinearEstimator g)
+  (hc : MeasureTheory.Integrable (D.policyCost g) π) (sel : D.Admitted g l) (hb : D.graph.Bounds)
+  (hU : ∫ (p : ℝ × ℝ), D.policyCost g p ∂π ≤ U) :
+  D.graph.Consecutive ∧
+    D.comparisonCost l ≤ ∫ (x : ℝ) in I, D.H g x ∂G ∧
+      ∫ (x : ℝ) in I, D.H g x ∂G ≤ ∫ (p : ℝ × ℝ), D.policyCost g p ∂π ∧
+        ∀ (u v : V), D.link u v → U < sInf (D.graph.edgeCosts u v) → ¬[u, v] <:+: l
+'Bellman.theorem_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Sweep.correct.{u_1} {V : Type u_1} {r : V → V → Prop} (o : Sweep.Order r) {c : Sweep.Costs V} {S : V → Set ℝ}
+  [DecidableEq V] (hs : Sweep.Decomposes r c S) (t : V → ℝ) (v : V) : IsLeast (S v) (Sweep.run o c o.vertices t v)
+'Bellman.Sweep.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.Plan.exists_of_bounds.{u_1} {V : Type u_1} {g : Graph V} [Fintype V] (hb : g.Bounds) : Nonempty g.Plan
+'Bellman.Graph.Plan.exists_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.Plan.visits.{u_1} {V : Type u_1} {g : Graph V} [DecidableEq V] (p : g.Plan) {u v : V} (he : g.link u v) :
+  List.count v p.increasing.vertices = 1 ∧
+    List.count u p.decreasing.vertices = 1 ∧
+      List.count u (p.increasing.pred v) = 1 ∧ List.count v (p.decreasing.pred u) = 1
+'Bellman.Graph.Plan.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.algorithm_one.{u_1} {V : Type u_1} [DecidableEq V] {g : Graph V} (p : g.Plan) (U : ℝ) :
+  p.forward = g.fwd ∧
+    p.backward = g.back ∧
+      (∀ (u v : V), g.link u v → IsLeast (g.edgeCosts u v) (p.score u v)) ∧
+        (∀ (v : V), IsLeast (g.startCosts v) (g.left v + p.backward v)) ∧
+          (∀ (v : V), IsLeast (g.endCosts v) (p.forward v + g.right v)) ∧
+            ∀ (u v : V),
+              (u, v) ∈ p.surviving U ↔ ∃ x xs, List.IsChain g.link (x :: xs) ∧ [u, v] <:+: x :: xs ∧ g.cost x xs ≤ U
+'Bellman.Graph.algorithm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.Plan.witness.{u_1} {V : Type u_1} [DecidableEq V] {g : Graph V} (p : g.Plan) {u v : V} {U : ℝ}
+  (h : (u, v) ∈ p.surviving U) :
+  ∃ x xs,
+    List.IsChain g.link (x :: xs) ∧
+      [u, v] <:+: x :: xs ∧ g.cost x xs ≤ U ∧ ∀ (a b : V), [a, b] <:+: x :: xs → (a, b) ∈ p.surviving U
+'Bellman.Graph.Plan.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Graph.finite_test.{u_1} {V : Type u_1} {g : Graph V} [Fintype V] (hb : g.Bounds) {u v : V} (he : g.link u v)
+  (U : ℝ) :
+  g.fwd u + g.edge u v + g.back v ≤ U ↔ ∃ x xs, List.IsChain g.link (x :: xs) ∧ [u, v] <:+: x :: xs ∧ g.cost x xs ≤ U
+'Bellman.Graph.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.selected_survives.{u_1} {V : Type u_1} {π : MeasureTheory.Measure (ℝ × ℝ)}
+  [MeasureTheory.IsProbabilityMeasure π] {G : MeasureTheory.Measure ℝ} {I : Set ℝ} {D : Sites V (G.restrict I)}
+  {g : ℝ → ℝ} {l : List V} {U : ℝ} [DecidableEq V] (p : D.graph.Plan) (hG : MeasureTheory.Measure.map Prod.fst π = G)
+  (hnoise : D.law = normalAt) (hg : LinearEstimator g) (hc : MeasureTheory.Integrable (D.policyCost g) π)
+  (sel : D.Admitted g l) (hU : ∫ (a : ℝ × ℝ), D.policyCost g a ∂π ≤ U) {u v : V} (he : [u, v] <:+: l) :
+  (u, v) ∈ p.surviving U
+'Bellman.selected_survives' depends on axioms: [propext, Classical.choice, Quot.sound]

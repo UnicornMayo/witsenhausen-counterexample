@@ -1,0 +1,881 @@
+\markright{The feasible policy}
+\section{The feasible policy and its cost}\label{sup:policy}
+The upper bound in Section~\extref{sec:upper} uses an odd sender
+policy $A$ with nineteen polynomial pieces and two affine tails.
+Write $g_A$ for the estimator fitted to $A(X)$.
+Let $q_0<\cdots<q_9$ denote the positive switches of $A$
+and set $q_{-1}=-q_0$.
+For $0\le i\le9$ write $m_i,r_i$ for the midpoint and half-length
+of $[q_{i-1},q_i)$. On the nonnegative half of the central interval
+and the nine intervals to its right, write $x=m_i+r_i u$ with
+$-1\le u<1$ and use the Legendre expansion
+\[
+ A(x)=A_i(u)=\sum_{j=0}^{18}c_{ij}P_j(u),\quad
+ P_0=1,\quad P_1=u,\quad
+ (j+1)P_{j+1}=(2j+1)uP_j-jP_{j-1}\quad(j\ge1).
+\]
+For $x\ge q_9$ set $A(x)=a_9+2\times10^{-11}(x-q_9)$.
+Oddness determines $A$ at negative states, including the switches.
+Only odd degrees occur in $A_0$, so one polynomial covers the central interval.
+The integers \texttt{Q}, \texttt{C} and
+\texttt{shift} in \texttt{check\_s2} of \texttt{checks/Supplement.py}
+specify $q_i$, $c_{ij}$ and $a_9$, respectively, in units of $10^{-42}$.
+
+\paragraph{A bounded estimator for the whole line.}
+The affine tails make $A$ unbounded. We fit an estimator $g_I$
+on the seventeen central intervals $I=(-q_8,q_8)$ and bound its
+cost on the remaining states separately. Write $P_I$ for the law
+of $(X,A(X))$ restricted to $X\in I$ with its original mass and
+$J_I(A)=J(P_I)$ for the cost on $I$.
+For $|u|\le1$ the recurrence gives $|P_j(u)|\le3^j$, and
+$\sum_j3^j|c_{ij}|<65$ for $0\le i\le8$. Thus $|A|<65$ on $I$
+and the conditional mean $g_I$ lies in $[-65,65]$ everywhere.
+For $i=9$ the sum is below $q_8+10$, and $|a_9|<q_9+10$, so
+$|A(x)|\le|x|+10$ on $I^c$. Using $g_I$ at every observation
+can only raise the cost relative to $g_A$, so
+\[
+ J(A,g_A)-J_I(A)\le J(A,g_I)-J_I(A)
+ \le\int_{I^c}\left[\frac{(2|x|+10)^2}{25}+(|x|+75)^2\right]\,dG(x).
+\]
+Since $69<q_8<70$, the integrand on $I^c$ is below $6x^2$.
+With $b=69/5$ the integral is therefore at most
+$6\E[X^2\ind_{\{|X|>69\}}]=300(\bar\Phi(b)+b\phi(b))<7.36\times10^{-39}$.
+
+\paragraph{Integration over the observation.}
+For a joint measure $P$ as in Definition~\extref{def:restricted-measures}
+with mass in $(0,1]$ and $|V|\le R$, put $p(y)=\E_P\phi(y-V)$ and
+$q(y)=\E_P[V\phi(y-V)]$, where $\E_P$ denotes integration against $P$.
+Comparing the fitted estimate $q/p$ with the constant estimate
+zero in \exteqref{eq:ortho} gives
+\[
+ J(P)=J_{\mathrm{zero}}-\int_\R F(y)\,dy,\quad
+ J_{\mathrm{zero}}=\E_P[a(V-X)^2+V^2],\quad F(y)=q(y)^2/p(y).
+\]
+A lower bound on the saving $\int F$ gives an upper bound on $J(P)$.
+Since $F\ge0$, we can truncate the trapezoidal sum once we account
+for the error of the infinite sum.
+
+\begin{lem}[Trapezoidal quadrature error in a complex strip]\label{lem:strip}
+For $h,t>0$ with $Rt<\pi/2$,
+\[
+ \left|\int_\R F(y)\,dy-h\sum_{j\in\mathbb Z}F(jh)\right|
+ \le \frac{2R^2e^{t^2/2}}{\cos(Rt)(e^{2\pi t/h}-1)} .
+\]
+\end{lem}
+\begin{proof}
+Since $V$ is bounded, $p$ and $q$ are entire. For $|v|\le t$ factor
+$e^{-\mathrm{i}yv+v^2/2}$ out of $p(y+\mathrm{i}v)$ and $q(y+\mathrm{i}v)$.
+The remaining factor in $p$ is $\E_P[e^{\mathrm{i}vV}\phi(y-V)]$,
+whose real part is at least $\cos(Rt)p(y)>0$ since $|vV|\le Rt$.
+The corresponding factor in $q$ has modulus at most $Rp(y)$.
+Thus $F$ is analytic in the strip and
+$|F(y+\mathrm{i}v)|\le R^2e^{t^2/2}p(y)/\cos(Rt)$.
+This bound tends to zero as $|y|\to\infty$ and integrates to at most
+$R^2e^{t^2/2}/\cos(Rt)$ since $P$ has mass at most one.
+The trapezoidal error estimate in~\cite[Theorem~5.1]{trap} now applies.
+\end{proof}
+
+Now set $P=P_I$, $R=65$, $h=1/800$ and $t=1/50$. Symmetry makes
+$p$ even and $q$ odd, so $F$ is even with $F(0)=0$. Keeping only
+the terms with $|jh|\le80$ in Lemma~\ref{lem:strip} gives
+\[
+ J_I(A)\le T_h+7\times10^{-40},\quad\text{where}\quad
+ T_h=J_{\mathrm{zero}}-2h\sum_{j=1}^{64\,000}F(jh).
+\]
+
+\paragraph{Integration over the initial state.}
+At each $y$ we integrate over $X$ to compute $p(y)$ and $q(y)$.
+To control the error in $q^2/p$ even where $p$ is small, we
+complete the square to obtain
+\begin{equation}\label{eq:gain-max}
+ F(y)=\max_{|s|\le R}\{2sq(y)-s^2p(y)\}
+     =\max_{|s|\le R}\E_P[\phi(y-V)(2sV-s^2)] .
+\end{equation}
+Indeed, the maximizer $q(y)/p(y)$ is a weighted mean of actions
+and remains in $[-R,R]$ under quadrature with positive weights.
+If quadrature changes the expectation by at most $\varepsilon$
+for every $s$ in this range, it changes the maximum by at most
+$\varepsilon$.
+
+Let $\widehat T_h$ be the approximation to $T_h$ obtained with
+the $80$-point Gauss--Legendre rule on each of the seventeen
+intervals. We include $r_i\gamma(m_i+r_i u)$ in the integrand
+and use symmetry for the eight reflected intervals. The rule integrates
+polynomials through degree $159$ exactly, so only the Taylor
+remainder contributes to the error. On the complex disk $|u|\le2$ the
+recurrence gives $|P_j(u)|\le5^j$. Since
+$\sum_{j\ge1}5^j|c_{ij}|<1$ for $i\le8$, we have $|A_i|<66$ and
+$|\Im A_i|<1$. Also $r_i<5.5$, $|x|<81$ and $|\Im x|<11$, so
+$|\gamma(x)|,|\phi(y-A_i)|<1$ for real $y$. Thus the integrands for
+$J_{\mathrm{zero}}$ and \eqref{eq:gain-max}, including the density
+factor, have modulus below $10^5$ for $|s|\le65$. Cauchy's formula
+bounds each remainder on $[-1,1]$ by
+$10^5\sum_{j\ge160}2^{-j}=2\times10^5\,2^{-160}$.
+The interval has length two and the positive weights sum to two,
+so the error is at most four times this bound. Since the observation
+weights sum to $2h(64\,000)=160$, we obtain
+$|T_h-\widehat T_h|\le17(1+160)\,8\times10^5\,2^{-160}<1.5\times10^{-39}$.
+
+At a node with action $v$, the program uses
+$\phi(jh-v)=\phi(jh)e^{-v^2/2}(e^{hv})^j$.
+It groups the positive indices into $256$ blocks of $250$ to
+reuse powers of $e^{hv}$ for $p$ and $q$. At $224$-bit precision,
+Arb gives \mbox{$\widehat T_h<0.166922310095540647682618268095950$}.
+The two integration errors and the cost bound on $I^c$ sum
+to less than $9.56\times10^{-39}$, so
+\[
+ J(A,g_A)<0.166922310095540647682618268095951<U_0\quad\text{where}\quad
+ U_0=0.16692231009566 .
+\]
+
+\markright{The Bellman comparison}
+\section{The Bellman comparison and the central switches}\label{sup:bellman}
+
+Rounding the sites and their risk bounds gives a path in the Bellman
+comparison. We subtract a margin for rounding and integration from the
+path cost so that its expectation is at most the policy's cost.
+Thus the least adjusted cost bounds $J_*$ from below. Among paths that
+fail a spacing, risk or endpoint test, the least adjusted cost exceeds
+$U_0$. For any policy of cost at most $U_0$, at least one rounded path
+must therefore pass every test. A passing path locates the risk centers.
+Averaging over all draws sharpens the bounds on the site spacings.
+
+\subsection{Local risk estimates for the two types of site}\label{sup:weighted}
+For a fitted estimator $g$, fix a risk center $m$ and its site $z$
+as in Section~\ref{sup:gaps}. Write $p=e(m)$ and
+$\xi=\E[\rho(Z)(g(z+Z)-z)^2]$ for the risk at the center and
+the weighted risk at the site. For the local cost bound in
+\exteqref{eq:localsite}, suppose $s$ attains the minimum
+$H(x)=\min_u\{a(x-u)^2+e(u)\}$, with $H(x)<\bar C=0.48$ and
+$t=|s-z|\le d_0=2$. Taking $a=0.04$ and $L=0.31$,
+we prove $t\le t_{\max}$ and
+$e(s)-(s-z)e'(z)+at^2\ge W(t,\xi)$ with the following choices.
+\[
+\begin{array}{c|cl}
+ \text{Type}&t_{\max}&W(t,\xi)\\\midrule
+ 1&0.46&\xi+(1.039+5.7\xi)t^2-(0.52+16\xi)t^3\\
+ 2&1.80&\xi+at^2+(1.031/3-\xi)(1.5-0.5t)t^2 .
+\end{array}
+\]
+For Type~2, $z=m$, $\tau=0$, $\rho\equiv1$ and $0.11<\xi=p\le0.34$. If $t\ge1.80$,
+\eqref{eq:site-binary} gives $p+e(s)>0.82\ge p+\bar C$, a
+contradiction. For $t<1.80<\pi/\sqrt3$, use \eqref{eq:mills-tests}
+in Appendix~\extref{sec:site-choices} with $\omega=\sqrt3$ and
+$\alpha=1.031/3>p$. The resulting lower bound on $e(s)$ is
+$p+(\alpha-p)(1-\cos(\sqrt3\,t))$. Expanding the cosine through
+degree eight gives $1-\cos(\sqrt3\,t)\ge(1.5-0.5t)t^2+t^3f(t)$,
+where $f(t)=0.5-0.375t+0.0375t^3-9t^5/4480$ decreases to a
+value above $0.005$. This proves the Type~2 bound.
+
+\paragraph{Locating the Type 1 site.}
+For Type~1, $p\le0.11$ and $\tau(z)$ is the projection of $z/8$
+onto $[-1.4,1.4]$. By \eqref{eq:mills-tests}, $e''\ge1.24-4e\ge0.76$
+wherever $e\le0.12$. Since $2(0.76)(0.12-p)>0.112^2$ and
+$2a|\tau|\le0.112$, Appendix~\extref{sec:site-choices} gives a site
+$z$ with $e'(z)=-2a\tau(z)$, $e\le0.12$ between $m$ and $z$, and
+$|m-z|\le2|\tau(z)|/19<0.15$. Thus $d=|s-m|<2.15$.
+In fact $d<1.50$ since otherwise \eqref{eq:site-binary} gives
+$e(s)>0.688-p>\bar C$. Apply \exteqref{eq:contact-envelope}
+at $m$ with $\alpha=0.31$, $\omega=2$ and $r=0.31-p\ge0.20$.
+If $2d\ge\pi/2$ we would have $r\le0.17$. For $0.31\le d<\pi/4$
+the left side of the first inequality increases in $r$ and $d$
+and exceeds $0.484$ at $(0.20,0.31)$. Hence $d<0.31$ and $t<0.46$.
+
+\paragraph{The Type 1 risk bound.}
+At $t=0$ we have $W(0,\xi)=\xi\le e(z)$. For $0<t\le0.46$
+measure $y$ from $z$ toward $s$ and set $T=t^2$,
+$D=e^{ty-T/2}$, $U=D-1$ and $\Lambda_0=D-ty$. With
+$\rho(y)=(1+e^{5-y^2})^{-1}$ put $b=1+(5.7-16t)T$
+and $\Lambda=\Lambda_0-b\rho$. By \exteqref{eq:pooled-band},
+the cubic lower bound for Type~1 follows if $\Lambda>0$ and
+$J_\rho(t)=\int_\R U^2\phi/\Lambda\,dy\le0.52t$.
+Indeed, dropping the last square gives the lower bound
+$b\xi+(1+a-J_\rho(t))T$, and $1+a=1.04>1.039$.
+
+We first bound the integral without the observation weight.
+For $0\le T\le0.212$ we claim
+\begin{equation}\label{eq:sharp-translation}
+ J_{\mathrm{free}}:=\int_\R U^2\phi/\Lambda_0\,dy\le T(1-0.32T).
+\end{equation}
+The proof of Proposition~\extref{prop:translation} gives
+$J_{\mathrm{free}}\le T/(1+T)+T^2\mathcal S(T)/((1-T/2)(1+T)^2)$
+with $\mathcal S(T)=\sum_{j\ge2}a_j$ and $a_j=(j-1)^2T^{j-2}/j!$.
+For $j\ge4$, $a_{j+1}=Tj^2a_j/((j+1)(j-1)^2)\le0.076a_j$.
+Summing the geometric bound gives
+\[
+ \mathcal S(T)\le\frac12+\frac23T+\frac{3T^2}{8(1-0.076)}
+ \le0.5+0.76T\le(1-T/2)(1+T-0.32(1+T)^2).
+\]
+The last inequality follows by concavity of the right side and
+comparison at both endpoints. Substitution gives \eqref{eq:sharp-translation}.
+
+\paragraph{Pairing opposite observations.}
+We bound the increase from $J_{\mathrm{free}}$ to $J_\rho(t)$
+by averaging at $y$ and $-y$. Use subscripts $+$ and $-$ for
+evaluation at $\pm|y|$ and a bar for the average. Set
+$P=U^2/\Lambda_0$ and $F=\Lambda/(T\rho)$. Since
+$U^2/\Lambda-P=bP/(TF)$, it suffices to prove $F_\pm>0$
+and bound the integral of $\overline{P/F}$.
+Put $\zeta=y^2/2$, $K=6.2-16t$, $r=2.5-\log t$ and
+$W_0=e^{5-y^2}=Te^{2(r-\zeta)}$. We will show
+\[
+ \int_\R\overline{P/F}\,\phi\,dy\le
+ 1.062T\int_\R\frac{y^2\phi(y)}{N}\,dy,\quad\text{where}\quad
+ N=e^{2(r-\zeta)}+\zeta-K.
+\]
+Here $0<b<1.11$, and $\alpha=r-K$ has minimum above $0.072$
+at $t=1/16$. Thus $N>0$ since $e^{2v}>v$ for all $v$.
+To compare $F$ with $N$, set $q=T/2$, $h=t|y|$,
+$\chi=h^2$, $\ell=\chi/2$, $C=\cosh h$,
+$U_h=\sinh(h)/h$ and $u=e^{-q}U_h$, using the limit at $h=0$.
+Then $\bar D=e^{-q}C$, $\Lambda_{0,\pm}=\bar D\pm h(u-1)$
+and $U_\pm=\bar D-1\pm hu$. Writing $\bar\Delta=\bar D-1+q$
+gives $T\bar F=\bar\Delta-TK+\bar D W_0$ and $TN=\ell-TK+W_0$.
+
+\paragraph{Observations with $|y|\ge2$.}
+We first compare $\bar P/\bar F$ with $\chi/N$, then account for
+the difference between $F_+$ and $F_-$. Since $q<0.106$,
+$e^q-1\le1.055q$ and $\chi\ge8q$ give $U_h\ge1+\chi/6\ge e^q$,
+so $u\ge1$. Since $q\le h^2/8$ we have $e^{-q-h}\ge1-h$, hence
+$\Lambda_{0,+}\ge\Lambda_{0,-}\ge1$ and
+$\Omega=\Lambda_{0,+}\Lambda_{0,-}\ge\bar D$. Thus $\bar P\le2\bar\Delta$ by
+\[
+ (2\bar\Delta-\bar P)\Omega
+ =2\chi(u-1)(\bar D-1)+2q\Omega-(1-e^{-2q})\bar D\ge0 .
+\]
+The series for $C$ gives
+$(1-q)\ell(1+\ell/6)\le\bar\Delta\le C-1$ and
+$1/(C-1)\ge1/\ell-1/6$ by consecutive term ratios.
+In particular $\bar\Delta\le\bar D\ell$ since $e^q\le1+5\ell/6$.
+The formulas for $T\bar F$ and $TN$ now give
+\[
+ \ell\bar F-\bar\Delta N
+ =K(\bar\Delta-\ell)+(W_0/T)(\bar D\ell-\bar\Delta).
+\]
+For $K\ge0$ this is nonnegative. Indeed $\bar\Delta<\ell$ requires
+$\zeta<3/(1-q)<3.4$, hence $W_0>0.16>KT$ and $\bar D\ge1$.
+For $K<0$ use $T\bar F\ge\bar\Delta$ and
+$\bar\Delta-\ell\le\bar\Delta\ell/6$. In both cases $\bar F>0$ and
+$\bar P N/(\chi\bar F)\le1+T(-K)_+/6<1.062$.
+
+Set $\theta=(P_+-P_-)/(2\bar P)$, $\beta=b\rho$ and
+$v=(F_+-F_-)/(2\bar F)=h(u-1)/(\bar D-\beta)\ge0$.
+For $v<1$ both denominators are positive and
+\[
+ \overline{P/F}=\frac{\bar P}{\bar F}\frac{1-\theta v}{1-v^2}.
+\]
+The last factor is at most one if $v\le\theta$.
+To compare them, put $j=(\bar D-1)/(hu)<1$,
+$d=h(u-1)/\bar D$ and $H_*=h\coth(h/2)-1>1$. The identity
+\[
+ (\bar D-1)(\bar D-H_*)-\chi u(u-1)=(1-e^{-q})(H_*-e^{-q})>0
+\]
+gives $0\le d\le j$. Thus
+$P_+/P_-=[(1+j)/(1-j)]^2(1-d)/(1+d)$ gives $\theta\ge j$.
+If $\beta\le H_*$ the same identity gives $v\le j$, proving
+$\overline{P/F}\le1.062\chi/N$ in this case.
+
+\paragraph{When $\beta>H_*$ and $|y|\ge2$.}
+Here $h<1$ since $H_*$ increases and exceeds $1.11$ at $h=1$.
+For $0<h\le1$, $h\sinh h-2(C-1)\ge\chi^2/12$ and
+$C-1\le(\cosh(1)-1)\chi<7\chi/12$ give $H_*\ge1+\chi/7$. Thus $W_0<(5.7-4/7-16t)T<e^{-2.5}$,
+so $\zeta>3.75$, $K>0$ and $\bar\Delta\ge\ell$.
+The bound for $K>0$ gives $\bar P N\le\chi\bar F$.
+It remains to prove $v<1$ and $1.062v^2-\theta v\le0.062$.
+Subtracting the identities $\Lambda_{0,\pm}P_\pm=U_\pm^2$ gives
+\[
+ \frac{\theta}{h}=\frac{1-u+2u(\bar D-1)/\bar P}{\bar D}
+ \ge\frac{1-qu/\bar\Delta}{\bar D}\ge\frac{1-2q/\chi}{C}
+ \ge\tfrac{13}{15}(1-\chi/2).
+\]
+Here $u/\bar\Delta\le\coth(h/2)/h\le2/\chi+1/6$ by the series,
+$2q/\chi\le2/15$ and $1-e^{-q}\ge q/2$.
+
+We next show $v\le h/\psi$ for $\psi=0.28+5h/3$.
+Since $C-3U_h+2\ge\chi^2/60\ge2-2(1-q)e^q$, we have
+$3(u-1)\le\bar\Delta-3q$. It suffices to prove
+$\bar D-\beta\ge\psi(\bar\Delta-3q)/3$.
+Use $\bar D-\beta=\bar\Delta-TK+\beta W_0>\bar\Delta-TK+W_0$
+and $\bar\Delta\ge\ell$. Since $\psi<3$, it is enough that,
+for $x=\zeta-1.5$,
+\[
+ W_0/T+b_1t\ge L,\quad b_1=16-\tfrac59x\sqrt{2\zeta},
+ \quad L=4.7-\tfrac{68}{75}x.
+\]
+If $L\le0$, check $b_1t\ge L$ at $t=0,1/\sqrt{2\zeta}$ using
+$16/\sqrt{2\zeta}+\zeta/3>5.2$. Otherwise $x<5.2$ and
+$\sqrt{2\zeta}<4$ give $b_1>4>-b_1'>-b_1''>0$,
+with derivatives in $\zeta$. The arithmetic--geometric mean
+inequality gives $W_0/T+b_1t\ge\Psi=(27W_0b_1^2/4)^{1/3}$.
+This lower bound is convex since
+$9b_1^2\Psi''/\Psi=4b_1^2-8b_1b_1'-2(b_1')^2+6b_1b_1''>0$.
+At $\zeta=5.528$, $\Psi-L>0.002$ and $|\Psi'-L'|<0.0002$,
+so the tangent stays above $L$ for $0<x<5.2$.
+
+Since $0\le v\le h/\psi<1$, convexity in $v$ reduces the
+remaining inequality to its two endpoints. At zero it is immediate.
+At $h/\psi$ the lower bound on $\theta/h$ reduces it to
+\[
+ f(h):=0.062(\psi/h)^2-1.062+\tfrac{13}{15}\psi(1-h^2/2)\ge0 .
+\]
+Here and below we use a tangent comparison. If $f''$ decreases,
+the graph lies above its tangent at $u$ throughout an interval
+whenever it does so at the right endpoint. Indeed,
+the difference divided by $(x-u)^2$ equals
+$\int_0^1(1-s)f''(u+s(x-u))\,ds$, which decreases in $x$.
+Here $f'''<0$ and the tangent at $0.277$ lies in $(0,0.001)$ on
+$[0,1]$, below $f(1)$. This proves $\overline{P/F}\le1.062\chi/N$
+for all $|y|\ge2$.
+
+\paragraph{Observations with $|y|\le2$.}
+Now $u$ may be below one. We bound both denominators directly
+using $\chi\le8q$ and $W_0\ge e$. The cubic Taylor lower bound
+on $e^{\pm h}$ gives
+\[
+ e^q\Lambda_{0,\pm}\ge1+\ell-q/3,\quad
+ e^q F_\pm/N\ge1+2(\ell-q)/3 .
+\]
+For the first bound, $h|\chi/6-(e^q-1)|\le q/3$ by maximizing
+$h(1.055q-\chi/6)$ and using $h<1$ for the other sign.
+For the second use $e^q T F_\pm-TN\ge W_0(\ell-q/3)-0.51q$
+and $0.9W_0\le TN\le1.5W_0$. Both lower bounds are positive
+and their product is at least $1+1.5\ell-q$. For the numerator,
+$2(C-1)\le\chi/(1-\ell/6)$ gives
+\[
+ e^{2q}\overline{U^2}=2(C-1)(C+1-e^q)+(e^q-1)^2
+ \le\chi(1+1.5\ell-q)+1.115q^2 .
+\]
+Dividing yields
+$N\overline{P/F}\le\chi+1.25q^2\le1.062\chi+1.25q^2(1-3y^2/4)$.
+The last term integrates to at most zero against $\phi/N$ on
+$[-2,2]$. Indeed, on $[0,2]$ the factor $1-3y^2/4$ decreases
+and has zero integral, while $\phi/N$ increases since
+$W_0/T>1+\zeta-K$. Together with the estimate for $|y|\ge2$,
+this proves the claimed integral comparison.
+
+\begin{lem}[Integral bound for the Type 1 comparison]\label{lem:translation-integral}
+For $\zeta=y^2/2$ let $N=e^{2(r-\zeta)}+\zeta-K$ with $\alpha=r-K\ge0$.
+Let $w\ge0$ be the unique solution of $e^{2w}=1+\alpha-w$ and
+put $S=e^{2w}$, $c=2S-1$ and $R=r-w$.
+If $R\ge S/2$, then
+\begin{equation}\label{eq:translation-transfer}
+ \int_\R\frac{y^2\phi(y)}N\,dy
+ \le 2e^{-r}\sqrt{\frac{\pi R S}{c(c+\kappa)}},\quad
+ \kappa=\frac{5}{(1+2\arcsin(2/3)/\pi)^2}-1 .
+\end{equation}
+\end{lem}
+\begin{proof}
+We pair the two sides of $\zeta=R$. With $z=\zeta-R$, the
+choice of $w$ makes $Q(z)=e^z N=S e^{-z}+(S-1+z)e^z$
+stationary at zero. Its even and odd parts are
+$A=c\cosh z+z\sinh z$, $B=z\cosh z-\sinh z$.
+We claim that the harmonic mean $A-B^2/A$ of $Q(\pm z)$ is at least
+$(c+2)\cosh z-2$. The difference increases in $c\ge1$, so it
+suffices to take $c=1$.
+Then $A^2-B^2-(3\cosh z-2)A$ and its first derivative vanish at zero
+and the second derivative is
+$(4\cosh z+2)z\sinh z-2(4\cosh z+1)(\cosh z-1)\ge0$
+since $z\sinh z\ge2(\cosh z-1)$.
+
+For $z\ge0$, $Q(z)\ge Q(-z)>0$ since $B\ge0$. Hence
+\[
+ \int_\R\frac{y^2\phi(y)}N\,dy
+ =\frac{2e^{-R}}{\sqrt\pi}\int_\R\frac{\sqrt{(R+z)_+}}{Q(z)}\,dz
+ \le 2e^{-R}\sqrt{R/\pi}\int_\R\frac{dz}{Q(z)}.
+\]
+For $0\le z\le R$ the larger square root has the smaller weight
+$1/Q(z)$, so concavity bounds the weighted mean by $\sqrt R$.
+For $z>R$ we use $\sqrt{1+z/R}\le1+z/S\le1+Q(z)/Q(-z)$.
+The first inequality uses $R\ge S/2$. The second follows from
+$Q(z)\ge Q(-z)$ for $z\le S$ and from $Q(z)\ge ze^z$ and
+$Q(-z)\le Se^z$ for $z\ge S$. Pairing the reciprocals, applying
+the harmonic mean bound and substituting $\tanh(z/2)$ gives,
+for $x=2/(c+2)$,
+\[
+ \int_\R\frac{dz}{Q(z)}
+ \le\frac{\pi+2\arcsin x}{\sqrt{c(c+4)}}\le\frac{\pi}{\sqrt{c(c+\kappa)}}.
+\]
+For the last inequality, $(c+4)/(1+2\arcsin(x)/\pi)^2-c
+=2+2(H(x)-1)/x$ increases in $c$ from $\kappa$ by concavity of
+$H(x)=(1+x)/(1+2\arcsin(x)/\pi)^2$ on $[0,1)$.
+Indeed $H''\le0$ reduces to $\pi/2+\arcsin x\ge3\sqrt{1-x^2}/(2-x)$,
+which holds at zero. The derivative of the left side minus the
+right side is $(1+x)^2/((2-x)^2\sqrt{1-x^2})>0$.
+\end{proof}
+
+\paragraph{Completing the Type 1 bound.}
+The comparison for $\overline{P/F}$ gives
+$J_\rho(t)-J_{\mathrm{free}}\le1.062b\int_\R y^2\phi(y)/N\,dy$.
+Lemma~\ref{lem:translation-integral} applies since
+$2R-S=r+K-1-w>0$ by $r>3.2$, $K>-1.2$ and
+$w\le\tfrac12\log(1+r-K)$. Also $\kappa>1.33$ since
+$\sin(0.73)>2/3$. With $\alpha=S-1+\tfrac12\log S$ we obtain
+$c(c+\kappa)/S\ge2.33+2.885\alpha$ by comparison at $S=1$
+and $4+0.33/S^2\ge2.885(1+1/(2S))$.
+Combining \eqref{eq:sharp-translation} and \eqref{eq:translation-transfer} yields
+\[
+ J_\rho(t)\le T(1-0.32T)+0.182bt\sqrt{R/(\alpha+0.807)},
+\]
+since $e^{-R}=te^{-2.5}\sqrt S$, $2.33>2.885(0.807)$ and
+$2.124^2\pi e^{-5}<2.885(0.182)^2$.
+
+To show $J_\rho(t)\le0.52t$, put $p_0=0.35+0.675t+3.45t^2$.
+We have $p_0(0.52-t+0.32t^3)\ge0.182b$
+since subtracting $0.001t$ from the difference leaves $t^2$ times a
+convex cubic with positive tangent at $0.3$. It suffices to bound the
+square root by $1/p_0$. Set $R_0=r+0.1-1.5t$. By the defining equation for $w$, the
+bounds $R\le R_0\le(\alpha+0.807)/p_0^2$ reduce respectively to
+$14.5t-2.6-\log t-e^{3t-0.2}\ge0$ and $\alpha+0.807-p_0^2R_0\ge0$.
+Both left sides have negative third derivative. For the second,
+writing $p_0^2=\sum a_it^i$ gives the third derivative
+\[
+ \frac{-2(1-a_0)-a_1t+2a_2t^2}{t^3}
+ +a_3(11+27t-6R_0)+a_4t(26+54t-24R_0).
+\]
+The fraction is negative and the rest at most $(27a_3-13a_4)t<0$
+since $R_0>2.68$. Apply the tangent comparison above. The tangents at $0.09$ and $0.0736$
+lie in $(0.02,0.11)$ and $(0.0007,0.005)$, respectively, below the values
+at $0.46$, which exceed $1.5$ and $0.048$. This proves $J_\rho(t)\le0.52t$.
+
+\paragraph{Lower bounds away from the site.}
+To use Appendix~\extref{sec:graph-application} we need bounds on
+$\underline h_z(x)$ in \exteqref{eq:localsite} as $v=|x-z|$ increases.
+The cap contributes $0.31+av^2$. For Type~1, $b=1+(5.7-16t)t^2>0$ and
+$1.039-0.52t\ge0.7998$, so completing
+the square bounds the other term below by
+$av^2-a^2(v+1.4)^2/0.7998>-0.01$.
+For Type~2, concavity in $\xi$ reduces the check to the endpoints.
+At $\xi=0.11$ use $1.5-0.5t\ge0.60$ and complete the square to get
+$0.11+av^2-a^2v^2/0.1802$. At $\xi=0.34$ use $t\le1.80$ to get
+$0.34+a(v-1.80)_+^2$. Thus $\underline h_z(x)>-0.01$. All four bounds increase for $v\ge3.50$
+and exceed $0.34$ at $3.50$ and $0.48$ at $4$.
+
+\subsection{Integer bounds for the Bellman comparison}\label{sup:arithmetic}
+As in Section~\extref{sec:localization}, use one uniform draw to
+round all site positions to a grid of step $\eta=1/20$. This
+changes each spacing by less than $\eta$ and gives at most two
+possible rounded spacings. Round the risk bounds independently,
+preserving the mean in both operations. A vertex $(i,n)$ records
+the position $i\eta$, $|i|\le480$, and a label $n$ specifying
+the type and rounded risk bound $\widehat\xi$. For Type~1,
+$200\widehat\xi=n$ for $0\le n\le24$. For Type~2, the labels
+$25$--$37$ correspond to $200\widehat\xi=22,26,\ldots,66,68$.
+The minimum spacing is $72$ grid steps for two Type~2 sites
+and $84$ otherwise. The vertex weight is the Gaussian mass
+within distance $3.53-7\widehat\xi$ of $i\eta$ for Type~1 and
+$2.80-7\widehat\xi$ for Type~2.
+
+For the numerical bounds we round down, storing vertex weights,
+local costs and integrals of linear basis functions against $G$
+in units of $1/M_{\mathrm{scale}}$, where $M_{\mathrm{scale}}=2\times10^9$.
+Products and path costs use units of $M_{\mathrm{scale}}^{-2}$.
+Appendix~\extref{sec:graph-application} assigns site nodes to vertices,
+interior nodes and overlaps to edges, and exterior nodes to the ends.
+For a rounded weight $W$ in the original units, subtract two terms
+from the vertex cost, $W\widehat\xi$ and the largest covariance
+correction $|\Delta W\,\Delta\xi|/4$ over adjacent labels of that
+type at the same position.
+
+\paragraph{State costs.}
+With $h_x=1/80$ all rounded sites in $I=[-20,20]$ are nodes.
+The shift $\tau$ is affine on each position cell,
+$0.31+a\eta^2<c=0.34$ and $3.60-\eta>3.50$.
+At a rounded site $z$ put $h=x-z$ and $T=t_{\max}$. The infimum in \exteqref{eq:localsite}
+is $\widehat\xi+\min_{[0,T]}P$, where $P(t)=qt^2-rt^3-vt$,
+$q>rT>0$ and $v=2a|h+\tau(z)|$. Since $P'(0)\le0$, the candidates
+are $T$ and the smaller stationary point
+$u=(q-\sqrt{q^2-3rv})/(3r)$ if present in $[0,T]$.
+Now $P(T)-P(u)=(T-u)^2(q-r(T+2u))$. Thus for
+$w=\min\{T,(q/r-T)/2\}\le q/(3r)$ use $u$ if $v<w(2q-3rw)$
+and $T$ otherwise. An integer square root suffices to round the
+minimum down. Cap $ah^2+\widehat\xi+\min P$ at both $0.31+ah^2$
+and $\bar C=0.48$. The result is $\bar C$ for $|h|\ge4$.
+
+For the gap test, evaluate $R_i$ in Section~\ref{sup:gaps} at the next
+higher risk bound of the same type, or at the current bound if it is
+the largest. This can only reduce the radius. Within each type $b_i$
+is nonincreasing, and it falls from $1.864$ to $1.984-0.13=1.854$
+between types. Thus $R_i$ is nonincreasing in the label.
+For a gap $d$ rounded to $D=m_{\mathrm{step}}\eta$
+with $m_{\mathrm{step}}=j-i$, keep the cap if
+$m_{\mathrm{step}}\le199$ and $D+\eta\le R_i+R_j+5/9$.
+Since $|D-d|<\eta$ and $(2c-\bar C)/0.36=5/9$, the original gap
+was then capped. In each capped gap we sum the smaller local
+bound at each node. In mesh steps from either site, the program verifies
+that its bound is below $0.32$ through offset $15$, nondecreasing
+from $15$ and above $0.32$ from $269$. Since the gap spans at least
+$288$ mesh steps, the first and last $15$ nodes favor the nearer
+site. A binary search locates the change of minimizer between them.
+
+In uncapped gaps include
+$c+a\operatorname{dist}(x,[i\eta+R_i,j\eta-R_j])^2$ in the minimum.
+For $m_{\mathrm{step}}\le199$ we have $D-R_i-R_j>5/9-\eta>0.50$, and
+$D\ge10$ for larger gaps. Since $3.62\le R_i\le5$, within either
+radius the other site is over $4$ away. Outside both radii the
+minimum is $c$, so we can use the exterior costs of
+Appendix~\extref{sec:graph-application}, rounding the distance
+term down on each half-line.
+
+\paragraph{The overlap correction.}
+For a fixed label, the interval mass decreases as its center
+$z\ge0$ increases. By symmetry, multiplying the mass by $e^{z^2/50}$
+gives an increasing function. Thus the adjacent weight ratio in
+either direction is at most
+$e^{24\eta/25}$ before rounding. The smallest integer weight is
+$1\,365$ at $(\pm480,37)$. Thus $e^{0.048}(1+1/1\,365)<1.05$
+allows $\nu=1$ in \exteqref{eq:rounding-moment}.
+
+Measure $y$ from the midpoint of the sites and set $u=y\pm d/2$, with $+$ on
+the left and $-$ on the right. For $\ell=\rho\phi$ or $\phi$, let
+$b=\partial_d\log(d^2\ell(u))$ and bound the second derivative
+between $d$ and $D$ by $\kappa/4$. For \exteqref{eq:damp} we show
+$b^2+2|b|+\kappa\le B^2+2B$ with $B=\psi(d)+|y|/2$ and
+$\psi(d)=\max(1+2/d,d/4-2/d)$. For $\phi$, $\kappa=0$ and $|b|\le B$.
+For $\ell=\rho\phi$ of Type~1,
+\[
+ (\log\ell)'=u(1-2\rho)\quad\text{and}\quad
+ (\log\ell)''=1-2\rho-4u^2\rho(1-\rho)\le1 .
+\]
+The second derivative is nonpositive for $|u|\ge2$, where
+$\rho\ge1/(1+e)>1/4$. For $|u|>\sqrt5$ rounding changes $u$ by
+less than $\eta/2$, so $|u|$ stays above $2$. At the original $u$
+the first derivative lies between $-u$ and zero, giving $\kappa=0$
+and $|b|\le B$ again. For $|u|\le\sqrt5$ take $\kappa=1$.
+Then $|(\log\ell)'|\le\sqrt2$ since, for $\sqrt2\le v=|u|\le\sqrt5$,
+$(v-\sqrt2)e^{5-v^2}\le e^2/(2\sqrt2)<v+\sqrt2$
+by maximizing $t e^{-2\sqrt2 t}$ with $t=v-\sqrt2$.
+Now use $|b|\le2/d+1/\sqrt2$ and $4-(1+1/\sqrt2)^2>1$.
+With $\psi_*=\max_{[D-\eta,D+\eta]}\psi$, the bound
+$B^2+2B\le11(1+\psi_*)^2/10+11y^2/4-1$ permits
+\[
+ M(D,y)=e^{-\alpha-\theta y^2}\quad\text{where}\quad
+ \alpha=\frac{11(1+\psi_*)^2-10}{32\,000}\quad\text{and}\quad
+ \theta=\frac{11}{12\,800}.
+\]
+
+\paragraph{Sampling the overlap.}
+Use $65$ samples for $72\le m_{\mathrm{step}}\le159$ and zero
+as the overlap lower bound for larger gaps. Put $\lambda_1=D/2$,
+$\lambda_2=-D/2$. At endpoint $i$ let $A_i$ be the reciprocal
+of its weight and set $c_i=e^5$ for Type~1 or zero for Type~2.
+Writing $uv/(u+v)=1/(u^{-1}+v^{-1})$ gives the overlap
+integrand up to a constant factor,
+\[
+ K(x)=e^{-(1/2+\theta)x^2}\Big/
+ \sum_{i=1}^2 A_i e^{\lambda_i x}(1+c_i e^{-(x+\lambda_i)^2}).
+\]
+For $z=x+\mathrm{i}s$, $|s|\le1/6$, put $u=x+\lambda_i$,
+$m=c_i e^{-u^2}$ and $t=(|u|-5/3)_+$. Since $|\lambda_i|\le4$,
+the angles $\lambda_i s$ and $(\lambda_i-2u)s$ have moduli at most
+$2/3$ and $11/9+t/3$. Taylor's formula through degree six gives
+$\cos(11/9)>1/3$. Thus the real part of summand $i$ divided by
+$A_i e^{\lambda_i x}$ is at least $7/9+m e^{s^2}(1-t)/3\ge(1+m)/3$,
+since $m e^{s^2}t/3\le e^{5-25/9+1/36}\max_{t\ge0}te^{-10t/3}/3
+=e^{5/4}/10<0.4$. Hence $K$ is analytic in the strip with
+$|K(z)|\le3e^{1/36}K(x)$ and Gaussian decay. At step $1/12$ the
+relative error in Appendix~\extref{sec:graph-application} is at most
+$7/(e^{4\pi}-1)<1/40\,000$.
+
+For $y_n=n/12$, $-32\le n\le32$, the factor $20\,000/20\,001$
+therefore covers the quadrature error. The left sample is
+\[
+ p_n=\left\lfloor\frac{20\,000\,M_{\mathrm{scale}} D^2}{20\,001\cdot12}
+ e^{-\alpha-\theta y_n^2}
+ \frac{\phi(y_n+D/2)}{1+c_1 e^{-(y_n+D/2)^2}}\right\rfloor .
+\]
+For $q_n$ replace $D/2$ by $-D/2$ and $c_1$ by
+$c_2$. With integer weights $w_1,w_2$ the pairwise overlap lower bound is
+\begin{equation}\label{eq:discrete-overlap}
+ \sum_{n=-32}^{32}\left\lfloor\frac{w_1w_2 p_n q_n}{w_1p_n+w_2q_n}\right\rfloor ,
+\end{equation}
+where $0/0=0$. Rounding down preserves the bound by monotonicity
+and homogeneity of $uv/(u+v)$.
+All exponential factors in the samples except $e^{-\alpha}$ are
+integer powers of $r=e^{-1/1\,152\,000\,000}$. For example,
+$e^{-\theta y_n^2}=r^{6\,875n^2}$. For $r$ and $e^{-\alpha}$
+the Taylor sums through degrees six and seven give upper and lower
+bounds, respectively.
+
+\paragraph{Integration against the initial-state distribution.}
+For the standardized state $X/5$ all endpoints and nodes lie on the lattice
+$nh$, $h=1/2\,000$. Since $\phi'(x)=-x\phi(x)$, integrating a
+linear function requires only the Gaussian mass and the endpoint
+densities. With $r_0=r^{144}=e^{-h^2/2}$ we have
+$\phi((n+1)h)/\phi(nh)=r_0^{2n+1}$. For a step of length $b$ add
+$-b^2\Delta\phi'/12+b^4\Delta\phi'''/720$
+to the trapezoidal approximation, with $\Delta$ denoting right
+value minus left value. This rule is exact through degree five.
+Taylor expansion at the left endpoint bounds the error by
+\[
+ b^7\|\phi^{(6)}\|_\infty
+ (1/5040+1/1440+1/1440+1/4320)<273 b^7/480,
+\]
+using $x^{2j}e^{-x^2/2}\le2^j j!$ in the sixth derivative.
+Integration from zero uses steps of $2h$ and a last step of $h$
+for the $800$ odd indices. At most $5\,507$ steps per integral give
+an error below $4\times 10^{-18}$, propagated through differences
+before rounding. At $208$ bits the program gives total nodal weight
+$M_{\mathrm{scale}}W_{\mathrm{tot}}=1\,999\,871\,702$.
+The nodal costs are at least $-0.01$, so taking $q=0.01$ in
+\exteqref{eq:rounding-margin} gives $\delta=0.00002720399$ per path.
+
+\subsection{Spacing tests and the cost of a failing path}\label{sup:paths}
+A passing path starts below index $-150$ and ends above $150$.
+The empty path fails. Consider each edge $(i,n)\to(j,m)$ and its
+reflection $(-j,m)\to(-i,n)$. In each orientation with $i\le150$
+and $j\ge0$, the gap $j-i$ and arrival label $m$ must satisfy
+\begin{equation}\label{eq:passing}
+\begin{array}{c|c@{\quad}c|c}
+ \text{left index}&\text{allowed }j-i&
+ \text{left index}&\text{largest allowed }m\\\midrule
+ i\le0&123\text{--}137&i\le95&24\\
+ 0<i\le120&123\text{--}143&95<i\le120&25\\
+ 120<i\le150&117\text{--}150&120<i\le150&27
+\end{array}
+\end{equation}
+An edge with $i\le0\le j$ is tested both ways, so both labels
+must be at most $24$.
+
+\paragraph{One forward sweep.}
+Reflection $v=(j,m)\mapsto\bar v=(-j,m)$ preserves all integer
+costs, including the covariance correction, since the state
+weights are even and the shifts odd. Thus
+$V^{\mathrm{back}}(v)=V^{\mathrm{fwd}}(\bar v)$ and
+\exteqref{eq:bellman} gives the least unadjusted cost through $u\to v$,
+\begin{equation}\label{eq:edge-minimum}
+ V^{\mathrm{fwd}}(u)+c_{\mathrm{edge}}(u,v)+V^{\mathrm{fwd}}(\bar v).
+\end{equation}
+The first term includes the cost at $u$ and the last includes
+the cost at $v$. For $j>0$ the sweep has already reached $\bar v$.
+Reflection covers edges ending at or below zero. Let
+$J_{\min}(j)=\min_{v=(j,m)}\{V^{\mathrm{fwd}}(v)+c_{\mathrm{right}}(v)\}$
+be the least cost of ending at $j$. By symmetry the least cost of
+failing the endpoint condition is
+$\min\{C_\varnothing,\min_{j\le150}J_{\min}(j)\}$.
+
+\paragraph{Gaps of at least 160 steps.}
+For gaps of at least $160$ steps the overlap lower bound is zero.
+Any such gap subject to \eqref{eq:passing} fails the spacing test,
+whose largest permitted value is $150$ steps.
+Beyond $199$ steps every gap is uncapped, so minimizing
+\eqref{eq:edge-minimum} over the labels gives
+$J_{\min}(i)+J_{\min}(-j)-C_\varnothing$ by
+Appendix~\extref{sec:graph-application}. At $160$--$199$ steps,
+$D\ge8$ makes the two reductions from $\bar C$ in a capped gap
+disjoint. For each arrival label, the radii are nonincreasing
+in the departure label. Minimize separately over the initial
+segment giving capped gaps and the rest using exterior costs.
+
+\paragraph{Shorter gaps.}
+Fix positions and types. A rectangle of label pairs is the product
+of two intervals of labels, one at each endpoint. To test it at
+once, bound the edge cost below by a sum of two terms, one per label.
+Round the extreme ratios $w_1/w_2$
+outward to $2^b\ell/32$ ($32\le\ell\le64$, $b\ge0$ integers)
+or their reciprocals. Evaluate \eqref{eq:discrete-overlap} at
+integer weight pairs on the two bounding rays. Before flooring,
+the sum is concave and homogeneous since
+$uv/(u+v)=\min_t\{u(1-t)^2+vt^2\}$. Thus the linear form matching
+the two integer values bounds the unrounded sum below between
+the rays. Round its coefficients down and subtract $65$, one unit
+per sample, to allow for rounding at the actual weights.
+To separate the two local costs $p,q$ in a capped gap use
+$\min(p,q)\ge\lambda-(\lambda-p)_+-(\lambda-q)_+$
+with $\lambda\in\{0.32,0.33,\ldots,0.48\}$. Summing each positive
+part over the entire half-line toward the other site can only lower
+the bound. For uncapped gaps the exterior costs already separate.
+Check both bounds if the rectangle contains both kinds of gap.
+
+\paragraph{When to skip a rectangle.}
+Let $V_{\mathrm{in}}(v)$ be the least cost found so far of
+reaching $v$, before adding $c_{\mathrm{node}}(v)$. For a failing
+edge, take $T$ to be the least unadjusted path cost found so far
+through any failing edge of at most $199$ steps. For other edges
+use the applicable threshold in \eqref{eq:edge-thresholds} plus
+$\delta$, scaled by $M_{\mathrm{scale}}^2$ in integer units.
+Failing edges need no separate threshold test since their final
+adjusted minimum exceeds the largest threshold, $0.167030$.
+By \eqref{eq:edge-minimum}, we can skip an edge without missing a
+lower cost at $v$ or a complete path of cost below $T$ if
+\[
+ V^{\mathrm{fwd}}(u)+c_{\mathrm{edge}}(u,v)
+ \ge\max\{V_{\mathrm{in}}(v),\,T-V^{\mathrm{fwd}}(\bar v)\},
+\]
+omitting the second term when no test applies. For fixed positions
+and types, only the arrival label can affect the choice of $T$.
+Subtract the right side from the lower bound on the left
+and minimize separately over the two labels. If the sum is
+nonnegative the program skips the rectangle, since the right
+side can only decrease. Otherwise it subdivides, evaluating
+individual pairs exactly.
+
+\paragraph{The two minima.}
+Divide the integer costs by $M_{\mathrm{scale}}^2$ and subtract
+$\delta$ once per path. The first row gives the minimum $M$ over
+all paths. The least of the last three costs is $J_{\mathrm{fail}}$.
+The transition counts appear in \texttt{Verification.txt}.
+\[
+\begin{array}{lr}
+ \text{all paths}&M=0.1665333834297198835\\
+ \text{failure of endpoint condition}&0.16760189757844991725\\
+ \text{tested gap over 199 steps}&0.16730403489807779975\\
+ \text{failure on a tested gap of at most 199 steps}&J_{\mathrm{fail}}=0.1670340399629289185 .
+\end{array}
+\]
+
+\subsection{From rounded spacings to centers, jumps and crossings}\label{sup:spacing}
+Let $g$ be the fitted estimator for $V$ and suppose
+$J(V,g)<J_{\mathrm{fail}}$. By \exteqref{eq:path-probability} the
+probability of passing is positive and exceeds $0.2231$ if
+$J(V,g)\le U_0$. Fix a passing draw as in
+Theorem~\extref{thm:path-localization}. Across zero the theorem
+gives a center spacing in $(6.10,7)$. For centers on the same
+side, reflect if necessary so the indices increase outward.
+If the inner center lies in $[0,h]$, its rounded index $i$ is at
+most $20h$ since $h$ is a grid point. By \eqref{eq:passing} and
+the rounding error of less than $1/20$, the original site gap
+lies in $(6.10,7.20)$ for $h=4.75,6$ and in $(5.80,7.55)$ for
+$h=7.50$. Since $|m-z|\le2|\tau(z)|/19\le |z|/76$, returning to
+the centers subtracts at most $h/76$ at the inner site and adds
+at most $2.8/19$ at the outer site. This gives the spacings in
+\exteqref{eq:center-spacing}.
+
+To recover the risks, first take any center of modulus at most
+$10.90$. Its outward index $j$ lies in $[0,218]$ and its predecessor
+has $i\le j-72\le146$. If $i>95$, then \eqref{eq:passing} gives
+$j\ge\min(96+123,121+117)>218$. Thus the label is at most $24$,
+the site is of Type~1 and the risk at the center is at most $0.11$.
+This covers every inner center. For the outer center the label
+limits $24,25,27$ give risks at most $0.11,0.13,0.17$, respectively,
+since a Type~2 risk can round down by one level. For the first center
+outside $[-7.50,7.50]$, the preceding center lies inside, so $i\le150$.
+If the exterior center has modulus at most $11.85$, then $j\le237$,
+forcing $i\le120$ since $121+117=238$. Its label is therefore at
+most $25$ and its risk at most $0.13$.
+
+\paragraph{Averaging over the two rounded spacings.}
+For $J(V,g)\le U_0$ we can bound the spacing of the sites more
+sharply by using all draws, including those that fail. Take two
+consecutive centers as in \exteqref{eq:center-spacing} with $h=4.75$
+or $7.50$. Let $d$ be the distance between their sites before rounding.
+The inward shifts and rounding preserve intersection with $[-h,h]$
+since $\pm h$ are grid points. For each such edge, the table gives
+lower bounds on \eqref{eq:edge-minimum} minus $\delta$ in the
+original units. Write $m_{\mathrm{step}}=j-i$.
+\begin{equation}\label{eq:edge-thresholds}
+\begin{array}{c|c|cc}
+ h& j_* & p\ (m_{\mathrm{step}}\le j_*) & q\ (m_{\mathrm{step}}=j_*+1)\\\midrule
+ 4.75&126&0.167030&0.166900\\
+ 7.50&123&0.166934&0.166850
+\end{array}
+\end{equation}
+In either row $q<U_0<p$. If $d/\eta\le j_*$, every draw costs
+at least $p$, contradicting the expected adjusted cost bound
+$\int_I H\,dG\le U_0$ in Appendix~\extref{sec:graph-application}.
+For $j_*<d/\eta<j_*+1$ the larger spacing occurs with probability
+$d/\eta-j_*$. The expected adjusted cost is at least
+$p-(d/\eta-j_*)(p-q)$, giving
+\begin{equation}\label{eq:mean-gap}
+ d/\eta\ge j_*+(p-U_0)/(p-q).
+\end{equation}
+This also holds for $d/\eta\ge j_*+1$. Thus the site spacing
+exceeds $6.341$ for $h=4.75$ and $6.156$ for $h=7.50$.
+
+\paragraph{One estimator for all the sites.}
+The spacing bound $s=6.156$ also limits the extra risk of using
+a common estimator. Consider a finite list of sites at least $s$ apart,
+with one estimator for each adjacent pair. Suppose the weighted
+risks of the estimators involving site $i$ sum to at most $\xi_i$
+at that site. We show that one estimator can meet all the
+bounds $\xi_i+10^{-7}$. Fix a probability vector $w$ and apply
+Theorem~\extref{thm:neighbors} at each observation $y$ to the
+targets $z_i$ with weights $w_i\rho_i(y)\phi(y-z_i)$, where
+$\rho_i(y)$ is the observation weight in Section~\extref{sec:continuum}.
+This decomposes the minimum weighted error into terms $\Gamma_{ij}$
+for each pair. For adjacent sites $\Gamma_{i,i+1}$ is exactly the
+minimum for that pair.
+Evaluating at the given estimators therefore bounds the sum
+of the adjacent integrals by $\sum_i w_i\xi_i$.
+
+For a nonadjacent pair at distance $D$, omit the intervening
+weights in the denominator of the bound on $\Gamma_{ij}$ and use
+$\rho_i,\rho_j\le1$. After translating the sites to $0,D$,
+Lemma~\extref{lem:point-addition} with $\alpha=1/2$ and masses
+$w_i\delta_0,w_j\delta_D$ gives
+$\int\Gamma_{ij}\le\sqrt{\pi w_iw_j/2}\,D e^{-D^2/8}$.
+If either weight vanishes the term is zero. Since $D e^{-D^2/8}$
+decreases for $D>2$ and $\sum_i\sqrt{w_iw_{i+q}}\le1$, the
+nonadjacent terms contribute at most
+\[
+ \sqrt{\pi/2}\sum_{q\ge2} qs\,e^{-(qs)^2/8}
+ \le\frac{\sqrt{2\pi}\,s e^{-s^2/2}}{1-(3/2)e^{-5s^2/8}}<10^{-7}.
+\]
+Thus the minimum weighted risk is at most $\sum_i w_i(\xi_i+10^{-7})$
+for every $w$, and Lemma~\extref{lem:project-binary} gives the
+common estimator.
+
+\paragraph{Jump sizes at a minimizer.}
+To bound a jump of an optimal sender $S$, we need the spacing
+of the mean actions on adjacent branches. This step uses the
+continuation and cost estimates of Sections~\ref{sup:continuation}
+and~\ref{sup:costs}. At a switch $x_{\mathrm{sw}}$ between retained
+branches, Theorem~\extref{thm:spacing-surplus} gives a spacing
+$d>6.4$ between the means. Let $\bar x_-,\bar x_+$ be the
+conditional means of $X$ on the two branches.
+Proposition~\extref{prop:retain} and Lemma~\extref{lem:slope-separated}
+give $S'<0.047$. Averaging from the switch on each side gives
+\[
+ S(x_{\mathrm{sw}}+)-S(x_{\mathrm{sw}}-)
+ \ge d-0.047(\bar x_+-\bar x_-).
+\]
+Extending both intervals away from the switch to their maximum
+length $w=8.76$ can only increase $\bar x_+-\bar x_-$. Thus it is
+at most $\mu(x_{\mathrm{sw}})-\mu(x_{\mathrm{sw}}-w)$, where
+$\mu(t)=\E[X\mid t\le X\le t+w]$. This difference is even and
+increases for $x_{\mathrm{sw}}\ge0$. Indeed, translating to
+$[0,w]$ and differentiating gives
+$\mu'(t)=1-\Var(X\mid t\le X\le t+w)/25$, and the variance decreases
+with $|t+w/2|$ by Lemma~\extref{lem:tilted-tail}. Since
+$|x_{\mathrm{sw}}|\le21.81$ by \exteqref{eq:recon-33}, it suffices
+to bound $\mu(21.81)-\mu(13.05)$. Integrating $x\gamma(x)=-25\gamma'(x)$ gives
+\[
+ \mu(t)=\frac{5(1-r)}{I_0(t/5)-r I_0((t+w)/5)}
+ \quad\text{where}\quad r=e^{-w(2t+w)/50}.
+\]
+Using $I_{10},I_{11}>0$ in the recurrence of Section~\ref{sup:binary}
+gives $\mu(21.81)<22.859$ and $\mu(13.05)>14.604$, a difference below $8.26$.
+Thus every jump between retained branches exceeds $6.4-0.047(8.26)>6.01$.
+
+\paragraph{Crossings for policies of cost at most $U_0$.}
+For any such policy $(V,\tilde g)$, fit $g$ to $V$ and let $S$
+minimize the stage cost at each state. We compare $V$ with $S(X)$
+at the three or four central switches of $S$. Here the spacing
+of the risk centers gives a lower bound on each jump. At each switch $x_j$ write
+$\Delta_j=S(x_j+)-S(x_j-)$. The adjacent centers are more than $6.156-7.50/76$ apart by \eqref{eq:mean-gap}
+and the shift bound. At least one of them has risk at most $0.11$.
+By Section~\extref{sec:contact-slopes} the distance from this center
+to the switch is at least $0.45$ of the spacing. The displacement of the limiting
+action from that center is at most $0.098$ times this distance.
+At the other center the corresponding factor is $0.133$. Hence
+$\Delta_j>(1-0.098(0.45)-0.133(0.55))(6.156-7.50/76)>5.34$.
+At the two switches flanking a nearest center, both risks are at
+most $0.11$ and the nearest center has modulus below $3.50$,
+so $\Delta_j>0.902(6.341-3.50/76)>5.67$.
+
+Let $m_j$ be the expected fraction of $[S(x_j-),S(x_j+)]$
+between $S(X)$ and $V$. With $\gamma(0)<0.07979$ and the cost
+gap below $0.000013211$ from Section~\ref{sup:gain},
+Section~\extref{sec:final} gives $(\sum_jm_j^2)^{1/2}<0.00321$.
+To bound the sum, Theorem~\extref{thm:mistakes} uses
+$D=\|\sum_j\gamma(x_j+\cdot)\|_\infty$. Each switch lies within
+$0.45$ of the midpoint of its centers by Theorem~\extref{thm:single-switch},
+so consecutive switches are more than $6.156-7.50/76-0.90>5$ apart.
+Pair the first with the third and, if present, the fourth with
+the second. Two such densities at separation at least $10$ sum
+to at most $2\gamma(0)e^{-1/2}$ pointwise. Indeed, reduce their
+separation to $10$ by moving the densities toward the point of evaluation,
+then use $\cosh u\le e^{u^2/2}$ about the midpoint. This bound
+also covers a single density. Hence $D\le4\gamma(0)e^{-1/2}<0.194$
+and $\sum_jm_j\le\sqrt{2D(0.000013211)/(0.04\cdot5.34)}<0.00500$.
+A full crossing contributes a fraction of one, so the union bound gives
+a probability below $0.50\%$ of at least one full crossing.

@@ -1,0 +1,28 @@
+PASS starting with 33 external imports, no project modules loaded
+PASS replay ETrialHints 7
+PASS replay ETrial 12
+PASS replay ETrialCheck 3
+PASS replay ETrialResult 2
+PASS replay EHCBinding 7
+PASS replay EHCBind4 2
+PASS replay EHCBind5 2
+PASS replay EHCBind6 2
+PASS replay EHCActual 6
+PASS replay EBitGeometry 15
+PASS replay EBitOrbit 83
+PASS replay EBitLines 25
+PASS replay EBitChart 78
+PASS replay EBitAtlas 48
+PASS replay EBitAxis0 4
+PASS replay EBitAxis1 4
+PASS replay EBitAxis2 4
+PASS replay EBitAxis3 4
+PASS replay EBitAxes 10
+PASS replay AppendixEStatus 0
+META EBitCells AppendixE.Stager.checkCells._unsafe_rec unsafe=false partial=true
+PASS replay EBitCells 10
+PASS replay EHCApply 3
+PASS replay XReserve 0
+PASS replay XSiteInstance 0
+PASS replay WitsenhausenComplete 0
+PASS kernel replay 25 modules, 331 declarations, 138 theorems, 1 non-theorem helpers skipped by Lean

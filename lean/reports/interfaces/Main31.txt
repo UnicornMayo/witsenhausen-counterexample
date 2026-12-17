@@ -1,0 +1,104 @@
+def MainPaper.Rigid.inverse : ℝ → MeasureTheory.Measure ℝ → ℝ → ℝ :=
+fun a μ s => s + deriv (AppendixA.risk (AppendixF.Mix.g μ)) s / (2 * a)
+structure MainPaper.Rigid.Stationary (a : ℝ) (P : MeasureTheory.Measure (ℝ × ℝ)) : Prop
+number of parameters: 2
+fields:
+  MainPaper.Rigid.Stationary.pos : 0 < a
+  MainPaper.Rigid.Stationary.moment : MeasureTheory.Integrable (fun v => v ^ 2) P.snd
+  MainPaper.Rigid.Stationary.relation : ∀ᵐ (p : ℝ × ℝ) ∂P, p.1 = MainPaper.Rigid.inverse a P.snd p.2
+constructor:
+  MainPaper.Rigid.Stationary.mk {a : ℝ} {P : MeasureTheory.Measure (ℝ × ℝ)} (pos : 0 < a)
+    (moment : MeasureTheory.Integrable (fun v => v ^ 2) P.snd)
+    (relation : ∀ᵐ (p : ℝ × ℝ) ∂P, p.1 = MainPaper.Rigid.inverse a P.snd p.2) : MainPaper.Rigid.Stationary a P
+structure MainPaper.Rigid.Sender (a : ℝ) (G : MeasureTheory.Measure ℝ) (S : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  MainPaper.Rigid.Sender.pos : 0 < a
+  MainPaper.Rigid.Sender.meas : Measurable S
+  MainPaper.Rigid.Sender.moment : MeasureTheory.Integrable (fun x => S x ^ 2) G
+  MainPaper.Rigid.Sender.relation : ∀ᵐ (x : ℝ) ∂G, x = MainPaper.Rigid.inverse a (MeasureTheory.Measure.map S G) (S x)
+constructor:
+  MainPaper.Rigid.Sender.mk {a : ℝ} {G : MeasureTheory.Measure ℝ} {S : ℝ → ℝ} (pos : 0 < a) (meas : Measurable S)
+    (moment : MeasureTheory.Integrable (fun x => S x ^ 2) G)
+    (relation : ∀ᵐ (x : ℝ) ∂G, x = MainPaper.Rigid.inverse a (MeasureTheory.Measure.map S G) (S x)) :
+    MainPaper.Rigid.Sender a G S
+def MainPaper.Rigid.law : MeasureTheory.Measure ℝ → (ℝ → ℝ) → MeasureTheory.Measure (ℝ × ℝ) :=
+fun G S => MeasureTheory.Measure.map (fun x => (x, S x)) G
+MainPaper.Rigid.entire_derivative {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ] :
+  ∃ f, Differentiable ℂ f ∧ ∀ (s : ℝ), f ↑s = ↑(deriv (AppendixA.risk (AppendixF.Mix.g μ)) s)
+'MainPaper.Rigid.entire_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.entire_inverse (a : ℝ) (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ] :
+  ∃ f, Differentiable ℂ f ∧ ∀ (s : ℝ), f ↑s = ↑(MainPaper.Rigid.inverse a μ s)
+'MainPaper.Rigid.entire_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.Stationary.action_diffuse {a : ℝ} {P : MeasureTheory.Measure (ℝ × ℝ)}
+  (h : MainPaper.Rigid.Stationary a P) [MeasureTheory.NullSingletonClass P.fst] : MeasureTheory.NullSingletonClass P.snd
+'MainPaper.Rigid.Stationary.action_diffuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.translation_zero {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure μ]
+  (hm : MeasureTheory.Integrable (fun x => x ^ 2) μ) :
+  MeasureTheory.Integrable (deriv (AppendixA.risk (AppendixF.Mix.g μ))) μ ∧
+    ∫ (s : ℝ), deriv (AppendixA.risk (AppendixF.Mix.g μ)) s ∂μ = 0
+'MainPaper.Rigid.translation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.Stationary.means {a : ℝ} {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  (h : MainPaper.Rigid.Stationary a P) :
+  MeasureTheory.Integrable Prod.fst P ∧
+    MeasureTheory.Integrable Prod.snd P ∧ ∫ (p : ℝ × ℝ), p.2 ∂P = ∫ (p : ℝ × ℝ), p.1 ∂P
+'MainPaper.Rigid.Stationary.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.Sender.threshold {a : ℝ} {G : MeasureTheory.Measure ℝ} {S : ℝ → ℝ}
+  [MeasureTheory.IsProbabilityMeasure G] (h : MainPaper.Rigid.Sender a G S) (t : ℝ) :
+  2 * a * ∫ (x : ℝ) in Set.Ioi t, S x - x ∂G =
+      -∫ (x : ℝ) in Set.Ioi t, deriv (AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G))) (S x) ∂G ∧
+    -∫ (x : ℝ) in Set.Ioi t, deriv (AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G))) (S x) ∂G =
+      ∫ (v : ℝ),
+        deriv (AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)))
+          v ∂MeasureTheory.Measure.map S (G.restrict (Set.Iic t))
+'MainPaper.Rigid.Sender.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.sender_of_best {a : ℝ} {G : MeasureTheory.Measure ℝ} {S : ℝ → ℝ} [MeasureTheory.IsProbabilityMeasure G]
+  (ha : 0 < a) (hs : Measurable S) (hm : MeasureTheory.Integrable (fun x => S x ^ 2) G)
+  (hb :
+    ∀ᵐ (x : ℝ) ∂G,
+      ∀ (v : ℝ),
+        a * (S x - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) (S x) ≤
+          a * (v - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) v) :
+  MainPaper.Rigid.Sender a G S
+'MainPaper.Rigid.sender_of_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.sender_of_policy {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure G] {a : ℝ}
+  {S : ℝ → ℝ} (P : MainPaper.Carry.Policy G a S) : MainPaper.Rigid.Sender a G S
+'MainPaper.Rigid.sender_of_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.same_inverse {P Q R : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P] {a : ℝ}
+  [MeasureTheory.IsProbabilityMeasure Q] [MeasureTheory.NullSingletonClass P.fst] (hp : MainPaper.Rigid.Stationary a P)
+  (hq : MainPaper.Rigid.Stationary a Q) (hr : R ≠ 0) (h₁ : R ≤ P) (h₂ : R ≤ Q) :
+  MainPaper.Rigid.inverse a P.snd = MainPaper.Rigid.inverse a Q.snd
+'MainPaper.Rigid.same_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.joint_identification {P Q R : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  {a : ℝ} [MeasureTheory.IsProbabilityMeasure Q] [MeasureTheory.NullSingletonClass P.fst]
+  (hp : MainPaper.Rigid.Stationary a P) (hq : MainPaper.Rigid.Stationary a Q) (hr : R ≠ 0) (h₁ : R ≤ P) (h₂ : R ≤ Q) :
+  P = Q
+'MainPaper.Rigid.joint_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.policy_identification {G : MeasureTheory.Measure ℝ} {S T : ℝ → ℝ} {a : ℝ}
+  [MeasureTheory.IsProbabilityMeasure G] [MeasureTheory.NullSingletonClass G] (hs : MainPaper.Rigid.Sender a G S)
+  (ht : MainPaper.Rigid.Sender a G T) (h : 0 < G {x | S x = T x}) : S =ᵐ[G] T
+'MainPaper.Rigid.policy_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.polynomial_identification {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  {a : ℝ} [MeasureTheory.NullSingletonClass P.fst] (hp : MainPaper.Rigid.Stationary a P) (q : Polynomial ℝ)
+  (hq : 0 < P {p | p.2 = Polynomial.eval p.1 q}) :
+  q.natDegree = 1 ∧
+    (∃ k b, k ≠ 0 ∧ ∀ (x : ℝ), Polynomial.eval x q = k * x + b) ∧ ∀ᵐ (p : ℝ × ℝ) ∂P, p.2 = Polynomial.eval p.1 q
+'MainPaper.Rigid.polynomial_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.affine_identification {G : MeasureTheory.Measure ℝ} {S : ℝ → ℝ} {a : ℝ}
+  [MeasureTheory.IsProbabilityMeasure G] [MeasureTheory.NullSingletonClass G] (hs : MainPaper.Rigid.Sender a G S)
+  (q : Polynomial ℝ) (h : 0 < G {x | S x = Polynomial.eval x q}) :
+  q.natDegree = 1 ∧ (S =ᵐ[G] fun x => Polynomial.eval x q) ∧ ∃ k b, k ≠ 0 ∧ ∀ᵐ (x : ℝ) ∂G, S x = k * x + b
+'MainPaper.Rigid.affine_identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Rigid.rigidity (a : ℝ) :
+  (∀ (P Q : MeasureTheory.Measure (ℝ × ℝ)) [MeasureTheory.IsProbabilityMeasure P] [MeasureTheory.IsProbabilityMeasure Q]
+      [MeasureTheory.NullSingletonClass P.fst] [MeasureTheory.NullSingletonClass Q.fst],
+      MainPaper.Rigid.Stationary a P →
+        MainPaper.Rigid.Stationary a Q → ∀ (R : MeasureTheory.Measure (ℝ × ℝ)), R ≠ 0 → R ≤ P → R ≤ Q → P = Q) ∧
+    ∀ (G : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure G] [MeasureTheory.NullSingletonClass G]
+      (S : ℝ → ℝ),
+      MainPaper.Rigid.Sender a G S →
+        (∀ (T : ℝ → ℝ), MainPaper.Rigid.Sender a G T → 0 < G {x | S x = T x} → S =ᵐ[G] T) ∧
+          ∀ (q : Polynomial ℝ),
+            0 < G {x | S x = Polynomial.eval x q} →
+              q.natDegree = 1 ∧ (S =ᵐ[G] fun x => Polynomial.eval x q) ∧ ∃ k b, k ≠ 0 ∧ ∀ᵐ (x : ℝ) ∂G, S x = k * x + b
+'MainPaper.Rigid.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]

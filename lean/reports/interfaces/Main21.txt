@@ -1,0 +1,68 @@
+def MainPaper.Ordered.R : (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun w g i j => MainPaper.Ordered.best w g (Finset.Ico i j)
+def MainPaper.Ordered.Γ : (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun w g i j =>
+  MainPaper.Ordered.R w g i (j + 1) - MainPaper.Ordered.R w g i j -
+    (MainPaper.Ordered.R w g (i + 1) (j + 1) - MainPaper.Ordered.R w g (i + 1) j)
+def MainPaper.Ordered.Asc : (ℕ → ℝ) → ℕ → Prop :=
+fun g n => ∀ (l r : ℕ), l ≤ r → r < n → g l ≤ g r
+def MainPaper.Ordered.Attained : (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℕ → ℕ → Prop :=
+fun w g n i j =>
+  ∃ f,
+    MainPaper.Ordered.Asc f n ∧
+      (∀ (k : ℕ), k ≤ i ∨ j ≤ k → f k = g k) ∧ MainPaper.Ordered.Γ w f i j = MainPaper.Ordered.ceiling w g i j
+def MainPaper.Ordered.ceiling : (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+fun w g i j => MainPaper.Ordered.cap (w i) (MainPaper.Ordered.mass w (Finset.Ico (i + 1) j)) (w j) (g i) (g j)
+def MainPaper.Ordered.cap : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun u m v x y => u * v * (y - x) ^ 2 / (u + v + 2 * m)
+def MainPaper.Ordered.penalty : MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → ℝ :=
+fun μ ν =>
+  ∫ (y : ℝ),
+    AppendixF.Mix.p μ y * AppendixF.Mix.p ν y / (AppendixF.Mix.p μ y + AppendixF.Mix.p ν y) *
+      (AppendixF.Mix.g μ y - AppendixF.Mix.g ν y) ^ 2
+MainPaper.Ordered.neighbors {n : ℕ} {w g : ℕ → ℝ} (hw : ∀ i < n, 0 ≤ w i) (hg : MainPaper.Ordered.Asc g n) :
+  (∀ (l r : ℕ),
+      r ≤ n → IsLeast (Set.range (MainPaper.Ordered.loss w g (Finset.Ico l r))) (MainPaper.Ordered.R w g l r)) ∧
+    MainPaper.Ordered.best w g (Finset.range n) =
+        ∑ j ∈ Finset.range n, ∑ i ∈ Finset.range j, MainPaper.Ordered.Γ w g i j ∧
+      ∀ (i j : ℕ),
+        i < j →
+          j < n →
+            0 ≤ MainPaper.Ordered.Γ w g i j ∧
+              MainPaper.Ordered.Γ w g i j ≤ MainPaper.Ordered.ceiling w g i j ∧
+                MainPaper.Ordered.Attained w g n i j ∧
+                  (j = i + 1 → MainPaper.Ordered.Γ w g i j = MainPaper.Ordered.ceiling w g i j)
+'MainPaper.Ordered.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Ordered.minimum (w g : ℕ → ℝ) (hw : ∀ (i : ℕ), 0 ≤ w i) (s : Finset ℕ) :
+  IsLeast (Set.range (MainPaper.Ordered.loss w g s)) (MainPaper.Ordered.best w g s)
+'MainPaper.Ordered.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Ordered.form_deficit {u m v : ℝ} (hu : 0 ≤ u) (hm : 0 < m) (hv : 0 ≤ v) (x h y : ℝ) :
+  MainPaper.Ordered.cap u m v x y - MainPaper.Ordered.form u m v x h y =
+    u * v * m / ((u + m + v) * (u + m) * (m + v) * (u + v + 2 * m)) * ((m + v) * (h - x) - (u + m) * (y - h)) ^ 2
+'MainPaper.Ordered.form_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Ordered.adjacent {w : ℕ → ℝ} (hw : ∀ (k : ℕ), 0 ≤ w k) (g : ℕ → ℝ) (i : ℕ) :
+  MainPaper.Ordered.Γ w g i (i + 1) = w i * w (i + 1) * (g (i + 1) - g i) ^ 2 / (w i + w (i + 1))
+'MainPaper.Ordered.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Ordered.ordered_supports_iff (μ : ℕ → MeasureTheory.Measure ℝ) (n : ℕ) :
+  MainPaper.Ordered.OrderedSupports μ n ↔ ∀ (i : ℕ), i + 1 < n → ⨆ x ∈ (μ i).support, ↑x ≤ ⨅ y ∈ (μ (i + 1)).support, ↑y
+'MainPaper.Ordered.ordered_supports_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Ordered.integrated {μ : ℕ → MeasureTheory.Measure ℝ} {n : ℕ}
+  (hf : ∀ i < n, MeasureTheory.IsFiniteMeasure (μ i)) (hp : ∀ i < n, μ i ≠ 0)
+  (h₂ : ∀ i < n, MeasureTheory.Integrable (fun x => x ^ 2) (μ i)) (hn : 0 < n) :
+  MainPaper.Ordered.GaRisk (∑ i ∈ Finset.range n, μ i) - ∑ i ∈ Finset.range n, MainPaper.Ordered.GaRisk (μ i) =
+    ∑ i ∈ Finset.range (n - 1), MainPaper.Ordered.penalty (μ i) (μ (i + 1)) +
+      ∑ j ∈ Finset.range (n - 1), ∑ i ∈ Finset.range j, ∫ (y : ℝ), MainPaper.Ordered.increment μ i (j + 1) y
+'MainPaper.Ordered.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Ordered.increment_nonneg {μ : ℕ → MeasureTheory.Measure ℝ} {n : ℕ}
+  (hf : ∀ i < n, MeasureTheory.IsFiniteMeasure (μ i)) (hp : ∀ i < n, μ i ≠ 0)
+  (hs : MainPaper.Ordered.OrderedSupports μ n) {i j : ℕ} (hi : i < j) (hj : j < n) (y : ℝ) :
+  0 ≤ MainPaper.Ordered.increment μ i j y
+'MainPaper.Ordered.increment_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Ordered.adjacent_lower {μ : ℕ → MeasureTheory.Measure ℝ} {n : ℕ}
+  (hf : ∀ i < n, MeasureTheory.IsFiniteMeasure (μ i)) (hp : ∀ i < n, μ i ≠ 0)
+  (h₂ : ∀ i < n, MeasureTheory.Integrable (fun x => x ^ 2) (μ i)) (hn : 0 < n)
+  (hs : MainPaper.Ordered.OrderedSupports μ n) :
+  ∑ i ∈ Finset.range n, MainPaper.Ordered.GaRisk (μ i) +
+      ∑ i ∈ Finset.range (n - 1), MainPaper.Ordered.penalty (μ i) (μ (i + 1)) ≤
+    MainPaper.Ordered.GaRisk (∑ i ∈ Finset.range n, μ i)
+'MainPaper.Ordered.adjacent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

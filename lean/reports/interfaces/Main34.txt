@@ -1,0 +1,233 @@
+structure MainPaper.Carry.Policy (G : MeasureTheory.Measure ℝ) (a : ℝ) (S : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  MainPaper.Carry.Policy.pos : 0 < a
+  MainPaper.Carry.Policy.state : MeasureTheory.MemLp id 2 G
+  MainPaper.Carry.Policy.signal : MeasureTheory.MemLp S 2 G
+  MainPaper.Carry.Policy.right : ∀ (x : ℝ), ContinuousWithinAt S (Set.Ici x) x
+  MainPaper.Carry.Policy.best : ∀ (x t : ℝ),
+      a * (S x - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) (S x) ≤
+        a * (t - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) t
+constructor:
+  MainPaper.Carry.Policy.mk {G : MeasureTheory.Measure ℝ} {a : ℝ} {S : ℝ → ℝ} (pos : 0 < a)
+    (state : MeasureTheory.MemLp id 2 G) (signal : MeasureTheory.MemLp S 2 G)
+    (right : ∀ (x : ℝ), ContinuousWithinAt S (Set.Ici x) x)
+    (best :
+      ∀ (x t : ℝ),
+        a * (S x - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) (S x) ≤
+          a * (t - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) t) :
+    MainPaper.Carry.Policy G a S
+def MainPaper.Strict.Optimal : ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ) → Prop :=
+fun a G S =>
+  ∀ (V : ℝ → ℝ),
+    Measurable V → MeasureTheory.MemLp V 2 G → MainPaper.Scalar.fittedCost a G S ≤ MainPaper.Scalar.fittedCost a G V
+def MainPaper.Response.Minimum : ℝ → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun a e x s => ∀ (t : ℝ), a * (s - x) ^ 2 + e s ≤ a * (t - x) ^ 2 + e t
+def MainPaper.Response.fitted : MeasureTheory.Measure ℝ → ℝ → ℝ :=
+fun μ => AppendixA.risk (AppendixF.Mix.g μ)
+def MainPaper.Response.window : ℝ → ℝ → ℝ → Set ℝ :=
+fun u z ε => Set.Ioo (min u (u + ε * z)) (max u (u + ε * z))
+def MainPaper.Response.side : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ :=
+fun T u z ε => if 0 < ε * z then Function.leftLim T u else T u
+def MainPaper.Response.moved : {ι : Type} → [Fintype ι] → (ℝ → ℝ) → (ι → ℝ) → (ι → ℝ) → ℝ → ℝ → ℝ :=
+fun {ι} [Fintype ι] T u z ε t =>
+  T t +
+    ∑ i, (MainPaper.Response.window (u i) (z i) ε).indicator (fun x => MainPaper.Response.side T (u i) (z i) ε - T x) t
+def MainPaper.Response.law : {ι : Type} → [Fintype ι] → (ℝ → ℝ) → (ι → ℝ) → (ι → ℝ) → ℝ → MeasureTheory.Measure ℝ :=
+fun {ι} [Fintype ι] T u z ε => MeasureTheory.Measure.map (MainPaper.Response.moved T u z ε) MainPaper.Carry.R
+def MainPaper.Response.assignment : {G : MeasureTheory.Measure ℝ} →
+  {ι : Type} → [Fintype ι] → MainPaper.Carry.Quantile G → (ℝ → ℝ) → (ι → ℝ) → (ι → ℝ) → ℝ → ℝ → ℝ :=
+fun {G} {ι} [Fintype ι] _q T u z ε => MainPaper.Response.moved T u z ε ∘ MainPaper.Scalar.rank G
+def MainPaper.Response.d : {ι : Type} → {a : ℝ} → {Q T : ℝ → ℝ} → MainPaper.Strict.Regular Q T a → (ι → ℝ) → ι → ℝ :=
+fun {ι} {a} {Q T} _b u i => a * deriv Q (u i) * (T (u i) - Function.leftLim T (u i))
+def MainPaper.Response.W : {ι : Type} →
+  {a : ℝ} →
+    {Q T : ℝ → ℝ} →
+      MainPaper.Strict.Regular Q T a →
+        (ι → ℝ) → ι → ↥(MainPaper.Strict.Hilb (MeasureTheory.Measure.map T MainPaper.Carry.R)) :=
+fun {ι} {a} {Q T} b u i => MainPaper.Strict.kernel ⋯ (Function.leftLim T (u i)) - MainPaper.Strict.kernel ⋯ (T (u i))
+def MainPaper.Response.Γ : {ι : Type} →
+  {a : ℝ} → {Q T : ℝ → ℝ} → MainPaper.Strict.Regular Q T a → (ι → ℝ) → Matrix ι ι ℝ :=
+fun {ι} {a} {Q T} b u => Matrix.of fun i j => inner ℝ (MainPaper.Response.W b u i) (MainPaper.Response.W b u j)
+def MainPaper.Response.Λ : {ι : Type} →
+  {a : ℝ} → {Q T : ℝ → ℝ} → MainPaper.Strict.Regular Q T a → (ι → ℝ) → [DecidableEq ι] → Matrix ι ι ℝ :=
+fun {ι} {a} {Q T} b u [DecidableEq ι] => Matrix.diagonal (MainPaper.Response.d b u)
+def MainPaper.Response.response : {ι : Type} →
+  {a : ℝ} → {Q T : ℝ → ℝ} → MainPaper.Strict.Regular Q T a → (ι → ℝ) → [Fintype ι] → [DecidableEq ι] → Matrix ι ι ℝ :=
+fun {ι} {a} {Q T} b u [Fintype ι] [DecidableEq ι] => (MainPaper.Response.Λ b u)⁻¹ * MainPaper.Response.Γ b u
+def MainPaper.Response.weightedNorm : {ι : Type} →
+  {a : ℝ} → {Q T : ℝ → ℝ} → MainPaper.Strict.Regular Q T a → (ι → ℝ) → [Fintype ι] → [DecidableEq ι] → (ι → ℝ) → ℝ :=
+fun {ι} {a} {Q T} b u [Fintype ι] [DecidableEq ι] z => √(z ⬝ᵥ (MainPaper.Response.Λ b u).mulVec z)
+def MainPaper.Response.Contraction : {ι : Type} →
+  [Fintype ι] → [DecidableEq ι] → {a : ℝ} → {Q T : ℝ → ℝ} → MainPaper.Strict.Regular Q T a → (ι → ℝ) → Prop :=
+fun {ι} [Fintype ι] [DecidableEq ι] {a} {Q T} b u =>
+  (MainPaper.Response.Γ b u).PosDef ∧
+    (MainPaper.Response.Λ b u - MainPaper.Response.Γ b u).PosDef ∧
+      (∀ z ∈ spectrum ℂ ((MainPaper.Response.response b u).map Complex.ofReal), z.im = 0 ∧ 0 < z.re ∧ z.re < 1) ∧
+        ∃ ρ,
+          0 ≤ ρ ∧
+            ρ < 1 ∧
+              (∀ (z : ι → ℝ), z ⬝ᵥ (MainPaper.Response.Γ b u).mulVec z ≤ ρ * z ⬝ᵥ (MainPaper.Response.Λ b u).mulVec z) ∧
+                (∀ (z : ι → ℝ),
+                    MainPaper.Response.weightedNorm b u ((MainPaper.Response.response b u).mulVec z) ≤
+                      ρ * MainPaper.Response.weightedNorm b u z) ∧
+                  ∀ (z w : ι → ℝ),
+                    MainPaper.Response.weightedNorm b u
+                        ((MainPaper.Response.response b u).mulVec z - (MainPaper.Response.response b u).mulVec w) ≤
+                      ρ * MainPaper.Response.weightedNorm b u (z - w)
+def MainPaper.Response.Crossings : {ι : Type} →
+  MeasureTheory.Measure ℝ → ℝ → (ℝ → ℝ → ℝ) → (ι → ℝ) → (ι → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} G a e mid u direction =>
+  ∃ v,
+    v 0 = u ∧
+      HasDerivAt v direction 0 ∧
+        ∀ᶠ (ε : ℝ) in nhds 0,
+          (∃ V, ∀ (x : ℝ), MainPaper.Response.Minimum a (e ε) x (V x)) ∧
+            (∀ (i : ι), v ε i ∈ MainPaper.Carry.U) ∧
+              ∀ (V : ℝ → ℝ),
+                (∀ (x : ℝ), MainPaper.Response.Minimum a (e ε) x (V x)) →
+                  ∀ (i : ι) (y : ℝ),
+                    Function.leftLim V y < mid i ∧ mid i < Function.rightLim V y ↔ MainPaper.Scalar.rank G y = v ε i
+MainPaper.Response.assignment_exact {G : MeasureTheory.Measure ℝ} {S : ℝ → ℝ} {a : ℝ} {ι : Type} [Fintype ι]
+  (q : MainPaper.Carry.Quantile G) (P : MainPaper.Carry.Policy G a S) {u : ι → ℝ} (hi : Function.Injective u)
+  (hu : ∀ (i : ι), u i ∈ MainPaper.Carry.U) (z : ι → ℝ) :
+  ∀ᶠ (ε : ℝ) in nhds 0,
+    ∀ (x : ℝ),
+      (∀ (i : ι),
+          MainPaper.Scalar.rank G x ∈ MainPaper.Response.window (u i) (z i) ε →
+            MainPaper.Response.assignment q (S ∘ q.Q) u z ε x =
+              if 0 < ε * z i then Function.leftLim S (q.Q (u i)) else Function.rightLim S (q.Q (u i))) ∧
+        ((∀ (i : ι), MainPaper.Scalar.rank G x ∉ MainPaper.Response.window (u i) (z i) ε) →
+          MainPaper.Response.assignment q (S ∘ q.Q) u z ε x = S x)
+'MainPaper.Response.assignment_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.assignment_law {G : MeasureTheory.Measure ℝ} {T : ℝ → ℝ} {a : ℝ} {ι : Type} [Fintype ι]
+  (q : MainPaper.Carry.Quantile G) (b : MainPaper.Strict.Regular q.Q T a) (u z : ι → ℝ) (ε : ℝ) :
+  MeasureTheory.Measure.map (MainPaper.Response.assignment q T u z ε) G = MainPaper.Response.law T u z ε
+'MainPaper.Response.assignment_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.velocity {T F : ℝ → ℝ} {u : ℝ} (hm : MonotoneOn T MainPaper.Carry.U)
+  (hr : ∀ x ∈ MainPaper.Carry.U, ContinuousWithinAt T (Set.Ici x) x) (hu : u ∈ MainPaper.Carry.U) (hc : Continuous F)
+  (hi : MeasureTheory.Integrable (fun x => F (T x)) MainPaper.Carry.R) (z : ℝ) :
+  Filter.Tendsto (fun ε => MainPaper.Response.increment T F u z ε / ε) (nhdsWithin 0 {0}ᶜ)
+    (nhds (z * (F (Function.leftLim T u) - F (T u))))
+'MainPaper.Response.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.derivative_law {ι : Type} [Fintype ι] {a : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  {u : ι → ℝ} (hi : Function.Injective u) (hu : ∀ (i : ι), u i ∈ MainPaper.Carry.U) (z : ι → ℝ) {F : ℝ → ℝ}
+  (hc : Continuous F)
+  (hint : ∀ (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure μ], MeasureTheory.Integrable F μ) :
+  Filter.Tendsto
+    (fun ε =>
+      (∫ (s : ℝ), F s ∂MainPaper.Response.law T u z ε - ∫ (s : ℝ), F s ∂MeasureTheory.Measure.map T MainPaper.Carry.R) /
+        ε)
+    (nhdsWithin 0 {0}ᶜ) (nhds (MainPaper.Response.first T u z F))
+'MainPaper.Response.derivative_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.residual_limit {ι : Type} [Fintype ι] {a : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  {u : ι → ℝ} (hi : Function.Injective u) (hu : ∀ (i : ι), u i ∈ MainPaper.Carry.U) (z : ι → ℝ) (y : ℝ) :
+  Filter.Tendsto
+    (fun ε =>
+      AppendixF.Mix.p (MainPaper.Response.law T u z ε) y *
+          (AppendixF.Mix.g (MainPaper.Response.law T u z ε) y -
+            AppendixF.Mix.g (MeasureTheory.Measure.map T MainPaper.Carry.R) y) /
+        ε)
+    (nhdsWithin 0 {0}ᶜ) (nhds (MainPaper.Response.residual T u z y))
+'MainPaper.Response.residual_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.variation {ι : Type} [Fintype ι] {a : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  {u : ι → ℝ} (hi : Function.Injective u) (hu : ∀ (i : ι), u i ∈ MainPaper.Carry.U) (z : ι → ℝ) :
+  have e := fun ε => MainPaper.Response.fitted (MainPaper.Response.law T u z ε);
+  have D := fun s => -2 * inner ℝ (MainPaper.Strict.kernel ⋯ s) (∑ j, z j • MainPaper.Response.W b u j);
+  (∀ (s : ℝ), Filter.Tendsto (fun p => (e p.1 p.2 - e 0 p.2) / p.1) (nhdsWithin 0 {0}ᶜ ×ˢ nhds s) (nhds (D s))) ∧
+    ∀ (I : Set ℝ), IsCompact I → TendstoUniformlyOn (fun ε s => (e ε s - e 0 s) / ε) D (nhdsWithin 0 {0}ᶜ) I
+'MainPaper.Response.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.switch {a x₀ l r : ℝ} {e : ℝ → ℝ → ℝ} {D : ℝ → ℝ} (ha : 0 < a) (hlr : l < r)
+  (hn : ∀ (ε s : ℝ), 0 ≤ e ε s) (hc : ∀ (ε : ℝ), Continuous (e ε))
+  (hd : ∀ (s : ℝ), Filter.Tendsto (fun p => (e p.1 p.2 - e 0 p.2) / p.1) (nhdsWithin 0 {0}ᶜ ×ˢ nhds s) (nhds (D s)))
+  (hm : ∀ (s : ℝ), MainPaper.Response.Minimum a (e 0) x₀ s ↔ s = l ∨ s = r) :
+  ∃ x,
+    x 0 = x₀ ∧
+      HasDerivAt x ((D r - D l) / (2 * a * (r - l))) 0 ∧
+        ∀ᶠ (ε : ℝ) in nhds 0,
+          ∀ (S : ℝ → ℝ),
+            (∀ (y : ℝ), MainPaper.Response.Minimum a (e ε) y (S y)) →
+              ∀ (y : ℝ), Function.leftLim S y < (l + r) / 2 ∧ (l + r) / 2 < Function.rightLim S y ↔ y = x ε
+'MainPaper.Response.switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.switch_vector {ι : Type} [Fintype ι] [DecidableEq ι] {G : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure G] {γ : ℝ → ℝ} (q : MainPaper.Carry.Quantile G) (hc : Continuous γ)
+  (hp : ∀ (x : ℝ), 0 < γ x) (he : G = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (γ x)) {T : ℝ → ℝ}
+  {a : ℝ} (b : MainPaper.Strict.Regular q.Q T a) (u z : ι → ℝ) (hu : ∀ (i : ι), u i ∈ MainPaper.Carry.U)
+  (hj : ∀ (i : ι), Function.leftLim T (u i) < T (u i)) (e : ℝ → ℝ → ℝ) (hn : ∀ (ε s : ℝ), 0 ≤ e ε s)
+  (hc' : ∀ (ε : ℝ), Continuous (e ε))
+  (hd :
+    ∀ (s : ℝ),
+      Filter.Tendsto (fun p => (e p.1 p.2 - e 0 p.2) / p.1) (nhdsWithin 0 {0}ᶜ ×ˢ nhds s)
+        (nhds (-2 * inner ℝ (MainPaper.Strict.kernel ⋯ s) (∑ j, z j • MainPaper.Response.W b u j))))
+  (hm :
+    ∀ (i : ι) (s : ℝ), MainPaper.Response.Minimum a (e 0) (q.Q (u i)) s ↔ s = Function.leftLim T (u i) ∨ s = T (u i)) :
+  ∃ v,
+    v 0 = u ∧
+      HasDerivAt v ((MainPaper.Response.response b u).mulVec z) 0 ∧
+        ∀ᶠ (ε : ℝ) in nhds 0,
+          (∃ S, ∀ (x : ℝ), MainPaper.Response.Minimum a (e ε) x (S x)) ∧
+            (∀ (i : ι), v ε i ∈ MainPaper.Carry.U) ∧
+              ∀ (S : ℝ → ℝ),
+                (∀ (x : ℝ), MainPaper.Response.Minimum a (e ε) x (S x)) →
+                  ∀ (i : ι) (y : ℝ),
+                    Function.leftLim S y < (Function.leftLim T (u i) + T (u i)) / 2 ∧
+                        (Function.leftLim T (u i) + T (u i)) / 2 < Function.rightLim S y ↔
+                      MainPaper.Scalar.rank G y = v ε i
+'MainPaper.Response.switch_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.lambda_quad {ι : Type} [Fintype ι] {a : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  (u : ι → ℝ) (hi : Function.Injective u) (hu : ∀ (i : ι), u i ∈ MainPaper.Carry.U) [DecidableEq ι] (z : ι → ℝ) :
+  z ⬝ᵥ (MainPaper.Response.Λ b u).mulVec z = ‖MainPaper.Response.spikes b u hu z‖ ^ 2
+'MainPaper.Response.lambda_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.transform_spikes {ι : Type} [Fintype ι] {a : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  {A : MainPaper.Strict.Transform a Q T} (hA : MainPaper.Strict.Realizes A) (u : ι → ℝ)
+  (hu : ∀ (i : ι), u i ∈ MainPaper.Carry.U) (z : ι → ℝ) :
+  A (MainPaper.Response.spikes b u hu z) = ∑ i, z i • MainPaper.Response.W b u i
+'MainPaper.Response.transform_spikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.gamma_quad {ι : Type} {a : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a) (u : ι → ℝ)
+  [Fintype ι] (z : ι → ℝ) : z ⬝ᵥ (MainPaper.Response.Γ b u).mulVec z = ‖∑ i, z i • MainPaper.Response.W b u i‖ ^ 2
+'MainPaper.Response.gamma_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.kernel_combo_ne {ι : Type} [Fintype ι] {μ : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0) (l r : ι → ℝ) (hl : Function.Injective l) (hr : ∀ (i j : ι), l i ≠ r j)
+  {z : ι → ℝ} (hz : z ≠ 0) : ∑ i, z i • (MainPaper.Strict.kernel hp (l i) - MainPaper.Strict.kernel hp (r i)) ≠ 0
+'MainPaper.Response.kernel_combo_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.matrix_result {ι : Type} [Fintype ι] {a : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  {A : MainPaper.Strict.Transform a Q T} (hA : MainPaper.Strict.Realizes A)
+  (hn : ∀ (v : ↥(MainPaper.Strict.Space a Q T)), ‖A v‖ ≤ ‖v‖) (ht : StrictMonoOn T MainPaper.Carry.U) (u : ι → ℝ)
+  (hi : Function.Injective u) (hu : ∀ (i : ι), u i ∈ MainPaper.Carry.U)
+  (hj : ∀ (i : ι), Function.leftLim T (u i) < T (u i)) [DecidableEq ι] :
+  (MainPaper.Response.Γ b u).PosDef ∧
+    (MainPaper.Response.Λ b u - MainPaper.Response.Γ b u).PosDef ∧
+      (∀ z ∈ spectrum ℂ ((MainPaper.Response.response b u).map Complex.ofReal), z.im = 0 ∧ 0 < z.re ∧ z.re < 1) ∧
+        ∃ ρ,
+          0 ≤ ρ ∧
+            ρ < 1 ∧
+              (∀ (z : ι → ℝ), z ⬝ᵥ (MainPaper.Response.Γ b u).mulVec z ≤ ρ * z ⬝ᵥ (MainPaper.Response.Λ b u).mulVec z) ∧
+                (∀ (z : ι → ℝ),
+                    MainPaper.Response.weightedNorm b u ((MainPaper.Response.response b u).mulVec z) ≤
+                      ρ * MainPaper.Response.weightedNorm b u z) ∧
+                  ∀ (z w : ι → ℝ),
+                    MainPaper.Response.weightedNorm b u
+                        ((MainPaper.Response.response b u).mulVec z - (MainPaper.Response.response b u).mulVec w) ≤
+                      ρ * MainPaper.Response.weightedNorm b u (z - w)
+'MainPaper.Response.matrix_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.switch_response {ι : Type} [Fintype ι] [DecidableEq ι] {G : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure G] {a : ℝ} {S γ : ℝ → ℝ} (hc : Continuous γ) (hp : ∀ (x : ℝ), 0 < γ x)
+  (he : G = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (γ x)) (P : MainPaper.Carry.Policy G a S)
+  (ho : MainPaper.Strict.Optimal a G S) (x : ι → ℝ) (hi : Function.Injective x)
+  (hj : ∀ (i : ι), Function.leftLim S (x i) < Function.rightLim S (x i))
+  (hm :
+    ∀ (i : ι) (s : ℝ),
+      MainPaper.Response.Minimum a (MainPaper.Response.fitted (MeasureTheory.Measure.map S G)) (x i) s ↔
+        s = Function.leftLim S (x i) ∨ s = Function.rightLim S (x i)) :
+  have q := MainPaper.Carry.quantile_density G hc hp he;
+  have b := ⋯;
+  have u := MainPaper.Scalar.rank G ∘ x;
+  have mid := fun i => (Function.leftLim S (x i) + Function.rightLim S (x i)) / 2;
+  (∀ (i : ι), MainPaper.Response.d b u i = a * (Function.rightLim S (x i) - Function.leftLim S (x i)) / γ (x i)) ∧
+    MainPaper.Response.Contraction b u ∧
+      ∀ (z : ι → ℝ),
+        have V := MainPaper.Response.assignment q (S ∘ q.Q) u z;
+        (∀ (ε : ℝ), Measurable (V ε) ∧ MeasureTheory.MemLp (V ε) 2 G) ∧
+          MainPaper.Response.Crossings G a (fun ε => MainPaper.Response.fitted (MeasureTheory.Measure.map (V ε) G)) mid
+            u ((MainPaper.Response.response b u).mulVec z)
+'MainPaper.Response.switch_response' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,2010 @@
+PASS starting with 148 external imports, no project modules loaded
+PASS replay ABase 13
+PASS replay ATailBounds 22
+PASS replay ATailLimit 24
+PASS replay ATailDCT 16
+PASS replay ARisk 28
+PASS replay BBase 2
+PASS replay BProjection 12
+PASS replay BBinary 10
+PASS replay BLinear 9
+PASS replay BGaussian 22
+PASS replay BTrial 53
+PASS replay AExp 7
+PASS replay AElement 6
+PASS replay BChecks 11
+PASS replay BEndpoints 35
+PASS replay BSix 10
+PASS replay BWallCore 15
+PASS replay AFinishExp 17
+PASS replay BWall 23
+PASS replay BMid 4
+PASS replay BBounds 6
+PASS replay BMinimum 8
+PASS replay BUnmask 7
+PASS replay BProjected 3
+PASS replay AStatHyp 23
+PASS replay AStatPrimitive 9
+PASS replay AStatAngle 39
+PASS replay AStatWeight 4
+PASS replay AStatTransfer 23
+PASS replay ALogPair 14
+PASS replay ALogMoments 23
+PASS replay ALogEvalP 9
+PASS replay ALogEvalN 9
+PASS replay ALogMajor 30
+PASS replay ALogBound 8
+PASS replay ALog 14
+PASS replay ASubstitution 27
+PASS replay APairSeries 15
+PASS replay APairMass 5
+PASS replay APairAlgebra 11
+PASS replay AGate 22
+PASS replay APairGate 15
+PASS replay APairD 20
+PASS replay APairHard 3
+DUPLICATE APair AppendixA.U.eq_1
+DUPLICATE APair AppendixA.denom.eq_1
+PASS replay APair 15
+PASS replay ACentral 3
+DUPLICATE APoint AppendixA.M.eq_1
+PASS replay APoint 22
+PASS replay ACorrection 15
+DUPLICATE AIntegrate AppendixA.phi.eq_1
+PASS replay AIntegrate 7
+DUPLICATE AFreeMoments AppendixA.phi.eq_1
+PASS replay AFreeMoments 15
+PASS replay AFree 19
+PASS replay ASubstitutionLoss 3
+PASS replay Tilt 11
+PASS replay TiltMask 47
+PASS replay TiltFinite 91
+PASS replay TiltIntegral 9
+PASS replay TiltWeight 32
+PASS replay Source 39
+PASS replay SourceNet 20
+PASS replay SourceDraw 64
+PASS replay SourceMarks 18
+PASS replay TiltBridge 52
+META IntegerGrid Grid.bisect._unsafe_rec unsafe=false partial=true
+META IntegerGrid Grid.credit._unsafe_rec unsafe=false partial=true
+PASS replay IntegerGrid 147
+PASS replay TiltTable 12
+PASS replay LatticeShift 33
+PASS replay LatticeKernel 45
+PASS replay LatticeSum 30
+PASS replay Rays 5
+PASS replay LatticeCredit 44
+PASS replay RaySound 17
+PASS replay LatticeGrid 63
+PASS replay TiltEdge 43
+PASS replay TiltCharge 68
+PASS replay SourceHats 12
+PASS replay SourceSplit 63
+PASS replay SourceArm 59
+PASS replay SourceWing 20
+PASS replay SourceGeometry 18
+PASS replay TiltTerms 37
+PASS replay XSite 34
+PASS replay XJoint 7
+PASS replay APrice 23
+PASS replay ASite 5
+PASS replay XShift 2
+PASS replay AClipped 10
+PASS replay ACurve 4
+DUPLICATE ADeriv AppendixA.risk.eq_1
+DUPLICATE ADeriv AppendixA.riskAt.eq_1
+DUPLICATE ADeriv AppendixA.err.eq_1
+PASS replay ADeriv 23
+META ACurvature AppendixA.Curvature.moment._unsafe_rec unsafe=false partial=true
+META ACurvature AppendixA.Curvature.avg._unsafe_rec unsafe=false partial=true
+DUPLICATE ACurvature AppendixA.riskAt.eq_1
+META ACurvature AppendixA.Curvature.poly._unsafe_rec unsafe=false partial=true
+DUPLICATE ACurvature AppendixA.curveAt.eq_1
+PASS replay ACurvature 61
+PASS replay AEqual 18
+DUPLICATE ABand AppendixA.riskAt.eq_1
+PASS replay ABand 8
+PASS replay ALocateCos 16
+PASS replay ALocateOde 6
+PASS replay ALocate 5
+PASS replay AAction 18
+DUPLICATE ARemote AppendixC.Source.tilt.eq_1
+DUPLICATE ARemote AppendixA.coeff.eq_1
+PASS replay ARemote 9
+PASS replay ACosine 8
+PASS replay ATransferPoint 23
+PASS replay ATransfer 15
+PASS replay ALocal 4
+PASS replay BGeometry 33
+PASS replay BControl 23
+PASS replay BSpacing 8
+DUPLICATE DBinaryTrials AppendixB.Trial.Good.eq_1
+DUPLICATE DBinaryTrials AppendixB.Trial.P.eq_1
+DUPLICATE DBinaryTrials AppendixB.Trial.rate.eq_1
+PASS replay DBinaryTrials 43
+PASS replay DBinaryWalls 17
+PASS replay DBinary 8
+PASS replay DFree 20
+PASS replay Contact 143
+PASS replay Endpoints 78
+PASS replay Barrier 41
+PASS replay ContactBound 39
+PASS replay Branch 15
+PASS replay Slope 32
+PASS replay Separation 55
+PASS replay NormalTail 56
+PASS replay ContactIntegral 56
+PASS replay DShortDerivative 6
+PASS replay Radii 18
+PASS replay DShortFloor 6
+PASS replay DOrder 17
+PASS replay DShortTests 9
+PASS replay DReflect 7
+PASS replay DShort 6
+PASS replay DShortLeft 4
+PASS replay DClosed 3
+PASS replay DTie 43
+PASS replay DRadii 9
+PASS replay DSwitch 8
+PASS replay DOutward 22
+PASS replay DBranch 32
+PASS replay DAnalytic 3
+PASS replay DLimits 4
+PASS replay DSlopeGap 43
+PASS replay DSlopePrice 16
+PASS replay DSlopeLaw 42
+PASS replay DSlopeState 5
+PASS replay DSlopeTrunc 28
+PASS replay DSlopeTruncBound 10
+PASS replay DSlopeMoments 21
+PASS replay DSlopeSource 9
+PASS replay DSlopeBranch 27
+PASS replay DSlopeEnergy 4
+PASS replay DSlopeCancellation 12
+PASS replay DSlopeRestriction 4
+PASS replay DSlopeTilt 6
+PASS replay DSlopeAverage 9
+PASS replay DSlopeScalar 4
+PASS replay DSlope 5
+PASS replay DEnergy 6
+PASS replay BFamily 14
+PASS replay BComponents 20
+PASS replay DFailed 4
+PASS replay DBridge 42
+PASS replay Mills 33
+PASS replay Score 10
+PASS replay DScore 26
+PASS replay DScorePosterior 20
+PASS replay DTwoMills 2
+PASS replay DScoreBounds 18
+PASS replay DScoreMass 4
+PASS replay DScoreSign 13
+PASS replay DScoreSource 29
+PASS replay DScoreTail 13
+PASS replay DScoreFinal 7
+PASS replay DRecognize 8
+META DIntegral AppendixD.Tilt.primitive._unsafe_rec unsafe=false partial=true
+META DIntegral AppendixD.Tilt.value._unsafe_rec unsafe=false partial=true
+PASS replay DIntegral 19
+PASS replay DTilt 21
+PASS replay DTiltValues 13
+PASS replay DTiltNumbers 3
+PASS replay DScalar 8
+PASS replay DMomentTest 13
+DUPLICATE DMomentValues AppendixD.Tilt.primitive.eq_def
+DUPLICATE DMomentValues AppendixD.Tilt.value.eq_2
+DUPLICATE DMomentValues AppendixD.Tilt.value.eq_1
+DUPLICATE DMomentValues AppendixD.Tilt.primitive.eq_1
+DUPLICATE DMomentValues AppendixD.Tilt.value.eq_def
+DUPLICATE DMomentValues AppendixD.Tilt.primitive.eq_2
+PASS replay DMomentValues 13
+PASS replay DWeights 4
+PASS replay DMeans 10
+PASS replay DGroup 29
+PASS replay DOverlapScore 10
+PASS replay DOverlapTangent 7
+PASS replay DOverlapBeta 5
+PASS replay DOverlap 13
+PASS replay DRefitPoint 13
+DUPLICATE DRefit AppendixD.Bayes.lk.eq_1
+PASS replay DRefit 13
+PASS replay DForceSource 22
+PASS replay DOptimal 8
+PASS replay DForceMoments 13
+PASS replay DForceReduction 23
+PASS replay DForceCost 11
+PASS replay DIntervene 8
+PASS replay DForceInterpolation 21
+PASS replay DForcePrefix 34
+PASS replay DForceInteraction 7
+PASS replay DForce 1
+PASS replay DChain 42
+DUPLICATE DSlopeChannel AppendixD.Bayes.lk.eq_1
+PASS replay DSlopeChannel 24
+PASS replay DSlopeGrowth 4
+PASS replay DSlopeScore 11
+PASS replay DSlopeIBP 14
+PASS replay DSlopeFitted 13
+PASS replay DMirror 13
+PASS replay DMirrorGroup 20
+PASS replay DLocated 42
+PASS replay DWindow 34
+PASS replay DJunction 29
+PASS replay DSlopeGaussian 7
+PASS replay DSlopeComplete 7
+PASS replay DResponse 6
+PASS replay DBest 3
+PASS replay DRay 15
+PASS replay DRepresentative 8
+PASS replay DShortContact 1
+PASS replay DSlopeStrict 5
+DUPLICATE DOverlapExtended AppendixD.Overlap.kappa.eq_1
+PASS replay DOverlapExtended 11
+PASS replay DScoreSharp 18
+PASS replay VerifiedD 4
+PASS replay DObjective 10
+PASS replay DBestBranches 23
+PASS replay DMiddle 31
+PASS replay AppendixDMain 3
+PASS replay BGap 7
+PASS replay SourceList 81
+PASS replay Primitive 11
+META SampleCheck BinaryBox.grow._unsafe_rec unsafe=false partial=true
+PASS replay SampleCheck 15
+PASS replay SampleSound 42
+META SourceBox SourceBox.accum._unsafe_rec unsafe=false partial=true
+META SourceBox SourceBox.factorial._unsafe_rec unsafe=false partial=true
+PASS replay SourceBox 46
+PASS replay PrimitiveSound 37
+PASS replay SourceIntegral 36
+META KernelBox SourceKernel.fact._unsafe_rec unsafe=false partial=true
+META KernelBox SourceKernel.every._unsafe_rec unsafe=false partial=true
+META KernelBox SourceKernel.eval._unsafe_rec unsafe=false partial=true
+PASS replay KernelBox 52
+PASS replay KernelSegments 16
+DUPLICATE KernelSeries AppendixC.primitive.eq_1
+PASS replay KernelSeries 52
+PASS replay KernelSound 26
+PASS replay Packed 174
+PASS replay Hints 270
+PASS replay Input 6
+PASS replay HatData 1
+PASS replay SourceCheck 4
+PASS replay CubicCheck 2
+PASS replay Receipts 13
+PASS replay SourceNumbers 16
+PASS replay FromSource 14
+PASS replay ActualSamples 1
+PASS replay TiltActual 2
+PASS replay TiltPair 32
+META Bellman OrderedPath.update._unsafe_rec unsafe=false partial=true
+META Bellman OrderedPath.sweep._unsafe_rec unsafe=false partial=true
+PASS replay Bellman 181
+DUPLICATE GraphSound Grid.sep.eq_1
+PASS replay GraphSound 52
+PASS replay Minima 58
+PASS replay Actual 1
+PASS replay TiltPath 23
+PASS replay SourceChain 32
+PASS replay TiltSupport 14
+PASS replay TiltRadius 28
+PASS replay SourceEnvelope 16
+PASS replay BBridge 12
+PASS replay TiltWitness 2
+PASS replay Consequences 30
+DUPLICATE SourceShape Grid.make.eq_1
+DUPLICATE SourceShape Grid.Data.atV.eq_1
+PASS replay SourceShape 20
+PASS replay SourceMass 31
+PASS replay SourceEnds 15
+PASS replay SourceActual 15
+PASS replay SourceMeasure 10
+PASS replay SourceApplied 15
+PASS replay Events 12
+PASS replay DPassing 44
+PASS replay DLabel 20
+PASS replay DUnround 33
+PASS replay DDraw 44
+PASS replay DConsecutive 7
+PASS replay DLocation 3
+PASS replay APaperTransfer 4
+PASS replay ATailCut 18
+PASS replay VerifiedA 0
+DUPLICATE BOverlap AppendixA.mask.eq_1
+DUPLICATE BOverlap AppendixA.riskAt.eq_1
+DUPLICATE BOverlap AppendixA.err.eq_1
+DUPLICATE BOverlap AppendixA.markAt.eq_1
+PASS replay BOverlap 16
+PASS replay BOverlapChain 2
+PASS replay BIntegral 10
+PASS replay BJoint 4
+PASS replay BClip 12
+PASS replay BMoments 2
+PASS replay BGeneral 2
+PASS replay VerifiedB 0
+PASS replay PackedSourceData 191
+PASS replay PackedLane 34
+PASS replay PackedSource 14
+PASS replay PackedDot 19
+PASS replay ShapeData 61
+PASS replay PriceData 147
+DUPLICATE ShapeBridge AppendixC.Source.Split.globalMass.eq_1
+DUPLICATE ShapeBridge Grid.mark.eq_1
+PASS replay ShapeBridge 50
+PASS replay PackedMask 49
+PASS replay PriceVector 35
+META PackedCut Packed.packedBisect._unsafe_rec unsafe=false partial=true
+PASS replay PackedCut 34
+PASS replay MassGrid 11
+DUPLICATE FastPart Grid.empty.eq_1
+PASS replay FastPart 10
+META FastCredit SampleNat.accum._unsafe_rec unsafe=false partial=true
+PASS replay FastCredit 11
+DUPLICATE FastCreditSound Grid.credit.eq_def
+DUPLICATE FastCreditSound Grid.make.eq_1
+DUPLICATE FastCreditSound Grid.rates.eq_1
+DUPLICATE FastCreditSound Grid.credit.eq_1
+DUPLICATE FastCreditSound Grid.credit.eq_2
+PASS replay FastCreditSound 43
+DUPLICATE WingPacked Grid.weight.eq_1
+DUPLICATE WingPacked Grid.right.eq_1
+PASS replay WingPacked 26
+PASS replay Vertex 3
+META LongCheck LongGrid.scan._unsafe_rec unsafe=false partial=true
+PASS replay LongCheck 46
+PASS replay LongGrid 6
+PASS replay LongFast 11
+PASS replay LongTest 74
+PASS replay FinishCheck 1
+PASS replay VertexFacts 17
+DUPLICATE ExactGraph Grid.holds.eq_1
+PASS replay ExactGraph 22
+DUPLICATE ShortSweep Grid.sweep.eq_1
+DUPLICATE ShortSweep Grid.check.eq_1
+PASS replay ShortSweep 6
+PASS replay Direct 36
+PASS replay WordRates 356
+PASS replay WordCredit 6
+PASS replay BlockPrice 8
+PASS replay CheckTight 725
+PASS replay WordCheck 94
+META WordSound _private.WordSound.0.SampleNat.via._unsafe_rec unsafe=false partial=true
+PASS replay WordSound 18
+PASS replay FreshSound 25
+PASS replay MiddleData 46
+PASS replay MiddleCheck 6
+PASS replay MiddleProfile 15
+PASS replay MiddleBlocks 98
+PASS replay MiddleNodes 17
+DUPLICATE MiddlePair Grid.demand.eq_1
+DUPLICATE MiddlePair Grid.need.eq_1
+PASS replay MiddlePair 15
+PASS replay MiddleSound 6
+PASS replay SiteChecks 365
+PASS replay FastSamples 21
+PASS replay SampleBlocks 91
+PASS replay SampleSlope 7
+PASS replay SampleAngles 13
+DUPLICATE SampleGrowth BinaryBox.grow.eq_1
+DUPLICATE SampleGrowth BinaryBox.grow.eq_2
+DUPLICATE SampleGrowth BinaryBox.grow.eq_def
+DUPLICATE SampleGrowth BinaryBox.R.eq_1
+PASS replay SampleGrowth 32
+DUPLICATE SampleThreshold BinaryBox.qLo.eq_1
+DUPLICATE SampleThreshold BinaryBox.qHi.eq_1
+PASS replay SampleThreshold 10
+DUPLICATE SampleProof BinaryBox.audit.eq_1
+DUPLICATE SampleProof BinaryBox.check.eq_1
+PASS replay SampleProof 13
+PASS replay SampleKernel 1
+META CubicNat CubicKernel.scan._unsafe_rec unsafe=false partial=true
+PASS replay CubicNat 20
+PASS replay CubicEval 79
+DUPLICATE CubicRefine Grid.mark.eq_1
+PASS replay CubicRefine 34
+PASS replay CubicKernel 1
+PASS replay KernelData 446
+PASS replay KernelActual 1
+PASS replay MeshSupport 5
+PASS replay Layout 74
+PASS replay MeshTransfer 5
+PASS replay Cover 31
+PASS replay SourceCubic 13
+DUPLICATE CubicSound CubicBox.audit.eq_1
+DUPLICATE CubicSound CubicBox.check.eq_1
+PASS replay CubicSound 28
+DUPLICATE SourceLocal Grid.center.eq_1
+DUPLICATE SourceLocal Grid.high.eq_1
+PASS replay SourceLocal 28
+DUPLICATE Envelope AppendixC.Source.Book.localTerm.eq_1
+DUPLICATE Envelope AppendixC.Source.Book.extent.eq_1
+PASS replay Envelope 35
+PASS replay CompleteEnvelope 3
+PASS replay TiltWindows 25
+PASS replay Paper 26
+PASS replay Overview 2
+PASS replay FinishProof 3
+PASS replay FinalCore 11
+PASS replay Branches 61
+PASS replay Domains 1782
+PASS replay Links 448
+PASS replay Coverage 886
+PASS replay Single 22
+PASS replay Roots 39
+PASS replay Singletons 1027
+PASS replay Planes 5473
+PASS replay Low 7
+PASS replay Leaf 59
+PASS replay RegionShape 17
+PASS replay ShapeChecks 613
+DUPLICATE RegionNeed Grid.spacing.eq_1
+PASS replay RegionNeed 51
+PASS replay NeedChecks 712
+PASS replay Hints4 571
+PASS replay ProjectBank 17
+PASS replay ProjectLocal 7
+PASS replay RayData 63
+PASS replay RayFloor 10
+PASS replay Corner 5
+PASS replay PlaneChecks 1747
+PASS replay ProjectSites 223
+PASS replay ProjectSIMD 10
+PASS replay ProjectRaw 12
+PASS replay LeafEndpoint 9
+PASS replay EndChecks 3055
+PASS replay RayMath 13
+META RayValue _private.RayValue.0.RayFloor.accumFn._unsafe_rec unsafe=false partial=true
+PASS replay RayValue 30
+PASS replay RayKnots 69
+PASS replay RayLower 7
+PASS replay RayFloorSound 11
+PASS replay CornerSound 10
+PASS replay ProjectTest 10
+PASS replay ProjectVerified 485
+DUPLICATE ProjectPair Grid.part.eq_1
+DUPLICATE ProjectPair Grid.source.eq_1
+PASS replay ProjectPair 35
+PASS replay ProjectMasks 14
+PASS replay ProjectBounds 11
+DUPLICATE ProjectEndpointBase Project.rowCheck.eq_1
+DUPLICATE ProjectEndpointBase Project.endpoint.eq_1
+PASS replay ProjectEndpointBase 10
+PASS replay ProjectEndpoint 1
+PASS replay RegionSound 13
+PASS replay ForestComplete 3
+PASS replay Certified 9
+PASS replay VerifiedABC 8
+PASS replay VerifiedABCD 17
+PASS replay ERefitReceiver 7
+PASS replay EReferenceRadius 15
+PASS replay XMidRadius 47
+PASS replay XMidLaw 14
+PASS replay EReference 36
+PASS replay EEndReference 26
+PASS replay EEndMass 17
+PASS replay XContinueField 66
+PASS replay XContinueGeneral 25
+PASS replay EEndHeatPolynomial 21
+PASS replay EEndHeatBase 18
+PASS replay EEndHeatValid 12
+PASS replay EEndControl 12
+PASS replay XContinue 28
+PASS replay EEndRatio 9
+PASS replay EEndSkew 7
+PASS replay EEndHeatUpper 4
+PASS replay XContinueInstance 14
+PASS replay EEndDebit 29
+PASS replay EEndContinuation 24
+PASS replay EEndGlobal 17
+PASS replay EEndInverse 17
+PASS replay EEndCurvature 3
+PASS replay EEndMotion 20
+DUPLICATE EGamma AppendixB.Trial.P.eq_1
+PASS replay EGamma 14
+PASS replay EStateLaw 10
+PASS replay ETilt 50
+PASS replay EEndScalar 5
+PASS replay ESigned 22
+PASS replay ESpaceBook 5
+PASS replay ESpaceGeometry 22
+PASS replay ESpaceViolation 20
+PASS replay ESpaceRays 20
+PASS replay EDelta 7
+PASS replay EPenalty 24
+PASS replay ERows 73
+PASS replay EThree 5
+PASS replay EShortCurve 22
+PASS replay EShort 5
+PASS replay EStability 27
+PASS replay ERecords 32
+PASS replay ECubic 5
+PASS replay EChebyshev 25
+PASS replay EExpansion 33
+PASS replay EBand 63
+PASS replay EHinge 12
+PASS replay ESwitches 91
+META EAccounts AppendixE.endpoint._unsafe_rec unsafe=false partial=true
+META EAccounts AppendixE.lastCharge._unsafe_rec unsafe=false partial=true
+PASS replay EAccounts 154
+PASS replay EMoment 18
+DUPLICATE EEndPosterior AppendixD.Bayes.lk.eq_1
+PASS replay EEndPosterior 37
+PASS replay ESpaceMoment 6
+PASS replay ESpaceDerivative 6
+PASS replay ESpaceFubini 3
+PASS replay ESpaceSplit 27
+PASS replay ESpaceLogistic 17
+PASS replay ESpaceOdds 35
+PASS replay ESpaceSlice 15
+PASS replay ESpaceHazard 14
+PASS replay ESpaceState 23
+PASS replay ESpaceRatio 15
+PASS replay ESpaceMass 5
+PASS replay ESpaceGroups 8
+PASS replay ESpaceChannel 6
+PASS replay ESpaceIntegral 14
+PASS replay ESpaceObservation 12
+PASS replay ESpaceCorners 27
+DUPLICATE ESpaceU AppendixE.Space.H.eq_1
+PASS replay ESpaceU 21
+PASS replay ESpaceScalar 4
+PASS replay ESpaceUpper 6
+PASS replay ESpaceResult 5
+PASS replay EPrice 38
+META EControls AppendixE.Price.scan._unsafe_rec unsafe=false partial=true
+PASS replay EControls 36
+META ESign AppendixE.Sign.sweep._unsafe_rec unsafe=false partial=true
+META ESign AppendixE.Sign.read._unsafe_rec unsafe=false partial=true
+META ESign AppendixE.Sign.series._unsafe_rec unsafe=false partial=true
+META ESign AppendixE.Sign.add._unsafe_rec unsafe=false partial=true
+PASS replay ESign 58
+META EGrid AppendixE.Sign.surface._unsafe_rec unsafe=false partial=true
+META EGrid AppendixE.Sign.mix._unsafe_rec unsafe=false partial=true
+META EGrid AppendixE.Sign.pass._unsafe_rec unsafe=false partial=true
+PASS replay EGrid 50
+META EExact AppendixE.Exact.expand._unsafe_rec unsafe=false partial=true
+META EExact AppendixE.Exact.mul._unsafe_rec unsafe=false partial=true
+PASS replay EExact 86
+PASS replay EQuarticRoot 61
+PASS replay EApproxRoot 18
+META ETrace AppendixE.Exact.tailError._unsafe_rec unsafe=false partial=true
+PASS replay ETrace 62
+PASS replay ERecoverTrace 1
+PASS replay ERoots 11
+PASS replay EGrid0 5
+PASS replay ETrace0 12
+PASS replay EGrid1 38
+PASS replay ETrace1 12
+PASS replay EGrid2 8
+PASS replay ETrace2 12
+PASS replay ERaw 6
+META EComplete AppendixE.Price.tailPrice._unsafe_rec unsafe=false partial=true
+PASS replay EComplete 41
+META EFinalPair AppendixE.Accounting.moves._unsafe_rec unsafe=false partial=true
+PASS replay EFinalPair 21
+PASS replay EJoint 7
+META EHeatCells AppendixE.HalfPlane.hom._unsafe_rec unsafe=false partial=true
+META EHeatCells AppendixE.HalfPlane.eval._unsafe_rec unsafe=false partial=true
+PASS replay EHeatCells 33
+META EDualCells AppendixE.Dual.bern._unsafe_rec unsafe=false partial=true
+PASS replay EDualCells 65
+PASS replay EFitBase 12
+PASS replay EFitPoly 57
+PASS replay EFitLight 18
+PASS replay EDualPower 15
+PASS replay EOddsIntegral 34
+PASS replay EOddsTail 14
+PASS replay EOddsConvex 9
+PASS replay EOddsBounds 14
+PASS replay EOddsWidths 36
+PASS replay EOddsDensity 43
+PASS replay EOddsMajorant 8
+PASS replay EOddsTests 3
+PASS replay EOddsTails 73
+PASS replay EOddsLogData 16
+PASS replay EOddsLog 8
+PASS replay EOddsRegions 14
+PASS replay EOddsMoreData 40
+PASS replay EOddsRows 7
+PASS replay EVariation 45
+PASS replay ERankIdentity 31
+PASS replay EOverlap 25
+PASS replay EOverlapTwo 20
+PASS replay ERank 14
+PASS replay EOddsKappa 26
+PASS replay EOddsScale 15
+PASS replay EReserve 22
+PASS replay ELossCurve 17
+PASS replay ELossCheck 10
+PASS replay ELossTable 9
+PASS replay EOddsCauchy 35
+PASS replay EOddsCost 26
+PASS replay EOddsRank 22
+PASS replay EOddsPath 19
+PASS replay EOddsRegular 15
+PASS replay EOddsTensor 15
+PASS replay EOddsHeat 22
+PASS replay EOddsAtomic 9
+PASS replay EOddsBuild 21
+PASS replay EOddsFixed 51
+PASS replay EOddsSplit 7
+PASS replay EEndTerminal 19
+PASS replay EEndRemoval 27
+DUPLICATE EEndLate AppendixE.End.Ref.F.eq_1
+PASS replay EEndLate 26
+DUPLICATE EEndOverlap AppendixE.End.Heat.w.eq_1
+PASS replay EEndOverlap 29
+PASS replay EEndMinorant 9
+PASS replay EEndAlphaLower 11
+PASS replay EEndAlphaBox 9
+PASS replay EEndTilt 42
+PASS replay EEndTiltBounds 3
+PASS replay EEndShape 19
+DUPLICATE EEndMean AppendixE.End.Ref.group.eq_1
+PASS replay EEndMean 8
+PASS replay EEndLog 9
+PASS replay EEndAlphaRanges 13
+PASS replay EEndAlpha0 3
+DUPLICATE EEndAlpha1 AppendixE.End.Heat.Support.poly.eq_1
+DUPLICATE EEndAlpha1 AppendixE.End.Ref.Log.Layer.eq_1
+PASS replay EEndAlpha1 3
+DUPLICATE EEndAlpha2 AppendixE.End.Heat.Support.poly.eq_1
+DUPLICATE EEndAlpha2 AppendixE.End.Ref.Log.Layer.eq_1
+PASS replay EEndAlpha2 5
+DUPLICATE EEndAlpha5 AppendixE.End.Heat.Support.poly.eq_1
+DUPLICATE EEndAlpha5 AppendixE.End.Ref.Log.Layer.eq_1
+PASS replay EEndAlpha5 8
+PASS replay EEndStiffness 4
+PASS replay EOddsSlot 27
+PASS replay EOddsArcPath 6
+PASS replay EOddsVariation 7
+PASS replay EOddsInterval 59
+PASS replay EOddsEngine 86
+PASS replay EOddsTerms 115
+PASS replay EOddsInputs 36
+PASS replay EOddsEvaluation 27
+PASS replay EOddsMoment 7
+PASS replay EOddsLower 3
+PASS replay EOddsDecay 7
+PASS replay EOddsEnvelope 14
+PASS replay EOddsApply 49
+PASS replay EReferenceBox 8
+META ENormGrid AppendixE.Sign.envelope._unsafe_rec unsafe=false partial=true
+META ENormGrid AppendixE.Sign.control._unsafe_rec unsafe=false partial=true
+PASS replay ENormGrid 26
+PASS replay EWitness 16
+PASS replay EDenoms 42
+PASS replay EOddsPieces 10
+PASS replay EOddsChi 17
+PASS replay EFitCones 33
+PASS replay EFitMoment 19
+PASS replay EFitLaw 48
+PASS replay EFitDecay 7
+PASS replay EFitWeight 82
+PASS replay EFitRisk 35
+PASS replay EFitComponent 16
+PASS replay EFitHermite 27
+PASS replay EFitShape 25
+PASS replay EFitTab100 2
+PASS replay EFitTab101 2
+PASS replay EFitTab110 2
+PASS replay EFitTab111 2
+PASS replay EFitTab200 2
+PASS replay EFitTab201 2
+PASS replay EFitTab210 2
+PASS replay EFitTab211 3
+PASS replay EFitConcave 11
+PASS replay EFitDeriv 18
+PASS replay EFitCombine 21
+PASS replay EFitCap 11
+PASS replay EFitData 18
+PASS replay EFitWrapper 12
+PASS replay EFitRanges 4
+PASS replay EFitBounds 16
+PASS replay EFitCross 21
+PASS replay EFitDiagonal 19
+PASS replay EFitDiagBound 16
+PASS replay EFitCrossBound 15
+PASS replay EFitCore 18
+PASS replay EFitTail 18
+DUPLICATE EFitTransfer AppendixE.Fit.Pair.right.eq_1
+DUPLICATE EFitTransfer AppendixE.Fit.Pair.left.eq_1
+PASS replay EFitTransfer 14
+PASS replay EFitTriangle 7
+PASS replay EFitSaving 20
+PASS replay EFitRefit 9
+PASS replay EFitNeighbor 11
+PASS replay EFitPoincare 27
+PASS replay EFitFixed 83
+PASS replay EFitSlot 70
+PASS replay EFitSite 40
+PASS replay EFitRetained 24
+DUPLICATE EFitPrice AppendixE.End.Ref.F.eq_1
+DUPLICATE EFitPrice AppendixE.End.Ref.δ.eq_1
+DUPLICATE EFitPrice AppendixE.End.Heat.w.eq_1
+PASS replay EFitPrice 51
+DUPLICATE EFitNormalize AppendixE.End.Ref.group.eq_1
+PASS replay EFitNormalize 16
+PASS replay EScale 1
+PASS replay EOddsGroup 68
+PASS replay EEndOutgoingPair 12
+PASS replay EEndPair 11
+PASS replay EEndUpperIntegral 13
+PASS replay EEndIncomingPoly 10
+PASS replay EEndIncoming 5
+PASS replay EEndIncomingRange 15
+PASS replay EEndKeep 7
+PASS replay EEndCredit 22
+PASS replay EEndOdds 15
+PASS replay EEndOutgoing 8
+PASS replay EOddsFactors 37
+PASS replay EOddsOrient 19
+PASS replay EOddsKernel 25
+PASS replay EHeatLogistic 34
+PASS replay EHeatBound 5
+PASS replay EHeatPlane 10
+DUPLICATE EHeatTransfer AppendixE.End.Heat.w.eq_1
+PASS replay EHeatTransfer 23
+PASS replay EHeatBarriers 48
+PASS replay EHeatScore 7
+PASS replay EDualWeight 27
+PASS replay EDualScore 10
+PASS replay EDualUpper 28
+PASS replay EDualLower 18
+PASS replay EDualLowData 16
+PASS replay EOddsETests 13
+PASS replay EDualComparison 49
+PASS replay EDualApply 7
+DUPLICATE EDPl12 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl12 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl12 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl12 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl12 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl12 AppendixE.Dual.Params.f₃.eq_1
+DUPLICATE EDPl12 AppendixE.End.Heat.p₃.eq_1
+PASS replay EDPl12 29
+DUPLICATE EDPl13 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl13 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl13 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl13 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl13 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl13 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl13 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl13 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPl13 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl13 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPl13 30
+DUPLICATE EDPr12 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr12 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr12 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr12 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr12 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr12 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr12 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr12 AppendixE.Dual.Params.f₃.eq_1
+DUPLICATE EDPr12 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr12 AppendixE.Dual.Params.price.eq_1
+PASS replay EDPr12 29
+DUPLICATE EDPr13 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr13 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr13 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr13 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr13 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr13 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr13 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr13 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPr13 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr13 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPr13 30
+PASS replay EDerivatives1 3
+DUPLICATE EDPl22 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl22 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl22 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl22 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl22 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl22 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl22 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl22 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPl22 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl22 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPl22 30
+DUPLICATE EDPl23 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl23 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl23 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl23 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl23 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl23 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl23 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl23 AppendixE.Dual.Params.f₃.eq_1
+DUPLICATE EDPl23 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl23 AppendixE.Dual.Params.price.eq_1
+PASS replay EDPl23 29
+DUPLICATE EDPr22 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr22 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr22 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr22 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr22 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr22 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr22 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr22 AppendixE.Dual.Params.f₃.eq_1
+DUPLICATE EDPr22 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr22 AppendixE.Dual.Params.price.eq_1
+PASS replay EDPr22 30
+DUPLICATE EDPr23 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr23 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr23 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr23 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr23 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr23 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr23 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr23 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPr23 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr23 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPr23 30
+PASS replay EDerivatives2 3
+DUPLICATE EDPl32 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl32 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl32 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl32 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl32 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl32 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl32 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl32 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPl32 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl32 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPl32 30
+DUPLICATE EDPl33 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl33 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl33 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl33 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl33 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl33 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl33 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl33 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPl33 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl33 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPl33 29
+DUPLICATE EDPr32 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr32 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr32 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr32 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr32 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr32 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr32 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr32 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPr32 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr32 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPr32 29
+DUPLICATE EDPr33 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr33 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr33 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr33 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr33 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr33 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr33 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr33 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPr33 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr33 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPr33 29
+PASS replay EDerivatives3 3
+DUPLICATE EDPl42 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl42 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl42 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl42 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl42 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl42 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl42 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl42 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPl42 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl42 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPl42 29
+DUPLICATE EDPl43 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl43 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl43 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl43 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl43 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl43 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl43 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl43 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPl43 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl43 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPl43 30
+DUPLICATE EDPr42 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr42 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr42 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr42 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr42 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr42 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr42 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr42 AppendixE.Dual.Params.f₃.eq_1
+DUPLICATE EDPr42 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr42 AppendixE.Dual.Params.price.eq_1
+PASS replay EDPr42 29
+DUPLICATE EDPr43 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr43 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr43 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr43 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr43 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr43 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr43 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr43 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPr43 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr43 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPr43 30
+PASS replay EDerivatives4 3
+DUPLICATE EDPl52 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl52 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl52 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl52 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl52 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl52 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl52 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl52 AppendixE.Dual.Params.f₃.eq_1
+DUPLICATE EDPl52 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl52 AppendixE.Dual.Params.price.eq_1
+PASS replay EDPl52 30
+DUPLICATE EDPl53 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl53 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl53 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl53 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl53 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl53 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl53 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl53 AppendixE.Dual.Params.f₃.eq_1
+DUPLICATE EDPl53 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl53 AppendixE.Dual.Params.price.eq_1
+PASS replay EDPl53 30
+DUPLICATE EDPr52 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr52 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr52 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr52 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr52 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr52 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr52 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr52 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPr52 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr52 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPr52 29
+DUPLICATE EDPr53 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr53 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr53 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr53 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr53 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr53 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr53 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr53 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPr53 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr53 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPr53 30
+PASS replay EDerivatives5 3
+DUPLICATE EDPl62 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl62 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl62 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl62 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl62 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl62 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl62 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl62 AppendixE.Dual.Params.f₃.eq_1
+DUPLICATE EDPl62 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl62 AppendixE.Dual.Params.price.eq_1
+PASS replay EDPl62 29
+DUPLICATE EDPl63 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPl63 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPl63 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPl63 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPl63 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPl63 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPl63 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPl63 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPl63 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPl63 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPl63 30
+DUPLICATE EDPr62 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr62 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr62 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr62 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr62 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr62 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr62 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr62 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPr62 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr62 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPr62 29
+DUPLICATE EDPr63 AppendixE.Dual.Params.f₁.eq_1
+DUPLICATE EDPr63 AppendixE.Dual.Params.f₀.eq_1
+DUPLICATE EDPr63 AppendixE.Dual.Params.poly.eq_1
+DUPLICATE EDPr63 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE EDPr63 AppendixE.Dual.Params.main.eq_1
+DUPLICATE EDPr63 AppendixE.Dual.Params.f₂.eq_1
+DUPLICATE EDPr63 AppendixE.Dual.Params.upper.eq_1
+DUPLICATE EDPr63 AppendixE.Dual.Params.price.eq_1
+DUPLICATE EDPr63 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE EDPr63 AppendixE.Dual.Params.f₃.eq_1
+PASS replay EDPr63 29
+PASS replay EDerivatives6 3
+PASS replay EOddsExp13 62
+PASS replay EOddsCeiling 23
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.l2.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.r4.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.r2.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.l5.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.l3.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.r1.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.l1.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.l4.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.r6.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.r3.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.r5.eq_1
+DUPLICATE EOddsNumbers AppendixE.Odds.Intv.l6.eq_1
+PASS replay EOddsNumbers 20
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.l2.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.r4.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.r2.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.l5.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.l3.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.r1.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.l1.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.l4.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.r6.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.r3.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.r5.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.l6.eq_1
+DUPLICATE EOddsGeometry AppendixE.Odds.Intv.Params.J.eq_1
+PASS replay EOddsGeometry 32
+DUPLICATE EOddsRates AppendixE.Odds.Arc.Local.K.eq_1
+PASS replay EOddsRates 14
+PASS replay EOddsJet 18
+DUPLICATE EOddsJets AppendixE.Odds.Arc.Local.e.eq_1
+DUPLICATE EOddsJets AppendixE.Odds.Arc.Local.rate.eq_1
+DUPLICATE EOddsJets AppendixE.Odds.Arc.Local.g.eq_1
+PASS replay EOddsJets 23
+PASS replay EOddsTransport 20
+DUPLICATE EOddsMoments AppendixE.Odds.Arc.Local.coeff.eq_1
+PASS replay EOddsMoments 10
+DUPLICATE EOddsNorm AppendixE.Odds.Intv.Terms.v.eq_1
+PASS replay EOddsNorm 6
+DUPLICATE EOddsScore AppendixE.Odds.Arc.rightSide.eq_1
+PASS replay EOddsScore 13
+PASS replay EOddsFBand 15
+PASS replay EOddsFTransfer 14
+PASS replay EOddsFModel 1
+DUPLICATE EOddsFGroup AppendixE.Odds.Arc.Local.f.eq_1
+DUPLICATE EOddsFGroup AppendixE.Odds.Arc.Local.h.eq_1
+PASS replay EOddsFGroup 12
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.l2.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.r4.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.r2.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.l5.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.l3.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.r1.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.l1.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.l4.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.r6.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.r3.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.r5.eq_1
+DUPLICATE EOddsFValues AppendixE.Odds.Intv.l6.eq_1
+PASS replay EOddsFValues 18
+PASS replay EPlanel1 16
+DUPLICATE EPlaner1 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlaner1 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlaner1 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlaner1 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlaner1 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlaner1 AppendixE.Laplace.F.eq_1
+PASS replay EPlaner1 16
+DUPLICATE EPlanel2 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlanel2 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlanel2 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlanel2 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlanel2 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlanel2 AppendixE.Laplace.F.eq_1
+PASS replay EPlanel2 16
+DUPLICATE EPlaner2 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlaner2 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlaner2 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlaner2 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlaner2 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlaner2 AppendixE.Laplace.F.eq_1
+PASS replay EPlaner2 16
+DUPLICATE EPlanel3 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlanel3 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlanel3 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlanel3 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlanel3 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlanel3 AppendixE.Laplace.F.eq_1
+PASS replay EPlanel3 16
+DUPLICATE EPlaner3 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlaner3 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlaner3 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlaner3 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlaner3 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlaner3 AppendixE.Laplace.F.eq_1
+PASS replay EPlaner3 16
+DUPLICATE EPlanel4 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlanel4 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlanel4 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlanel4 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlanel4 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlanel4 AppendixE.Laplace.F.eq_1
+PASS replay EPlanel4 16
+DUPLICATE EPlaner4 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlaner4 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlaner4 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlaner4 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlaner4 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlaner4 AppendixE.Laplace.F.eq_1
+PASS replay EPlaner4 16
+DUPLICATE EPlanel5 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlanel5 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlanel5 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlanel5 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlanel5 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlanel5 AppendixE.Laplace.F.eq_1
+PASS replay EPlanel5 16
+DUPLICATE EPlaner5 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlaner5 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlaner5 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlaner5 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlaner5 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlaner5 AppendixE.Laplace.F.eq_1
+PASS replay EPlaner5 16
+DUPLICATE EPlanel6 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlanel6 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlanel6 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlanel6 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlanel6 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlanel6 AppendixE.Laplace.F.eq_1
+PASS replay EPlanel6 16
+DUPLICATE EPlaner6 AppendixE.Laplace.cubic.eq_1
+DUPLICATE EPlaner6 AppendixE.Laplace.moment.eq_1
+DUPLICATE EPlaner6 AppendixE.Laplace.A.eq_1
+DUPLICATE EPlaner6 AppendixE.Laplace.B.eq_1
+DUPLICATE EPlaner6 AppendixE.Laplace.energy.eq_1
+DUPLICATE EPlaner6 AppendixE.Laplace.F.eq_1
+PASS replay EPlaner6 16
+DUPLICATE ECoL2 AppendixE.Barrier.early.eq_1
+DUPLICATE ECoL2 AppendixE.Barrier.residual.eq_1
+DUPLICATE ECoL2 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE ECoL2 AppendixE.Barrier.late.eq_1
+PASS replay ECoL2 17
+DUPLICATE ECoR2 AppendixE.End.Heat.Q'.eq_1
+DUPLICATE ECoR2 AppendixE.Barrier.early.eq_1
+DUPLICATE ECoR2 AppendixE.Barrier.residual.eq_1
+DUPLICATE ECoR2 AppendixE.End.Heat.p₂.eq_1
+DUPLICATE ECoR2 AppendixE.Barrier.Four.eval.eq_1
+DUPLICATE ECoR2 AppendixE.Barrier.j.eq_1
+DUPLICATE ECoR2 AppendixE.Barrier.u.eq_1
+DUPLICATE ECoR2 AppendixE.Barrier.late.eq_1
+PASS replay ECoR2 17
+DUPLICATE ECoL3 AppendixE.End.Heat.Q'.eq_1
+DUPLICATE ECoL3 AppendixE.Barrier.early.eq_1
+DUPLICATE ECoL3 AppendixE.Barrier.residual.eq_1
+DUPLICATE ECoL3 AppendixE.Barrier.Four.eval.eq_1
+DUPLICATE ECoL3 AppendixE.Barrier.j.eq_1
+DUPLICATE ECoL3 AppendixE.Barrier.u.eq_1
+DUPLICATE ECoL3 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE ECoL3 AppendixE.Barrier.late.eq_1
+PASS replay ECoL3 17
+DUPLICATE ECoR3 AppendixE.End.Heat.Q'.eq_1
+DUPLICATE ECoR3 AppendixE.Barrier.early.eq_1
+DUPLICATE ECoR3 AppendixE.Barrier.residual.eq_1
+DUPLICATE ECoR3 AppendixE.Barrier.Four.eval.eq_1
+DUPLICATE ECoR3 AppendixE.Barrier.j.eq_1
+DUPLICATE ECoR3 AppendixE.Barrier.u.eq_1
+DUPLICATE ECoR3 AppendixE.End.Heat.p₃.eq_1
+DUPLICATE ECoR3 AppendixE.Barrier.late.eq_1
+PASS replay ECoR3 17
+PASS replay EHeatSign 19
+DUPLICATE EHeatRows AppendixE.Odds.Intv.l2.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.r4.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.r2.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.l5.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.l3.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.r1.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.l1.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.l4.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.r6.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.r3.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.r5.eq_1
+DUPLICATE EHeatRows AppendixE.Odds.Intv.l6.eq_1
+PASS replay EHeatRows 30
+PASS replay EOddsAssemble 3
+PASS replay ECurvature 2
+PASS replay EFitInvoice 14
+PASS replay EFitBalance 7
+PASS replay EFitEdge 32
+PASS replay EFitDirected 18
+PASS replay EFitStripScalar 15
+PASS replay EFitCoreMass 8
+PASS replay EFitStrips 8
+PASS replay EFitPortal 7
+PASS replay EFitPairBudget 7
+PASS replay ERayIntegrals 14
+DUPLICATE EFitGroupBudget AppendixE.Fit.Law.budget.eq_1
+PASS replay EFitGroupBudget 11
+PASS replay EFitLocal 2
+META ERay AppendixE.Fold.runPrice._unsafe_rec unsafe=false partial=true
+PASS replay ERay 23
+META ERayTail AppendixE.Fold.endMean._unsafe_rec unsafe=false partial=true
+META ERayTail AppendixE.Fold.endStart._unsafe_rec unsafe=false partial=true
+PASS replay ERayTail 20
+PASS replay ERayJoin 8
+PASS replay EFitEndOne 16
+PASS replay EFitEnds 14
+PASS replay ECenter 2
+PASS replay EDiscard 6
+PASS replay EIntegrate 2
+PASS replay EEndWeight 18
+PASS replay XBinaryTail 37
+PASS replay EEndEstimate 8
+DUPLICATE EEndBinary AppendixD.Overlap.mean.eq_1
+DUPLICATE EEndBinary AppendixD.Overlap.penalty.eq_1
+DUPLICATE EEndBinary AppendixD.Overlap.charge.eq_1
+PASS replay EEndBinary 32
+PASS replay EFitEndLaw 9
+PASS replay EFitProjection 6
+PASS replay EFitStopRule 30
+PASS replay EFitRayCredit 28
+PASS replay EFitShift 15
+PASS replay EFitTerminalTests 21
+PASS replay EFitTaylor 14
+PASS replay EFitPolyGauge 12
+PASS replay EFitLateGauge 3
+PASS replay EFitChange 17
+PASS replay EFitPlane 38
+PASS replay EFitLine 14
+PASS replay EFitRectangle 10
+PASS replay EFitAtScale 13
+PASS replay EFitExpRat 3
+PASS replay EFitCorner 17
+PASS replay EFitTile 1
+PASS replay EFitZones0 24
+PASS replay EFitZones1 24
+PASS replay EFitZones2 24
+PASS replay EFitZones3 24
+PASS replay EFitZones4 24
+PASS replay EFitTrial 52
+PASS replay EFitConvexTrial 10
+PASS replay EFitTrialRat 65
+PASS replay EFitFactor 13
+PASS replay EFitBox 4
+PASS replay EFitMix 17
+PASS replay EFitKnots0 30
+PASS replay EFitKnots1 30
+PASS replay EFitKnots2 30
+PASS replay EFitKnots3 30
+PASS replay EFitKnots4 30
+PASS replay EFitKnots5 12
+PASS replay EFitBinary 1
+PASS replay EFitGauges 5
+PASS replay EEndChiKernel 4
+PASS replay EEndChi 18
+PASS replay EEndEdges 5
+PASS replay EEndConclude 25
+DUPLICATE EEndFinal AppendixE.Price.strip.eq_1
+DUPLICATE EEndFinal AppendixE.Price.finalPrice.eq_1
+PASS replay EEndFinal 8
+PASS replay EEndVariance 5
+PASS replay EEndFarGeometry 5
+PASS replay EEndFarAtomic 10
+PASS replay EEndFar 6
+PASS replay EEndMiddle 25
+PASS replay EEndMiddleBounds 29
+DUPLICATE EEndMiddleRay AppendixE.Price.exterior.eq_1
+PASS replay EEndMiddleRay 12
+PASS replay EEndNormal 16
+PASS replay EEndMiddleDeriv 21
+PASS replay EEndMiddleSlope 5
+PASS replay EEndMiddlePoly 7
+PASS replay EEndMiddleLoss 13
+PASS replay EEndMiddleMotion 8
+PASS replay EEndMiddleOutside 5
+PASS replay EEndMiddleScalar 26
+PASS replay EPolicy 24
+PASS replay EEndModel 6
+PASS replay EEndHessian 10
+PASS replay EEndJet 37
+META EEndJetExtra AppendixE.End.Table.Jet.sqpow._unsafe_rec unsafe=false partial=true
+PASS replay EEndJetExtra 43
+PASS replay EEndJetNumbers 5
+PASS replay EEndJetCheck 143
+PASS replay EEndMillsPoly 48
+PASS replay EEndMills 16
+PASS replay EEndJetProof 34
+PASS replay EEndJetMul 19
+PASS replay EEndJetExp 20
+PASS replay EEndJetResidue 6
+PASS replay EEndJetBasic 15
+PASS replay EEndJetGeometry 6
+PASS replay EEndJetNumerals 72
+PASS replay EEndJetTail 10
+PASS replay EEndJetRisk 17
+PASS replay EEndJetCosts 8
+PASS replay EEndJetWindow 14
+PASS replay EEndJetVerify 5
+PASS replay EEndCells0 30
+PASS replay EEndCells10 30
+PASS replay EEndCells20 30
+PASS replay EEndCells30 30
+PASS replay EEndCells40 30
+PASS replay EEndCells50 27
+PASS replay EEndAll 7
+PASS replay ESeries 4
+DUPLICATE EFitHeatPower AppendixE.Fit.Mixture.K.eq_1
+PASS replay EFitHeatPower 18
+PASS replay EFitHeatJet 49
+DUPLICATE EFitHeatAtomic AppendixE.Odds.Arc.frac.eq_1
+DUPLICATE EFitHeatAtomic AppendixE.Odds.shifted.eq_1
+PASS replay EFitHeatAtomic 18
+PASS replay EFitFlux 15
+PASS replay EFitWindow 39
+META ESeriesBase AppendixE.Series.H._unsafe_rec unsafe=false partial=true
+PASS replay ESeriesBase 9
+PASS replay EFitHeatCenter 32
+PASS replay EFitInputs 48
+PASS replay EFitQuartic 43
+PASS replay EFitMeta 57
+DUPLICATE EFitExpect AppendixE.Price.strip.eq_1
+DUPLICATE EFitExpect AppendixE.Price.incident.eq_1
+DUPLICATE EFitExpect AppendixE.End.Ref.H.eq_1
+PASS replay EFitExpect 13
+PASS replay EFitReference 27
+PASS replay EFitIncidence 26
+DUPLICATE EFitEvaluation AppendixE.Price.variableCost.eq_1
+PASS replay EFitEvaluation 37
+PASS replay EFitSemantic 19
+PASS replay EFitChart 27
+PASS replay EPairTest 7
+PASS replay EPhysicalPrice 6
+PASS replay ERelaxGrid0 5
+PASS replay ERelaxTrace0 12
+PASS replay ERelaxGrid1 38
+PASS replay ERelaxTrace1 12
+PASS replay ERelaxGrid2 8
+PASS replay ERelaxTrace2 12
+PASS replay EUnit 13
+PASS replay EScalarSquare 38
+PASS replay ESpacingLaw 5
+PASS replay EBit 14
+PASS replay EPack 26
+PASS replay EBitSigned 14
+PASS replay EBitFast 13
+PASS replay EBitAbs 21
+META EPackGrid AppendixE.Pack.oneRow._unsafe_rec unsafe=false partial=true
+META EPackGrid AppendixE.Pack.code._unsafe_rec unsafe=false partial=true
+META EPackGrid AppendixE.Pack.grid._unsafe_rec unsafe=false partial=true
+META EPackGrid AppendixE.Pack.wt._unsafe_rec unsafe=false partial=true
+META EPackGrid AppendixE.Pack.row._unsafe_rec unsafe=false partial=true
+META EPackGrid AppendixE.Pack.rowWt._unsafe_rec unsafe=false partial=true
+PASS replay EPackGrid 46
+PASS replay EPackValue 35
+PASS replay EPackCheck 8
+PASS replay EPacket 7
+PASS replay EPackComplex 10
+PASS replay ELane 23
+PASS replay EBitRect 12
+PASS replay EBitFlat 16
+PASS replay EBitGrid 17
+META EBitFastGrid AppendixE.Pack.reverseHorner._unsafe_rec unsafe=false partial=true
+DUPLICATE EBitFastGrid AppendixE.Pack.idx.eq_1
+META EBitFastGrid AppendixE.Pack.horner._unsafe_rec unsafe=false partial=true
+PASS replay EBitFastGrid 46
+PASS replay EBitFloor 8
+PASS replay EBitCrop 7
+PASS replay EBitCandidate 12
+PASS replay EBitRound 10
+PASS replay ELaneCheck 14
+PASS replay ELaneBall 52
+PASS replay EBitHints 8
+PASS replay ELaneLinear 21
+PASS replay EBitDown 15
+DUPLICATE ESeriesHeatMom AppendixE.Series.heat.eq_1
+PASS replay ESeriesHeatMom 18
+DUPLICATE ESeriesWave AppendixE.Series.H.eq_3
+DUPLICATE ESeriesWave AppendixE.Series.H.eq_1
+DUPLICATE ESeriesWave AppendixE.Series.H.eq_2
+DUPLICATE ESeriesWave AppendixE.Series.H.eq_def
+PASS replay ESeriesWave 19
+PASS replay ESeriesFourier 10
+META ESeriesHeatRec AppendixE.Series.Thermal.P._unsafe_rec unsafe=false partial=true
+PASS replay ESeriesHeatRec 36
+PASS replay ESeriesHeatTail 13
+PASS replay ESeriesHeatSum 19
+PASS replay ESeriesHeatMove 10
+PASS replay ESeriesHeatError 5
+PASS replay ESeriesHeatApply 8
+PASS replay ESeriesHeatLaplace 15
+PASS replay ESeriesHeatFlank 18
+PASS replay EHCInterval 59
+META EHCOps AppendixE.Series.Numeric.R.pow._unsafe_rec unsafe=false partial=true
+META EHCOps AppendixE.Series.Numeric.R.sum._unsafe_rec unsafe=false partial=true
+PASS replay EHCOps 40
+META EHCEngine AppendixE.Series.Numeric.millsAux._unsafe_rec unsafe=false partial=true
+META EHCEngine AppendixE.Series.Numeric.Arg.flank._unsafe_rec unsafe=false partial=true
+META EHCEngine AppendixE.Series.Numeric.pairRec._unsafe_rec unsafe=false partial=true
+PASS replay EHCEngine 52
+PASS replay EHCMills 13
+PASS replay EHCInitial 13
+PASS replay EHCPi 2
+PASS replay ESeriesHeatBeta 33
+PASS replay ESeriesHeatMGF 17
+PASS replay ESeriesHeatSec 21
+PASS replay EHCConstants 12
+PASS replay ESeriesHeatTaylor 5
+PASS replay EHCExp 3
+PASS replay EHCWeights 26
+PASS replay ESeriesHeatResidual 19
+PASS replay ESeriesHeatResidue 6
+PASS replay ESeriesHeatCenter 8
+PASS replay ESeriesHeatErfc 5
+PASS replay ESeriesHeat 4
+PASS replay EHCSound 6
+PASS replay EHCRow00 4
+PASS replay EHCRow01 4
+PASS replay EHCRow02 4
+PASS replay EHCRow03 4
+PASS replay EHCRow04 4
+PASS replay EHCRow05 4
+PASS replay EHCRow06 4
+PASS replay EHCRow07 4
+PASS replay EHCRow08 4
+PASS replay EHCRow09 4
+PASS replay EHCRow10 4
+PASS replay EHCRow11 4
+PASS replay EHCRow12 4
+PASS replay EHCRow13 4
+PASS replay EHCRow14 4
+PASS replay EHCRow15 4
+PASS replay EHCRow16 4
+PASS replay EHCRow17 4
+PASS replay EHCRow18 4
+PASS replay EHCVerified 47
+PASS replay ESeriesODE 31
+PASS replay ESeriesMoment 27
+PASS replay EFitBall 31
+PASS replay EFitMean 19
+PASS replay EFitInt 53
+META EFitIntOps AppendixE.Fit.Ball.add._unsafe_rec unsafe=false partial=true
+PASS replay EFitIntOps 37
+PASS replay EFitIntResidual 8
+PASS replay EFitPositive 11
+PASS replay EFitIntSpan 10
+PASS replay EFitIntRoot 4
+META EFitBallExp AppendixE.Fit.Ball.mode._unsafe_rec unsafe=false partial=true
+PASS replay EFitBallExp 28
+PASS replay EFitIntExp 13
+PASS replay EFitLoop 33
+PASS replay EHCModel 11
+PASS replay EHCBridge 20
+PASS replay EFitLoopMoment 33
+PASS replay ELaneOps 22
+DUPLICATE EBitDiv AppendixE.Lane.Format.D.eq_1
+PASS replay EBitDiv 15
+META ELaneSeries AppendixE.Lane.Format.sum._unsafe_rec unsafe=false partial=true
+META ELaneSeries AppendixE.Lane.Format.iter._unsafe_rec unsafe=false partial=true
+PASS replay ELaneSeries 26
+PASS replay EHCScalar 6
+PASS replay EHCScalarBound 3
+PASS replay EHCMid0 3
+PASS replay EHCMid1 3
+PASS replay EHCMid2 3
+PASS replay EHCMid3 3
+PASS replay EHCNormalize 8
+META EFitLaneExp AppendixE.Lane.Format.squares._unsafe_rec unsafe=false partial=true
+META EFitLaneExp AppendixE.Lane.Format.power._unsafe_rec unsafe=false partial=true
+META EFitLaneExp AppendixE.Lane.Format.blockSum._unsafe_rec unsafe=false partial=true
+PASS replay EFitLaneExp 55
+PASS replay EBitResidual 11
+PASS replay EBitInverse 18
+META EFitProgram AppendixE.Fit.Code.Machine.run._unsafe_rec unsafe=false partial=true
+META EFitProgram AppendixE.Fit.Code.eval._unsafe_rec unsafe=false partial=true
+PASS replay EFitProgram 397
+PASS replay EFitClosed 5
+META EFitProgramOps AppendixE.Fit.Code.sum._unsafe_rec unsafe=false partial=true
+PASS replay EFitProgramOps 71
+PASS replay EFitProgramInputs 72
+PASS replay EFitProgramVec 46
+PASS replay EFitProgramMeta 34
+PASS replay EFitProgramLift 56
+PASS replay EFitProgramIncidence 39
+DUPLICATE EFitProgramPair AppendixE.Price.eta.eq_1
+PASS replay EFitProgramPair 58
+PASS replay EFitProgramChart 28
+PASS replay EFitLaneInput 20
+PASS replay EBitSqrt 8
+PASS replay ELaneIntegral 13
+META ELaneMoment AppendixE.Lane.Format.pow._unsafe_rec unsafe=false partial=true
+PASS replay ELaneMoment 29
+PASS replay EFitLaneNode 106
+META ELaneShift AppendixE.Lane.Format.accumulate._unsafe_rec unsafe=false partial=true
+PASS replay ELaneShift 17
+PASS replay EFitLaneEngine 27
+META EFitLoopHeat AppendixE.Fit.Loop.muCap._unsafe_rec unsafe=false partial=true
+PASS replay EFitLoopHeat 21
+PASS replay EFitLoopFinish 1
+PASS replay EHCScaled 31
+PASS replay EHCReserve 11
+PASS replay EHCRange 15
+META EHCTrack AppendixE.Lane.Format.hSum._unsafe_rec unsafe=false partial=true
+PASS replay EHCTrack 25
+PASS replay EHCBudget 7
+PASS replay EHCSource 14
+PASS replay EFitLaneLine 32
+PASS replay EFitLaneFast 55
+META EFitLaneApply AppendixE.Lane.Format.modes._unsafe_rec unsafe=false partial=true
+META EFitLaneApply AppendixE.Lane.Format.dot._unsafe_rec unsafe=false partial=true
+PASS replay EFitLaneApply 32
+PASS replay EFitLaneCheck 15
+PASS replay EFitLaneComplete 60
+META EFitLaneQuick AppendixE.Lane.Format.quick._unsafe_rec unsafe=false partial=true
+META EFitLaneQuick AppendixE.Fit.Code.instDecidableEqExpr_eFitLaneQuick.decEq._unsafe_rec unsafe=false partial=true
+PASS replay EFitLaneQuick 62
+PASS replay EHCPanel 47
+PASS replay EHCChart00 4
+PASS replay EHCChart01 4
+PASS replay EHCChart02 4
+PASS replay EHCChart03 4
+PASS replay EHCChart04 4
+PASS replay EHCChart05 4
+PASS replay EHCChart06 4
+PASS replay EHCChart07 4
+PASS replay EHCChart08 4
+PASS replay EHCChart09 4
+PASS replay EHCChart10 4
+PASS replay EHCChart11 4
+PASS replay EHCChart12 4
+PASS replay EHCChart13 4
+PASS replay EHCChart14 4
+PASS replay EHCChart15 4
+PASS replay EHCChart16 4
+PASS replay EHCChart17 4
+PASS replay EHCChart18 4
+PASS replay EHCCharts 20
+PASS replay EFitLanePanel 8
+META EFitLaneMemo AppendixE.Lane.Page.memo._unsafe_rec unsafe=false partial=true
+PASS replay EFitLaneMemo 59
+PASS replay ELookup 4
+PASS replay EBook 33
+PASS replay ELookup0 56
+PASS replay ELookup1 56
+PASS replay ELookup2 56
+PASS replay ELookup3 56
+PASS replay ELookup4 22
+PASS replay ELookup5 22
+PASS replay ELookup6 22
+PASS replay EAtlas 8
+PASS replay EFitLaneBook 5
+PASS replay EAtlasV 9
+PASS replay EFitMemoFaces0 47
+PASS replay EBitStage 11
+META EBitStager AppendixE.Stager.walk._unsafe_rec unsafe=false partial=true
+PASS replay EBitStager 73
+META EBitMemo AppendixE.Stager.chart._unsafe_rec unsafe=false partial=true
+PASS replay EBitMemo 33
+PASS replay EAtlasInner 1695
+PASS replay EFitMemoFaces1 47
+PASS replay EHCM1Output 1517
+PASS replay EFitMemoFaces2 47
+PASS replay EHCM2Output 1517
+PASS replay EStageRows 5
+PASS replay EStageLine0 1802
+PASS replay EStageLine1 1802
+PASS replay EStageLine2 1802
+PASS replay EStageLine3 1802
+PASS replay EHCM0LeftMass 2
+PASS replay EHCM0LeftStrip 2
+PASS replay EHCM0LeftFull 2
+PASS replay EHCM0RightMass 2
+PASS replay EHCM0RightStrip 2
+PASS replay EHCM0RightFull 2
+PASS replay EHCM0Last 2
+PASS replay EHCM0All 3
+PASS replay EHCM1LeftMass 2
+PASS replay EHCM1LeftStrip 2
+PASS replay EHCM1LeftFull 2
+PASS replay EHCM1RightMass 2
+PASS replay EHCM1RightStrip 2
+PASS replay EHCM1RightFull 2
+PASS replay EHCM1Last 2
+PASS replay EHCM1All 3
+PASS replay EHCM2LeftMass 2
+PASS replay EHCM2LeftStrip 2
+PASS replay EHCM2LeftFull 2
+PASS replay EHCM2RightMass 2
+PASS replay EHCM2RightStrip 2
+PASS replay EHCM2RightFull 2
+PASS replay EHCM2Last 2
+PASS replay EHCM2All 5
+PASS replay VerifiedABCDE 10
+DUPLICATE FMix AppendixD.Overlap.mean.eq_1
+PASS replay FMix 19
+PASS replay FPost 10
+PASS replay FCloud 12
+DUPLICATE FRefit AppendixD.Bayes.fit.eq_1
+PASS replay FRefit 6
+PASS replay FDensity 3
+PASS replay FSigned 9
+PASS replay FSignedDerivative 9
+PASS replay FBridge 2
+META FSpreadHermite AppendixF.Spread.HP._unsafe_rec unsafe=false partial=true
+PASS replay FSpreadHermite 23
+PASS replay FSpreadPartial 39
+PASS replay FSpreadSeries 17
+PASS replay FSpreadLimit 4
+PASS replay FPostAlgebra 26
+PASS replay FPostWeight 16
+PASS replay FPostRapid 37
+PASS replay FPostFlux 10
+PASS replay FPostIdentity 6
+PASS replay FPostPoly 8
+PASS replay FSpreadPosterior 6
+PASS replay FSpread 9
+PASS replay FSpreadExact 4
+PASS replay FEvCoeff 20
+PASS replay FEvDerivative 30
+PASS replay FEvExpansion 20
+PASS replay FEvShift 18
+PASS replay FEvFourier 23
+PASS replay FEvKernel 8
+PASS replay FEvTranslation 2
+PASS replay FCheb 23
+PASS replay FChebMul 11
+PASS replay FTail 2
+META FChebRec AppendixF.Cheb.expansion._unsafe_rec unsafe=false partial=true
+PASS replay FChebRec 19
+META FChebGrid AppendixF.Cheb.grid._unsafe_rec unsafe=false partial=true
+META FChebGrid AppendixF.Cheb.row._unsafe_rec unsafe=false partial=true
+PASS replay FChebGrid 34
+PASS replay FTailCommon 13
+PASS replay VerifiedABCDEF 4
+PASS replay MRegretBase 23
+PASS replay MRegretPointData 10
+PASS replay MRegretPoint 3
+PASS replay MRegretTent 24
+PASS replay MRegretMoments 19
+PASS replay MRegretGeneral 22
+PASS replay MRegretRefitLaw 6
+PASS replay MRegretRefit 2
+PASS replay MRegretResponse 3
+PASS replay MRegretGaussPair 7
+PASS replay MRegretGauss 5
+PASS replay MRegretBranchGap 5
+PASS replay MRegretBranchJump 19
+PASS replay MRegretBranchList 17
+PASS replay MRegretBranch 21
+PASS replay MRegretPolicy 7
+PASS replay MRegretResult 19
+PASS replay MOrderedBase 9
+PASS replay MOrderedCompressMean 6
+PASS replay MOrderedCompress 11
+DUPLICATE MOrderedSum MainPaper.Ordered.Γ.eq_1
+DUPLICATE MOrderedSum MainPaper.Ordered.mean.eq_1
+PASS replay MOrderedSum 21
+PASS replay MOrderedSharp 16
+PASS replay MOrderedMain 11
+PASS replay MOrderedGaussianOrder 9
+PASS replay MOrderedGaussian 10
+DUPLICATE MOrderedPool MainPaper.Ordered.loss.eq_1
+PASS replay MOrderedPool 15
+PASS replay MOrderedGroups 11
+PASS replay MBudgetBase 16
+PASS replay MBudgetSpace 21
+PASS replay MBudgetFeasible 1
+PASS replay MBudgetMean 7
+PASS replay MBudgetPrice 6
+PASS replay MBudgetConvex 2
+PASS replay MBudgetBound 5
+PASS replay MBudgetClosed 4
+PASS replay MBudgetSeparation 2
+PASS replay MBudgetMain 1
+PASS replay MBudgetBinary 27
+PASS replay MBudgetExtended 2
+PASS replay MBudgetResult 2
+DUPLICATE MProjectionRisk MainPaper.Budget.err.eq_1
+PASS replay MProjectionRisk 10
+PASS replay MProjectionPair 10
+PASS replay MProjectionSum 1
+PASS replay MProjectionMain 1
+PASS replay MScalarAbstract 31
+PASS replay MScalarRank 7
+PASS replay MScalarSpace 13
+PASS replay MScalarPolicy 64
+PASS replay MScalarRepresentation 6
+PASS replay MScalarRealize 2
+PASS replay MScalarRestrict 5
+PASS replay MScalarMain 11
+PASS replay MScalarCondition 10
+PASS replay MScalarResult 2
+PASS replay MLocalBase 69
+PASS replay MLocalReflect 9
+PASS replay MLocalIdentity 4
+PASS replay MLocalTotal 2
+PASS replay MLocalMass 5
+PASS replay MLocalMain 44
+PASS replay MLocalReceiver 5
+PASS replay MLocalResult 1
+PASS replay MContinueBase 21
+PASS replay MContinueRisk 20
+PASS replay MContinueData 15
+PASS replay MContinueProjection 4
+PASS replay MContinueOrder 9
+PASS replay MContinueDual 3
+PASS replay MContinueMinimum 2
+PASS replay MContinuePoint 4
+PASS replay MContinueTailCost 4
+PASS replay MContinueInf 6
+PASS replay MContinueAbove 2
+PASS replay MContinueSplit 13
+PASS replay MContinueMain 7
+PASS replay MContinueResult 3
+PASS replay MStopBase 29
+PASS replay MStopPoint 2
+PASS replay MStopCharge 3
+PASS replay MStopSigned 4
+PASS replay MStopMain 8
+PASS replay MKernelBase 4
+PASS replay MKernelGrowth 7
+PASS replay MKernelZero 1
+PASS replay MKernelConvolution 7
+PASS replay MKernelDerivative 8
+PASS replay MKernelHermite 8
+PASS replay MKernelPosterior 11
+PASS replay MKernelMain 6
+PASS replay MCarryBase 6
+PASS replay MCarryShift 27
+PASS replay MCarrySlice 15
+PASS replay MCarryChain 5
+PASS replay MCarryStieltjes 22
+PASS replay MCarryRows 18
+PASS replay MCarryFubini 5
+PASS replay MCarryRefit 30
+PASS replay MCarryCosts 8
+PASS replay MCarryChange 20
+PASS replay MCarryRank 18
+PASS replay MCarryQuantile 40
+PASS replay MCarryPolicy 22
+PASS replay MCarryLimits 6
+PASS replay MCarryDensity 6
+PASS replay MCarryCovariance 14
+PASS replay MCarryMain 11
+PASS replay MCarryResult 2
+PASS replay MStrictQuantile 3
+PASS replay MStrictArea 4
+PASS replay MStrictBase 7
+PASS replay MStrictDense 10
+PASS replay MStrictEnergy 28
+PASS replay MStrictKernelBound 19
+PASS replay MStrictBounds 11
+PASS replay MStrictKernelDiff 10
+PASS replay MStrictPair 6
+PASS replay MStrictQuadratic 4
+PASS replay MStrictExtend 15
+PASS replay MStrictKernel 4
+PASS replay MStrictPrimitive 1
+PASS replay MStrictWeak 3
+PASS replay MStrictStation 3
+PASS replay MStrictUnique 2
+PASS replay MStrictOperator 10
+PASS replay MStrictInverse 8
+PASS replay MStrictParts 7
+PASS replay MStrictGap 12
+PASS replay MStrictLocal 4
+PASS replay MStrictFunctional 14
+PASS replay MStrictAtom 7
+PASS replay MStrictJump 2
+PASS replay MStrictFinite 1
+PASS replay MStrictResult 4
+PASS replay MResponseMove 20
+PASS replay MResponseIntegral 5
+PASS replay MResponseResidual 5
+PASS replay MResponseVelocity 8
+PASS replay MResponseGramBase 22
+PASS replay MResponseGramSpike 15
+PASS replay MResponseLimit 6
+DUPLICATE MResponseRiskBound MainPaper.Strict.K.eq_1
+PASS replay MResponseRiskBound 4
+DUPLICATE MResponseDom MainPaper.Response.side.eq_1
+PASS replay MResponseDom 5
+PASS replay MResponseRiskRow 18
+PASS replay MResponseRisk 4
+PASS replay MResponseRiskUniform 2
+PASS replay MResponseVariation 4
+PASS replay MResponseCrossBase 12
+PASS replay MResponseCrossLimits 5
+PASS replay MResponseCrossForce 7
+PASS replay MResponseCross 2
+PASS replay MResponseVector 3
+DUPLICATE MResponsePolicy MainPaper.Response.side.eq_1
+PASS replay MResponsePolicy 8
+PASS replay MResponseGramSigned 13
+PASS replay MResponseGramSpectrum 4
+PASS replay MResponseGram 13
+PASS replay MResponseResult 4
+PASS replay MRigidEntire 13
+PASS replay MRigidIdentity 17
+PASS replay MRigidPoly 5
+PASS replay MRigidAction 3
+PASS replay MRigidLaw 3
+PASS replay MRigidPolicy 23
+PASS replay MRigidShift 5
+PASS replay MRigidConsequences 4
+PASS replay MRigidResult 2
+PASS replay MTestData 23
+DUPLICATE MTestTower AppendixA.err.eq_1
+PASS replay MTestTower 26
+PASS replay MTestQuadratic 44
+PASS replay MTestGainBase 20
+PASS replay MTestGain 4
+PASS replay MTestInf 21
+PASS replay MTestSeparate 13
+PASS replay MTestMixSplit 3
+PASS replay MTestMix 6
+DUPLICATE MTestExample AppendixA.riskAt.eq_1
+DUPLICATE MTestExample AppendixA.err.eq_1
+PASS replay MTestExample 27
+DUPLICATE MTestExampleVector MainPaper.Gaussian.Test.value.eq_1
+PASS replay MTestExampleVector 13
+PASS replay MTestMain 8
+PASS replay Witsenhausen.Bellman.Stage 17
+PASS replay Witsenhausen.Bellman.Risk 48
+META Witsenhausen.Bellman.Graph Bellman.endSite._unsafe_rec unsafe=false partial=true
+META Witsenhausen.Bellman.Graph Bellman.Graph.body._unsafe_rec unsafe=false partial=true
+PASS replay Witsenhausen.Bellman.Graph 76
+PASS replay Witsenhausen.Bellman.Envelope 55
+META Witsenhausen.Bellman.Sites Bellman.Sites.links._unsafe_rec unsafe=false partial=true
+PASS replay Witsenhausen.Bellman.Sites 70
+PASS replay Witsenhausen.Bellman.Comparison 23
+PASS replay Witsenhausen.Bellman.Main 30
+META Witsenhausen.Bellman.Budget Bellman.Sites.remaining._unsafe_rec unsafe=false partial=true
+META Witsenhausen.Bellman.Budget Bellman.Sites.Separate._unsafe_rec unsafe=false partial=true
+META Witsenhausen.Bellman.Budget Bellman.Sites.Reaches._unsafe_rec unsafe=false partial=true
+PASS replay Witsenhausen.Bellman.Budget 47
+PASS replay Witsenhausen.Bellman.Frontier 28
+PASS replay Witsenhausen.Bellman.Tradeoff 14
+PASS replay Witsenhausen.Bellman.Excess 22
+PASS replay Witsenhausen.Bellman.Policy 1
+PASS replay Witsenhausen.Bellman.Recursion 17
+PASS replay Witsenhausen.Bellman.Selected 8
+META Witsenhausen.Bellman.Sweep Bellman.Sweep.best._unsafe_rec unsafe=false partial=true
+PASS replay Witsenhausen.Bellman.Sweep 62
+PASS replay Witsenhausen.Bellman.Finite 44
+PASS replay Witsenhausen.Bellman.Pruning 16
+PASS replay Witsenhausen.Bellman.Consecutive 17
+PASS replay Witsenhausen.Bellman 0
+PASS replay Witsenhausen.Bellman.Nonattainment 1
+PASS replay MBridgeBellman 0
+META CPrefix Bellman.Sweep.Prefix.Growing._unsafe_rec unsafe=false partial=true
+META CPrefix Bellman.Sweep.Prefix.sweep._unsafe_rec unsafe=false partial=true
+PASS replay CPrefix 48
+PASS replay CGrid 23
+PASS replay CTilt 42
+PASS replay CCredit 71
+PASS replay CState 56
+PASS replay CRound 29
+PASS replay CMesh 27
+PASS replay CInterpolation 13
+PASS replay CActual 9
+PASS replay CBellmanSpacing 10
+PASS replay CExactGrid 3
+PASS replay BLocation 29
+DUPLICATE BEven AppendixA.risk.eq_1
+PASS replay BEven 52
+PASS replay BPrices 34
+DUPLICATE BWeightShift AppendixB.pair.eq_1
+PASS replay BWeightShift 18
+PASS replay BRadiiGeneral 24
+PASS replay BContinuous 5
+PASS replay CBridgeGeneral 23
+PASS replay CPlacement 8
+PASS replay CPhysical 36
+PASS replay CNode 13
+PASS replay CZeroEdge 9
+PASS replay CStrip 31
+PASS replay CSeries 10
+PASS replay CRegularize 39
+PASS replay CQuadrature 10
+PASS replay CFiniteCredit 1
+PASS replay VerifiedGridBellman 37
+PASS replay XRiskFull 4
+PASS replay XRiskWeighted 14
+PASS replay XRiskSite 7
+PASS replay A1Bounded 1
+PASS replay XPredictor 12
+PASS replay XVariation 7
+PASS replay XMotion 21
+PASS replay XMotionBox 7
+PASS replay XMotionInitial 10
+PASS replay XHermiteTail 11
+PASS replay MRiskExtension 1
+PASS replay MBridgeAmendments 0
+PASS replay MBridgeLower 2
+PASS replay MBridgeBenchmark 10
+PASS replay MBridgeApplication 0
+PASS replay MBridgeMinimum 16
+PASS replay MBridgeBinaryBConvexBase 31
+PASS replay MBridgeBinaryBBinaryScale 29
+PASS replay MBridgeBinaryBConvexMono 7
+PASS replay MBridgeBinaryBConvexDomain 10
+PASS replay MBridgeBinaryBConvexLog 4
+PASS replay MBridgeBinaryBConvex 3
+PASS replay MBridgeBinaryBPrekopaQuantile 14
+PASS replay MBridgeBinaryBPrekopa 1
+DUPLICATE MBridgeBinaryBBinaryComparison AppendixB.pair.eq_1
+PASS replay MBridgeBinaryBBinaryComparison 9
+PASS replay MBridgeBinaryBPairSupport 17
+PASS replay MBridgeBinaryMinimum 17
+PASS replay MBridgeBinaryTest 15
+PASS replay MBridgeBinaryCurvature 13
+PASS replay MBridgeBinaryComparison 1
+PASS replay MBridgeBinarySeparation 22
+PASS replay MBridgeBinaryBWeightBase 3
+PASS replay MBridgeBinaryBSechShape 15
+PASS replay MBridgeBinaryBSechFormula 20
+DUPLICATE MBridgeBinaryBWeightPoint AppendixB.Weight.integrand.eq_1
+PASS replay MBridgeBinaryBWeightPoint 15
+PASS replay MBridgeBinaryBWeight 4
+PASS replay MBridgeBinaryBSech 1
+PASS replay MBridgeBinary 16
+DUPLICATE MBridgeTranslation AppendixA.free.eq_1
+DUPLICATE MBridgeTranslation AppendixA.loss.eq_1
+DUPLICATE MBridgeTranslation MainPaper.Gaussian.weighted.eq_1
+PASS replay MBridgeTranslation 18
+PASS replay MBridgeBranchesSingle 5
+PASS replay MBridgeBranchesPieces 36
+PASS replay MBridgeBranchesCount 5
+PASS replay MBridgeBranches 6
+PASS replay MBridgeBranchesJoint 6
+PASS replay MBridgeCentral 1
+PASS replay MBridgeSupport 0
+PASS replay MainVerified 0
+PASS replay SitePath 66
+PASS replay SiteTransfer 39
+PASS replay DVariable 33
+PASS replay DLoss 14
+PASS replay DTwoSides 5
+PASS replay DVariableKernel 6
+PASS replay DCurvature 4
+PASS replay DVariableSlope 9
+PASS replay DApplication 6
+PASS replay DFittedOrder 8
+PASS replay DPointAddition 1
+PASS replay DIntervention 29
+PASS replay DCompare 7
+DUPLICATE DHalfLine AppendixD.Overlap.mean.eq_1
+PASS replay DHalfLine 5
+PASS replay DOrderedInputs 2
+PASS replay DInclusive 21
+PASS replay DStrict 36
+PASS replay VerifiedGeneralBCD 0
+PASS replay XABLink 2
+PASS replay XACLink 3
+PASS replay XShiftSite 2
+PASS replay XFinite 13
+PASS replay XFiniteSite 8
+PASS replay XBellman 57
+PASS replay XSplit 22
+PASS replay XReflect 86
+PASS replay XAverage 11
+PASS replay XComparison 1
+PASS replay XMidSmooth 13
+PASS replay XMidGaussian 1
+PASS replay XBinary 1
+PASS replay XBinarySpecialize 2
+PASS replay XChart 7
+PASS replay XBand 10
+PASS replay XFluxCore 11
+PASS replay XFlux 5
+PASS replay XCoverage 5
+PASS replay XShiftType 1
+PASS replay XRouted 73
+PASS replay XMidRms 3
+PASS replay XRank 30
+PASS replay XRankCuts 18
+PASS replay XSpectral 35
+PASS replay XVerifiedE 4
+PASS replay XDLink 1
+PASS replay XPairDomain 2
+PASS replay LiveReview 15
+PASS replay WitsenhausenCore 0
+PASS kernel replay 1395 modules, 57722 declarations, 40198 theorems, 94 non-theorem helpers skipped by Lean

@@ -1,0 +1,180 @@
+structure MainPaper.Carry.Policy (G : MeasureTheory.Measure ℝ) (a : ℝ) (S : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  MainPaper.Carry.Policy.pos : 0 < a
+  MainPaper.Carry.Policy.state : MeasureTheory.MemLp id 2 G
+  MainPaper.Carry.Policy.signal : MeasureTheory.MemLp S 2 G
+  MainPaper.Carry.Policy.right : ∀ (x : ℝ), ContinuousWithinAt S (Set.Ici x) x
+  MainPaper.Carry.Policy.best : ∀ (x t : ℝ),
+      a * (S x - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) (S x) ≤
+        a * (t - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) t
+constructor:
+  MainPaper.Carry.Policy.mk {G : MeasureTheory.Measure ℝ} {a : ℝ} {S : ℝ → ℝ} (pos : 0 < a)
+    (state : MeasureTheory.MemLp id 2 G) (signal : MeasureTheory.MemLp S 2 G)
+    (right : ∀ (x : ℝ), ContinuousWithinAt S (Set.Ici x) x)
+    (best :
+      ∀ (x t : ℝ),
+        a * (S x - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) (S x) ≤
+          a * (t - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) t) :
+    MainPaper.Carry.Policy G a S
+def MainPaper.Strict.Optimal : ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ) → Prop :=
+fun a G S =>
+  ∀ (V : ℝ → ℝ),
+    Measurable V → MeasureTheory.MemLp V 2 G → MainPaper.Scalar.fittedCost a G S ≤ MainPaper.Scalar.fittedCost a G V
+def MainPaper.Strict.Test : Set ℝ → (ℝ → ℝ) → Prop :=
+fun O f => ContDiff ℝ 1 f ∧ tsupport f ⊆ O
+def MainPaper.Strict.rankMeasure : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → MeasureTheory.Measure ℝ :=
+fun a Q T => (MainPaper.Carry.dT T).withDensity fun u => ENNReal.ofReal (a * deriv Q u)
+def MainPaper.Strict.obs : MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ :=
+fun μ => MeasureTheory.volume.withDensity fun y => ENNReal.ofReal (AppendixF.Mix.p μ y)⁻¹
+def MainPaper.Strict.K : MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ :=
+fun μ s y => (s - AppendixF.Mix.g μ y) * AppendixA.phi (y - s)
+def MainPaper.Strict.K' : MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ :=
+fun μ s y => (1 + (s - AppendixF.Mix.g μ y) * (y - s)) * AppendixA.phi (y - s)
+def MainPaper.Strict.energy : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → ℝ :=
+fun a Q T f => ∫ (u : ℝ), a * deriv Q u * f u ^ 2 ∂MainPaper.Carry.dT T
+def MainPaper.Strict.gain : (ℝ → ℝ) → (ℝ → ℝ) → ℝ :=
+fun T f =>
+  ∫ (y : ℝ), (AppendixF.Mix.p (MeasureTheory.Measure.map T MainPaper.Carry.R) y)⁻¹ * MainPaper.Carry.change T f y ^ 2
+def MainPaper.Strict.Realizes : {a : ℝ} → {Q T : ℝ → ℝ} → MainPaper.Strict.Transform a Q T → Prop :=
+fun {a} {Q T} A =>
+  ∀ (f : ℝ → ℝ),
+    MainPaper.Strict.Test MainPaper.Carry.U f →
+      ∀ (v : ↥(MainPaper.Strict.Space a Q T)),
+        ↑↑v =ᵐ[MainPaper.Strict.rankMeasure a Q T] f →
+          ↑↑(A v) =ᵐ[MainPaper.Strict.obs (MeasureTheory.Measure.map T MainPaper.Carry.R)] MainPaper.Carry.change T f
+MainPaper.Strict.quantile_regular {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure G] {γ : ℝ → ℝ}
+  (q : MainPaper.Carry.Quantile G) (hc : Continuous γ) (hp : ∀ (x : ℝ), 0 < γ x)
+  (he : G = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (γ x)) :
+  ContinuousOn (deriv q.Q) MainPaper.Carry.U ∧ ∀ u ∈ MainPaper.Carry.U, DifferentiableAt ℝ q.Q u ∧ 0 < deriv q.Q u
+'MainPaper.Strict.quantile_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.area_uniform {Q : ℝ → ℝ} (hc : ContinuousOn (deriv Q) MainPaper.Carry.U)
+  (hd : ∀ u ∈ MainPaper.Carry.U, DifferentiableAt ℝ Q u ∧ 0 < deriv Q u) {I : Set ℝ} (hI : IsCompact I)
+  (hi : I ⊆ MainPaper.Carry.U) {η : ℝ} (hη : 0 < η) :
+  ∃ δ,
+    0 < δ ∧
+      ∀ u ∈ I,
+        ∀ (z : ℝ),
+          |z| ≤ δ →
+            (1 - η) * deriv Q u * z ^ 2 ≤ 2 * MainPaper.Carry.area Q (u + z) u ∧
+              2 * MainPaper.Carry.area Q (u + z) u ≤ (1 + η) * deriv Q u * z ^ 2
+'MainPaper.Strict.area_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.Regular.quadratic {a : ℝ} {Q T f : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  (hf : MainPaper.Strict.Test MainPaper.Carry.U f) {η : ℝ} (hη : 0 < η) (hu : η < 1) :
+  ∃ r,
+    0 < r ∧
+      ∀ (t : ℝ),
+        |t| ≤ r →
+          ∃ (hp : ∀ (u : ℝ), 0 < 1 + deriv (t • f) u),
+            have D := ⋯.shift hp;
+            |MainPaper.Carry.J a Q (T ∘ ⇑D.v.symm) - MainPaper.Carry.J a Q T -
+                  t ^ 2 * (MainPaper.Strict.energy a Q T f - MainPaper.Strict.gain T f)| ≤
+              3 * η * t ^ 2 * MainPaper.Strict.energy a Q T f
+'MainPaper.Strict.Regular.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.Regular.contract {a : ℝ} {Q T f : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  (hf : MainPaper.Strict.Test MainPaper.Carry.U f) : MainPaper.Strict.gain T f ≤ MainPaper.Strict.energy a Q T f
+'MainPaper.Strict.Regular.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.Regular.extension {a : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a) :
+  ∃ A, (∀ (v : ↥(MainPaper.Strict.Space a Q T)), ‖A v‖ ≤ ‖v‖) ∧ MainPaper.Strict.Realizes A
+'MainPaper.Strict.Regular.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.inner_kernel_analytic {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0)
+  (g : ↥(MainPaper.Strict.Hilb μ)) (s : ℝ) : AnalyticAt ℝ (fun t => inner ℝ g (MainPaper.Strict.kernel hp t)) s
+'MainPaper.Strict.inner_kernel_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.analytic_unique {T b : ℝ → ℝ} {α β : ℝ} (hT : StrictMonoOn T MainPaper.Carry.U)
+  (hb : AnalyticOnNhd ℝ b Set.univ) (ha : 0 < α) (hab : α < β) (hb1 : β < 1)
+  (ht : ∀ (h : ℝ → ℝ), MainPaper.Strict.Test (Set.Ioo α β) h → ∫ (u : ℝ) in MainPaper.Carry.U, deriv h u * b (T u) = 0)
+  (s : ℝ) : b s = b 0
+'MainPaper.Strict.analytic_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.parts {T B D f : ℝ → ℝ} {α β : ℝ} (hm : MonotoneOn T MainPaper.Carry.U)
+  (hr : ∀ u ∈ MainPaper.Carry.U, ContinuousWithinAt T (Set.Ici u) u) (ht : Measurable T) (ha : α ∈ MainPaper.Carry.U)
+  (hb : β ∈ MainPaper.Carry.U) (hab : α < β) (hf : MainPaper.Strict.Test (Set.Ioo α β) f) (hc : Continuous D)
+  (hd : ∀ (s : ℝ), HasDerivAt B (D s) s) :
+  ∫ (u : ℝ) in MainPaper.Carry.U, deriv f u * B (T u) =
+    -∫ (s : ℝ) in Set.Ioc (T α) (T β), f (MainPaper.Carry.r T s) * D s
+'MainPaper.Strict.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.Regular.extended_parts {a α β : ℝ} {Q T f : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  {A : MainPaper.Strict.Transform a Q T} (hA : MainPaper.Strict.Realizes A) (ha : α ∈ MainPaper.Carry.U)
+  (hb : β ∈ MainPaper.Carry.U) (hab : α < β) (hf : MeasureTheory.MemLp f 2 (MainPaper.Strict.rankMeasure a Q T))
+  (hm : Measurable f) (hs : ∀ᵐ (u : ℝ) ∂MainPaper.Strict.rankMeasure a Q T, u ∉ Set.Ioo α β → f u = 0)
+  (g : ↥(MainPaper.Strict.Hilb (MeasureTheory.Measure.map T MainPaper.Carry.R))) :
+  inner ℝ g (A (MeasureTheory.MemLp.toLp f hf)) =
+    -∫ (s : ℝ) in Set.Ioc (T α) (T β), f (MainPaper.Carry.r T s) * inner ℝ g (MainPaper.Strict.kernel' ⋯ s)
+'MainPaper.Strict.Regular.extended_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.Regular.atom {Q T : ℝ → ℝ} {a u : ℝ} (b : MainPaper.Strict.Regular Q T a)
+  (hu : u ∈ MainPaper.Carry.U) :
+  (MainPaper.Strict.rankMeasure a Q T).real {u} = a * deriv Q u * (T u - Function.leftLim T u)
+'MainPaper.Strict.Regular.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.Regular.on_spike {a u : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  {A : MainPaper.Strict.Transform a Q T} (hA : MainPaper.Strict.Realizes A) (hu : u ∈ MainPaper.Carry.U) :
+  A (MeasureTheory.MemLp.toLp (MainPaper.Strict.spike u) ⋯) =
+    MainPaper.Strict.kernel ⋯ (Function.leftLim T u) - MainPaper.Strict.kernel ⋯ (T u)
+'MainPaper.Strict.Regular.on_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.gap.{u_1, u_2} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup H] [InnerProductSpace ℝ H] (A : E →L[ℝ] H) (D F : Submodule ℝ E) [CompleteSpace E]
+  [CompleteSpace H] (hA : ∀ (f : E), ‖A f‖ ≤ ‖f‖) (hd : ∀ f ∈ F, ∀ h ∈ D, inner ℝ f h = 0) {K : Set H}
+  (hk : IsCompact K) (hout : ∀ k ∈ K, ∀ (g : H), (∀ h ∈ D, inner ℝ g (A h) = 0) → inner ℝ g k = 0) {C : ℝ} (hC : 0 ≤ C)
+  (hbound : ∀ f ∈ F, ∀ (M : ℝ), 0 ≤ M → (∀ k ∈ K, |inner ℝ (A f) k| ≤ M) → ‖A f‖ ^ 2 ≤ C * ‖f‖ * M) :
+  ∃ ρ, 0 ≤ ρ ∧ ρ < 1 ∧ ∀ f ∈ F.topologicalClosure, ‖A f‖ ^ 2 ≤ ρ * ‖f‖ ^ 2
+'MainPaper.Strict.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.Regular.local_bound {a : ℝ} {Q T : ℝ → ℝ} (b : MainPaper.Strict.Regular Q T a)
+  {A : MainPaper.Strict.Transform a Q T} (hA : MainPaper.Strict.Realizes A) (ht : StrictMonoOn T MainPaper.Carry.U)
+  (hn : ∀ (v : ↥(MainPaper.Strict.Space a Q T)), ‖A v‖ ≤ ‖v‖) {I : Set ℝ} (hI : IsCompact I)
+  (hi : I ⊆ MainPaper.Carry.U) :
+  ∃ ρ,
+    0 ≤ ρ ∧
+      ρ < 1 ∧
+        ∀ (v : ↥(MainPaper.Strict.Space a Q T)),
+          (∀ᵐ (u : ℝ) ∂MainPaper.Strict.rankMeasure a Q T, u ∉ I → ↑↑v u = 0) → ‖A v‖ ^ 2 ≤ ρ * ‖v‖ ^ 2
+'MainPaper.Strict.Regular.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.Regular.finite_change {Q T : ℝ → ℝ} {a : ℝ} (b : MainPaper.Strict.Regular Q T a)
+  {A : MainPaper.Strict.Transform a Q T} (hA : MainPaper.Strict.Realizes A) {I : Set ℝ} (hI : IsCompact I)
+  (hi : I ⊆ MainPaper.Carry.U) {ρ : ℝ} (hρ : 0 ≤ ρ) (hρ' : ρ < 1)
+  (hs :
+    ∀ (v : ↥(MainPaper.Strict.Space a Q T)),
+      (∀ᵐ (u : ℝ) ∂MainPaper.Strict.rankMeasure a Q T, u ∉ I → ↑↑v u = 0) → ‖A v‖ ^ 2 ≤ ρ * ‖v‖ ^ 2) :
+  ∃ δ c,
+    0 < δ ∧
+      δ < 1 ∧
+        0 < c ∧
+          ∀ (f : ℝ → ℝ) (hf : MainPaper.Strict.Test MainPaper.Carry.U f),
+            tsupport f ⊆ I →
+              (∀ u ∈ MainPaper.Carry.U, |deriv f u| ≤ δ) →
+                ∀ (hp : ∀ (u : ℝ), 0 < 1 + deriv f u),
+                  have D := hf.shift hp;
+                  c * MainPaper.Strict.energy a Q T f ≤ MainPaper.Carry.increase Q T a D - MainPaper.Carry.saving T D
+'MainPaper.Strict.Regular.finite_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.regular {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure G] {a : ℝ} {S γ : ℝ → ℝ}
+  (q : MainPaper.Carry.Quantile G) (hc : Continuous γ) (hp : ∀ (x : ℝ), 0 < γ x)
+  (he : G = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (γ x)) (P : MainPaper.Carry.Policy G a S)
+  (ho : MainPaper.Strict.Optimal a G S) : MainPaper.Strict.Regular q.Q (S ∘ q.Q) a
+'MainPaper.Strict.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Strict.strict {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure G] {a : ℝ} {S γ : ℝ → ℝ}
+  (hc : Continuous γ) (hp : ∀ (x : ℝ), 0 < γ x)
+  (he : G = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (γ x)) (P : MainPaper.Carry.Policy G a S)
+  (ho : MainPaper.Strict.Optimal a G S) :
+  have q := MainPaper.Carry.quantile_density G hc hp he;
+  have T := S ∘ q.Q;
+  ∃ A,
+    MainPaper.Strict.Realizes A ∧
+      (∀ (v : ↥(MainPaper.Strict.Space a q.Q T)), ‖A v‖ ≤ ‖v‖) ∧
+        ∀ (I : Set ℝ),
+          IsCompact I →
+            I ⊆ MainPaper.Carry.U →
+              (∃ ρ,
+                  0 ≤ ρ ∧
+                    ρ < 1 ∧
+                      ∀ (v : ↥(MainPaper.Strict.Space a q.Q T)),
+                        (∀ᵐ (u : ℝ) ∂MainPaper.Strict.rankMeasure a q.Q T, u ∉ I → ↑↑v u = 0) →
+                          ‖A v‖ ^ 2 ≤ ρ * ‖v‖ ^ 2) ∧
+                ∃ δ c,
+                  0 < δ ∧
+                    δ < 1 ∧
+                      0 < c ∧
+                        ∀ (f : ℝ → ℝ) (hf : MainPaper.Strict.Test MainPaper.Carry.U f),
+                          tsupport f ⊆ I →
+                            (∀ u ∈ MainPaper.Carry.U, |deriv f u| ≤ δ) →
+                              ∃ (hp' : ∀ (u : ℝ), 0 < 1 + deriv f u),
+                                have S' := q.move (hf.shift hp') S;
+                                c * MainPaper.Strict.energy a q.Q T f ≤
+                                  MainPaper.Scalar.fittedCost a G S' - MainPaper.Scalar.fittedCost a G S
+'MainPaper.Strict.strict' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,133 @@
+structure MainPaper.Local.Scheme : Type
+number of parameters: 0
+fields:
+  MainPaper.Local.Scheme.a₀ : ℝ
+  MainPaper.Local.Scheme.r : ℝ → ℝ
+  MainPaper.Local.Scheme.v : ℝ → ℝ
+  MainPaper.Local.Scheme.F : ℝ → ℝ → ℝ
+  MainPaper.Local.Scheme.D : ℝ → ℝ → ℝ
+  MainPaper.Local.Scheme.Ψ : ℝ → ℝ → ℝ → ℝ
+constructor:
+  MainPaper.Local.Scheme.mk (a₀ : ℝ) (r v : ℝ → ℝ) (F D : ℝ → ℝ → ℝ) (Ψ : ℝ → ℝ → ℝ → ℝ) : MainPaper.Local.Scheme
+structure MainPaper.Local.Scheme.Valid (c : MainPaper.Local.Scheme) : Prop
+number of parameters: 1
+fields:
+  MainPaper.Local.Scheme.Valid.nonneg : 0 ≤ c.a₀
+  MainPaper.Local.Scheme.Valid.penalty : ∀ (z t : ℝ), 0 ≤ c.D z t
+  MainPaper.Local.Scheme.Valid.ref_zero : ∀ (z : ℝ), c.D z (c.r z) = 0
+  MainPaper.Local.Scheme.Valid.even : ∀ (z x : ℝ), c.F (-z) (-x) = c.F z x
+  MainPaper.Local.Scheme.Valid.transfer : ∀ (z p q : ℝ), c.Ψ (-z) (-q) (-p) = -c.Ψ z p q
+constructor:
+  MainPaper.Local.Scheme.Valid.mk {c : MainPaper.Local.Scheme} (nonneg : 0 ≤ c.a₀) (penalty : ∀ (z t : ℝ), 0 ≤ c.D z t)
+    (ref_zero : ∀ (z : ℝ), c.D z (c.r z) = 0) (even : ∀ (z x : ℝ), c.F (-z) (-x) = c.F z x)
+    (transfer : ∀ (z p q : ℝ), c.Ψ (-z) (-q) (-p) = -c.Ψ z p q) : c.Valid
+structure MainPaper.Local.Group : Type
+number of parameters: 0
+fields:
+  MainPaper.Local.Group.z : ℝ
+  MainPaper.Local.Group.p : ℝ
+  MainPaper.Local.Group.q : ℝ
+  MainPaper.Local.Group.L : ℝ → ℝ
+  MainPaper.Local.Group.R : ℝ → ℝ
+constructor:
+  MainPaper.Local.Group.mk (z p q : ℝ) (L R : ℝ → ℝ) : MainPaper.Local.Group
+structure MainPaper.Local.FiniteTerms (G : MeasureTheory.Measure ℝ) (c : MainPaper.Local.Scheme)
+  (u : MainPaper.Local.Group) : Prop
+number of parameters: 3
+fields:
+  MainPaper.Local.FiniteTerms.first : IntervalIntegrable (c.F u.z) G u.p (c.ℓ u.z)
+  MainPaper.Local.FiniteTerms.mid : IntervalIntegrable (c.F u.z) G (c.ℓ u.z) (c.r u.z)
+  MainPaper.Local.FiniteTerms.last : IntervalIntegrable (c.F u.z) G (c.r u.z) u.q
+  MainPaper.Local.FiniteTerms.right : IntervalIntegrable u.R G u.p u.q
+  MainPaper.Local.FiniteTerms.left : IntervalIntegrable u.L G (-u.q) (-u.p)
+constructor:
+  MainPaper.Local.FiniteTerms.mk {G : MeasureTheory.Measure ℝ} {c : MainPaper.Local.Scheme} {u : MainPaper.Local.Group}
+    (first : IntervalIntegrable (c.F u.z) G u.p (c.ℓ u.z)) (mid : IntervalIntegrable (c.F u.z) G (c.ℓ u.z) (c.r u.z))
+    (last : IntervalIntegrable (c.F u.z) G (c.r u.z) u.q) (right : IntervalIntegrable u.R G u.p u.q)
+    (left : IntervalIntegrable u.L G (-u.q) (-u.p)) : MainPaper.Local.FiniteTerms G c u
+def MainPaper.Local.T : MeasureTheory.Measure ℝ → MainPaper.Local.Scheme → ℝ → ℝ → ℝ → (ℝ → ℝ) → ℝ :=
+fun G c z p q δ => c.v z + ∫ (x : ℝ) in c.r z..q, c.F z x ∂G + ∫ (x : ℝ) in p..q, δ x ∂G - c.a₀ * c.D z q + c.Ψ z p q
+def MainPaper.Local.localCost : MeasureTheory.Measure ℝ → MainPaper.Local.Scheme → MainPaper.Local.Group → ℝ :=
+fun G c u => ∫ (x : ℝ) in u.p..u.q, c.F u.z x + u.R x + u.L (-x) ∂G - c.a₀ * (c.D (-u.z) (-u.p) + c.D u.z u.q)
+def MainPaper.Local.Partition.ofCorrections : {n : ℕ} →
+  (t : Fin (n + 2) → ℝ) →
+    StrictMono t → (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ → Option ℝ → ℝ → ℝ) → MainPaper.Local.Partition n :=
+fun {n} t ht z δ =>
+  { t := t, increasing := ht, z := z, L := fun i => δ i (-z i) (if hi : 0 < ↑i then some (-z ⟨↑i - 1, ⋯⟩) else none),
+    R := fun i => δ i (z i) (if hi : ↑i + 1 < n + 1 then some (z ⟨↑i + 1, hi⟩) else none) }
+structure MainPaper.Local.Partition.Bounds {n : ℕ} (P : MainPaper.Local.Partition n) (G : MeasureTheory.Measure ℝ)
+  (c : MainPaper.Local.Scheme) (J₀ η₀ : ℝ) (η : Fin (n + 1) → ℝ) (JI : ℝ) : Prop
+number of parameters: 8
+fields:
+  MainPaper.Local.Partition.Bounds.valid : c.Valid
+  MainPaper.Local.Partition.Bounds.error : 0 ≤ η₀ ∧ ∀ (i : Fin (n + 1)), 0 ≤ η i
+  MainPaper.Local.Partition.Bounds.finite : ∀ (i : Fin (n + 1)), MainPaper.Local.FiniteTerms G c (P.block i)
+  MainPaper.Local.Partition.Bounds.ref : ∀ (i : Fin (n + 1)),
+      c.v (-P.z i) + c.v (P.z i) - η i ≤ MainPaper.Local.reference G c (P.z i)
+  MainPaper.Local.Partition.Bounds.cost : J₀ * G.real P.I + ∑ i, MainPaper.Local.localCost G c (P.block i) - η₀ ≤ JI
+constructor:
+  MainPaper.Local.Partition.Bounds.mk {n : ℕ} {P : MainPaper.Local.Partition n} {G : MeasureTheory.Measure ℝ}
+    {c : MainPaper.Local.Scheme} {J₀ η₀ : ℝ} {η : Fin (n + 1) → ℝ} {JI : ℝ} (valid : c.Valid)
+    (error : 0 ≤ η₀ ∧ ∀ (i : Fin (n + 1)), 0 ≤ η i)
+    (finite : ∀ (i : Fin (n + 1)), MainPaper.Local.FiniteTerms G c (P.block i))
+    (ref : ∀ (i : Fin (n + 1)), c.v (-P.z i) + c.v (P.z i) - η i ≤ MainPaper.Local.reference G c (P.z i))
+    (cost : J₀ * G.real P.I + ∑ i, MainPaper.Local.localCost G c (P.block i) - η₀ ≤ JI) : P.Bounds G c J₀ η₀ η JI
+def MainPaper.Local.Partition.total : {n : ℕ} →
+  MainPaper.Local.Partition n → MeasureTheory.Measure ℝ → MainPaper.Local.Scheme → ℝ → ℝ → (Fin (n + 1) → ℝ) → ℝ :=
+fun {n} P G c J₀ η₀ η =>
+  J₀ + ∑ i, (MainPaper.Local.right G c (P.block i.castSucc) + MainPaper.Local.left G c (P.block i.succ)) +
+          MainPaper.Local.left G c (P.block 0) +
+        MainPaper.Local.right G c (P.block (Fin.last n)) -
+      J₀ * (MainPaper.Local.tail G (-P.lo) + MainPaper.Local.tail G P.hi) -
+    (η₀ + ∑ i, η i)
+MainPaper.Local.reflect {G : MeasureTheory.Measure ℝ} [MeasureTheory.NullSingletonClass G]
+  (hs : MeasureTheory.Measure.map (fun x => -x) G = G) (f : ℝ → ℝ) (p q : ℝ) :
+  ∫ (x : ℝ) in -q..-p, f x ∂G = ∫ (x : ℝ) in p..q, f (-x) ∂G
+'MainPaper.Local.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Local.local_identity {G : MeasureTheory.Measure ℝ} [MeasureTheory.NullSingletonClass G]
+  (hs : MeasureTheory.Measure.map (fun x => -x) G = G) {c : MainPaper.Local.Scheme} (hv : c.Valid)
+  {u : MainPaper.Local.Group} (hf : MainPaper.Local.FiniteTerms G c u) :
+  MainPaper.Local.localCost G c u - (MainPaper.Local.left G c u + MainPaper.Local.right G c u) =
+    MainPaper.Local.reference G c u.z - c.v (-u.z) - c.v u.z
+'MainPaper.Local.local_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Local.interval_mass {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure G]
+  (hs : MeasureTheory.Measure.map (fun x => -x) G = G) {p q : ℝ} (hpq : p ≤ q) :
+  G.real (Set.Icc p q) = 1 - MainPaper.Local.tail G (-p) - MainPaper.Local.tail G q
+'MainPaper.Local.interval_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Local.endpoint_sum {n : ℕ} (L R : Fin (n + 1) → ℝ) :
+  ∑ i, (L i + R i) = ∑ i, (R i.castSucc + L i.succ) + L 0 + R (Fin.last n)
+'MainPaper.Local.endpoint_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Local.local_total {n : ℕ} {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure G]
+  [MeasureTheory.NullSingletonClass G] {P : MainPaper.Local.Partition n} {c : MainPaper.Local.Scheme} {J₀ η₀ : ℝ}
+  {η : Fin (n + 1) → ℝ} (hs : MeasureTheory.Measure.map (fun x => -x) G = G) {J JI : ℝ} (hb : P.Bounds G c J₀ η₀ η JI)
+  (hcost : JI ≤ J) : P.total G c J₀ η₀ η ≤ J
+'MainPaper.Local.local_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Local.fitted_local {n : ℕ} {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure G]
+  [MeasureTheory.NullSingletonClass G] {P : MainPaper.Local.Partition n} {c : MainPaper.Local.Scheme} {J₀ η₀ : ℝ}
+  {η : Fin (n + 1) → ℝ} (hs : MeasureTheory.Measure.map (fun x => -x) G = G) {a : ℝ} {S : ℝ → ℝ} (ha : 0 ≤ a)
+  (hS : Measurable S) (hc : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) G)
+  (h₂ : MeasureTheory.Integrable (fun x => S x ^ 2) G)
+  (hb : P.Bounds G c J₀ η₀ η (MainPaper.Scalar.fittedCost a (G.restrict P.I) S)) :
+  P.total G c J₀ η₀ η ≤ MainPaper.Scalar.fittedCost a G S
+'MainPaper.Local.fitted_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Local.joint_iff_finite_error {μ : MeasureTheory.Measure ℝ} {g : ℝ → ℝ} :
+  AppendixD.Overlap.joint μ id g ↔
+    MeasureTheory.Integrable (fun z => (z.1 - g z.2) ^ 2 * AppendixA.phi (z.2 - z.1)) (μ.prod MeasureTheory.volume)
+'MainPaper.Local.joint_iff_finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Local.receiver_split {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] {g : ℝ → ℝ} (hμ : μ ≠ 0)
+  (h2 : MeasureTheory.Integrable (fun s => s ^ 2) μ) (hj : AppendixD.Overlap.joint μ id g) :
+  MeasureTheory.Integrable (AppendixA.risk g) μ ∧
+    MeasureTheory.Integrable (AppendixA.risk (AppendixF.Mix.g μ)) μ ∧
+      MeasureTheory.Integrable (fun y => AppendixF.Mix.p μ y * (g y - AppendixF.Mix.g μ y) ^ 2) MeasureTheory.volume ∧
+        ∫ (s : ℝ), AppendixA.risk g s ∂μ =
+          MainPaper.Ordered.GaRisk μ + ∫ (y : ℝ), AppendixF.Mix.p μ y * (g y - AppendixF.Mix.g μ y) ^ 2
+'MainPaper.Local.receiver_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Local.local_comparison {n : ℕ} {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure G]
+  [MeasureTheory.NullSingletonClass G] {P : MainPaper.Local.Partition n} {c : MainPaper.Local.Scheme} {J₀ η₀ : ℝ}
+  {η : Fin (n + 1) → ℝ} (hs : MeasureTheory.Measure.map (fun x => -x) G = G) {a : ℝ} {S g : ℝ → ℝ} (ha : 0 ≤ a)
+  (hS : Measurable S) (hc : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) G)
+  (h₂ : MeasureTheory.Integrable (fun x => S x ^ 2) G)
+  (hj : AppendixD.Overlap.joint (MeasureTheory.Measure.map S G) id g)
+  (hb : P.Bounds G c J₀ η₀ η (MainPaper.Scalar.fittedCost a (G.restrict P.I) S)) :
+  P.total G c J₀ η₀ η ≤ a * ∫ (x : ℝ), (S x - x) ^ 2 ∂G + ∫ (s : ℝ), AppendixA.risk g s ∂MeasureTheory.Measure.map S G
+'MainPaper.Local.local_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]

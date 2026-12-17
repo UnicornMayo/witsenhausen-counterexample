@@ -1,0 +1,9 @@
+Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release) Mathlib d77ef0741c6da1ff12df68fb4145ea0ae0850c54
+PASS clean object and source checksums 1395
+Checking Replay
+PASS Replay 2273.4s
+PASS kernel replay 1395 modules, 57722 declarations, 40198 theorems, 94 non-theorem helpers skipped by Lean
+Checking CheckImports
+PASS CheckImports 208.3s
+PASS additional LeanChecker modules 138 including owners of duplicate generated theorems 126
+PASS kernel

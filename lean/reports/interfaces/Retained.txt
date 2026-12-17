@@ -1,0 +1,41 @@
+AppendixA.gaussian_translation {t : ℝ} (ht : 0 < t) (hu : t ≤ 0.46) :
+  (∀ (y : ℝ), 0 < denom mask (coeff t) t y) ∧
+    Integrable (charge (coeff t) t) volume ∧ loss mask (coeff t) t ≤ 1e-3 + 0.52 * t
+AppendixA.positive_denom {t : ℝ} (ht : 0 < t) (hu : t ≤ 0.46) (y : ℝ) : 0 < denom mask (coeff t) t y
+AppendixA.Substitution.combined_loss {t : ℝ} (ht : 0 < t) (hu : t ≤ 0.46) :
+  Integrable (fun y => U t y ^ 2 / denom mask (coeff t) t y * phi y) volume ∧ loss mask (coeff t) t ≤ 0.52 * t
+'AppendixA.gaussian_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixA.Substitution.combined_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'retained_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Lane.Trial.reference {z : ℝ} (hz : z ∈ Set.Icc 0 17) {j : ℕ} (hj : j < 5) :
+  |(∫ (u : ℝ) in z..z + AppendixE.End.Ref.R z, (u - z) ^ j * AppendixE.γ u) / AppendixE.γ z -
+        AppendixE.Sign.surface ((z - 8.5) / 8.5) 0 0 (AppendixE.Lane.Trial.target j) / 2 ^ 90| ≤
+    1 / 2 ^ 60
+AppendixE.Lane.Chart.bivariate (f : AppendixE.Face) {x y : ℝ} (hx : x ∈ AppendixE.Fit.Ball.unit)
+  (hy : y ∈ AppendixE.Fit.Ball.unit) {k : ℕ} (hk : k < 6) :
+  ((AppendixE.Lane.Chart.comparison f).out k).In (AppendixE.Lane.Chart.comparison f).F x y
+    (AppendixE.Series.heat (AppendixE.Fit.Compare.edge f x y).d
+      (AppendixE.Fit.Compare.logOdds (AppendixE.Fit.Compare.edge f x y) (AppendixE.Fit.Compare.triple f x y)) k)
+AppendixE.Lane.Chart.physical {e : AppendixE.Edge} (he : AppendixE.Physical e) {f : AppendixE.Face} (hf : f.Valid e)
+  {k : ℕ} (hk : k < 6) :
+  ((AppendixE.Lane.Chart.comparison f).out k).In (AppendixE.Lane.Chart.comparison f).F (f.X e.z) e.Y
+    (AppendixE.Series.heat e.d (AppendixE.Odds.logRatio (AppendixE.Price.reference e (AppendixE.Price.witness e f) f))
+      k)
+AppendixE.Lane.Chart.oriented {e : AppendixE.Edge} (he : AppendixE.Physical e) {f : AppendixE.Face} (hf : f.Valid e)
+  {k : ℕ} (hk : k < 6) :
+  ((AppendixE.Lane.Chart.comparison f).out k).In (AppendixE.Lane.Chart.comparison f).F (f.X e.z) e.Y
+    (AppendixE.Fit.Heat.heat e.d k
+      (AppendixE.Odds.logRatio (AppendixE.Price.reference e (AppendixE.Price.witness e f) f)))
+AppendixE.Lane.Geometry.all_faces {x y : ℝ} (hx : x ∈ AppendixE.Fit.Ball.unit) (hy : y ∈ AppendixE.Fit.Ball.unit)
+  (f : AppendixE.Face) (right : Bool) :
+  have a := AppendixE.Lane.Geometry.axis f right;
+  (∀ (j : AppendixE.Lane.Geometry.Kind),
+      AppendixE.Lane.Geometry.Certified (AppendixE.Lane.Geometry.format a) x y (AppendixE.Lane.Geometry.raw a j)
+        (AppendixE.Lane.Geometry.target (AppendixE.Lane.Geometry.mean x y f right) j) (10 ^ 12)) ∧
+    ∀ (i : AppendixE.Lane.Geometry.Point) (j : AppendixE.Lane.Geometry.Field),
+      AppendixE.Lane.Geometry.Certified AppendixE.Lane.Geometry.scalar (AppendixE.Lane.Geometry.normAxis x y a) 0
+        (AppendixE.Lane.Geometry.scalarModel a i j)
+        (AppendixE.Lane.Geometry.value (AppendixE.Lane.Geometry.argument x y f right) i j) (10 ^ 13)
+'AppendixE.Lane.Trial.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Chart.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Geometry.all_faces' depends on axioms: [propext, Classical.choice, Quot.sound]

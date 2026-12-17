@@ -1,0 +1,262 @@
+WitsExt.Site.Data.finiteAt_iff_below (d : Site.Data) (ξ z x : ℝ) : d.FiniteAt ξ ↔ ∃ p, d.Below z ξ x p
+WitsExt.Site.Data.finiteAt_of_lsc {d : Site.Data} {ξ : ℝ}
+  (hf : LowerSemicontinuousOn (fun t => d.W t ξ) (Set.Icc 0 d.T)) : d.FiniteAt ξ
+WitsExt.Site.Data.singular_counterexample :
+  have d := Site.Data.singularExample;
+  have s := 1 / 4;
+  have x := 1 / 2;
+  have e := fun u => u ^ 2;
+  have H := 1 / 8;
+  (∀ (t : ℝ), ConcaveOn ℝ Set.univ (d.W t)) ∧
+    0 = -2 * d.a * d.τ 0 ∧
+      H = d.a * (x - s) ^ 2 + e s ∧
+        (∀ (y : ℝ), H ≤ d.a * (x - y) ^ 2 + e y) ∧
+          |s - 0| ≤ 1 ∧
+            (∀ (u : ℝ), |u| ≤ 1 → |u| ≤ d.T ∧ d.W |u| 0 ≤ e (0 + u) - u * 0 + d.a * u ^ 2) ∧ H < min 1 (d.price 0 0 x)
+WitsExt.SiteFinite.polynomial_finite (A : Bool) (ξ c : ℝ) :
+  have U :=
+    (fun t => (if A = true then AppendixC.Source.WA t ξ else AppendixC.Source.WC t ξ) - c * t) ''
+      Set.Icc 0 (AppendixC.Source.Book.extent A);
+  IsGLB U (sInf U)
+WitsExt.Site.Data.Below.action {d : Site.Data} {x z p ξ : ℝ} (hp : d.Below z ξ x p) {u r slope : ℝ}
+  (hs : slope = -2 * d.a * d.τ z) (hu : |u| ≤ d.T) (hw : d.W |u| ξ ≤ r - u * slope + d.a * u ^ 2) :
+  p ≤ d.a * (x - (z + u)) ^ 2 + r
+WitsExt.Site.Data.local_cost {d : Site.Data} {x z ξ : ℝ} {e : ℝ → ℝ} {s C H slope d₀ : ℝ} (hb : d.FiniteAt ξ)
+  (hs : slope = -2 * d.a * d.τ z) (hm : H = d.a * (x - s) ^ 2 + e s) (hd : |s - z| ≤ d₀)
+  (test :
+    H < C → |s - z| ≤ d₀ → |s - z| ≤ d.T ∧ d.W |s - z| ξ ≤ e (z + (s - z)) - (s - z) * slope + d.a * (s - z) ^ 2) :
+  min C (d.price z ξ x) ≤ H
+WitsExt.Site.Data.Below.joint {d : Site.Data} {x z p ξ y w q η u v : ℝ} (hp : d.Below z ξ x p) (hq : d.Below w η y q)
+  (hu : 0 ≤ u) (hv : 0 ≤ v) (hs : u + v = 1) (ha : d.τ (u * z + v * w) = u * d.τ z + v * d.τ w)
+  (hw : ∀ t ∈ Set.Icc 0 d.T, u * d.W t ξ + v * d.W t η ≤ d.W t (u * ξ + v * η)) :
+  d.Below (u * z + v * w) (u * ξ + v * η) (u * x + v * y)
+    (u * (p - d.a * (x - z) ^ 2) + v * (q - d.a * (y - w) ^ 2) + d.a * (u * x + v * y - (u * z + v * w)) ^ 2)
+WitsExt.Site.Data.price_joint {d : Site.Data} {I : Set ℝ} (hi : Convex ℝ I) (hb : ∀ ξ ∈ I, d.FiniteAt ξ)
+  (hw : ∀ t ∈ Set.Icc 0 d.T, ConcaveOn ℝ I (d.W t)) : d.Joint I d.price
+WitsExt.Site.Data.Joint.clip {d : Site.Data} {I : Set ℝ} {P : ℝ → ℝ → ℝ → ℝ} (h : d.Joint I P) (C : ℝ) :
+  d.Joint I fun z ξ x => min C (P z ξ x)
+WitsExt.Site.Data.Joint.mark {d : Site.Data} {I : Set ℝ} {P : ℝ → ℝ → ℝ → ℝ} (h : d.Joint I P) (hi : Convex ℝ I)
+  (z x : ℝ) : ConcaveOn ℝ I fun ξ => P z ξ x
+WitsExt.Site.Data.Joint.state {d : Site.Data} {ξ : ℝ} {I : Set ℝ} {P : ℝ → ℝ → ℝ → ℝ} (h : d.Joint I P) (hξ : ξ ∈ I)
+  (z : ℝ) : ConcaveOn ℝ Set.univ fun x => P z ξ x - d.a * x ^ 2
+WitsExt.Site.Data.Joint.site {d : Site.Data} {ξ : ℝ} {I : Set ℝ} {P : ℝ → ℝ → ℝ → ℝ} (h : d.Joint I P) (hξ : ξ ∈ I)
+  (x : ℝ) {S : Set ℝ} (hc : Convex ℝ S)
+  (ha : ∀ z ∈ S, ∀ w ∈ S, ∀ (u v : ℝ), 0 ≤ u → 0 ≤ v → u + v = 1 → d.τ (u * z + v * w) = u * d.τ z + v * d.τ w) :
+  ConcaveOn ℝ S fun z => P z ξ x - d.a * z ^ 2
+WitsExt.Site.full_local {P : Site.Data} {z s x H C d₀ : ℝ} {e d dd : ℝ → ℝ} {α ω : ℝ} (hW : P.W = Site.fullW P.a α ω)
+  (hτ : P.τ z = 0) (he : ∀ (y : ℝ), HasDerivAt e (d y) y) (hd : ∀ (y : ℝ), HasDerivAt d (dd y) y) (hz : d z = 0)
+  (hw : 0 < ω) (hc : ∀ (y : ℝ), 0 ≤ dd y + ω ^ 2 * (e y - α)) (hT : P.T ≤ Real.pi / ω)
+  (hm : H = P.a * (x - s) ^ 2 + e s) (hs : |s - z| ≤ d₀) (ht : H < C → |s - z| ≤ d₀ → |s - z| ≤ P.T) :
+  min C (P.price z (e z) x) ≤ H
+WitsExt.Site.pooled_band {ρ g : ℝ → ℝ} {b u : ℝ} (hg : AppendixA.Estimator g) (hρ : Measurable ρ)
+  (hr : ∀ (y : ℝ), ρ y ∈ Set.Icc 0 1) (z : ℝ) (hp : ∀ᵐ (y : ℝ), 0 < AppendixA.denom ρ b u y)
+  (hi : MeasureTheory.Integrable (Site.lossAt ρ b u) MeasureTheory.volume) :
+  AppendixA.risk g (z + u) - u * deriv (AppendixA.risk g) z =
+    b * Site.weightedRisk ρ g z + u ^ 2 * (1 - AppendixA.loss ρ b u) + ∫ (y : ℝ), Site.residualAt ρ g z b u y
+WitsExt.Site.weighted_local {P : Site.Data} {z s x H C d₀ : ℝ} {b J ρ g : ℝ → ℝ} (hW : P.W = Site.weightedW P.a b J)
+  (hb : P.FiniteAt (Site.weightedRisk ρ g z)) (hg : AppendixA.Estimator g) (hρ : Measurable ρ)
+  (hr : ∀ (y : ℝ), ρ y ∈ Set.Icc 0 1) (hsym : Function.Even ρ) (hl : Site.LossBound ρ b J P.T)
+  (hz : deriv (AppendixA.risk g) z = -2 * P.a * P.τ z) (hm : H = P.a * (x - s) ^ 2 + AppendixA.risk g s)
+  (hs : |s - z| ≤ d₀) (ht : H < C → |s - z| ≤ d₀ → |s - z| ≤ P.T) : min C (P.price z (Site.weightedRisk ρ g z) x) ≤ H
+WitsExt.Site.shift {e d τ : ℝ → ℝ} {m P κ a B : ℝ} (he : ∀ (x : ℝ), HasDerivAt e (d x) x) (hd : Continuous d)
+  (hdm : d m = 0) (hp : e m < P) (hk : 0 < κ) (ha : 0 ≤ a)
+  (hcurv : ∀ x ∈ Set.uIcc m 0, e x < P → ∃ b, HasDerivAt d b x ∧ κ ≤ b) (hτ : Continuous τ) (hτm : 0 ≤ m * τ m)
+  (hτ0 : τ 0 = 0) (hB : ∀ x ∈ Set.uIcc m 0, |τ x| ≤ B) (hsharp : 4 * a ^ 2 * B ^ 2 < 2 * κ * (P - e m)) :
+  ∃ z ∈ Set.uIcc m 0,
+    d z = -(2 * a) * τ z ∧
+      |m - z| ≤ 2 * a * |τ z| / κ ∧
+        (∀ x ∈ Set.uIcc m z, e x < P ∧ κ * |m - x| ≤ |d x| ∧ 2 * κ * (e x - e m) ≤ d x ^ 2) ∧
+          ∀ x ∈ Set.uIcc m z, d x = -(2 * a) * τ x → x = z
+WitsExt.Site.shift_of_localMin {e τ : ℝ → ℝ} {m P κ a B : ℝ} (he : ContDiff ℝ 2 e) (hm : IsLocalMin e m) (hp : e m < P)
+  (hk : 0 < κ) (ha : 0 < a) (hcurv : ∀ x ∈ Set.uIcc m 0, e x ≤ P → κ ≤ deriv (deriv e) x) (hτ : Continuous τ)
+  (hτ0 : τ 0 = 0) (hsign : ∀ (x : ℝ), 0 ≤ x * τ x) (hB : ∀ x ∈ Set.uIcc m 0, |τ x| ≤ B)
+  (hsharp : 4 * a ^ 2 * B ^ 2 < 2 * κ * (P - e m)) :
+  ∃ z ∈ Set.uIcc m 0,
+    deriv e z = -(2 * a) * τ z ∧
+      |m - z| ≤ 2 * a * |τ z| / κ ∧
+        (∀ x ∈ Set.uIcc m z,
+            e x < P ∧ κ * |m - x| ≤ |deriv e x| ∧ 2 * κ * (e x - e m) ≤ deriv e x ^ 2 ∧ ∀ y ∈ Set.uIcc m x, e y ≤ e x) ∧
+          ∀ x ∈ Set.uIcc m z, deriv e x = -(2 * a) * τ x → x = z
+WitsExt.Site.estimator_type_one {g : ℝ → ℝ} {m : ℝ} (hg : AppendixA.Estimator g) (hl : IsLocalMin (AppendixA.risk g) m)
+  (hp : AppendixA.risk g m ≤ 0.11) :
+  ∃ z,
+    AppendixA.Site g m true z (AppendixA.mark g z) ∧ |m - z| ≤ |z| / 76 ∧ ∀ x ∈ Set.uIcc m z, AppendixA.risk g x < 0.12
+WitsExt.Site.price_eq (A : Bool) (z ξ x : ℝ) : (Site.benchmark A).price z ξ x = AppendixA.price A z ξ x
+WitsExt.Site.location_of_risk {all I : Set ℝ} {Z : Finset ℝ} {a c C d₀ s x : ℝ} {e : ℝ → ℝ} (d : ℝ → Site.Data)
+  (ξ : ℝ → ℝ) (ha : 0 < a) (he : ∀ (u : ℝ), 0 ≤ e u) (hd : 0 < d₀) (hgap : C - c ≤ a * d₀ ^ 2)
+  (hZ : Gap.Sites e a c C d₀ all Z) (hparam : ∀ z ∈ all, (d z).a = a) (hfinite : ∀ z ∈ all, (d z).FiniteAt (ξ z))
+  (test :
+    ∀ z ∈ all,
+      |s - z| ≤ d₀ → |s - z| ≤ (d z).T ∧ (d z).W |s - z| (ξ z) ≤ e s - (s - z) * (-2 * a * (d z).τ z) + a * (s - z) ^ 2)
+  (hom : ∀ z ∈ all, z ∉ Z → ∀ v ∈ I, C ≤ Site.invoice d ξ z v) (hx : x ∈ I) (hmin : Gap.H a e x = a * (s - x) ^ 2 + e s)
+  (hC : Gap.H a e x < C) (hi : ∀ (z : ℝ), Gap.Incident Z x z → Gap.H a e x < Site.invoice d ξ z x) :
+  Gap.Located e Z c d₀ x s
+WitsExt.Site.joint_rounding.{u_1} {Ω : Type u_1} [Fintype Ω] {d : Site.Data} {P : ℝ → ℝ → ℝ → ℝ} {S I : Set ℝ}
+  (h : d.Joint I P) (hs : Convex ℝ S) (hi : Convex ℝ I)
+  (ha : ∀ z ∈ S, ∀ w ∈ S, ∀ (u v : ℝ), 0 ≤ u → 0 ≤ v → u + v = 1 → d.τ (u * z + v * w) = u * d.τ z + v * d.τ w)
+  (p : AppendixC.Source.Law Ω) (Z M X : Ω → ℝ) (hz : ∀ (i : Ω), Z i ∈ S) (hm : ∀ (i : Ω), M i ∈ I) :
+  (p.avg fun i => P (Z i) (M i) (X i)) ≤
+    P (p.avg Z) (p.avg M) (p.avg X) + d.a * ((p.avg fun i => (X i - Z i) ^ 2) - (p.avg X - p.avg Z) ^ 2)
+WitsExt.Site.draw_bound.{u_1} {Ω : Type u_1} [Fintype Ω] {d : Site.Data} {P : ℝ → ℝ → ℝ → ℝ} {S I : Set ℝ}
+  (h : d.Joint I P) (hs : Convex ℝ S) (hi : Convex ℝ I)
+  (ha : ∀ z ∈ S, ∀ w ∈ S, ∀ (u v : ℝ), 0 ≤ u → 0 ≤ v → u + v = 1 → d.τ (u * z + v * w) = u * d.τ z + v * d.τ w)
+  (p : AppendixC.Source.Law Ω) (Z M X : Ω → ℝ) (hz : ∀ (i : Ω), Z i ∈ S) (hm : ∀ (i : Ω), M i ∈ I) {η : ℝ}
+  (hd : GridTransfer.Draw p η (p.avg X - p.avg Z) fun i => X i - Z i) :
+  (p.avg fun i => P (Z i) (M i) (X i)) ≤ P (p.avg Z) (p.avg M) (p.avg X) + d.a * η ^ 2 / 4
+AppendixE.Space.Bounds (p q r z w : ℝ) : Prop
+AppendixE.Fit.Pair.refit (P : AppendixE.Fit.Pair) (M N : AppendixE.Fit.Law) :
+  MeasureTheory.Integrable (P.loss M N P.atom) MeasureTheory.volume ∧
+    MeasureTheory.Integrable (P.loss M N (P.fit M N)) MeasureTheory.volume ∧
+      (∫ (x : ℝ), P.loss M N P.atom x) - ∫ (x : ℝ), P.loss M N (P.fit M N) x ≤
+        (1.234 + 0.15 * max 0 (P.d - 7.34)) * (P.m * M.ν ^ 2 + P.n * N.ν ^ 2)
+WitsExt.SplitData.equation {P : SplitData} (hr : P.Reaches) : P.Bellman P.value
+WitsExt.SplitData.recursion {P : SplitData} {x : ℝ} (hr : P.Reaches) (hx : x ∈ P.S) (hx0 : 0 ≤ x) :
+  P.value x = sInf (P.offers P.value x)
+WitsExt.SplitData.unique {P : SplitData} {x : ℝ} {U V : ℝ → ℝ} (hu : P.Bellman U) (hv : P.Bellman V) (hx : x ∈ P.S)
+  (hx0 : 0 ≤ x) : U x = V x
+WitsExt.SplitData.boundary_split {P : SplitData} (hr : P.Reaches) : (∃ ψ, P.Split ψ) ↔ P.Tests
+WitsExt.SplitData.reflected_split {P : SplitData} {D : SplitData.RawData} (h : P.Centered D) (hr : P.Reaches) :
+  (∃ v, P.Reflected D v) ↔ P.Tests
+WitsExt.SplitData.Reflected.least {P : SplitData} {D : SplitData.RawData} {v : ℝ → ℝ} {x : ℝ} (hv : P.Reflected D v)
+  (h : P.Centered D) (hr : P.Reaches) (hx : x ∈ P.S) (hx0 : 0 ≤ x) : D.restore P.canonical x ≤ v x
+WitsExt.Binary.binary_end {t L R ν a : ℝ} {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hμ : μ ≠ 0)
+  (hr : 0 < R) (hs : μ.support ⊆ Set.Icc (-R) R) (hm : ∫ (x : ℝ), x ∂μ = 0)
+  (hv : ∫ (x : ℝ), x ^ 2 ∂μ = μ.real Set.univ * ν) (ha : 0 < a) (ht : 0 < t) (hl : R * t / 2 ≤ L)
+  (hL : L ≤ Real.log (μ.real Set.univ / a) - ν / 2) :
+  AppendixE.End.binary t L *
+      max (1 - ν * Real.exp (ν / 2) / t * (R / 2 + (Real.exp (R * (t / 2 + L / t)) - Binary.Φ (t / 2)) / R)) 0 ^ 2 ≤
+    AppendixD.Overlap.penalty μ (AppendixE.End.atom a t) id id / a
+WitsExt.Binary.centered380 {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] {S : ℝ → ℝ} {R ν t L a : ℝ}
+  (h : AppendixE.End.Centered μ S R ν) (ha : 0 < a) (ht : 3.80 ≤ t) (hl : R * t / 2 ≤ L)
+  (hL : L ≤ Real.log (μ.real Set.univ / a) - ν / 2) :
+  AppendixE.End.binary t L *
+      max (1 - ν * Real.exp (ν / 2) / t * (R / 2 + (Real.exp (R * (t / 2 + L / t)) - 0.96) / R)) 0 ^ 2 ≤
+    AppendixD.Overlap.penalty μ (AppendixE.End.atom a t) S id / a
+WitsExt.Variation.remainder.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+  {s : Set H} {a h x : H} {J Φ : H → ℝ} {g p q : H} (hc : ConvexOn ℝ s (J - Φ)) (ha : a ∈ s) (hh : h ∈ s) (hx : x ∈ s)
+  (hg : HasGradientWithinAt J g s a) (hp : HasGradientWithinAt Φ p s a) (hq : HasGradientWithinAt Φ q s h)
+  (hm : IsMinOn (Variation.model Φ a g p) s h) : J a + Variation.model Φ a g p h + Variation.divergence Φ x h q ≤ J x
+WitsExt.Variation.average_identity.{u_1, u_2, u_3} {ι : Type u_1} {m : Type u_2} {n : Type u_3} [Fintype ι] [Fintype m]
+  [Fintype n] [DecidableEq m] (w : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i) (hw' : ∑ i, w i = 1) (Q : ι → Matrix m m ℝ)
+  (hQ : ∀ (i : ι), (Q i).PosDef) (B : ι → Matrix m n ℝ) (v : n → ℝ) :
+  have u := Variation.solve (Variation.avg w Q) (Variation.avg w B) v;
+  ∑ i, w i * (Variation.solve (Q i) (B i) v - u) ⬝ᵥ (Q i).mulVec (Variation.solve (Q i) (B i) v - u) =
+    ∑ i, w i * Variation.penalty (Q i) (B i) v - Variation.penalty (Variation.avg w Q) (Variation.avg w B) v
+WitsExt.Variation.continuous_switch.{u_1, u_2, u_3, u_4} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+  [CompleteSpace H] {s : Set H} {a h x g p q : H} {J Φ : H → ℝ} {ι : Type u_2} {m : Type u_3} {n : Type u_4} [Fintype ι]
+  [Fintype m] [Fintype n] [DecidableEq m] (hc : ConvexOn ℝ s (J - Φ)) (hΦ : ConvexOn ℝ s Φ) (ha : a ∈ s) (hh : h ∈ s)
+  (hx : x ∈ s) (hg : HasGradientWithinAt J g s a) (hp : HasGradientWithinAt Φ p s a) (hq : HasGradientWithinAt Φ q s h)
+  (hm : IsMinOn (Variation.model Φ a g p) s h) {D : ℝ} (hD : 0 < D) (w : ι → ℝ) (hw : ∀ (i : ι), 0 ≤ w i)
+  (hw' : ∑ i, w i = 1) (M : ι → Matrix n n ℝ) (B : ι → Matrix m n ℝ) (Q : ι → Matrix m m ℝ)
+  (hQ : ∀ (i : ι), (Q i).PosDef) (v : n → ℝ) (hval : v ⬝ᵥ (Variation.avg w M).mulVec v ≤ J a / D)
+  (hloss : -Variation.model Φ a g p h / D ≤ Variation.penalty (Variation.avg w Q) (Variation.avg w B) v) :
+  0 ≤ Variation.divergence Φ x h q ∧
+    J a + Variation.model Φ a g p h + Variation.divergence Φ x h q ≤ J x ∧
+      D * ∑ i, w i * v ⬝ᵥ (M i - (B i).transpose * (Q i)⁻¹ * B i).mulVec v + Variation.divergence Φ x h q ≤ J x
+WitsExt.Motion.div_eq {G γ : ℝ → ℝ} (h : AppendixE.End.Cdf G γ) (x z : ℝ) :
+  Variation.divergence (Motion.potential G γ) (G x) (G z) z = AppendixE.End.D γ x z
+WitsExt.Motion.cut_motion_of_convex_sub.{u_1} {G γ : ℝ → ℝ} {ι : Type u_1} [Fintype ι] {a b g r z C lo hi : ι → ℝ}
+  {J : (ι → ℝ) → ℝ} {s : Set (ι → ℝ)} {d : (ι → ℝ) →L[ℝ] ℝ} (h : AppendixE.End.Cdf G γ)
+  (hconv : ConvexOn ℝ s (J - Motion.boxPotential G γ r)) (ha' : G ∘ a ∈ s) (hb' : G ∘ b ∈ s)
+  (hj : HasFDerivAt J d (G ∘ a)) (hg : ∀ (v : ι → ℝ), d v = ∑ i, g i * v i)
+  (ha : ∀ (i : ι), a i ∈ Set.Icc (lo i) (hi i)) (hb : ∀ (i : ι), b i ∈ Set.Icc (lo i) (hi i)) (hr : ∀ (i : ι), 0 < r i)
+  (hc : ∀ (i : ι), 0 ≤ C i) (hp : ∀ (i : ι), z i = AppendixE.End.proj (lo i) (hi i) (a i) (g i) (r i))
+  (hi' : ∀ (i : ι), AppendixE.End.Initial G (a i) (z i) (C i)) :
+  J (G ∘ a) - ∑ i, C i * g i ^ 2 / (2 * r i) + ∑ i, r i * AppendixE.End.D γ (b i) (z i) ≤ J (G ∘ b)
+WitsExt.Motion.average_switch_bounds.{u_1, u_2} {G γ : ℝ → ℝ} {ι : Type u_1} [Fintype ι] {κ : Type u_2} [Fintype κ]
+  (h : AppendixE.End.Cdf G γ) (w : κ → ℝ) (hw : ∀ (j : κ), 0 ≤ w j) (W : ∑ j, w j = 1) (y : κ → ι → ℝ) (p : κ → ℝ)
+  (b r : ι → ℝ) (v : ℝ) (bound : ∀ (j : κ), p j + ∑ i, r i * AppendixE.End.D γ (b i) (y j i) ≤ v) :
+  have m := fun i => ∑ j, w j * y j i;
+  ∑ j, w j * p j + ∑ i, r i * AppendixE.End.D γ (b i) (m i) + ∑ i, r i * ∑ j, w j * AppendixE.End.D γ (m i) (y j i) ≤ v
+WitsExt.Continuation.Field.reference_continuation (f : Continuation.Field) {z c ζ ξ : ℝ} (h₁ : f.CubicBounds (f.N z) ζ)
+  (h₂ : f.CubicBounds (f.N (f.N z)) ξ) (hm : (f.N (f.N z) + f.N (f.N (f.N z))) / 2 ≤ f.right (f.N (f.N z))) (hc : c ≤ 0)
+  (credit : ℝ) :
+  -f.U z c credit ≤
+    AppendixE.End.Ref.keep (f.right z) (f.N z) + (f.B z + f.B (f.N z) + f.B (f.N (f.N z))) +
+            f.target * AppendixE.End.Ref.tail (f.right (f.N (f.N (f.N z)))) +
+          f.E z credit -
+        f.saving (f.N z) -
+      (f.stiffness (f.N z) - ζ) * f.P (f.N z)
+WitsExt.Rank.hessian.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {m n : E → ℝ} {M N : E →L[ℝ] ℝ}
+  {x : E} {F : E × ℝ → ℝ} (hm : Rank.Affine m M) (hn : Rank.Affine n N) (mp : 0 < m x) (np : 0 < n x)
+  (hF : ContDiffAt ℝ 2 F (Rank.chart m n x)) (v w : E) :
+  have z := Rank.chart m n x;
+  have H := Rank.h m n M N x;
+  have u := Rank.correction F z H (Rank.b m n M N x);
+  ((fderiv ℝ (fderiv ℝ (F ∘ Rank.chart m n)) x) v) w = ((fderiv ℝ (fderiv ℝ F) z) (v, 0)) (w, 0) + H v * u w + u v * H w
+WitsExt.Rank.update_span.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (H U : E →L[ℝ] ℝ) (v : E) :
+  (Rank.update H U) v ∈ Submodule.span ℝ {H, U}
+WitsExt.Rank.cut_integral (F G : AppendixE.Rank.Primitive) {f g : ℝ → ℝ} (hf : AppendixE.Rank.Overlap.Law f)
+  (hg : AppendixE.Rank.Overlap.Law g) {d : ℝ} (hd : 0 < d) {x : Rank.Cuts} (hm : x 0 < x 1) (hn : x 1 < x 2)
+  (v : Rank.Cuts) :
+  have l := Real.log (Rank.leftMass x / Rank.rightMass x);
+  have k := d ^ 2 * AppendixE.Rank.Overlap.kappa f g (Rank.leftMass x) (Rank.rightMass x);
+  have D := AppendixE.Rank.fixed F (x 0) (x 1) l (v 0) (v 1) + AppendixE.Rank.fixed G (x 1) (x 2) (-l) (v 1) (v 2);
+  HasDerivAt (deriv (AppendixE.Rank.along F G f g d (x 0) (x 1) (x 2) (v 0) (v 1) (v 2)))
+    (D - k * ((Rank.update (Rank.cutH x) (Rank.cutT F G x l k)) v) v) 0
+WitsExt.Spectral.sharp.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (dim : 2 ≤ Module.finrank ℝ E) (h t : E) :
+  sInf (Spectral.majorants h t) = inner ℝ h t + ‖h‖ * ‖t‖ ∧
+    IsGreatest {r | (Spectral.op h t).HasEigenvalue r} (sInf (Spectral.majorants h t))
+WitsExt.Curvature.reserve.{u_1} {ι : Type u_1} [Fintype ι] {κ ρ ξ : ℝ} {D γ h t : ι → ℝ} (hx : 0 < ξ) (hk : 0 ≤ κ)
+  (hd : ∀ (i : ι), 0 < D i) (hg : ∀ (i : ι), 0 < γ i) (hc : κ * ∑ i, γ i * Curvature.score ξ h t i ^ 2 / D i ≤ ρ)
+  (Λ u : ι → ℝ) :
+  ∑ i, (Λ i + (1 - ρ) * D i) * u i ^ 2 / γ i ≤
+    ∑ i, (Λ i + D i) * u i ^ 2 / γ i - (2 * κ * ∑ i, h i * u i) * ∑ i, t i * u i
+AppendixE.Cubic.comparison {a b c q r L R : ℝ} {F Q : ℝ → ℝ} (ha : 0 < a) (hl : AppendixE.Cubic.Test a (-b) c (-q) r L)
+  (hr : AppendixE.Cubic.Test a b c q r R) (lo : ∀ h ∈ Set.Icc (-L) R, a + b * h + c * h ^ 2 + h ^ 3 * Q h ≤ F h)
+  (bound : ∀ h ∈ Set.Icc (-L) R, |Q h - q| ≤ r) (h : ℝ) : h ∈ Set.Icc (-L) R → 0 < F h
+WitsExt.reference_test (f : AppendixE.Face) {x y : ℝ} (hx : x ∈ Set.Icc (-1) 1) (hy : y ∈ Set.Icc (-1) 1) :
+  Chart.Conclusion (AppendixE.Fit.Compare.edge f x y) f
+WitsExt.mean_test {e : AppendixE.Edge} {f : AppendixE.Face} (hf : f.Valid e) (hd : e.d ∈ Set.Icc e.floor 8.26) :
+  Chart.Conclusion e f
+WitsExt.minimizer_lower {S g : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : AppendixD.Minimizes S g) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g
+WitsExt.all_policies (attained : ∃ T k, Measurable T ∧ Measurable k ∧ AppendixD.Minimizes T k) {S g : ℝ → ℝ}
+  (hs : Measurable S) (hg : Measurable g) : ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g
+WitsRechecked.AppendixABCDE.stability {S U g k : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g)
+  (ho : AppendixD.Minimizes S g) (hu : Measurable U) (hk : Measurable k)
+  (hb : AppendixD.J U k ≤ ENNReal.ofReal 0.16692231009566) :
+  AppendixD.J S (AppendixABCD.receiver S) = AppendixD.J S g ∧ AppendixE.Price.Result S
+WitsExt.Radius.spacing_law (r : Radius) :
+  (∃! d, r.MidpointLaw d) ∧
+    (∀ (m : ℝ), r.ref (-m) = r.ref m) ∧
+      StrictConvexOn ℝ Set.univ r.ref ∧ ∀ (x y : ℝ), |r.ref x - r.ref y| ≤ 2 * r.κ * |x - y|
+WitsExt.cor_mid_law (R N : ℝ → ℝ) (κ : ℝ) (hR : ContDiff ℝ 2 R) (hp : ∀ (x : ℝ), 0 < R x)
+  (h₂ : ∀ (x : ℝ), 0 < deriv (deriv R) x) (h₁ : ∀ (x : ℝ), |deriv R x| ≤ κ) (hk : κ < 1)
+  (hN : ∀ (z : ℝ), N z - R (-N z) = z + R z) :
+  ∃ D,
+    (∀ (z : ℝ), D ((z + N z) / 2) = N z - z) ∧
+      (∀ (f : ℝ → ℝ), (∀ (z : ℝ), f ((z + N z) / 2) = N z - z) → f = D) ∧
+        (∀ (m : ℝ), D (-m) = D m) ∧
+          StrictConvexOn ℝ Set.univ D ∧
+            (∀ (x y : ℝ), |D x - D y| ≤ 2 * κ * |x - y|) ∧ ∀ (z d : ℝ), |d - D (z + d / 2)| ≤ (1 + κ) * |d - (N z - z)|
+WitsExt.cor_mid_rms {S g A f : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : AppendixD.Minimizes S g)
+  (ha : Measurable A) (hf : Measurable f) (hu : AppendixD.J A f < ENNReal.ofReal 0.166922310095540648) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g ∧
+    (∃ m, AppendixD.NearestZero (AppendixABCD.receiver S) m) ∧
+      ∃ T,
+        AppendixD.RegularVersion S T (AppendixABCD.receiver S) ∧
+          ∀ (m : ℝ),
+            AppendixD.NearestZero (AppendixABCD.receiver S) m →
+              ∃ p q z l r,
+                AppendixE.Observed T (AppendixABCD.receiver S) m p q z l r ∧
+                  AppendixE.Price.Conclusions S p q z l r ∧
+                    √(AppendixE.total (fun e => e.density * (e.d - benchmark.ref e.mid) ^ 2) (l ++ r) /
+                          AppendixE.total AppendixE.Edge.density (l ++ r)) <
+                      40e-3
+WitsExt.cor_mid_rms_strict {S g A f : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : AppendixD.Minimizes S g)
+  (ha : Measurable A) (hf : Measurable f) (hu : AppendixD.J A f < ENNReal.ofReal 0.166922310095540648) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g ∧
+    (∃ m, AppendixD.NearestZero (AppendixABCD.receiver S) m) ∧
+      ∃ T,
+        AppendixD.RegularVersion S T (AppendixABCD.receiver S) ∧
+          ∀ (m : ℝ),
+            AppendixD.NearestZero (AppendixABCD.receiver S) m →
+              AppendixD.StrictContinued T (AppendixABCD.receiver S) m ∧
+                ∃ p q z l r,
+                  AppendixE.Observed T (AppendixABCD.receiver S) m p q z l r ∧
+                    AppendixE.Price.Conclusions S p q z l r ∧
+                      √(AppendixE.total (fun e => e.density * (e.d - benchmark.ref e.mid) ^ 2) (l ++ r) /
+                            AppendixE.total AppendixE.Edge.density (l ++ r)) <
+                        40e-3

@@ -1,0 +1,279 @@
+def GridTransfer.margin : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a η h q total => q * (1 - total) + a * (η ^ 2 + h ^ 2) / 4
+def GridTransfer.rawCost.{u_1, u_2, u_3, u_4} : {Ω : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      {N : Type u_4} →
+        [inst : Fintype Ω] →
+          [inst_1 : Fintype I] →
+            [inst_2 : DecidableEq I] →
+              [Fintype N] →
+                [Fintype E] →
+                  {η ν : ℝ} → GridTransfer.Book Ω I E η ν → (N → ℝ) → (Ω × (I → Bool) → N → ℝ) → Ω × (I → Bool) → ℝ :=
+fun {Ω} {I} {E} {N} [Fintype Ω] [Fintype I] [DecidableEq I] [Fintype N] [Fintype E] {η ν} B mass f o =>
+  ∑ i, mass i * f o i + B.cost o
+def GridTransfer.adjusted.{u_1, u_2, u_3, u_4} : {Ω : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      {N : Type u_4} →
+        [inst : Fintype Ω] →
+          [inst_1 : Fintype I] →
+            [inst_2 : DecidableEq I] →
+              [Fintype N] →
+                {η ν : ℝ} →
+                  [Fintype E] →
+                    GridTransfer.Book Ω I E η ν → ℝ → ℝ → ℝ → (N → ℝ) → (Ω × (I → Bool) → N → ℝ) → Ω × (I → Bool) → ℝ :=
+fun {Ω} {I} {E} {N} [Fintype Ω] [Fintype I] [DecidableEq I] [Fintype N] {η ν} [Fintype E] B a h q mass f u =>
+  ∑ i, mass i * f u i + B.cost u - GridTransfer.margin a η h q (∑ i, mass i)
+def GridTransfer.BellmanLink.Realizes.{u_5} : {V : Type u_5} → Bellman.Graph V → (V → ℤ) → ℤ → ℝ → Prop :=
+fun {V} g idx k price =>
+  ∃ x xs u v, List.IsChain g.link (x :: xs) ∧ [u, v] <:+: x :: xs ∧ idx v - idx u = k ∧ g.cost x xs ≤ price
+def GridTransfer.BellmanLink.table.{u_5} : {V : Type u_5} →
+  {g : Bellman.Graph V} → [DecidableEq V] → g.Plan → (V → ℤ) → ℝ → ℤ → ℝ :=
+fun {V} {g} [DecidableEq V] p idx δ k => sInf (GridTransfer.BellmanLink.scores p idx k) - δ
+def GridTransfer.BellmanLink.scores.{u_5} : {V : Type u_5} →
+  {g : Bellman.Graph V} → [DecidableEq V] → g.Plan → (V → ℤ) → ℤ → Set ℝ :=
+fun {V} {g} [DecidableEq V] p idx k => {s | ∃ u v, g.link u v ∧ idx v - idx u = k ∧ p.score u v = s}
+structure GridTransfer.Exterior.ZeroGap.{u_1, u_2} {V : Type u_1} {N : Type u_2} [Fintype N] (g : Bellman.Graph V)
+  (mass X : N → ℝ) (c : ℝ) (x y : V) : Type u_2
+number of parameters: 9
+fields:
+  GridTransfer.Exterior.ZeroGap.C : ℝ
+  GridTransfer.Exterior.ZeroGap.a : ℝ
+  GridTransfer.Exterior.ZeroGap.l : ℝ
+  GridTransfer.Exterior.ZeroGap.u : ℝ
+  GridTransfer.Exterior.ZeroGap.v : ℝ
+  GridTransfer.Exterior.ZeroGap.r : ℝ
+  GridTransfer.Exterior.ZeroGap.P : N → ℝ
+  GridTransfer.Exterior.ZeroGap.Q : N → ℝ
+  GridTransfer.Exterior.ZeroGap.cap : c ≤ self.C
+  GridTransfer.Exterior.ZeroGap.lower : self.l ≤ self.u
+  GridTransfer.Exterior.ZeroGap.disjoint : self.u ≤ self.v
+  GridTransfer.Exterior.ZeroGap.upper : self.v ≤ self.r
+  GridTransfer.Exterior.ZeroGap.distinct : self.l < self.r
+  GridTransfer.Exterior.ZeroGap.far_left : ∀ (i : N), self.u ≤ X i → c ≤ self.P i
+  GridTransfer.Exterior.ZeroGap.far_right : ∀ (i : N), X i ≤ self.v → c ≤ self.Q i
+  GridTransfer.Exterior.ZeroGap.opposite_left : ∀ (i : N),
+      self.l < X i → X i < self.r → self.v ≤ X i → self.C ≤ self.P i
+  GridTransfer.Exterior.ZeroGap.opposite_right : ∀ (i : N),
+      self.l < X i → X i < self.r → X i ≤ self.u → self.C ≤ self.Q i
+  GridTransfer.Exterior.ZeroGap.interior : g.edge x y =
+      ∑ i, mass i * GridTransfer.Exterior.gap self.C (self.P i) (self.Q i) c self.a self.l self.u self.v self.r (X i)
+  GridTransfer.Exterior.ZeroGap.outer_right : g.right x =
+      ∑ i, mass i * GridTransfer.Exterior.right self.C (self.P i) c self.a self.l self.u (X i)
+  GridTransfer.Exterior.ZeroGap.outer_left : g.left y =
+      ∑ i, mass i * GridTransfer.Exterior.left self.C (self.Q i) c self.a self.v self.r (X i)
+constructor:
+  GridTransfer.Exterior.ZeroGap.mk.{u_1, u_2} {V : Type u_1} {N : Type u_2} [Fintype N] {g : Bellman.Graph V}
+    {mass X : N → ℝ} {c : ℝ} {x y : V} (C a l u v r : ℝ) (P Q : N → ℝ) (cap : c ≤ C) (lower : l ≤ u) (disjoint : u ≤ v)
+    (upper : v ≤ r) (distinct : l < r) (far_left : ∀ (i : N), u ≤ X i → c ≤ P i)
+    (far_right : ∀ (i : N), X i ≤ v → c ≤ Q i) (opposite_left : ∀ (i : N), l < X i → X i < r → v ≤ X i → C ≤ P i)
+    (opposite_right : ∀ (i : N), l < X i → X i < r → X i ≤ u → C ≤ Q i)
+    (interior : g.edge x y = ∑ i, mass i * GridTransfer.Exterior.gap C (P i) (Q i) c a l u v r (X i))
+    (outer_right : g.right x = ∑ i, mass i * GridTransfer.Exterior.right C (P i) c a l u (X i))
+    (outer_left : g.left y = ∑ i, mass i * GridTransfer.Exterior.left C (Q i) c a v r (X i)) :
+    GridTransfer.Exterior.ZeroGap g mass X c x y
+def Bellman.Sweep.Prefix.Growing.{u_1} : {V : Type u_1} →
+  {r : V → V → Prop} → Bellman.Sweep.Order r → (V → List V) → (V → List V) → (V → V → Prop) → List V → List V → Prop :=
+fun {V} {r} o block rest factor x x_1 =>
+  List.brecOn (motive := fun x => List V → Prop) x_1 (Bellman.Sweep.Prefix.Growing._f o block rest factor) x
+def Bellman.Sweep.Prefix.sweep.{u_1} : {V : Type u_1} →
+  Bellman.Sweep.Costs V →
+    (V → ℝ) →
+      (V → ℝ) → (V → ℝ) → ℝ → (V → List V) → (V → List V) → [DecidableEq V] → List V → (V → ℝ) → Option ℝ → V → ℝ :=
+fun {V} c right left vertex empty block rest [DecidableEq V] x x_1 x_2 =>
+  List.brecOn (motive := fun x => (V → ℝ) → Option ℝ → V → ℝ) x
+    (Bellman.Sweep.Prefix.sweep._f c right left vertex empty block rest) x_1 x_2
+GridTransfer.common_grid.{u_2} {I : Type u_2} [Fintype I] {η : ℝ} (hη : 0 < η) (z : I → ℝ) :
+  ∃ t,
+    (∀ (i : I), GridTransfer.Draw t.law η (z i) fun u => GridTransfer.roundedPos η (z i) ↑u) ∧
+      ∀ (i j : I),
+        GridTransfer.Draw t.law η (z j - z i) fun u =>
+          GridTransfer.roundedPos η (z j) ↑u - GridTransfer.roundedPos η (z i) ↑u
+'GridTransfer.common_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.rounding_moment.{u_1} {Ω : Type u_1} [Fintype Ω] {p : AppendixC.Source.Law Ω} {η d ν : ℝ} {D W : Ω → ℝ}
+  (hη : 0 < η) (hν : 0 ≤ ν) (h : GridTransfer.Draw p η d D) (hw : ∀ (i : Ω), 0 < W i)
+  (hr : ∀ (i j : Ω), W i ≤ W j * (1 + ν * η)) (b : ℝ) :
+  (p.avg fun i => W i * Real.exp (b * (D i - d))) ≤ p.avg W * Real.exp (GridTransfer.budget η ν b)
+'GridTransfer.rounding_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.moment_from_table.{u_1} {Ω : Type u_1} [Fintype Ω] {η ν : ℝ} {p : AppendixC.Source.Law Ω} {d : ℝ}
+  {D : Ω → ℝ} (hη : 0 < η) (hν : 0 ≤ ν) (h : GridTransfer.Draw p η d D) {w : ℤ → ℝ} (hw : ∀ (k : ℤ), 0 < w k)
+  (hr : GridTransfer.AdjacentRatio η ν w) (z : ℝ) (t : Ω → ℝ) (b : ℝ) :
+  (p.avg fun i => w (GridTransfer.index η z (t i)) * Real.exp (b * (D i - d))) ≤
+    (p.avg fun i => w (GridTransfer.index η z (t i))) * Real.exp (GridTransfer.budget η ν b)
+'GridTransfer.moment_from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.Book.compare.{u_1, u_3, u_4} {Ω : Type u_1} [Fintype Ω] {η ν : ℝ} {I : Type u_3} {E : Type u_4} [Fintype I]
+  [Fintype E] [DecidableEq I] (B : GridTransfer.Book Ω I E η ν) (hη : 0 < η) (hν : 0 ≤ ν) :
+  B.law.avg B.cost ≤ B.exactCost
+'GridTransfer.Book.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.relative_quadrature {f : ℝ → ℝ} {F : ℂ → ℂ} {h t B : ℝ} (ht : 0 < t) (hh : 0 < h) (hf : ∀ (x : ℝ), 0 ≤ f x)
+  (hi : MeasureTheory.Integrable f MeasureTheory.volume) (hre : ∀ (x : ℝ), F ↑x = ↑(f x))
+  (ha : ∀ (z : ℂ), |z.im| ≤ t → AnalyticAt ℂ F z) (hd : Filter.Tendsto f (Filter.cocompact ℝ) (nhds 0))
+  (hb : ∀ (z : ℂ), |z.im| ≤ t → ‖F z‖ ≤ B * f z.re) (J : Finset ℤ) :
+  h / (1 + 2 * B / (Real.exp (2 * Real.pi * t / h) - 1)) * ∑ j ∈ J, f (↑j * h) ≤ ∫ (x : ℝ), f x
+'GridTransfer.relative_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.finite_credit.{u_1, u_2} {Ω : Type u_1} {J : Type u_2} [Fintype Ω] [Fintype J] {p : AppendixC.Source.Law Ω}
+  {q : AppendixC.Source.Law J} {η d ν : ℝ} {D : Ω → ℝ} {M : Ω → ℝ → ℝ} (K L : GridTransfer.Kernel p q η ν d D M)
+  (hη : 0 < η) (hν : 0 ≤ ν) (h : GridTransfer.Draw p η d D)
+  (hi : ∀ (o : Ω × J), MeasureTheory.Integrable (GridTransfer.reduced K L o) MeasureTheory.volume)
+  (hf : MeasureTheory.Integrable (GridTransfer.full K L) MeasureTheory.volume) {f : Ω × J → ℝ → ℝ} {F : Ω × J → ℂ → ℂ}
+  {step width B : Ω × J → ℝ} (ht : ∀ (o : Ω × J), 0 < width o) (hs : ∀ (o : Ω × J), 0 < step o)
+  (hpos : ∀ (o : Ω × J) (x : ℝ), 0 ≤ f o x) (hint : ∀ (o : Ω × J), MeasureTheory.Integrable (f o) MeasureTheory.volume)
+  (hl : ∀ (o : Ω × J) (x : ℝ), f o x ≤ GridTransfer.reduced K L o x) (hre : ∀ (o : Ω × J) (x : ℝ), F o ↑x = ↑(f o x))
+  (ha : ∀ (o : Ω × J) (z : ℂ), |z.im| ≤ width o → AnalyticAt ℂ (F o) z)
+  (hd : ∀ (o : Ω × J), Filter.Tendsto (f o) (Filter.cocompact ℝ) (nhds 0))
+  (hb : ∀ (o : Ω × J) (z : ℂ), |z.im| ≤ width o → ‖F o z‖ ≤ B o * f o z.re) (samples : Ω × J → Finset ℤ)
+  {price : Ω × J → ℝ}
+  (hprice :
+    ∀ (o : Ω × J),
+      price o ≤
+        step o / (1 + 2 * B o / (Real.exp (2 * Real.pi * width o / step o) - 1)) * ∑ j ∈ samples o, f o (↑j * step o)) :
+  (p.pair q).avg price ≤ ∫ (y : ℝ), GridTransfer.full K L y
+'GridTransfer.finite_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.grid_transfer.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} {N : Type u_4} [Fintype Ω]
+  [Fintype I] [DecidableEq I] [Fintype N] {η ν a : ℝ} {B : GridTransfer.Book Ω I E η ν} [Fintype E]
+  (P : GridTransfer.Path B a) (G : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure G] (hG : G.real Set.univ ≤ 1)
+  {h q : ℝ} (ha : 0 ≤ a) (hη : 0 < η) (hν : 0 ≤ ν) (hq : 0 ≤ q) (nodes mass : N → ℝ) (hat : N → ℝ → ℝ)
+  (f : Ω × (I → Bool) → N → ℝ) (Y H : ℝ → ℝ) (hy : MeasureTheory.Integrable Y G)
+  (hhat : ∀ (i : N), MeasureTheory.Integrable (hat i) G)
+  (hmass : ∀ (i : N), 0 ≤ mass i ∧ mass i ≤ ∫ (x : ℝ), hat i x ∂G) (hfloor : ∀ (u : Ω × (I → Bool)) (i : N), -q ≤ f u i)
+  (hn : ∀ (u : Ω × (I → Bool)) (i : N), P.Tests u (nodes i) (f u i) (GridTransfer.Incident (P.Z u.1) (nodes i)))
+  (hx : ∀ᵐ (x : ℝ) ∂G, P.Active x (Y x) ∧ Nonempty (P.Mesh nodes x h fun i => hat i x))
+  (bridge : ∫ (x : ℝ), Y x ∂G + B.exactCost ≤ ∫ (x : ℝ), H x ∂G) :
+  B.law.avg (GridTransfer.adjusted B a h q mass f) ≤ ∫ (x : ℝ), H x ∂G
+'GridTransfer.grid_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.physical_grid_transfer.{u_1, u_2, u_3} {Ω : Type u_1} {N : Type u_2} [Fintype Ω] [Fintype N] {η ν₀ a : ℝ}
+  {n : ℕ} {B : GridTransfer.Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {g : ℝ → ℝ}
+  {l : Fin (n + 1) → ℝ → ℝ} {I : Set ℝ} (u : GridTransfer.LocalModel P g I) (m : GridTransfer.Matched P l)
+  (hg : AppendixA.Estimator g)
+  (hi :
+    ∀ (i : Fin (n + 1)),
+      MeasureTheory.Integrable (MainPaper.Budget.err l (GridTransfer.targets P.z) i g) MeasureTheory.volume)
+  (hb : ∀ (i : Fin (n + 1)), MainPaper.Budget.risk l (GridTransfer.targets P.z) i g ≤ B.xi i)
+  (G : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure G] (hG : G.real Set.univ ≤ 1) {h q : ℝ} (ha : 0 < a)
+  (hη : 0 < η) (hν : 0 ≤ ν₀) (hq : 0 ≤ q) (nodes mass : N → ℝ) (hat : N → ℝ → ℝ) (f : Ω × (Fin (n + 1) → Bool) → N → ℝ)
+  (hhat : ∀ (i : N), MeasureTheory.Integrable (hat i) G)
+  (hmass : ∀ (i : N), 0 ≤ mass i ∧ mass i ≤ ∫ (x : ℝ), hat i x ∂G)
+  (hfloor : ∀ (o : Ω × (Fin (n + 1) → Bool)) (i : N), -q ≤ f o i)
+  (hn :
+    ∀ (o : Ω × (Fin (n + 1) → Bool)) (i : N), P.Tests o (nodes i) (f o i) (GridTransfer.Incident (P.Z o.1) (nodes i)))
+  (hx : ∀ᵐ (x : ℝ) ∂G, x ∈ I ∧ Nonempty (P.Mesh nodes x h fun i => hat i x)) :
+  B.law.avg (GridTransfer.adjusted B a h q mass f) ≤ ∫ (x : ℝ), WitsExt.Gap.H a (AppendixA.risk g) x ∂G
+'GridTransfer.physical_grid_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.rounding_margin.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} {N : Type u_4}
+  [Fintype Ω] [Fintype I] [DecidableEq I] [Fintype N] [Fintype E] {η ν a h q : ℝ} {B : GridTransfer.Book Ω I E η ν}
+  (P : GridTransfer.Path B a) (G : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure G] (hG : G.real Set.univ ≤ 1)
+  (ha : 0 ≤ a) (hη : 0 < η) (hν : 0 ≤ ν) (hq : 0 ≤ q) (nodes mass : N → ℝ) (hat : N → ℝ → ℝ)
+  (f : Ω × (I → Bool) → N → ℝ) (Y H : ℝ → ℝ) (hy : MeasureTheory.Integrable Y G)
+  (hhat : ∀ (i : N), MeasureTheory.Integrable (hat i) G)
+  (hmass : ∀ (i : N), 0 ≤ mass i ∧ mass i ≤ ∫ (x : ℝ), hat i x ∂G) (hfloor : ∀ (u : Ω × (I → Bool)) (i : N), -q ≤ f u i)
+  (hn : ∀ (u : Ω × (I → Bool)) (i : N), P.Tests u (nodes i) (f u i) (GridTransfer.Incident (P.Z u.1) (nodes i)))
+  (hx : ∀ᵐ (x : ℝ) ∂G, P.Active x (Y x) ∧ Nonempty (P.Mesh nodes x h fun i => hat i x))
+  (bridge : ∫ (x : ℝ), Y x ∂G + B.exactCost ≤ ∫ (x : ℝ), H x ∂G) :
+  B.law.avg (GridTransfer.rawCost B mass f) - (q * (1 - ∑ i, mass i) + a * (η ^ 2 + h ^ 2) / 4) ≤ ∫ (x : ℝ), H x ∂G
+'GridTransfer.rounding_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.rounding_margin_exact.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} {N : Type u_4}
+  [Fintype Ω] [Fintype I] [DecidableEq I] [Fintype N] [Fintype E] {η ν a h q : ℝ} {B : GridTransfer.Book Ω I E η ν}
+  (P : GridTransfer.Path B a) (G : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure G] (hG : G.real Set.univ ≤ 1)
+  (ha : 0 ≤ a) (hη : 0 < η) (hν : 0 ≤ ν) (hq : 0 ≤ q) (nodes mass : N → ℝ) (hat : N → ℝ → ℝ)
+  (f exactNode : Ω × (I → Bool) → N → ℝ) (Y H : ℝ → ℝ) (hy : MeasureTheory.Integrable Y G)
+  (hhat : ∀ (i : N), MeasureTheory.Integrable (hat i) G)
+  (hmass : ∀ (i : N), 0 ≤ mass i ∧ mass i ≤ ∫ (x : ℝ), hat i x ∂G)
+  (hlower : ∀ (o : Ω × (I → Bool)) (i : N), f o i ≤ exactNode o i)
+  (hfloor : ∀ (o : Ω × (I → Bool)) (i : N), -q ≤ exactNode o i)
+  (hn : ∀ (o : Ω × (I → Bool)) (i : N), P.Tests o (nodes i) (exactNode o i) (GridTransfer.Incident (P.Z o.1) (nodes i)))
+  (hx : ∀ᵐ (x : ℝ) ∂G, P.Active x (Y x) ∧ Nonempty (P.Mesh nodes x h fun i => hat i x))
+  (bridge : ∫ (x : ℝ), Y x ∂G + B.exactCost ≤ ∫ (x : ℝ), H x ∂G) :
+  B.law.avg (GridTransfer.rawCost B mass f) - (q * (1 - ∑ i, mass i) + a * (η ^ 2 + h ^ 2) / 4) ≤ ∫ (x : ℝ), H x ∂G
+'GridTransfer.rounding_margin_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.expected_raw.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} {N : Type u_4} [Fintype Ω]
+  [Fintype I] [DecidableEq I] [Fintype N] [Fintype E] {η ν : ℝ} {B : GridTransfer.Book Ω I E η ν} (a h q : ℝ)
+  (mass : N → ℝ) (f : Ω × (I → Bool) → N → ℝ) :
+  B.law.avg (GridTransfer.adjusted B a h q mass f) =
+    B.law.avg (GridTransfer.rawCost B mass f) - (q * (1 - ∑ i, mass i) + a * (η ^ 2 + h ^ 2) / 4)
+'GridTransfer.expected_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.exact_interpolation.{u_1} {Ω : Type u_1} [Fintype Ω] {η : ℝ} {p : AppendixC.Source.Law Ω} {d : ℝ}
+  {idx : Ω → ℤ} (F : ℤ → ℝ) (hη : 0 < η) (h : GridTransfer.Draw p η d fun i => η * ↑(idx i)) :
+  ∃ k,
+    ↑k ≤ d / η ∧
+      d / η ≤ ↑k + 1 ∧
+        (∀ (i : Ω), idx i = k ∨ idx i = k + 1) ∧
+          (1 - (d / η - ↑k)) * F k + (d / η - ↑k) * F (k + 1) = p.avg fun i => F (idx i)
+'GridTransfer.exact_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.Exterior.zero_edge.{u_1} {C c l u v r : ℝ} {N : Type u_1} [Fintype N] (mass X P Q : N → ℝ) (hc : c ≤ C)
+  (hl : l ≤ u) (hu : u ≤ v) (hr : v ≤ r) (hs : l < r) (hp : ∀ (i : N), u ≤ X i → c ≤ P i)
+  (hq : ∀ (i : N), X i ≤ v → c ≤ Q i) (hp' : ∀ (i : N), l < X i → X i < r → v ≤ X i → C ≤ P i)
+  (hq' : ∀ (i : N), l < X i → X i < r → X i ≤ u → C ≤ Q i) (a : ℝ) :
+  ∑ i, mass i * GridTransfer.Exterior.gap C (P i) (Q i) c a l u v r (X i) =
+    ∑ i, mass i * GridTransfer.Exterior.right C (P i) c a l u (X i) +
+        ∑ i, mass i * GridTransfer.Exterior.left C (Q i) c a v r (X i) -
+      c * ∑ i, mass i
+'GridTransfer.Exterior.zero_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.Exterior.ZeroGap.factor.{u_1, u_2} {V : Type u_1} {N : Type u_2} [Fintype N] {g : Bellman.Graph V}
+  {mass X : N → ℝ} {c : ℝ} {x y : V} (z : GridTransfer.Exterior.ZeroGap g mass X c x y) :
+  g.edge x y = g.right x + g.left y - c * ∑ i, mass i
+'GridTransfer.Exterior.ZeroGap.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.Exterior.zero_prefix_forward.{u_1, u_2} {V : Type u_1} {N : Type u_2} [Fintype N] {g : Bellman.Graph V}
+  {mass X : N → ℝ} {c : ℝ} [DecidableEq V] (plan : g.Plan) (block rest : V → List V)
+  (hg :
+    Bellman.Sweep.Prefix.Growing plan.increasing block rest
+      (fun x y => Nonempty (GridTransfer.Exterior.ZeroGap g mass X c x y)) [] plan.increasing.vertices) :
+  Bellman.Sweep.Prefix.sweep g.forwardCosts g.right g.left g.node (c * ∑ i, mass i) block rest plan.increasing.vertices
+      0 none =
+    g.fwd
+'GridTransfer.Exterior.zero_prefix_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.BellmanLink.table_le.{u_5} {V : Type u_5} {g : Bellman.Graph V} [DecidableEq V] (p : g.Plan) (idx : V → ℤ)
+  (δ : ℝ) {u v : V} (he : g.link u v) : GridTransfer.BellmanLink.table p idx δ (idx v - idx u) ≤ p.score u v - δ
+'GridTransfer.BellmanLink.table_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.BellmanLink.draw_bound.{u_5} {V : Type u_5} {g : Bellman.Graph V} [DecidableEq V] (p : g.Plan)
+  (idx : V → ℤ) {F : ℤ → ℝ} {δ price : ℝ} {k : ℤ} (ht : ∀ (u v : V), g.link u v → F (idx v - idx u) ≤ p.score u v - δ)
+  (hr : GridTransfer.BellmanLink.Realizes g idx k price) : F k ≤ price - δ
+'GridTransfer.BellmanLink.draw_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.BellmanLink.spacing_from_sweeps.{u_1, u_2, u_3, u_4, u_5} {Ω : Type u_1} {I : Type u_2} {E : Type u_3}
+  {N : Type u_4} {V : Type u_5} [Fintype Ω] [Fintype I] [DecidableEq I] [Fintype N] [Fintype E] {η ν a h q : ℝ}
+  {B : GridTransfer.Book Ω I E η ν} (P : GridTransfer.Path B a) {g : Bellman.Graph V} [DecidableEq V] (p : g.Plan)
+  (idx : V → ℤ) (e : E) (hη : 0 < η) (grid : Ω → I → ℤ) (hz : ∀ (o : Ω) (i : I), P.Z o i = η * ↑(grid o i))
+  (mass : N → ℝ) (f : Ω × (I → Bool) → N → ℝ)
+  (realize :
+    ∀ (o : Ω × (I → Bool)),
+      GridTransfer.BellmanLink.Realizes g idx (grid o.1 (B.stop e) - grid o.1 (B.start e))
+        (GridTransfer.rawCost B mass f o))
+  {H : ℝ} (upper : B.law.avg (GridTransfer.adjusted B a h q mass f) ≤ H) :
+  have r := (P.z (B.stop e) - P.z (B.start e)) / η;
+  have F := GridTransfer.BellmanLink.table p idx (GridTransfer.margin a η h q (∑ i, mass i));
+  ∃ k, ↑k ≤ r ∧ r ≤ ↑k + 1 ∧ (1 - (r - ↑k)) * F k + (r - ↑k) * F (k + 1) ≤ H
+'GridTransfer.BellmanLink.spacing_from_sweeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Sweep.Prefix.extend_eq.{u_1} {V : Type u_1} (f : V → ℝ) (p q : List V) :
+  Bellman.Sweep.Prefix.extend f q (Bellman.Sweep.Prefix.least f p) = Bellman.Sweep.Prefix.least f (p ++ q)
+'Bellman.Sweep.Prefix.extend_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Sweep.Prefix.update_eq.{u_1} {V : Type u_1} {r : V → V → Prop} (o : Bellman.Sweep.Order r)
+  (c : Bellman.Sweep.Costs V) (right left vertex : V → ℝ) (empty : ℝ) (t : V → ℝ) (v : V) {p rest : List V}
+  (h : ∀ (u : V), u ∈ o.pred v ↔ u ∈ p ∨ u ∈ rest) (hs : ∀ u ∈ p, c.step u v = right u + left v - empty + vertex v) :
+  Bellman.Sweep.update o c t v =
+    Bellman.Sweep.Prefix.offer (Bellman.Sweep.best (c.start v) (fun u => t u + c.step u v) rest)
+      (left v - empty + vertex v) (Bellman.Sweep.Prefix.least (fun u => t u + right u) p)
+'Bellman.Sweep.Prefix.update_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Sweep.Prefix.forward_update.{u_1} {V : Type u_1} (empty : ℝ) (g : Bellman.Graph V)
+  (ord : Bellman.Sweep.Order g.link) (t : V → ℝ) (v : V) {p other : List V}
+  (h : ∀ (u : V), u ∈ ord.pred v ↔ u ∈ p ∨ u ∈ other) (hs : ∀ u ∈ p, g.edge u v = g.right u + g.left v - empty) :
+  Bellman.Sweep.update ord g.forwardCosts t v =
+    g.node v +
+      Bellman.Sweep.Prefix.offer (Bellman.Sweep.best (g.left v) (fun u => t u + g.edge u v) other) (g.left v - empty)
+        (Bellman.Sweep.Prefix.least (fun u => t u + g.right u) p)
+'Bellman.Sweep.Prefix.forward_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Sweep.Prefix.sweep_eq.{u_1} {V : Type u_1} {r : V → V → Prop} (o : Bellman.Sweep.Order r)
+  (c : Bellman.Sweep.Costs V) (right left vertex : V → ℝ) (empty : ℝ) (block rest : V → List V) [DecidableEq V]
+  {factor : V → V → Prop} (hf : ∀ (u v : V), factor u v → c.step u v = right u + left v - empty + vertex v)
+  {p vs : List V} (hg : Bellman.Sweep.Prefix.Growing o block rest factor p vs) (t : V → ℝ) :
+  Bellman.Sweep.Prefix.sweep c right left vertex empty block rest vs t
+      (Bellman.Sweep.Prefix.least (fun u => t u + right u) p) =
+    Bellman.Sweep.run o c vs t
+'Bellman.Sweep.Prefix.sweep_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.Sweep.Prefix.forward_eq.{u_1} {V : Type u_1} (empty : ℝ) (block rest : V → List V) [DecidableEq V]
+  (g : Bellman.Graph V) (plan : g.Plan)
+  (hg :
+    Bellman.Sweep.Prefix.Growing plan.increasing block rest (fun u v => g.edge u v = g.right u + g.left v - empty) []
+      plan.increasing.vertices) :
+  Bellman.Sweep.Prefix.sweep g.forwardCosts g.right g.left g.node empty block rest plan.increasing.vertices 0 none =
+    g.fwd
+'Bellman.Sweep.Prefix.forward_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

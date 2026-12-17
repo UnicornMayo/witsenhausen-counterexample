@@ -1,0 +1,284 @@
+AppendixD.Overlap.ordered_means {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] {S T : ℝ → ℝ} (hm : 0 < μ Set.univ) (hn : 0 < ν Set.univ) (hs : Measurable S)
+  (ht : Measurable T) (ho : ∀ (y : ℝ), Overlap.mean μ S y ≤ Overlap.mean ν T y) {a d : ℝ} (ha : 0 < a) (hu : a < 1)
+  (hd : 0 < d) (hl : MeasureTheory.Integrable (fun x => Real.exp (Overlap.kappa a (1 - a) d / a * (S x - 0))) μ)
+  (hr : MeasureTheory.Integrable (fun x => Real.exp (-Overlap.kappa a (1 - a) d / (1 - a) * (T x - d))) ν) :
+  MeasureTheory.Integrable (Overlap.charge μ ν S T) MeasureTheory.volume ∧
+    Overlap.penalty μ ν S T ≤
+      Real.pi * d * AppendixA.phi 0 / Real.sin (Real.pi * a) * Real.exp (-(a * (1 - a) * d ^ 2) / 2) *
+        (Overlap.moment μ S (Overlap.kappa a (1 - a) d / a) 0 ^ a *
+          Overlap.moment ν T (-Overlap.kappa a (1 - a) d / (1 - a)) d ^ (1 - a))
+AppendixD.Overlap.order_iff_ratio {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] {S T : ℝ → ℝ} (hm : 0 < μ Set.univ) (hn : 0 < ν Set.univ) (hs : Measurable S)
+  (ht : Measurable T) :
+  (∀ (y : ℝ), Overlap.mean μ S y ≤ Overlap.mean ν T y) ↔ Monotone fun y => Bayes.den ν T y / Bayes.den μ S y
+AppendixD.Overlap.point_addition {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] (hm : μ ≠ 0) (hn : ν ≠ 0)
+  (ho : ∀ (y : ℝ), Overlap.mean μ id y ≤ Overlap.mean ν id y) {a d : ℝ} (ha : 0 < a) (hu : a < 1) (hd : 0 < d) :
+  MeasureTheory.Integrable (Overlap.charge μ ν id id) MeasureTheory.volume ∧
+    ENNReal.ofReal (Overlap.penalty μ ν id id) ≤
+      ENNReal.ofReal (Real.pi * d * AppendixA.phi 0 / Real.sin (Real.pi * a) * Real.exp (-(a * (1 - a) * d ^ 2) / 2)) *
+        (Overlap.extMoment μ id (Overlap.kappa a (1 - a) d / a) 0 ^ a *
+          Overlap.extMoment ν id (-Overlap.kappa a (1 - a) d / (1 - a)) d ^ (1 - a))
+AppendixD.Overlap.ordered_support_corollary {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] (hm : μ ≠ 0) (hn : ν ≠ 0) (h : ∀ s ∈ μ.support, ∀ t ∈ ν.support, s ≤ t) {a d : ℝ}
+  (ha : 0 < a) (hu : a < 1) (hd : 0 < d) :
+  MeasureTheory.Integrable (Overlap.charge μ ν id id) MeasureTheory.volume ∧
+    ENNReal.ofReal (Overlap.penalty μ ν id id) ≤
+      ENNReal.ofReal (Real.pi * d * AppendixA.phi 0 / Real.sin (Real.pi * a) * Real.exp (-(a * (1 - a) * d ^ 2) / 2)) *
+        (Overlap.extMoment μ id (Overlap.kappa a (1 - a) d / a) 0 ^ a *
+          Overlap.extMoment ν id (-Overlap.kappa a (1 - a) d / (1 - a)) d ^ (1 - a))
+structure AppendixD.HalfLine.Optimal (μ : MeasureTheory.Measure ℝ) (a : ℝ) (S g : ℝ → ℝ) : Prop
+number of parameters: 4
+fields:
+  AppendixD.HalfLine.Optimal.sender : Measurable S
+  AppendixD.HalfLine.Optimal.receiver : Measurable g
+  AppendixD.HalfLine.Optimal.section_int : ∀ᵐ (x : ℝ) ∂μ,
+      MeasureTheory.Integrable (AppendixA.riskAt g (S x)) MeasureTheory.volume
+  AppendixD.HalfLine.Optimal.finite : MeasureTheory.Integrable (fun x => HalfLine.cost a g x (S x)) μ
+  AppendixD.HalfLine.Optimal.compare : ∀ (T h : ℝ → ℝ),
+      Measurable T →
+        Measurable h →
+          (∀ᵐ (x : ℝ) ∂μ, MeasureTheory.Integrable (AppendixA.riskAt h (T x)) MeasureTheory.volume) →
+            MeasureTheory.Integrable (fun x => HalfLine.cost a h x (T x)) μ →
+              ∫ (x : ℝ), HalfLine.cost a g x (S x) ∂μ ≤ ∫ (x : ℝ), HalfLine.cost a h x (T x) ∂μ
+constructor:
+  AppendixD.HalfLine.Optimal.mk {μ : MeasureTheory.Measure ℝ} {a : ℝ} {S g : ℝ → ℝ} (sender : Measurable S)
+    (receiver : Measurable g)
+    (section_int : ∀ᵐ (x : ℝ) ∂μ, MeasureTheory.Integrable (AppendixA.riskAt g (S x)) MeasureTheory.volume)
+    (finite : MeasureTheory.Integrable (fun x => HalfLine.cost a g x (S x)) μ)
+    (compare :
+      ∀ (T h : ℝ → ℝ),
+        Measurable T →
+          Measurable h →
+            (∀ᵐ (x : ℝ) ∂μ, MeasureTheory.Integrable (AppendixA.riskAt h (T x)) MeasureTheory.volume) →
+              MeasureTheory.Integrable (fun x => HalfLine.cost a h x (T x)) μ →
+                ∫ (x : ℝ), HalfLine.cost a g x (S x) ∂μ ≤ ∫ (x : ℝ), HalfLine.cost a h x (T x) ∂μ) :
+    HalfLine.Optimal μ a S g
+AppendixD.HalfLine.replacement {μ : MeasureTheory.Measure ℝ} {S g : ℝ → ℝ} {a t : ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  (ho : HalfLine.Optimal μ a S g) (ha : 0 < a) (hx : MeasureTheory.Integrable (fun x => x ^ 2) μ) {w : ℝ}
+  (hp : μ (Set.Ici t) ≠ 0) (h : ∀ (s : ℝ), a * w ^ 2 ≤ HalfLine.cost a g t s) (b : ℝ) :
+  have U := MeasureTheory.Measure.map (fun x => x - t) μ[|Set.Ici t];
+  a * μ.real (Set.Ici t) * ∫ (u : ℝ), max (w - u) 0 ^ 2 - (b - u) ^ 2 ∂U ≤
+    Overlap.penalty (MeasureTheory.Measure.map S (HalfLine.left μ t))
+      (μ (Set.Ici t) • MeasureTheory.Measure.dirac (t + b)) id id
+structure AppendixD.Inclusive (S g : ℝ → ℝ) (y L : ℝ) : Prop
+number of parameters: 4
+fields:
+  AppendixD.Inclusive.acc : Accurate g y
+  AppendixD.Inclusive.range : 7.50 ≤ y ∧ y ≤ 25.22
+  AppendixD.Inclusive.span : 2.08 ≤ y - L ∧ y - L ≤ 4.35
+  AppendixD.Inclusive.start : Short g y L (branch g y L)
+  AppendixD.Inclusive.inside : ∀ x ∈ Set.Ioo L y, Short g y x (S x)
+  AppendixD.Inclusive.earlier : ∀ x < L, S x ≤ branch g y L - 4.88
+  AppendixD.Inclusive.small : y ≤ 10.90 → 2.70 ≤ y - L ∧ AppendixA.risk g y ≤ 0.11
+constructor:
+  AppendixD.Inclusive.mk {S g : ℝ → ℝ} {y L : ℝ} (acc : Accurate g y) (range : 7.50 ≤ y ∧ y ≤ 25.22)
+    (span : 2.08 ≤ y - L ∧ y - L ≤ 4.35) (start : Short g y L (branch g y L))
+    (inside : ∀ x ∈ Set.Ioo L y, Short g y x (S x)) (earlier : ∀ x < L, S x ≤ branch g y L - 4.88)
+    (small : y ≤ 10.90 → 2.70 ≤ y - L ∧ AppendixA.risk g y ≤ 0.11) : Inclusive S g y L
+AppendixD.recognize_inclusive {S g : ℝ → ℝ} {y L U s t : ℝ} (h : Inclusive S g y L) (hS : Response S g)
+  (hd : Departure g y U s t) :
+  4.03 < t - y ∧
+    3.60 < t - s ∧
+      (∀ x ∈ Set.Icc L U, rate g y x < 47e-3) ∧
+        ∀ (n : ℝ), Eligible g y n → Tie g y n U s t ∧ 5.10 < t - y ∧ 4.88 < t - s
+AppendixD.recognize_at_switch {S g : ℝ → ℝ} {y L : ℝ} (h : Inclusive S g y L) (hS : Response S g)
+  (ht : Force.Optimal S g) :
+  ∃ U s t,
+    Departure g y U s t ∧
+      4.03 < t - y ∧
+        3.60 < t - s ∧
+          (∀ x ∈ Set.Icc L U, rate g y x < 47e-3) ∧
+            ∀ (n : ℝ), Eligible g y n → Tie g y n U s t ∧ 5.10 < t - y ∧ 4.88 < t - s
+structure AppendixD.StrictLink (z x w : ℝ) : Prop
+number of parameters: 3
+parents:
+  AppendixD.StrictLink.toLink : Link z x w
+fields:
+  AppendixD.Link.mean : -3.75 ≤ z ∧ z < 17
+  AppendixD.Link.spacing : 4.90 ≤ w - z ∧ w - z ≤ 8.50
+  AppendixD.Link.switch : -0.96 ≤ x ∧ x ≤ 21.81
+  AppendixD.Link.left : 1.90 ≤ x - z ∧ x - z ≤ 4.81
+  AppendixD.Link.right : 1.90 ≤ w - x ∧ w - x ≤ 4.81
+  AppendixD.StrictLink.strict : 4.90 < w - z ∧ w - z < 8.26
+constructor:
+  AppendixD.StrictLink.mk {z x w : ℝ} (toLink : Link z x w) (strict : 4.90 < w - z ∧ w - z < 8.26) : StrictLink z x w
+field notation resolution order:
+  AppendixD.StrictLink, AppendixD.Link
+inductive AppendixD.StrictChain : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℕ → Prop
+number of parameters: 2
+constructors:
+AppendixD.StrictChain.stop : ∀ {S g : ℝ → ℝ} {y L U z s t : ℝ},
+  Exterior S g y L U z → Entrance y L → Departure g y U s t → 4.03 < t - y → Last S g y U z → StrictChain S g y L U z 0
+AppendixD.StrictChain.append : ∀ {S g : ℝ → ℝ} {y L U z s t n V w : ℝ} {k : ℕ},
+  Exterior S g y L U z →
+    Entrance y L →
+      Departure g y U s t →
+        Eligible g y n →
+          Tie g y n U s t →
+            5.10 < t - y → 4.88 < t - s → StrictLink z U w → StrictChain S g n U V w k → StrictChain S g y L U z (k + 1)
+inductive AppendixD.StrictRay : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℕ → Prop
+number of parameters: 6
+constructors:
+AppendixD.StrictRay.one : ∀ {S g : ℝ → ℝ} {m L U z n V w : ℝ} {j : ℕ},
+  Interior S g m L U z →
+    Junction S g m n U → StrictLink z U w → StrictChain S g n U V w j → j ≤ 2 → StrictRay S g m L U z 1
+AppendixD.StrictRay.two : ∀ {S g : ℝ → ℝ} {m L U z n r V W w v : ℝ} {j : ℕ},
+  Interior S g m L U z →
+    Junction S g m n U →
+      StrictLink z U w →
+        Interior S g n U V w →
+          Junction S g n r V → StrictLink w V v → StrictChain S g r V W v j → j ≤ 2 → StrictRay S g m L U z 2
+def AppendixD.StrictContinued : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop :=
+fun S g m =>
+  ∃ L U z k j,
+    Interior S g m L U z ∧
+      (2.38 < m - L ∧ m - L < 4.19) ∧
+        CentralRadius m U ∧
+          StrictRay S g m L U z k ∧
+            StrictRay (reflect S) (reflect g) (-m) (-U) (-L) (-z) j ∧ (k + j + 1 = 4 ∨ k + j + 1 = 5)
+AppendixD.retain_strict {S g : ℝ → ℝ} {m : ℝ} (hS : Response S g) (ho : Force.Optimal S g) (hw : Location g)
+  (hc : AppendixB.Center g m) (hm : |m| < 3.50) : StrictContinued S g m
+'AppendixD.Overlap.point_addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixD.HalfLine.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixD.recognize_at_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixD.retain_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixD.Overlap.ordered_means_extended {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] {S T : ℝ → ℝ} (hm : 0 < μ Set.univ) (hn : 0 < ν Set.univ) (hs : Measurable S)
+  (ht : Measurable T) (ho : ∀ (y : ℝ), Overlap.mean μ S y ≤ Overlap.mean ν T y) {a d : ℝ} (ha : 0 < a) (hu : a < 1)
+  (hd : 0 < d) :
+  MeasureTheory.Integrable (Overlap.charge μ ν S T) MeasureTheory.volume ∧
+    ENNReal.ofReal (Overlap.penalty μ ν S T) ≤
+      ENNReal.ofReal (Real.pi * d * AppendixA.phi 0 / Real.sin (Real.pi * a) * Real.exp (-(a * (1 - a) * d ^ 2) / 2)) *
+        (Overlap.extMoment μ S (Overlap.kappa a (1 - a) d / a) 0 ^ a *
+          Overlap.extMoment ν T (-Overlap.kappa a (1 - a) d / (1 - a)) d ^ (1 - a))
+AppendixD.Overlap.ordered_via_means {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] {S T : ℝ → ℝ} {c : ℝ} (hm : 0 < μ Set.univ) (hn : 0 < ν Set.univ)
+  (hs : Measurable S) (ht : Measurable T) (hs' : ∀ᵐ (x : ℝ) ∂μ, S x ≤ c) (ht' : ∀ᵐ (x : ℝ) ∂ν, c ≤ T x) {a d : ℝ}
+  (ha : 0 < a) (hu : a < 1) (hd : 0 < d)
+  (hl : MeasureTheory.Integrable (fun x => Real.exp (Overlap.kappa a (1 - a) d / a * (S x - 0))) μ)
+  (hr : MeasureTheory.Integrable (fun x => Real.exp (-Overlap.kappa a (1 - a) d / (1 - a) * (T x - d))) ν) :
+  MeasureTheory.Integrable (Overlap.charge μ ν S T) MeasureTheory.volume ∧
+    Overlap.penalty μ ν S T ≤
+      Real.pi * d * AppendixA.phi 0 / Real.sin (Real.pi * a) * Real.exp (-(a * (1 - a) * d ^ 2) / 2) *
+        (Overlap.moment μ S (Overlap.kappa a (1 - a) d / a) 0 ^ a *
+          Overlap.moment ν T (-Overlap.kappa a (1 - a) d / (1 - a)) d ^ (1 - a))
+AppendixD.Overlap.ordered_extended_via_means {μ ν : MeasureTheory.Measure ℝ} {S T : ℝ → ℝ}
+  [MeasureTheory.IsFiniteMeasure μ] [MeasureTheory.IsFiniteMeasure ν] {c : ℝ} (hm : 0 < μ Set.univ)
+  (hn : 0 < ν Set.univ) (hs : Measurable S) (ht : Measurable T) (hs' : ∀ᵐ (x : ℝ) ∂μ, S x ≤ c)
+  (ht' : ∀ᵐ (x : ℝ) ∂ν, c ≤ T x) {a d : ℝ} (ha : 0 < a) (hu : a < 1) (hd : 0 < d) :
+  MeasureTheory.Integrable (Overlap.charge μ ν S T) MeasureTheory.volume ∧
+    ENNReal.ofReal (Overlap.penalty μ ν S T) ≤
+      ENNReal.ofReal (Real.pi * d * AppendixA.phi 0 / Real.sin (Real.pi * a) * Real.exp (-(a * (1 - a) * d ^ 2) / 2)) *
+        (Overlap.extMoment μ S (Overlap.kappa a (1 - a) d / a) 0 ^ a *
+          Overlap.extMoment ν T (-Overlap.kappa a (1 - a) d / (1 - a)) d ^ (1 - a))
+structure AppendixD.Link (z x w : ℝ) : Prop
+number of parameters: 3
+fields:
+  AppendixD.Link.mean : -3.75 ≤ z ∧ z < 17
+  AppendixD.Link.spacing : 4.90 ≤ w - z ∧ w - z ≤ 8.50
+  AppendixD.Link.switch : -0.96 ≤ x ∧ x ≤ 21.81
+  AppendixD.Link.left : 1.90 ≤ x - z ∧ x - z ≤ 4.81
+  AppendixD.Link.right : 1.90 ≤ w - x ∧ w - x ≤ 4.81
+constructor:
+  AppendixD.Link.mk {z x w : ℝ} (mean : -3.75 ≤ z ∧ z < 17) (spacing : 4.90 ≤ w - z ∧ w - z ≤ 8.50)
+    (switch : -0.96 ≤ x ∧ x ≤ 21.81) (left : 1.90 ≤ x - z ∧ x - z ≤ 4.81) (right : 1.90 ≤ w - x ∧ w - x ≤ 4.81) :
+    Link z x w
+structure AppendixD.Last (S g : ℝ → ℝ) (y U z : ℝ) : Prop
+number of parameters: 5
+fields:
+  AppendixD.Last.stop : z < 17 → ¬∃ n, Eligible g y n
+  AppendixD.Last.mean : 7.30 ≤ z ∧ z ≤ 26
+  AppendixD.Last.radius : 1.90 ≤ U - z ∧ U - z ≤ 4.81
+  AppendixD.Last.discarded : ∀ (x : ℝ), U < x → z + 3.80 < S x
+  AppendixD.Last.failed : z < 17 →
+      ∀ (x : ℝ), U < x → AppendixA.risk g (S x) < 0.17 → 4e-2 * max 0 (7.93 - (x - z)) ^ 2 ≤ AppendixA.cost g x (S x)
+constructor:
+  AppendixD.Last.mk {S g : ℝ → ℝ} {y U z : ℝ} (stop : z < 17 → ¬∃ n, Eligible g y n) (mean : 7.30 ≤ z ∧ z ≤ 26)
+    (radius : 1.90 ≤ U - z ∧ U - z ≤ 4.81) (discarded : ∀ (x : ℝ), U < x → z + 3.80 < S x)
+    (failed :
+      z < 17 →
+        ∀ (x : ℝ),
+          U < x → AppendixA.risk g (S x) < 0.17 → 4e-2 * max 0 (7.93 - (x - z)) ^ 2 ≤ AppendixA.cost g x (S x)) :
+    Last S g y U z
+structure AppendixD.Retained (S g : ℝ → ℝ) (y L U z : ℝ) : Prop
+number of parameters: 6
+fields:
+  AppendixD.Retained.seg : Segment S g y L U
+  AppendixD.Retained.isolated : Isolated S g y L U
+  AppendixD.Retained.mean : z = groupMean S L U
+  AppendixD.Retained.spread : ∀ x ∈ Set.Icc L U, |branch g y x - z| ≤ 0.375
+  AppendixD.Retained.variance : Bayes.actionVar S L U < 107e-4
+  AppendixD.Retained.length : 4.25 ≤ U - L ∧ U - L ≤ 8.76
+constructor:
+  AppendixD.Retained.mk {S g : ℝ → ℝ} {y L U z : ℝ} (seg : Segment S g y L U) (isolated : Isolated S g y L U)
+    (mean : z = groupMean S L U) (spread : ∀ x ∈ Set.Icc L U, |branch g y x - z| ≤ 0.375)
+    (variance : Bayes.actionVar S L U < 107e-4) (length : 4.25 ≤ U - L ∧ U - L ≤ 8.76) : Retained S g y L U z
+structure AppendixD.Interior (S g : ℝ → ℝ) (m L U z : ℝ) : Prop
+number of parameters: 6
+parents:
+  AppendixD.Interior.toRetained : Retained S g m L U z
+fields:
+  AppendixD.Retained.seg : Segment S g m L U
+  AppendixD.Retained.isolated : Isolated S g m L U
+  AppendixD.Retained.mean : z = groupMean S L U
+  AppendixD.Retained.spread : ∀ x ∈ Set.Icc L U, |branch g m x - z| ≤ 0.375
+  AppendixD.Retained.variance : Bayes.actionVar S L U < 107e-4
+  AppendixD.Retained.length : 4.25 ≤ U - L ∧ U - L ≤ 8.76
+  AppendixD.Interior.range : |m| ≤ 7.50
+  AppendixD.Interior.shift : |z - m| < 0.114
+  AppendixD.Interior.positive : 0 ≤ m → z - m < 45e-3 * 2.095
+constructor:
+  AppendixD.Interior.mk {S g : ℝ → ℝ} {m L U z : ℝ} (toRetained : Retained S g m L U z) (range : |m| ≤ 7.50)
+    (shift : |z - m| < 0.114) (positive : 0 ≤ m → z - m < 45e-3 * 2.095) : Interior S g m L U z
+field notation resolution order:
+  AppendixD.Interior, AppendixD.Retained
+structure AppendixD.Exterior (S g : ℝ → ℝ) (y L U z : ℝ) : Prop
+number of parameters: 6
+parents:
+  AppendixD.Exterior.toRetained : Retained S g y L U z
+fields:
+  AppendixD.Retained.seg : Segment S g y L U
+  AppendixD.Retained.isolated : Isolated S g y L U
+  AppendixD.Retained.mean : z = groupMean S L U
+  AppendixD.Retained.spread : ∀ x ∈ Set.Icc L U, |branch g y x - z| ≤ 0.375
+  AppendixD.Retained.variance : Bayes.actionVar S L U < 107e-4
+  AppendixD.Retained.length : 4.25 ≤ U - L ∧ U - L ≤ 8.76
+  AppendixD.Exterior.range : 7.50 < y ∧ y ≤ 25.22
+  AppendixD.Exterior.shift : -0.160 < z - y ∧ z - y < 35e-3
+  AppendixD.Exterior.radii : (2.08 ≤ y - L ∧ y - L ≤ 4.35) ∧ 2.20 < U - y ∧ U - y ≤ 4.40
+constructor:
+  AppendixD.Exterior.mk {S g : ℝ → ℝ} {y L U z : ℝ} (toRetained : Retained S g y L U z) (range : 7.50 < y ∧ y ≤ 25.22)
+    (shift : -0.160 < z - y ∧ z - y < 35e-3) (radii : (2.08 ≤ y - L ∧ y - L ≤ 4.35) ∧ 2.20 < U - y ∧ U - y ≤ 4.40) :
+    Exterior S g y L U z
+field notation resolution order:
+  AppendixD.Exterior, AppendixD.Retained
+structure AppendixD.Junction (S g : ℝ → ℝ) (m n U : ℝ) : Prop
+number of parameters: 5
+fields:
+  AppendixD.Junction.adjacent : Consecutive g m n
+  AppendixD.Junction.left : Portion S g m m U
+  AppendixD.Junction.right : Portion S g n U n
+  AppendixD.Junction.before : Set.EqOn S (branch g m) (Set.Ico m U)
+  AppendixD.Junction.after : Set.EqOn S (branch g n) (Set.Ioc U n)
+  AppendixD.Junction.only : ∀ x ∈ Set.Icc m n, x ≠ U → ∃! s, AppendixA.Minimum g x s
+  AppendixD.Junction.limits : ∃ s t,
+      CentralTie g m n U s t ∧
+        (∀ (u : ℝ), AppendixA.Minimum g U u ↔ u = s ∨ u = t) ∧
+          Filter.Tendsto S (nhdsWithin U (Set.Iio U)) (nhds s) ∧
+            Filter.Tendsto S (nhdsWithin U (Set.Ioi U)) (nhds t) ∧ 5.03 < t - s ∧ (m ≤ 4.75 → -4.75 ≤ n → 5.43 < t - s)
+constructor:
+  AppendixD.Junction.mk {S g : ℝ → ℝ} {m n U : ℝ} (adjacent : Consecutive g m n) (left : Portion S g m m U)
+    (right : Portion S g n U n) (before : Set.EqOn S (branch g m) (Set.Ico m U))
+    (after : Set.EqOn S (branch g n) (Set.Ioc U n)) (only : ∀ x ∈ Set.Icc m n, x ≠ U → ∃! s, AppendixA.Minimum g x s)
+    (limits :
+      ∃ s t,
+        CentralTie g m n U s t ∧
+          (∀ (u : ℝ), AppendixA.Minimum g U u ↔ u = s ∨ u = t) ∧
+            Filter.Tendsto S (nhdsWithin U (Set.Iio U)) (nhds s) ∧
+              Filter.Tendsto S (nhdsWithin U (Set.Ioi U)) (nhds t) ∧
+                5.03 < t - s ∧ (m ≤ 4.75 → -4.75 ≤ n → 5.43 < t - s)) :
+    Junction S g m n U
+'AppendixD.Overlap.ordered_via_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixD.Overlap.ordered_extended_via_means' depends on axioms: [propext, Classical.choice, Quot.sound]

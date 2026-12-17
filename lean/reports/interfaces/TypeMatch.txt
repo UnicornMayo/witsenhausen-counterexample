@@ -1,0 +1,14 @@
+PASS same Lean type AppendixD.Overlap.ordered = AppendixD.Overlap.ordered_via_means
+PASS same Lean type AppendixD.Overlap.ordered_extended = AppendixD.Overlap.ordered_extended_via_means
+PASS same Lean type AppendixD.Overlap.ordered_laws = AppendixD.Overlap.ordered_support_corollary
+PASS AppendixD.Overlap.ordered_via_means uses AppendixD.Overlap.ordered_means
+PASS AppendixD.Overlap.ordered_extended_via_means uses AppendixD.Overlap.ordered_means_extended
+PASS AppendixD.Overlap.ordered_support_corollary uses AppendixD.Overlap.point_addition
+PASS AppendixD.Overlap.point_addition uses AppendixD.Overlap.ordered_means_extended
+PASS AppendixD.Variable.segment_slope uses AppendixD.Variable.slow_restricted
+PASS GridTransfer.physical_grid_transfer uses MainPaper.Budget.adjacent_projections
+PASS GridTransfer.physical_grid_transfer uses WitsExt.Gap.gap_criterion
+PASS GridTransfer.physical_grid_transfer uses GridTransfer.rounding_moment
+PASS GridTransfer.physical_grid_transfer uses GridTransfer.Path.mesh_tests
+PASS AppendixD.retain_strict uses AppendixD.Junction.sharp
+PASS AppendixD.retain_strict uses AppendixD.Exterior.sharp

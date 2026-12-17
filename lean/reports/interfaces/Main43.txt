@@ -1,0 +1,48 @@
+def MainPaper.Budget.clip : ℝ → ℝ → ℝ → ℝ :=
+fun a b z => max a (min z b)
+def MainPaper.Budget.proj : {ι : Type} → (ι → ℝ → ℝ) → ι → ι → (ℝ → ℝ) → ℝ → ℝ :=
+fun {ι} h i j g y => MainPaper.Budget.clip (h i y) (h j y) (g y)
+def MainPaper.Budget.duo : {ι : Type} → (ι → ℝ → ℝ) → ι → ι → Bool → ℝ → ℝ :=
+fun {ι} f i j x =>
+  match (motive := Bool → ℝ → ℝ) x with
+  | false => f i
+  | true => f j
+def MainPaper.Budget.Binary.harmonic : (Bool → ℝ → ℝ) → (Bool → ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun l h s t => ∫ (y : ℝ), s * l false y * (t * l true y) / (s * l false y + t * l true y) * (h false y - h true y) ^ 2
+MainPaper.Budget.clip_bounds {a b : ℝ} (hab : a ≤ b) (z : ℝ) :
+  (0 ≤ b - MainPaper.Budget.clip a b z ∧ b - MainPaper.Budget.clip a b z ≤ max (b - z) 0) ∧
+    0 ≤ MainPaper.Budget.clip a b z - a ∧ MainPaper.Budget.clip a b z - a ≤ max (z - a) 0
+'MainPaper.Budget.clip_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.Data.proj_mem {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (d : MainPaper.Budget.Data l h) {g : ℝ → ℝ}
+  (hg : MeasureTheory.MemLp g 2 (MainPaper.Budget.ν l)) (i j : ι) :
+  MeasureTheory.MemLp (MainPaper.Budget.proj h i j g) 2 (MainPaper.Budget.ν l)
+'MainPaper.Budget.Data.proj_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.Data.interior {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (d : MainPaper.Budget.Data l h) {g : ℝ → ℝ}
+  (hg : MeasureTheory.MemLp g 2 (MainPaper.Budget.ν l)) {i j k : ι} (hij : h i ≤ h j) (hjk : h j ≤ h k) :
+  MainPaper.Budget.risk l h j (MainPaper.Budget.proj h i j g) +
+      MainPaper.Budget.risk l h j (MainPaper.Budget.proj h j k g) ≤
+    MainPaper.Budget.risk l h j g
+'MainPaper.Budget.Data.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.Data.endpoints {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (d : MainPaper.Budget.Data l h) {g : ℝ → ℝ}
+  (hg : MeasureTheory.MemLp g 2 (MainPaper.Budget.ν l)) {i j : ι} (hij : h i ≤ h j) :
+  MainPaper.Budget.risk l h i (MainPaper.Budget.proj h i j g) ≤ MainPaper.Budget.risk l h i g ∧
+    MainPaper.Budget.risk l h j (MainPaper.Budget.proj h i j g) ≤ MainPaper.Budget.risk l h j g
+'MainPaper.Budget.Data.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.Data.pair_le {ι : Type} [Fintype ι] [LinearOrder ι] {l h : ι → ℝ → ℝ} {i j : ι}
+  (d : MainPaper.Budget.Data l h) (hij : i < j) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) {g : ℝ → ℝ}
+  (hg : MeasureTheory.MemLp g 2 (MainPaper.Budget.ν l)) :
+  MainPaper.Budget.Binary.harmonic (MainPaper.Budget.duo l i j) (MainPaper.Budget.duo h i j) s t ≤
+    s * MainPaper.Budget.risk l h i g + t * MainPaper.Budget.risk l h j g
+'MainPaper.Budget.Data.pair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.count_pairs {n : ℕ} (L R : Fin n → ℝ) (C : Fin (n + 1) → ℝ) (hn : ∀ (i : Fin (n + 1)), 0 ≤ C i)
+  (hl : ∀ (i : Fin n), L i ≤ C i.castSucc) (hr : ∀ (i : Fin n), R i ≤ C i.succ)
+  (hp : ∀ (i j : Fin n), i.succ = j.castSucc → R i + L j ≤ C i.succ) : ∑ i, (L i + R i) ≤ ∑ i, C i
+'MainPaper.Budget.count_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.adjacent_projections {n : ℕ} {l h : Fin (n + 1) → ℝ → ℝ} (d : MainPaper.Budget.Data l h)
+  (ho : Monotone h) {g : ℝ → ℝ} (hg : MeasureTheory.MemLp g 2 (MainPaper.Budget.ν l)) {w : Fin (n + 1) → ℝ}
+  (hw : ∀ (i : Fin (n + 1)), 0 ≤ w i) :
+  ∑ i,
+      MainPaper.Budget.Binary.harmonic (MainPaper.Budget.duo l i.castSucc i.succ)
+        (MainPaper.Budget.duo h i.castSucc i.succ) (w i.castSucc) (w i.succ) ≤
+    ∑ i, w i * MainPaper.Budget.risk l h i g
+'MainPaper.Budget.adjacent_projections' depends on axioms: [propext, Classical.choice, Quot.sound]

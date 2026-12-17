@@ -1,0 +1,560 @@
+GridTransfer.grid_draw.{u_1} {Ω : Type u_1} [Fintype Ω] {p : AppendixC.Source.Law Ω} {η : ℝ} {t : Ω → ℝ} {α : ℝ} (k : ℤ)
+  (hη : 0 ≤ η) (hα : (p.avg fun i => if t i < α then 1 else 0) = α) : Draw p η (pos η k α) fun i => snap η k α (t i)
+GridTransfer.gap_draw.{u_1} {Ω : Type u_1} [Fintype Ω] {p : AppendixC.Source.Law Ω} {η : ℝ} {t : Ω → ℝ} {α β : ℝ}
+  (m n : ℤ) (hη : 0 ≤ η) (hα : (p.avg fun i => if t i < α then 1 else 0) = α)
+  (hβ : (p.avg fun i => if t i < β then 1 else 0) = β) :
+  Draw p η (pos η n β - pos η m α) fun i => snap η n β (t i) - snap η m α (t i)
+GridTransfer.rounding_moment.{u_1} {Ω : Type u_1} [Fintype Ω] {p : AppendixC.Source.Law Ω} {η d ν : ℝ} {D W : Ω → ℝ}
+  (hη : 0 < η) (hν : 0 ≤ ν) (h : Draw p η d D) (hw : ∀ (i : Ω), 0 < W i) (hr : ∀ (i j : Ω), W i ≤ W j * (1 + ν * η))
+  (b : ℝ) : (p.avg fun i => W i * Real.exp (b * (D i - d))) ≤ p.avg W * Real.exp (budget η ν b)
+structure GridTransfer.Kernel.{u_1, u_2} {Ω : Type u_1} {J : Type u_2} [Fintype Ω] [Fintype J]
+  (p : AppendixC.Source.Law Ω) (q : AppendixC.Source.Law J) (η ν d : ℝ) (D : Ω → ℝ) (M : Ω → ℝ → ℝ) : Type (max u_1 u_2)
+number of parameters: 11
+fields:
+  GridTransfer.Kernel.w : Ω × J → ℝ
+  GridTransfer.Kernel.pos : ∀ (o : Ω × J), 0 < self.w o
+  GridTransfer.Kernel.ratio : ∀ (j : J) (i k : Ω), self.w (i, j) ≤ self.w (k, j) * (1 + ν * η)
+  GridTransfer.Kernel.θ : ℝ → ℝ → ℝ
+  GridTransfer.Kernel.slope : ℝ → ℝ → ℝ
+  GridTransfer.Kernel.curve : ℝ → ℝ → ℝ
+  GridTransfer.Kernel.κ : ℝ → ℝ
+  GridTransfer.Kernel.nonneg : ∀ (y : ℝ), 0 ≤ self.κ y
+  GridTransfer.Kernel.deriv : ∀ (i : Ω) (y t : ℝ),
+      t ∈ Set.Icc 0 1 →
+        let x := d + t * (D i - d);
+        HasDerivAt (self.θ y) (self.slope y x) x ∧
+          HasDerivAt (self.slope y) (self.curve y x) x ∧ self.curve y x ≤ self.κ y / 4
+  GridTransfer.Kernel.damp : ∀ (i : Ω) (y : ℝ),
+      0 ≤ M i y ∧ M i y ≤ Real.exp (-(η ^ 2 * (self.slope y d ^ 2 + 2 * ν * |self.slope y d| + self.κ y) / 8))
+constructor:
+  GridTransfer.Kernel.mk.{u_1, u_2} {Ω : Type u_1} {J : Type u_2} [Fintype Ω] [Fintype J] {p : AppendixC.Source.Law Ω}
+    {q : AppendixC.Source.Law J} {η ν d : ℝ} {D : Ω → ℝ} {M : Ω → ℝ → ℝ} (w : Ω × J → ℝ) (pos : ∀ (o : Ω × J), 0 < w o)
+    (ratio : ∀ (j : J) (i k : Ω), w (i, j) ≤ w (k, j) * (1 + ν * η)) (θ slope curve : ℝ → ℝ → ℝ) (κ : ℝ → ℝ)
+    (nonneg : ∀ (y : ℝ), 0 ≤ κ y)
+    (deriv :
+      ∀ (i : Ω) (y t : ℝ),
+        t ∈ Set.Icc 0 1 →
+          let x := d + t * (D i - d);
+          HasDerivAt (θ y) (slope y x) x ∧ HasDerivAt (slope y) (curve y x) x ∧ curve y x ≤ κ y / 4)
+    (damp :
+      ∀ (i : Ω) (y : ℝ), 0 ≤ M i y ∧ M i y ≤ Real.exp (-(η ^ 2 * (slope y d ^ 2 + 2 * ν * |slope y d| + κ y) / 8))) :
+    Kernel p q η ν d D M
+GridTransfer.Kernel.endpoint.{u_1, u_2} {Ω : Type u_1} {J : Type u_2} [Fintype Ω] [Fintype J]
+  {p : AppendixC.Source.Law Ω} {q : AppendixC.Source.Law J} {η d ν : ℝ} {D : Ω → ℝ} {M : Ω → ℝ → ℝ}
+  (K : Kernel p q η ν d D M) (hη : 0 < η) (hν : 0 ≤ ν) (h : Draw p η d D) (y : ℝ) :
+  ((p.pair q).avg fun o => M o.1 y * K.raw o y) ≤ K.original y
+GridTransfer.credit.{u_1, u_2} {Ω : Type u_1} {J : Type u_2} [Fintype Ω] [Fintype J] {p : AppendixC.Source.Law Ω}
+  {q : AppendixC.Source.Law J} {η d ν : ℝ} {D : Ω → ℝ} {M : Ω → ℝ → ℝ} (K L : Kernel p q η ν d D M) (hη : 0 < η)
+  (hν : 0 ≤ ν) (h : Draw p η d D) (hi : ∀ (o : Ω × J), MeasureTheory.Integrable (reduced K L o) MeasureTheory.volume)
+  (hf : MeasureTheory.Integrable (full K L) MeasureTheory.volume) {price : Ω × J → ℝ}
+  (hprice : ∀ (o : Ω × J), price o ≤ ∫ (y : ℝ), reduced K L o y) : (p.pair q).avg price ≤ ∫ (y : ℝ), full K L y
+GridTransfer.midpoint (d x y w v : ℝ) (hd : 0 < d) (hx : 0 < x) (hy : 0 < y) :
+  Tilt.harmonic (w * Real.exp (Real.log (d ^ 2 * x))) (v * Real.exp (Real.log (d ^ 2 * y))) =
+    d ^ 2 * Tilt.harmonic (w * x) (v * y)
+structure GridTransfer.Edge.{u_1, u_2} {Ω : Type u_1} {J : Type u_2} [Fintype Ω] [Fintype J]
+  (p : AppendixC.Source.Law Ω) (q : AppendixC.Source.Law J) (η ν : ℝ) (w v : Ω × J → ℝ) : Type (max u_1 u_2)
+number of parameters: 10
+fields:
+  GridTransfer.Edge.d : ℝ
+  GridTransfer.Edge.D : Ω → ℝ
+  GridTransfer.Edge.hD : Draw p η self.d self.D
+  GridTransfer.Edge.M : Ω → ℝ → ℝ
+  GridTransfer.Edge.left : Kernel p q η ν self.d self.D self.M
+  GridTransfer.Edge.right : Kernel p q η ν self.d self.D self.M
+  GridTransfer.Edge.hleft : self.left.w = w
+  GridTransfer.Edge.hright : self.right.w = v
+  GridTransfer.Edge.price : Ω × J → ℝ
+  GridTransfer.Edge.lower : ∀ (o : Ω × J), self.price o ≤ ∫ (y : ℝ), reduced self.left self.right o y
+  GridTransfer.Edge.intReduced : ∀ (o : Ω × J),
+      MeasureTheory.Integrable (reduced self.left self.right o) MeasureTheory.volume
+  GridTransfer.Edge.intFull : MeasureTheory.Integrable (full self.left self.right) MeasureTheory.volume
+constructor:
+  GridTransfer.Edge.mk.{u_1, u_2} {Ω : Type u_1} {J : Type u_2} [Fintype Ω] [Fintype J] {p : AppendixC.Source.Law Ω}
+    {q : AppendixC.Source.Law J} {η ν : ℝ} {w v : Ω × J → ℝ} (d : ℝ) (D : Ω → ℝ) (hD : Draw p η d D) (M : Ω → ℝ → ℝ)
+    (left right : Kernel p q η ν d D M) (hleft : left.w = w) (hright : right.w = v) (price : Ω × J → ℝ)
+    (lower : ∀ (o : Ω × J), price o ≤ ∫ (y : ℝ), reduced left right o y)
+    (intReduced : ∀ (o : Ω × J), MeasureTheory.Integrable (reduced left right o) MeasureTheory.volume)
+    (intFull : MeasureTheory.Integrable (full left right) MeasureTheory.volume) : Edge p q η ν w v
+structure GridTransfer.Book.{u_5, u_6, u_7} (Ω : Type u_5) (I : Type u_6) (E : Type u_7) [Fintype Ω] [Fintype I]
+  [DecidableEq I] (η ν : ℝ) : Type (max (max u_5 u_6) u_7)
+number of parameters: 8
+fields:
+  GridTransfer.Book.p : AppendixC.Source.Law Ω
+  GridTransfer.Book.t : I → ℝ
+  GridTransfer.Book.prob : ∀ (i : I), 0 ≤ self.t i ∧ self.t i ≤ 1
+  GridTransfer.Book.mark : I → Bool → ℝ
+  GridTransfer.Book.weight : I → Ω → Bool → ℝ
+  GridTransfer.Book.fee : I → Ω → Bool → ℝ
+  GridTransfer.Book.cov : ∀ (i : I) (j : Ω) (b : Bool),
+      |self.weight i j true - self.weight i j false| * |self.mark i true - self.mark i false| / 4 ≤ self.fee i j b
+  GridTransfer.Book.start : E → I
+  GridTransfer.Book.stop : E → I
+  GridTransfer.Book.edge : (e : E) →
+      Edge self.p (AppendixC.Source.markLaw self.t ⋯) η ν (fun o => self.weight (self.start e) o.1 (o.2 (self.start e)))
+        fun o => self.weight (self.stop e) o.1 (o.2 (self.stop e))
+constructor:
+  GridTransfer.Book.mk.{u_5, u_6, u_7} {Ω : Type u_5} {I : Type u_6} {E : Type u_7} [Fintype Ω] [Fintype I]
+    [DecidableEq I] {η ν : ℝ} (p : AppendixC.Source.Law Ω) (t : I → ℝ) (prob : ∀ (i : I), 0 ≤ t i ∧ t i ≤ 1)
+    (mark : I → Bool → ℝ) (weight fee : I → Ω → Bool → ℝ)
+    (cov :
+      ∀ (i : I) (j : Ω) (b : Bool), |weight i j true - weight i j false| * |mark i true - mark i false| / 4 ≤ fee i j b)
+    (start stop : E → I)
+    (edge :
+      (e : E) →
+        Edge p (AppendixC.Source.markLaw t prob) η ν (fun o => weight (start e) o.1 (o.2 (start e))) fun o =>
+          weight (stop e) o.1 (o.2 (stop e))) :
+    Book Ω I E η ν
+GridTransfer.Book.compare.{u_1, u_3, u_4} {Ω : Type u_1} [Fintype Ω] {η ν : ℝ} {I : Type u_3} {E : Type u_4} [Fintype I]
+  [Fintype E] [DecidableEq I] (B : Book Ω I E η ν) (hη : 0 < η) (hν : 0 ≤ ν) : B.law.avg B.cost ≤ B.exactCost
+structure GridTransfer.Path.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+  [DecidableEq I] {η ν : ℝ} (B : Book Ω I E η ν) (a : ℝ) : Type (max (max u_1 u_2) u_3)
+number of parameters: 10
+fields:
+  GridTransfer.Path.c : ℝ
+  GridTransfer.Path.cap : ℝ
+  GridTransfer.Path.gap : ℝ
+  GridTransfer.Path.sep : ℝ
+  GridTransfer.Path.hsep : η < self.sep
+  GridTransfer.Path.hgap : η ≤ self.gap
+  GridTransfer.Path.hcap : self.c ≤ self.cap
+  GridTransfer.Path.z : I → ℝ
+  GridTransfer.Path.Z : Ω → I → ℝ
+  GridTransfer.Path.draw : ∀ (i : I), Draw B.p η (self.z i) fun o => self.Z o i
+  GridTransfer.Path.before : ∀ (i j : I), self.z i < self.z j → self.z i + self.sep ≤ self.z j
+  GridTransfer.Path.after : ∀ (o : Ω) (i j : I), self.z i < self.z j → self.Z o i + self.sep ≤ self.Z o j
+  GridTransfer.Path.distinct : Function.Injective self.z
+  GridTransfer.Path.R : I → ℝ
+  GridTransfer.Path.r : Ω × (I → Bool) → I → ℝ
+  GridTransfer.Path.shrink : ∀ (u : Ω × (I → Bool)) (i : I), self.r u i ≤ self.R i
+  GridTransfer.Path.uncapped : Ω × (I → Bool) → E → Prop
+  GridTransfer.Path.keep : ∀ (u : Ω × (I → Bool)) (e : E),
+      self.R (B.start e) + self.R (B.stop e) + self.gap < (B.edge e).d → self.uncapped u e
+  GridTransfer.Path.spacing : ∀ (e : E), (B.edge e).d = self.z (B.stop e) - self.z (B.start e)
+  GridTransfer.Path.rounded : ∀ (o : Ω) (e : E), (B.edge e).D o = self.Z o (B.stop e) - self.Z o (B.start e)
+  GridTransfer.Path.site : I → ℝ → ℝ → ℝ → ℝ
+  GridTransfer.Path.near : ∀ (x : ℝ) (i : I), |self.z i - x| ≤ η → self.site i (self.z i) (B.xi i) x < self.c
+  GridTransfer.Path.far : ∀ (x : ℝ) (i : I), self.sep - η ≤ |self.z i - x| → self.c ≤ self.site i (self.z i) (B.xi i) x
+  GridTransfer.Path.level : ∀ (i : I) (o : Ω) (x : ℝ),
+      ConcaveOn ℝ (Set.uIcc (B.mark i false) (B.mark i true)) fun u => self.site i (self.Z o i) u x
+  GridTransfer.Path.cell : ∀ (i : I) (x : ℝ),
+      ∃ s, (∀ (o : Ω), self.Z o i ∈ s) ∧ ConcaveOn ℝ s fun z' => self.site i z' (B.xi i) x - a * z' ^ 2
+  GridTransfer.Path.state : ∀ (i : I) (z' u : ℝ), ConcaveOn ℝ Set.univ fun x => self.site i z' u x - a * x ^ 2
+constructor:
+  GridTransfer.Path.mk.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+    [DecidableEq I] {η ν : ℝ} {B : Book Ω I E η ν} {a : ℝ} (c cap gap sep : ℝ) (hsep : η < sep) (hgap : η ≤ gap)
+    (hcap : c ≤ cap) (z : I → ℝ) (Z : Ω → I → ℝ) (draw : ∀ (i : I), Draw B.p η (z i) fun o => Z o i)
+    (before : ∀ (i j : I), z i < z j → z i + sep ≤ z j) (after : ∀ (o : Ω) (i j : I), z i < z j → Z o i + sep ≤ Z o j)
+    (distinct : Function.Injective z) (R : I → ℝ) (r : Ω × (I → Bool) → I → ℝ)
+    (shrink : ∀ (u : Ω × (I → Bool)) (i : I), r u i ≤ R i) (uncapped : Ω × (I → Bool) → E → Prop)
+    (keep : ∀ (u : Ω × (I → Bool)) (e : E), R (B.start e) + R (B.stop e) + gap < (B.edge e).d → uncapped u e)
+    (spacing : ∀ (e : E), (B.edge e).d = z (B.stop e) - z (B.start e))
+    (rounded : ∀ (o : Ω) (e : E), (B.edge e).D o = Z o (B.stop e) - Z o (B.start e)) (site : I → ℝ → ℝ → ℝ → ℝ)
+    (near : ∀ (x : ℝ) (i : I), |z i - x| ≤ η → site i (z i) (B.xi i) x < c)
+    (far : ∀ (x : ℝ) (i : I), sep - η ≤ |z i - x| → c ≤ site i (z i) (B.xi i) x)
+    (level :
+      ∀ (i : I) (o : Ω) (x : ℝ), ConcaveOn ℝ (Set.uIcc (B.mark i false) (B.mark i true)) fun u => site i (Z o i) u x)
+    (cell : ∀ (i : I) (x : ℝ), ∃ s, (∀ (o : Ω), Z o i ∈ s) ∧ ConcaveOn ℝ s fun z' => site i z' (B.xi i) x - a * z' ^ 2)
+    (state : ∀ (i : I) (z' u : ℝ), ConcaveOn ℝ Set.univ fun x => site i z' u x - a * x ^ 2) : GridTransfer.Path B a
+structure _root_.Path.{u_1} {X : Type u_1} [TopologicalSpace X] (x y : X) : Type u_1
+number of parameters: 4
+parents:
+  Path.toContinuousMap : C(↑unitInterval, X)
+fields:
+  ContinuousMap.toFun : ↑unitInterval → X
+  ContinuousMap.continuous_toFun : Continuous self.toFun := by
+    fun_prop
+  Path.source' : self.toFun 0 = x
+  Path.target' : self.toFun 1 = y
+constructor:
+  Path.mk.{u_1} {X : Type u_1} [TopologicalSpace X] {x y : X} (toContinuousMap : C(↑unitInterval, X))
+    (source' : toContinuousMap.toFun 0 = x) (target' : toContinuousMap.toFun 1 = y) : _root_.Path x y
+field notation resolution order:
+  _root_.Path, ContinuousMap
+inductive GridTransfer.Path.Active.{u_1, u_2, u_3} : {Ω : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      [inst : Fintype Ω] →
+        [inst_1 : Fintype I] →
+          [inst_2 : DecidableEq I] → {η ν a : ℝ} → {B : Book Ω I E η ν} → GridTransfer.Path B a → ℝ → ℝ → Prop
+number of parameters: 13
+constructors:
+GridTransfer.Path.Active.cap : ∀ {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [inst : Fintype Ω] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} {P : GridTransfer.Path B a} {x H : ℝ},
+  P.cap ≤ H → P.Active x H
+GridTransfer.Path.Active.empty : ∀ {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [inst : Fintype Ω] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} {P : GridTransfer.Path B a} {x H : ℝ},
+  IsEmpty I → P.c ≤ H → P.Active x H
+GridTransfer.Path.Active.site : ∀ {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [inst : Fintype Ω] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} {P : GridTransfer.Path B a} {x H : ℝ} (i : I),
+  Incident P.z x i → P.site i (P.z i) (B.xi i) x ≤ H → P.Active x H
+GridTransfer.Path.Active.ray : ∀ {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [inst : Fintype Ω] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} {P : GridTransfer.Path B a} {x H : ℝ} (i : I) (y sign : ℝ),
+  sign = 1 ∨ sign = -1 →
+    (∀ (j : I), 0 ≤ sign * (P.z i - P.z j)) →
+      0 ≤ sign * (x - P.z i) → P.R i ≤ sign * (y - P.z i) → P.c + a * (y - x) ^ 2 ≤ H → P.Active x H
+GridTransfer.Path.Active.gap : ∀ {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [inst : Fintype Ω] [inst_1 : Fintype I]
+  [inst_2 : DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} {P : GridTransfer.Path B a} {x H : ℝ} (e : E) (t : ℝ),
+  0 ≤ t ∧ t ≤ 1 →
+    P.z (B.start e) ≤ x →
+      x ≤ P.z (B.stop e) →
+        P.R (B.start e) + P.R (B.stop e) + P.gap < (B.edge e).d →
+          P.c + a * ((1 - t) * (P.z (B.start e) + P.R (B.start e)) + t * (P.z (B.stop e) + -P.R (B.stop e)) - x) ^ 2 ≤
+              H →
+            P.Active x H
+structure GridTransfer.Path.Tests.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+  [DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} (P : GridTransfer.Path B a) (u : Ω × (I → Bool)) (x f : ℝ)
+  (atSite : I → Prop) : Prop
+number of parameters: 15
+fields:
+  GridTransfer.Path.Tests.cap : f ≤ P.cap
+  GridTransfer.Path.Tests.empty : IsEmpty I → f ≤ P.c
+  GridTransfer.Path.Tests.site : ∀ (i : I), atSite i → f ≤ P.onSite u i x
+  GridTransfer.Path.Tests.ray : ∀ (i : I) (y sign : ℝ),
+      sign = 1 ∨ sign = -1 →
+        (∀ (j : I), 0 ≤ sign * (P.z i - P.z j)) →
+          0 ≤ sign * (x - P.Z u.1 i) → P.r u i ≤ sign * (y - P.Z u.1 i) → f ≤ P.c + a * (y - x) ^ 2
+  GridTransfer.Path.Tests.gap : ∀ (e : E) (y : ℝ),
+      P.Z u.1 (B.start e) ≤ x →
+        x ≤ P.Z u.1 (B.stop e) →
+          P.uncapped u e →
+            P.Z u.1 (B.start e) + P.r u (B.start e) ≤ y →
+              y ≤ P.Z u.1 (B.stop e) - P.r u (B.stop e) → f ≤ P.c + a * (y - x) ^ 2
+constructor:
+  GridTransfer.Path.Tests.mk.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+    [DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} {P : GridTransfer.Path B a} {u : Ω × (I → Bool)} {x f : ℝ}
+    {atSite : I → Prop} (cap : f ≤ P.cap) (empty : IsEmpty I → f ≤ P.c)
+    (site : ∀ (i : I), atSite i → f ≤ P.onSite u i x)
+    (ray :
+      ∀ (i : I) (y sign : ℝ),
+        sign = 1 ∨ sign = -1 →
+          (∀ (j : I), 0 ≤ sign * (P.z i - P.z j)) →
+            0 ≤ sign * (x - P.Z u.1 i) → P.r u i ≤ sign * (y - P.Z u.1 i) → f ≤ P.c + a * (y - x) ^ 2)
+    (gap :
+      ∀ (e : E) (y : ℝ),
+        P.Z u.1 (B.start e) ≤ x →
+          x ≤ P.Z u.1 (B.stop e) →
+            P.uncapped u e →
+              P.Z u.1 (B.start e) + P.r u (B.start e) ≤ y →
+                y ≤ P.Z u.1 (B.stop e) - P.r u (B.stop e) → f ≤ P.c + a * (y - x) ^ 2) :
+    P.Tests u x f atSite
+structure GridTransfer.Path.Mesh.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} {N : Type u_4}
+  [Fintype Ω] [Fintype I] [DecidableEq I] [Fintype N] {η ν a : ℝ} {B : Book Ω I E η ν} (P : GridTransfer.Path B a)
+  (nodes : N → ℝ) (x h : ℝ) (hat : N → ℝ) : Type u_4
+number of parameters: 17
+fields:
+  GridTransfer.Path.Mesh.law : AppendixC.Source.Law Bool
+  GridTransfer.Path.Mesh.idx : Bool → N
+  GridTransfer.Path.Mesh.weights : ∀ (f : N → ℝ), ∑ i, hat i * f i = self.law.avg fun b => f (self.idx b)
+  GridTransfer.Path.Mesh.draw : Draw self.law h x fun b => nodes (self.idx b)
+  GridTransfer.Path.Mesh.sides : ∀ (o : Ω) (i : I) (b : Bool),
+      (P.Z o i ≤ x → P.Z o i ≤ nodes (self.idx b)) ∧ (x ≤ P.Z o i → nodes (self.idx b) ≤ P.Z o i)
+constructor:
+  GridTransfer.Path.Mesh.mk.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} {N : Type u_4} [Fintype Ω]
+    [Fintype I] [DecidableEq I] [Fintype N] {η ν a : ℝ} {B : Book Ω I E η ν} {P : GridTransfer.Path B a} {nodes : N → ℝ}
+    {x h : ℝ} {hat : N → ℝ} (law : AppendixC.Source.Law Bool) (idx : Bool → N)
+    (weights : ∀ (f : N → ℝ), ∑ i, hat i * f i = law.avg fun b => f (idx b))
+    (draw : Draw law h x fun b => nodes (idx b))
+    (sides :
+      ∀ (o : Ω) (i : I) (b : Bool), (P.Z o i ≤ x → P.Z o i ≤ nodes (idx b)) ∧ (x ≤ P.Z o i → nodes (idx b) ≤ P.Z o i)) :
+    P.Mesh nodes x h hat
+GridTransfer.Path.linearMesh.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} {N : Type u_4}
+  [Fintype Ω] [Fintype I] [DecidableEq I] [Fintype N] {η ν a : ℝ} {B : Book Ω I E η ν} (P : GridTransfer.Path B a)
+  (nodes hat : N → ℝ) (i j : N) {x h t : ℝ} (ht : 0 ≤ t ∧ t ≤ 1) (horder : nodes i ≤ nodes j)
+  (hstep : nodes j - nodes i ≤ h) (hx : x = (1 - t) * nodes i + t * nodes j)
+  (hw : ∀ (f : N → ℝ), ∑ k, hat k * f k = (1 - t) * f i + t * f j)
+  (hcell : ∀ (o : Ω) (k : I), P.Z o k ≤ nodes i ∨ nodes j ≤ P.Z o k)
+  (hinner : nodes i = nodes j ∨ nodes i < x ∧ x < nodes j) : P.Mesh nodes x h hat
+GridTransfer.Path.round_min.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+  [DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} (P : GridTransfer.Path B a) (hη : 0 < η) (ha : 0 ≤ a) {x H : ℝ}
+  (h : P.Active x H) (f : Ω × (I → Bool) → ℝ) (hf : ∀ (u : Ω × (I → Bool)), P.Tests u x (f u) (Inside (P.Z u.1) x)) :
+  B.law.avg f ≤ H + a * η ^ 2 / 4
+GridTransfer.Path.pointwise.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} {N : Type u_4} [Fintype Ω]
+  [Fintype I] [DecidableEq I] [Fintype N] {η ν a : ℝ} {B : Book Ω I E η ν} (P : GridTransfer.Path B a) {nodes : N → ℝ}
+  {x h : ℝ} {hat : N → ℝ} (ha : 0 ≤ a) (hη : 0 < η) (m : P.Mesh nodes x h hat) (f : Ω × (I → Bool) → N → ℝ)
+  (hn : ∀ (u : Ω × (I → Bool)) (i : N), P.Tests u (nodes i) (f u i) (Incident (P.Z u.1) (nodes i))) {H : ℝ}
+  (hH : P.Active x H) : (∑ i, hat i * B.law.avg fun u => f u i) ≤ H + a * (η ^ 2 + h ^ 2) / 4
+def GridTransfer.margin : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun a η h q total => q * (1 - total) + a * (η ^ 2 + h ^ 2) / 4
+def GridTransfer.adjusted.{u_1, u_2, u_3, u_4} : {Ω : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      {N : Type u_4} →
+        [inst : Fintype Ω] →
+          [inst_1 : Fintype I] →
+            [inst_2 : DecidableEq I] →
+              [Fintype N] →
+                {η ν : ℝ} →
+                  [Fintype E] → Book Ω I E η ν → ℝ → ℝ → ℝ → (N → ℝ) → (Ω × (I → Bool) → N → ℝ) → Ω × (I → Bool) → ℝ :=
+fun {Ω} {I} {E} {N} [Fintype Ω] [Fintype I] [DecidableEq I] [Fintype N] {η ν} [Fintype E] B a h q mass f u =>
+  ∑ i, mass i * f u i + B.cost u - margin a η h q (∑ i, mass i)
+GridTransfer.grid_transfer.{u_1, u_2, u_3, u_4} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} {N : Type u_4} [Fintype Ω]
+  [Fintype I] [DecidableEq I] [Fintype N] {η ν a : ℝ} {B : Book Ω I E η ν} [Fintype E] (P : GridTransfer.Path B a)
+  (G : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure G] (hG : G.real Set.univ ≤ 1) {h q : ℝ} (ha : 0 ≤ a)
+  (hη : 0 < η) (hν : 0 ≤ ν) (hq : 0 ≤ q) (nodes mass : N → ℝ) (hat : N → ℝ → ℝ) (f : Ω × (I → Bool) → N → ℝ)
+  (Y H : ℝ → ℝ) (hy : MeasureTheory.Integrable Y G) (hhat : ∀ (i : N), MeasureTheory.Integrable (hat i) G)
+  (hmass : ∀ (i : N), 0 ≤ mass i ∧ mass i ≤ ∫ (x : ℝ), hat i x ∂G) (hfloor : ∀ (u : Ω × (I → Bool)) (i : N), -q ≤ f u i)
+  (hn : ∀ (u : Ω × (I → Bool)) (i : N), P.Tests u (nodes i) (f u i) (Incident (P.Z u.1) (nodes i)))
+  (hx : ∀ᵐ (x : ℝ) ∂G, P.Active x (Y x) ∧ Nonempty (P.Mesh nodes x h fun i => hat i x))
+  (bridge : ∫ (x : ℝ), Y x ∂G + B.exactCost ≤ ∫ (x : ℝ), H x ∂G) :
+  B.law.avg (adjusted B a h q mass f) ≤ ∫ (x : ℝ), H x ∂G
+GridTransfer.spacing.{u_1} {Ω : Type u_1} [Fintype Ω] {η : ℝ} {p : AppendixC.Source.Law Ω} {d : ℝ} {idx : Ω → ℤ}
+  (F : ℤ → ℝ) (cost : Ω → ℝ) (hη : 0 < η) (h : Draw p η d fun i => η * ↑(idx i)) (hf : ∀ (i : Ω), F (idx i) ≤ cost i) :
+  ∃ k, ↑k ≤ d / η ∧ d / η ≤ ↑k + 1 ∧ (1 - (d / η - ↑k)) * F k + (d / η - ↑k) * F (k + 1) ≤ p.avg cost
+GridTransfer.margin_specialization : margin 4e-2 (1 / 20) (1 / 80) (1 / 100) (1999871702 / 2000000000) = 2720399e-11
+'GridTransfer.grid_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.common_grid.{u_2} {I : Type u_2} [Fintype I] {η : ℝ} (hη : 0 < η) (z : I → ℝ) :
+  ∃ t,
+    (∀ (i : I), Draw t.law η (z i) fun u => roundedPos η (z i) ↑u) ∧
+      ∀ (i j : I), Draw t.law η (z j - z i) fun u => roundedPos η (z j) ↑u - roundedPos η (z i) ↑u
+GridTransfer.AdjacentRatio.bound {η ν : ℝ} {w : ℤ → ℝ} (hw : ∀ (k : ℤ), 0 < w k) (hr : AdjacentRatio η ν w) (hη : 0 < η)
+  (hν : 0 ≤ ν) (z t u : ℝ) : w (index η z t) ≤ w (index η z u) * (1 + ν * η)
+GridTransfer.moment_from_table.{u_1} {Ω : Type u_1} [Fintype Ω] {η ν : ℝ} {p : AppendixC.Source.Law Ω} {d : ℝ}
+  {D : Ω → ℝ} (hη : 0 < η) (hν : 0 ≤ ν) (h : Draw p η d D) {w : ℤ → ℝ} (hw : ∀ (k : ℤ), 0 < w k)
+  (hr : AdjacentRatio η ν w) (z : ℝ) (t : Ω → ℝ) (b : ℝ) :
+  (p.avg fun i => w (index η z (t i)) * Real.exp (b * (D i - d))) ≤
+    (p.avg fun i => w (index η z (t i))) * Real.exp (budget η ν b)
+GridTransfer.Path.spacing_bound.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+  [DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} (P : GridTransfer.Path B a) (e : E) (hη : 0 < η) (grid : Ω → I → ℤ)
+  (hz : ∀ (o : Ω) (i : I), P.Z o i = η * ↑(grid o i)) (F : ℤ → ℝ) (price : Ω × (I → Bool) → ℝ) {H : ℝ}
+  (lower : ∀ (o : Ω × (I → Bool)), F (grid o.1 (B.stop e) - grid o.1 (B.start e)) ≤ price o)
+  (upper : B.law.avg price ≤ H) :
+  have r := (P.z (B.stop e) - P.z (B.start e)) / η;
+  ∃ k, ↑k ≤ r ∧ r ≤ ↑k + 1 ∧ (1 - (r - ↑k)) * F k + (r - ↑k) * F (k + 1) ≤ H
+structure GridTransfer.Matched.{u_1} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ}
+  {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} (P : GridTransfer.Path B a) (l : Fin (n + 1) → ℝ → ℝ) : Prop
+number of parameters: 9
+fields:
+  GridTransfer.Matched.ordered : StrictMono P.z
+  GridTransfer.Matched.first : ∀ (i : Fin n), B.start i = i.castSucc
+  GridTransfer.Matched.second : ∀ (i : Fin n), B.stop i = i.succ
+  GridTransfer.Matched.positive : ∀ (i : Fin (n + 1)) (y : ℝ), 0 < l i y
+  GridTransfer.Matched.integrable : ∀ (i : Fin (n + 1)), MeasureTheory.Integrable (l i) MeasureTheory.volume
+  GridTransfer.Matched.weights : ∀ (i : Fin (n + 1)), 0 ≤ B.w i
+  GridTransfer.Matched.left : ∀ (i : Fin n) (y : ℝ),
+      (B.edge i).left.θ y (B.edge i).d = Real.log ((B.edge i).d ^ 2 * l i.castSucc (mid P i + y))
+  GridTransfer.Matched.right : ∀ (i : Fin n) (y : ℝ),
+      (B.edge i).right.θ y (B.edge i).d = Real.log ((B.edge i).d ^ 2 * l i.succ (mid P i + y))
+constructor:
+  GridTransfer.Matched.mk.{u_1} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ} {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀}
+    {P : GridTransfer.Path B a} {l : Fin (n + 1) → ℝ → ℝ} (ordered : StrictMono P.z)
+    (first : ∀ (i : Fin n), B.start i = i.castSucc) (second : ∀ (i : Fin n), B.stop i = i.succ)
+    (positive : ∀ (i : Fin (n + 1)) (y : ℝ), 0 < l i y)
+    (integrable : ∀ (i : Fin (n + 1)), MeasureTheory.Integrable (l i) MeasureTheory.volume)
+    (weights : ∀ (i : Fin (n + 1)), 0 ≤ B.w i)
+    (left :
+      ∀ (i : Fin n) (y : ℝ),
+        (B.edge i).left.θ y (B.edge i).d = Real.log ((B.edge i).d ^ 2 * l i.castSucc (mid P i + y)))
+    (right :
+      ∀ (i : Fin n) (y : ℝ), (B.edge i).right.θ y (B.edge i).d = Real.log ((B.edge i).d ^ 2 * l i.succ (mid P i + y))) :
+    Matched P l
+GridTransfer.Matched.binary.{u_1} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ}
+  {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {l : Fin (n + 1) → ℝ → ℝ} (m : Matched P l)
+  (i : Fin n) :
+  (B.edge i).value =
+    MainPaper.Budget.Binary.harmonic (MainPaper.Budget.duo l i.castSucc i.succ)
+      (MainPaper.Budget.duo (targets P.z) i.castSucc i.succ) (B.w i.castSucc) (B.w i.succ)
+GridTransfer.Matched.exact_nonpos.{u_1} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ}
+  {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {l : Fin (n + 1) → ℝ → ℝ} (m : Matched P l)
+  {g : ℝ → ℝ} (hg : Measurable g)
+  (hi : ∀ (i : Fin (n + 1)), MeasureTheory.Integrable (MainPaper.Budget.err l (targets P.z) i g) MeasureTheory.volume)
+  (hb : ∀ (i : Fin (n + 1)), MainPaper.Budget.risk l (targets P.z) i g ≤ B.xi i) : B.exactCost ≤ 0
+GridTransfer.grid_transfer_estimator.{u_1, u_2} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ}
+  {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {l : Fin (n + 1) → ℝ → ℝ} {N : Type u_2}
+  [Fintype N] (m : Matched P l) {g H : ℝ → ℝ} (hg : Measurable g)
+  (hi : ∀ (i : Fin (n + 1)), MeasureTheory.Integrable (MainPaper.Budget.err l (targets P.z) i g) MeasureTheory.volume)
+  (hb : ∀ (i : Fin (n + 1)), MainPaper.Budget.risk l (targets P.z) i g ≤ B.xi i) (G : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsFiniteMeasure G] (hG : G.real Set.univ ≤ 1) {h q : ℝ} (ha : 0 ≤ a) (hη : 0 < η) (hν : 0 ≤ ν₀)
+  (hq : 0 ≤ q) (nodes mass : N → ℝ) (hat : N → ℝ → ℝ) (f : Ω × (Fin (n + 1) → Bool) → N → ℝ)
+  (hH : MeasureTheory.Integrable H G) (hhat : ∀ (i : N), MeasureTheory.Integrable (hat i) G)
+  (hmass : ∀ (i : N), 0 ≤ mass i ∧ mass i ≤ ∫ (x : ℝ), hat i x ∂G)
+  (hfloor : ∀ (u : Ω × (Fin (n + 1) → Bool)) (i : N), -q ≤ f u i)
+  (hn : ∀ (u : Ω × (Fin (n + 1) → Bool)) (i : N), P.Tests u (nodes i) (f u i) (Incident (P.Z u.1) (nodes i)))
+  (hx : ∀ᵐ (x : ℝ) ∂G, P.Active x (H x) ∧ Nonempty (P.Mesh nodes x h fun i => hat i x)) :
+  B.law.avg (adjusted B a h q mass f) ≤ ∫ (x : ℝ), H x ∂G
+GridTransfer.Matched.consecutive.{u_1} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ}
+  {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {l : Fin (n + 1) → ℝ → ℝ} {x y z : ℝ}
+  (m : Matched P l) (hy : WitsExt.Gap.Incident P.positions x y) (hz : WitsExt.Gap.Incident P.positions x z) (hx : y ≤ x)
+  (hx' : x < z) : ∃ e, P.z (B.start e) = y ∧ P.z (B.stop e) = z
+GridTransfer.Matched.active.{u_1} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ}
+  {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {l : Fin (n + 1) → ℝ → ℝ} {x : ℝ} {g R : ℝ → ℝ}
+  {s d₀ L : ℝ} (m : Matched P l) (h : WitsExt.Gap.Between g P.positions R P.c d₀ L x s) (hg : AppendixA.Estimator g)
+  (ha : 0 < a) (hη : 0 < η) (hL : 0 < L) (hs : 4 * a * (P.cap - P.c) ≤ L ^ 2) (he : P.gap = (2 * P.c - P.cap) / L)
+  (hr : ∀ (i : Fin (n + 1)), P.R i = R (P.z i)) (hc : a * (s - x) ^ 2 + AppendixA.risk g s < P.cap) :
+  P.Active x (a * (s - x) ^ 2 + AppendixA.risk g s)
+GridTransfer.continuous_value {a : ℝ} {g : ℝ → ℝ} (ha : 0 < a) (hg : AppendixA.Estimator g) :
+  Continuous (WitsExt.Gap.H a (AppendixA.risk g))
+GridTransfer.mesh_integrable.{u_1, u_2} {Ω : Type u_1} {N : Type u_2} [Fintype Ω] [Fintype N] {η ν₀ a : ℝ} {n : ℕ}
+  {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {h : ℝ} {nodes : N → ℝ} {hat : N → ℝ → ℝ}
+  {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure G]
+  (hx : ∀ᵐ (x : ℝ) ∂G, Nonempty (P.Mesh nodes x h fun i => hat i x)) {f : ℝ → ℝ} (hf : Continuous f) :
+  MeasureTheory.Integrable f G
+structure GridTransfer.LocalModel.{u_1, u_3} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ}
+  {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} (P : GridTransfer.Path B a) (g : ℝ → ℝ) (I : Set ℝ) : Type (u_3 + 1)
+number of parameters: 10
+fields:
+  GridTransfer.LocalModel.all : Set ℝ
+  GridTransfer.LocalModel.localCost : ℝ → ℝ → ℝ
+  GridTransfer.LocalModel.ι : ℝ → Type u_3
+  GridTransfer.LocalModel.family : (z : ℝ) → WitsExt.Gap.Family (self.ι z)
+  GridTransfer.LocalModel.R : ℝ → ℝ
+  GridTransfer.LocalModel.d₀ : ℝ
+  GridTransfer.LocalModel.L : ℝ
+  GridTransfer.LocalModel.hd : 0 < self.d₀
+  GridTransfer.LocalModel.large : P.cap - P.c ≤ a * self.d₀ ^ 2
+  GridTransfer.LocalModel.slope : 4 * a * (P.cap - P.c) ≤ self.L ^ 2
+  GridTransfer.LocalModel.gap : P.gap = (2 * P.c - P.cap) / self.L
+  GridTransfer.LocalModel.site : ∀ (i : Fin (n + 1)) (x : ℝ), self.localCost (P.z i) x = P.site i (P.z i) (B.xi i) x
+  GridTransfer.LocalModel.radii : ∀ (i : Fin (n + 1)), P.R i = self.R (P.z i)
+  GridTransfer.LocalModel.geometry : WitsExt.Gap.Sites (AppendixA.risk g) a P.c P.cap self.d₀ self.all P.positions
+  GridTransfer.LocalModel.price : WitsExt.Gap.Radius self.family g P.positions self.R P.c P.cap self.d₀ self.L
+  GridTransfer.LocalModel.bound : ∀ x ∈ I,
+      ∀ (s : ℝ),
+        WitsExt.Gap.Minimizes a (AppendixA.risk g) x s →
+          ∀ z ∈ self.all, |s - z| ≤ self.d₀ → min P.cap (self.localCost z x) ≤ WitsExt.Gap.H a (AppendixA.risk g) x
+  GridTransfer.LocalModel.omission : ∀ z ∈ self.all, z ∉ P.positions → ∀ v ∈ I, P.cap ≤ self.localCost z v
+constructor:
+  GridTransfer.LocalModel.mk.{u_1, u_3} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ}
+    {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {g : ℝ → ℝ} {I : Set ℝ} (all : Set ℝ)
+    (localCost : ℝ → ℝ → ℝ) (ι : ℝ → Type u_3) (family : (z : ℝ) → WitsExt.Gap.Family (ι z)) (R : ℝ → ℝ) (d₀ L : ℝ)
+    (hd : 0 < d₀) (large : P.cap - P.c ≤ a * d₀ ^ 2) (slope : 4 * a * (P.cap - P.c) ≤ L ^ 2)
+    (gap : P.gap = (2 * P.c - P.cap) / L)
+    (site : ∀ (i : Fin (n + 1)) (x : ℝ), localCost (P.z i) x = P.site i (P.z i) (B.xi i) x)
+    (radii : ∀ (i : Fin (n + 1)), P.R i = R (P.z i))
+    (geometry : WitsExt.Gap.Sites (AppendixA.risk g) a P.c P.cap d₀ all P.positions)
+    (price : WitsExt.Gap.Radius family g P.positions R P.c P.cap d₀ L)
+    (bound :
+      ∀ x ∈ I,
+        ∀ (s : ℝ),
+          WitsExt.Gap.Minimizes a (AppendixA.risk g) x s →
+            ∀ z ∈ all, |s - z| ≤ d₀ → min P.cap (localCost z x) ≤ WitsExt.Gap.H a (AppendixA.risk g) x)
+    (omission : ∀ z ∈ all, z ∉ P.positions → ∀ v ∈ I, P.cap ≤ localCost z v) : LocalModel P g I
+GridTransfer.LocalModel.active.{u_1, u_3} {Ω : Type u_1} [Fintype Ω] {η ν₀ a : ℝ} {n : ℕ}
+  {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {g : ℝ → ℝ} {l : Fin (n + 1) → ℝ → ℝ} {I : Set ℝ}
+  (u : LocalModel P g I) (m : Matched P l) (hg : AppendixA.Estimator g) (ha : 0 < a) (hη : 0 < η) {x : ℝ} (hx : x ∈ I) :
+  P.Active x (WitsExt.Gap.H a (AppendixA.risk g) x)
+GridTransfer.physical_grid_transfer.{u_1, u_2, u_3} {Ω : Type u_1} {N : Type u_2} [Fintype Ω] [Fintype N] {η ν₀ a : ℝ}
+  {n : ℕ} {B : Book Ω (Fin (n + 1)) (Fin n) η ν₀} {P : GridTransfer.Path B a} {g : ℝ → ℝ} {l : Fin (n + 1) → ℝ → ℝ}
+  {I : Set ℝ} (u : LocalModel P g I) (m : Matched P l) (hg : AppendixA.Estimator g)
+  (hi : ∀ (i : Fin (n + 1)), MeasureTheory.Integrable (MainPaper.Budget.err l (targets P.z) i g) MeasureTheory.volume)
+  (hb : ∀ (i : Fin (n + 1)), MainPaper.Budget.risk l (targets P.z) i g ≤ B.xi i) (G : MeasureTheory.Measure ℝ)
+  [MeasureTheory.IsFiniteMeasure G] (hG : G.real Set.univ ≤ 1) {h q : ℝ} (ha : 0 < a) (hη : 0 < η) (hν : 0 ≤ ν₀)
+  (hq : 0 ≤ q) (nodes mass : N → ℝ) (hat : N → ℝ → ℝ) (f : Ω × (Fin (n + 1) → Bool) → N → ℝ)
+  (hhat : ∀ (i : N), MeasureTheory.Integrable (hat i) G)
+  (hmass : ∀ (i : N), 0 ≤ mass i ∧ mass i ≤ ∫ (x : ℝ), hat i x ∂G)
+  (hfloor : ∀ (o : Ω × (Fin (n + 1) → Bool)) (i : N), -q ≤ f o i)
+  (hn : ∀ (o : Ω × (Fin (n + 1) → Bool)) (i : N), P.Tests o (nodes i) (f o i) (Incident (P.Z o.1) (nodes i)))
+  (hx : ∀ᵐ (x : ℝ) ∂G, x ∈ I ∧ Nonempty (P.Mesh nodes x h fun i => hat i x)) :
+  B.law.avg (adjusted B a h q mass f) ≤ ∫ (x : ℝ), WitsExt.Gap.H a (AppendixA.risk g) x ∂G
+GridTransfer.near_cap {η a L c z x S : ℝ} (ha : 0 ≤ a) (h : L + a * η ^ 2 < c) (hx : |z - x| ≤ η)
+  (hs : S ≤ a * (x - z) ^ 2 + L) : S < c
+def GridTransfer.Path.Node.{u_1, u_2, u_3} : {Ω : Type u_1} →
+  {I : Type u_2} →
+    {E : Type u_3} →
+      [inst : Fintype Ω] →
+        [inst_1 : Fintype I] →
+          [inst_2 : DecidableEq I] →
+            {η ν a : ℝ} → {B : Book Ω I E η ν} → GridTransfer.Path B a → Ω × (I → Bool) → ℝ → ℝ → Prop :=
+fun {Ω} {I} {E} [Fintype Ω] [Fintype I] [DecidableEq I] {η ν a} {B} P u x f =>
+  (∀ (i : I), P.Z u.1 i = x → f ≤ P.onSite u i x) ∧ ((∀ (i : I), P.Z u.1 i ≠ x) → P.Tests u x f (Incident (P.Z u.1) x))
+structure GridTransfer.Path.RoundedSites.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω]
+  [Fintype I] [DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} (P : GridTransfer.Path B a) : Prop
+number of parameters: 11
+fields:
+  GridTransfer.Path.RoundedSites.near : ∀ (u : Ω × (I → Bool)) (i : I), P.onSite u i (P.Z u.1 i) ≤ P.c
+  GridTransfer.Path.RoundedSites.far : ∀ (u : Ω × (I → Bool)) (i : I) (x : ℝ),
+      P.sep - η ≤ |P.Z u.1 i - x| → P.c ≤ P.onSite u i x
+constructor:
+  GridTransfer.Path.RoundedSites.mk.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+    [DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} {P : GridTransfer.Path B a}
+    (near : ∀ (u : Ω × (I → Bool)) (i : I), P.onSite u i (P.Z u.1 i) ≤ P.c)
+    (far : ∀ (u : Ω × (I → Bool)) (i : I) (x : ℝ), P.sep - η ≤ |P.Z u.1 i - x| → P.c ≤ P.onSite u i x) : P.RoundedSites
+GridTransfer.Path.RoundedSites.closed_tests.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω]
+  [Fintype I] [DecidableEq I] {η ν a : ℝ} {B : Book Ω I E η ν} {P : GridTransfer.Path B a} (h : P.RoundedSites)
+  (ha : 0 ≤ a) (hη : 0 < η) {u : Ω × (I → Bool)} {x f : ℝ} (hn : P.Node u x f) : P.Tests u x f (Incident (P.Z u.1) x)
+GridTransfer.empty_bound {a c C d₀ x : ℝ} {g : ℝ → ℝ} {all J : Set ℝ} {localCost : ℝ → ℝ → ℝ} (ha : 0 < a)
+  (hcap : c ≤ C) (hd : 0 < d₀) (hgap : C - c ≤ a * d₀ ^ 2) (hg : AppendixA.Estimator g)
+  (hz : WitsExt.Gap.Sites (AppendixA.risk g) a c C d₀ all ∅)
+  (hloc :
+    ∀ (s : ℝ),
+      WitsExt.Gap.Minimizes a (AppendixA.risk g) x s →
+        ∀ z ∈ all, |s - z| ≤ d₀ → min C (localCost z x) ≤ WitsExt.Gap.H a (AppendixA.risk g) x)
+  (hom : ∀ z ∈ all, ∀ v ∈ J, C ≤ localCost z v) (hx : x ∈ J) : c ≤ WitsExt.Gap.H a (AppendixA.risk g) x
+GridTransfer.empty_transfer.{u_4} {a c : ℝ} {N : Type u_4} [Fintype N] {G : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsFiniteMeasure G] {mass : N → ℝ} {H : ℝ → ℝ} {q h : ℝ} (ha : 0 ≤ a) (hc : 0 ≤ c) (hq : 0 ≤ q)
+  (hG : G.real Set.univ ≤ 1) (hm : ∑ i, mass i ≤ G.real Set.univ) (hi : MeasureTheory.Integrable H G)
+  (hh : ∀ᵐ (x : ℝ) ∂G, c ≤ H x) (η : ℝ) : c * ∑ i, mass i - margin a η h q (∑ i, mass i) ≤ ∫ (x : ℝ), H x ∂G
+'GridTransfer.common_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.moment_from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.physical_grid_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.Path.spacing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.empty_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.empty_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure GridTransfer.Relative : Type
+number of parameters: 0
+fields:
+  GridTransfer.Relative.B : ℝ
+  GridTransfer.Relative.nonneg : 0 ≤ self.B
+  GridTransfer.Relative.t : ℝ
+  GridTransfer.Relative.ht : 0 < self.t
+  GridTransfer.Relative.f : ℝ → ℝ
+  GridTransfer.Relative.F : ℂ → ℂ
+  GridTransfer.Relative.real : ∀ (x : ℝ), self.F ↑x = ↑(self.f x)
+  GridTransfer.Relative.pos : ∀ (x : ℝ), 0 ≤ self.f x
+  GridTransfer.Relative.diff : ∀ (z : ℂ), |z.im| ≤ self.t → DifferentiableAt ℂ self.F z
+  GridTransfer.Relative.major : ∀ (z : ℂ), |z.im| ≤ self.t → ‖self.F z‖ ≤ self.B * self.f z.re
+  GridTransfer.Relative.bounded : ∃ A, 0 < A ∧ ∀ (x : ℝ), self.f x ≤ A
+  GridTransfer.Relative.int : MeasureTheory.Integrable self.f MeasureTheory.volume
+constructor:
+  GridTransfer.Relative.mk (B : ℝ) (nonneg : 0 ≤ B) (t : ℝ) (ht : 0 < t) (f : ℝ → ℝ) (F : ℂ → ℂ)
+    (real : ∀ (x : ℝ), F ↑x = ↑(f x)) (pos : ∀ (x : ℝ), 0 ≤ f x) (diff : ∀ (z : ℂ), |z.im| ≤ t → DifferentiableAt ℂ F z)
+    (major : ∀ (z : ℂ), |z.im| ≤ t → ‖F z‖ ≤ B * f z.re) (bounded : ∃ A, 0 < A ∧ ∀ (x : ℝ), f x ≤ A)
+    (int : MeasureTheory.Integrable f MeasureTheory.volume) : Relative
+GridTransfer.Strip.coefficient (p : Strip) (w : ℝ) :
+  ‖FourierTransform.fourier (fun x => p.F ↑x) w‖ ≤ Real.exp (-(2 * Real.pi * p.R) * |w|) * p.B * ∫ (x : ℝ), p.f x
+GridTransfer.Strip.lattice (p : Strip) (J : Finset ℤ) :
+  ∑ n ∈ J, p.f ↑n ≤ (1 + 2 * p.B / (Real.exp (2 * Real.pi * p.R) - 1)) * ∫ (x : ℝ), p.f x
+GridTransfer.Relative.cut (p : Relative) {h ε : ℝ} (hh : 0 < h) (he : 0 < ε) : Strip
+GridTransfer.Relative.quadrature (p : Relative) {h : ℝ} (hh : 0 < h) (J : Finset ℤ) :
+  h / (1 + 2 * p.B / (Real.exp (2 * Real.pi * p.t / h) - 1)) * ∑ j ∈ J, p.f (↑j * h) ≤ ∫ (x : ℝ), p.f x
+GridTransfer.relative_quadrature {f : ℝ → ℝ} {F : ℂ → ℂ} {h t B : ℝ} (ht : 0 < t) (hh : 0 < h) (hf : ∀ (x : ℝ), 0 ≤ f x)
+  (hi : MeasureTheory.Integrable f MeasureTheory.volume) (hre : ∀ (x : ℝ), F ↑x = ↑(f x))
+  (ha : ∀ (z : ℂ), |z.im| ≤ t → AnalyticAt ℂ F z) (hd : Filter.Tendsto f (Filter.cocompact ℝ) (nhds 0))
+  (hb : ∀ (z : ℂ), |z.im| ≤ t → ‖F z‖ ≤ B * f z.re) (J : Finset ℤ) :
+  h / (1 + 2 * B / (Real.exp (2 * Real.pi * t / h) - 1)) * ∑ j ∈ J, f (↑j * h) ≤ ∫ (x : ℝ), f x
+GridTransfer.finite_credit.{u_1, u_2} {Ω : Type u_1} {J : Type u_2} [Fintype Ω] [Fintype J] {p : AppendixC.Source.Law Ω}
+  {q : AppendixC.Source.Law J} {η d ν : ℝ} {D : Ω → ℝ} {M : Ω → ℝ → ℝ} (K L : Kernel p q η ν d D M) (hη : 0 < η)
+  (hν : 0 ≤ ν) (h : Draw p η d D) (hi : ∀ (o : Ω × J), MeasureTheory.Integrable (reduced K L o) MeasureTheory.volume)
+  (hf : MeasureTheory.Integrable (full K L) MeasureTheory.volume) {f : Ω × J → ℝ → ℝ} {F : Ω × J → ℂ → ℂ}
+  {step width B : Ω × J → ℝ} (ht : ∀ (o : Ω × J), 0 < width o) (hs : ∀ (o : Ω × J), 0 < step o)
+  (hpos : ∀ (o : Ω × J) (x : ℝ), 0 ≤ f o x) (hint : ∀ (o : Ω × J), MeasureTheory.Integrable (f o) MeasureTheory.volume)
+  (hl : ∀ (o : Ω × J) (x : ℝ), f o x ≤ reduced K L o x) (hre : ∀ (o : Ω × J) (x : ℝ), F o ↑x = ↑(f o x))
+  (ha : ∀ (o : Ω × J) (z : ℂ), |z.im| ≤ width o → AnalyticAt ℂ (F o) z)
+  (hd : ∀ (o : Ω × J), Filter.Tendsto (f o) (Filter.cocompact ℝ) (nhds 0))
+  (hb : ∀ (o : Ω × J) (z : ℂ), |z.im| ≤ width o → ‖F o z‖ ≤ B o * f o z.re) (samples : Ω × J → Finset ℤ)
+  {price : Ω × J → ℝ}
+  (hprice :
+    ∀ (o : Ω × J),
+      price o ≤
+        step o / (1 + 2 * B o / (Real.exp (2 * Real.pi * width o / step o) - 1)) * ∑ j ∈ samples o, f o (↑j * step o)) :
+  (p.pair q).avg price ≤ ∫ (y : ℝ), full K L y
+def GridTransfer.Exterior.gap : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun C P Q c a l u v r x => if l < x ∧ x < r then Exterior.side C (min P Q) c a (max (u - x) (x - v)) else 0
+def GridTransfer.Exterior.left : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun C P c a v r x => if x < r then Exterior.side C P c a (x - v) else 0
+def GridTransfer.Exterior.right : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun C P c a l u x => if l < x then Exterior.side C P c a (u - x) else 0
+GridTransfer.Exterior.split_cost {C P Q c a l u v r x : ℝ} (hc : c ≤ C) (hl : l ≤ u) (hu : u ≤ v) (hr : v ≤ r)
+  (hs : l < r) (hp : u ≤ x → c ≤ P) (hq : x ≤ v → c ≤ Q) (hp' : l < x → x < r → v ≤ x → C ≤ P)
+  (hq' : l < x → x < r → x ≤ u → C ≤ Q) :
+  Exterior.gap C P Q c a l u v r x = Exterior.right C P c a l u x + Exterior.left C Q c a v r x - c
+GridTransfer.Exterior.zero_edge.{u_1} {C c l u v r : ℝ} {N : Type u_1} [Fintype N] (mass X P Q : N → ℝ) (hc : c ≤ C)
+  (hl : l ≤ u) (hu : u ≤ v) (hr : v ≤ r) (hs : l < r) (hp : ∀ (i : N), u ≤ X i → c ≤ P i)
+  (hq : ∀ (i : N), X i ≤ v → c ≤ Q i) (hp' : ∀ (i : N), l < X i → X i < r → v ≤ X i → C ≤ P i)
+  (hq' : ∀ (i : N), l < X i → X i < r → X i ≤ u → C ≤ Q i) (a : ℝ) :
+  ∑ i, mass i * Exterior.gap C (P i) (Q i) c a l u v r (X i) =
+    ∑ i, mass i * Exterior.right C (P i) c a l u (X i) + ∑ i, mass i * Exterior.left C (Q i) c a v r (X i) -
+      c * ∑ i, mass i
+'GridTransfer.relative_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.finite_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.Exterior.zero_edge' depends on axioms: [propext, Classical.choice, Quot.sound]

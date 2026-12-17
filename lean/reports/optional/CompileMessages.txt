@@ -1,0 +1,75 @@
+Module EBitAtlas
+'AppendixE.Lane.Geometry.atlas_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EBitAxes
+'AppendixE.Lane.Geometry.all_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EBitAxis0
+'AppendixE.Lane.Geometry.axis0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EBitAxis1
+'AppendixE.Lane.Geometry.axis1' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EBitAxis2
+'AppendixE.Lane.Geometry.axis2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EBitAxis3
+'AppendixE.Lane.Geometry.axis3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EBitCells
+'AppendixE.Lane.Stage.cons' depends on axioms: [propext]
+
+Module EBitChart
+'AppendixE.Lane.Geometry.input_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Geometry.lift_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EBitGeometry
+'AppendixE.Lane.Format.Valid.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Format.Valid.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EBitLines
+'AppendixE.Lane.Geometry.certified0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Geometry.certified1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Geometry.certified2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Geometry.certified3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EBitOrbit
+'AppendixE.Lane.Geometry.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Geometry.line_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EHCActual
+'AppendixE.Lane.Chart.bivariate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Chart.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Lane.Chart.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EHCApply
+'AppendixE.Series.Numeric.Arg.Verified.heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixE.Series.Numeric.Arg.Verified.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module EHCBind4
+'AppendixE.Lane.Chart.binding4' depends on axioms: [propext]
+
+Module EHCBind5
+'AppendixE.Lane.Chart.binding5' depends on axioms: [propext]
+
+Module EHCBind6
+'AppendixE.Lane.Chart.binding6' depends on axioms: [propext]
+
+Module EHCBinding
+'AppendixE.Lane.Chart.Panel.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module ETrial
+'AppendixE.Lane.Trial.calculated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module ETrialCheck
+'AppendixE.Lane.Trial.check' depends on axioms: [propext]
+
+Module ETrialResult
+'AppendixE.Lane.Trial.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Module XSiteInstance
+'WitsExt.Site.price_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitsExt.Site.price_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitsExt.Site.clipped_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitsExt.Site.local_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+

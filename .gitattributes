@@ -4,3 +4,10 @@ verification/** -text
 README.md text eol=lf
 .gitattributes text eol=lf
 .gitignore text eol=lf
+
+# Retain the byte sequences used in the proof and supplement checksums.
+lean/** -text
+supplement/** -text
+checks/** -text
+Verification.txt -text
+reports/** -text

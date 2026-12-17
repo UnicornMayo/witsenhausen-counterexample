@@ -1,0 +1,200 @@
+structure MainPaper.Carry.Policy (G : MeasureTheory.Measure ℝ) (a : ℝ) (S : ℝ → ℝ) : Prop
+number of parameters: 3
+fields:
+  MainPaper.Carry.Policy.pos : 0 < a
+  MainPaper.Carry.Policy.state : MeasureTheory.MemLp id 2 G
+  MainPaper.Carry.Policy.signal : MeasureTheory.MemLp S 2 G
+  MainPaper.Carry.Policy.right : ∀ (x : ℝ), ContinuousWithinAt S (Set.Ici x) x
+  MainPaper.Carry.Policy.best : ∀ (x t : ℝ),
+      a * (S x - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) (S x) ≤
+        a * (t - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) t
+constructor:
+  MainPaper.Carry.Policy.mk {G : MeasureTheory.Measure ℝ} {a : ℝ} {S : ℝ → ℝ} (pos : 0 < a)
+    (state : MeasureTheory.MemLp id 2 G) (signal : MeasureTheory.MemLp S 2 G)
+    (right : ∀ (x : ℝ), ContinuousWithinAt S (Set.Ici x) x)
+    (best :
+      ∀ (x t : ℝ),
+        a * (S x - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) (S x) ≤
+          a * (t - x) ^ 2 + AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map S G)) t) :
+    MainPaper.Carry.Policy G a S
+structure MainPaper.Carry.Quantile (G : MeasureTheory.Measure ℝ) : Type
+number of parameters: 1
+fields:
+  MainPaper.Carry.Quantile.Q : ℝ → ℝ
+  MainPaper.Carry.Quantile.meas : Measurable self.Q
+  MainPaper.Carry.Quantile.cont : ContinuousOn self.Q MainPaper.Carry.U
+  MainPaper.Carry.Quantile.strict : StrictMonoOn self.Q MainPaper.Carry.U
+  MainPaper.Carry.Quantile.left : ∀ (x : ℝ), self.Q (MainPaper.Scalar.rank G x) = x
+  MainPaper.Carry.Quantile.right : ∀ u ∈ MainPaper.Carry.U, MainPaper.Scalar.rank G (self.Q u) = u
+  MainPaper.Carry.Quantile.mem : ∀ (x : ℝ), MainPaper.Scalar.rank G x ∈ MainPaper.Carry.U
+  MainPaper.Carry.Quantile.map : MeasureTheory.Measure.map self.Q MainPaper.Carry.R = G
+  MainPaper.Carry.Quantile.off : ∀ u ∉ MainPaper.Carry.U, self.Q u = 0
+  MainPaper.Carry.Quantile.rank_cont : Continuous (MainPaper.Scalar.rank G)
+  MainPaper.Carry.Quantile.rank_strict : StrictMono (MainPaper.Scalar.rank G)
+constructor:
+  MainPaper.Carry.Quantile.mk {G : MeasureTheory.Measure ℝ} (Q : ℝ → ℝ) (meas : Measurable Q)
+    (cont : ContinuousOn Q MainPaper.Carry.U) (strict : StrictMonoOn Q MainPaper.Carry.U)
+    (left : ∀ (x : ℝ), Q (MainPaper.Scalar.rank G x) = x)
+    (right : ∀ u ∈ MainPaper.Carry.U, MainPaper.Scalar.rank G (Q u) = u)
+    (mem : ∀ (x : ℝ), MainPaper.Scalar.rank G x ∈ MainPaper.Carry.U)
+    (map : MeasureTheory.Measure.map Q MainPaper.Carry.R = G) (off : ∀ u ∉ MainPaper.Carry.U, Q u = 0)
+    (rank_cont : Continuous (MainPaper.Scalar.rank G)) (rank_strict : StrictMono (MainPaper.Scalar.rank G)) :
+    MainPaper.Carry.Quantile G
+structure MainPaper.Carry.Shift : Type
+number of parameters: 0
+fields:
+  MainPaper.Carry.Shift.v : ℝ ≃o ℝ
+  MainPaper.Carry.Shift.off : ∀ u ∉ MainPaper.Carry.U, self.v u = u
+  MainPaper.Carry.Shift.w : ℝ → ℝ
+  MainPaper.Carry.Shift.nonneg : ∀ (u : ℝ), 0 ≤ self.w u
+  MainPaper.Carry.Shift.meas : Measurable self.w
+  MainPaper.Carry.Shift.bounded : ∃ C, ∀ (u : ℝ), self.w u ≤ C
+  MainPaper.Carry.Shift.push : MeasureTheory.Measure.map (⇑self.v)
+        (MainPaper.Carry.R.withDensity fun u => ENNReal.ofReal (self.w u)) =
+      MainPaper.Carry.R
+constructor:
+  MainPaper.Carry.Shift.mk (v : ℝ ≃o ℝ) (off : ∀ u ∉ MainPaper.Carry.U, v u = u) (w : ℝ → ℝ)
+    (nonneg : ∀ (u : ℝ), 0 ≤ w u) (meas : Measurable w) (bounded : ∃ C, ∀ (u : ℝ), w u ≤ C)
+    (push :
+      MeasureTheory.Measure.map (⇑v) (MainPaper.Carry.R.withDensity fun u => ENNReal.ofReal (w u)) =
+        MainPaper.Carry.R) :
+    MainPaper.Carry.Shift
+def MainPaper.Carry.Quantile.move : {G : MeasureTheory.Measure ℝ} →
+  MainPaper.Carry.Quantile G → MainPaper.Carry.Shift → (ℝ → ℝ) → ℝ → ℝ :=
+fun {G} q D S => ((S ∘ q.Q) ∘ ⇑D.v.symm) ∘ MainPaper.Scalar.rank G
+def MainPaper.Carry.dT : (ℝ → ℝ) → MeasureTheory.Measure ℝ :=
+fun T => (MeasureTheory.Measure.map (MainPaper.Carry.r T) MeasureTheory.volume).restrict MainPaper.Carry.U
+def MainPaper.Carry.area : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun Q v u => ∫ (r : ℝ) in u..v, Q r - Q u
+def MainPaper.Carry.change : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun T f y =>
+  ∫ (u : ℝ) in MainPaper.Carry.U,
+    deriv f u * ((T u - AppendixF.Mix.g (MeasureTheory.Measure.map T MainPaper.Carry.R) y) * AppendixA.phi (y - T u))
+def MainPaper.Carry.J : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ :=
+fun a Q T =>
+  a * ∫ (u : ℝ), (T u - Q u) ^ 2 ∂MainPaper.Carry.R +
+    MainPaper.Ordered.GaRisk (MeasureTheory.Measure.map T MainPaper.Carry.R)
+def MainPaper.Scalar.fittedCost : ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ :=
+fun a G S => a * ∫ (x : ℝ), (S x - x) ^ 2 ∂G + MainPaper.Ordered.GaRisk (MeasureTheory.Measure.map S G)
+MainPaper.Carry.mass {T : ℝ → ℝ} {p q : ℝ} (hm : MonotoneOn T MainPaper.Carry.U)
+  (hr : ∀ u ∈ MainPaper.Carry.U, ContinuousWithinAt T (Set.Ici u) u) (hp : p ∈ MainPaper.Carry.U)
+  (hq : q ∈ MainPaper.Carry.U) (hle : p ≤ q) : (MainPaper.Carry.dT T).real (Set.Ioc p q) = T q - T p
+'MainPaper.Carry.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.atom {T : ℝ → ℝ} {u : ℝ} (hm : MonotoneOn T MainPaper.Carry.U)
+  (hr : ∀ u ∈ MainPaper.Carry.U, ContinuousWithinAt T (Set.Ici u) u) (hu : u ∈ MainPaper.Carry.U) :
+  (MainPaper.Carry.dT T).real {u} = T u - Function.leftLim T u
+'MainPaper.Carry.atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.chain (m : MeasureTheory.Measure ℝ) {T Q F : ℝ → ℝ} (hm : MonotoneOn T MainPaper.Carry.U)
+  (hQ : ContinuousOn Q MainPaper.Carry.U) (hmono : MonotoneOn Q MainPaper.Carry.U)
+  (hmass : ∀ {p q : ℝ}, p ∈ MainPaper.Carry.U → q ∈ MainPaper.Carry.U → p ≤ q → m.real (Set.Ioc p q) = T q - T p)
+  (hfin : ∀ {p q : ℝ}, p ∈ MainPaper.Carry.U → q ∈ MainPaper.Carry.U → m (Set.Ioc p q) ≠ ⊤) (a : ℝ) (ha : 0 < a)
+  (hmin : ∀ u ∈ MainPaper.Carry.U, ∀ (t : ℝ), F (T u) - 2 * a * Q u * T u ≤ F t - 2 * a * Q u * t) {p q : ℝ}
+  (hp : p ∈ MainPaper.Carry.U) (hq : q ∈ MainPaper.Carry.U) (hle : p ≤ q) :
+  F (T q) - F (T p) = 2 * a * ∫ (x : ℝ) in Set.Ioc p q, Q x ∂m
+'MainPaper.Carry.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.Shift.bounded_test (D : MainPaper.Carry.Shift) {T q : ℝ → ℝ} (hT : Measurable T) (hq : Measurable q)
+  {b : ℝ} (hb : ∀ (x : ℝ), |q x| ≤ b) :
+  MeasureTheory.Integrable q (MeasureTheory.Measure.map (T ∘ ⇑D.v.symm) MainPaper.Carry.R) ∧
+    MeasureTheory.Integrable (fun u => q (T u) * D.w u) MainPaper.Carry.R ∧
+      ∫ (x : ℝ), q x ∂MeasureTheory.Measure.map (T ∘ ⇑D.v.symm) MainPaper.Carry.R =
+        ∫ (u : ℝ), q (T u) * D.w u ∂MainPaper.Carry.R
+'MainPaper.Carry.Shift.bounded_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.Shift.ofPieces {v w : ℝ → ℝ} (hv : StrictMono v) (hc : Continuous v)
+  (hoff : ∀ u ∉ MainPaper.Carry.U, v u = u) (hn : ∀ (u : ℝ), 0 ≤ w u) (hm : Measurable w) (hb : ∃ C, ∀ (u : ℝ), w u ≤ C)
+  {E : Set ℝ} (hE : E.Countable) (hd : ∀ u ∈ MainPaper.Carry.U \ E, HasDerivAt v (w u) u) : MainPaper.Carry.Shift
+'MainPaper.Carry.Shift.ofPieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.linear_piece {l r b c x y : ℝ} (hl : l < r) (hb : b < c)
+  (hy : y = x + (b - l + (c - r - (b - l)) / (r - l) * (x - l))) :
+  1 + (c - r - (b - l)) / (r - l) = (c - b) / (r - l) ∧ (y - b) / (c - b) = (x - l) / (r - l)
+'MainPaper.Carry.linear_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.Quantile.switch_motion {G : MeasureTheory.Measure ℝ} (q : MainPaper.Carry.Quantile G) {S : ℝ → ℝ}
+  {u : ℝ} (D : MainPaper.Carry.Shift) (hm : Monotone S) (hr : ∀ (x : ℝ), ContinuousWithinAt S (Set.Ici x) x)
+  (hu : u ∈ MainPaper.Carry.U) :
+  have S' := ((S ∘ q.Q) ∘ ⇑D.v.symm) ∘ MainPaper.Scalar.rank G;
+  S' (q.Q (D.v u)) = S (q.Q u) ∧
+    Function.leftLim S' (q.Q (D.v u)) = Function.leftLim S (q.Q u) ∧
+      Function.rightLim S' (q.Q (D.v u)) = Function.rightLim S (q.Q u) ∧
+        MainPaper.Scalar.rank G (q.Q (D.v u)) - MainPaper.Scalar.rank G (q.Q u) = D.v u - u
+'MainPaper.Carry.Quantile.switch_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.RankPolicy.transport {Q T : ℝ → ℝ} {a : ℝ} (b : MainPaper.Carry.RankPolicy Q T a)
+  (D : MainPaper.Carry.Shift) :
+  MeasureTheory.Integrable (fun u => MainPaper.Carry.area Q (D.v u) u) (MainPaper.Carry.dT T) ∧
+    ∫ (x : ℝ),
+          MainPaper.Carry.cost Q (T ∘ ⇑D.v.symm)
+            (MainPaper.Carry.profile a (AppendixF.Mix.g (MeasureTheory.Measure.map T MainPaper.Carry.R))) a
+            x ∂MainPaper.Carry.R -
+        MainPaper.Carry.J a Q T =
+      MainPaper.Carry.increase Q T a D
+'MainPaper.Carry.RankPolicy.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.Uchange_signed (D : MainPaper.Carry.Shift) {T : ℝ → ℝ} (hT : Measurable T) (y : ℝ) :
+  MainPaper.Carry.Uchange D T y =
+    AppendixF.Mix.signedU (MeasureTheory.Measure.map T MainPaper.Carry.R)
+      ((MeasureTheory.Measure.map (T ∘ ⇑D.v.symm) MainPaper.Carry.R).toSignedMeasure -
+        (MeasureTheory.Measure.map T MainPaper.Carry.R).toSignedMeasure)
+      y
+'MainPaper.Carry.Uchange_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.refitting (D : MainPaper.Carry.Shift) {T : ℝ → ℝ} (hT : Measurable T)
+  (h₂ : MeasureTheory.MemLp T 2 MainPaper.Carry.R) :
+  ∫ (s : ℝ),
+      AppendixA.risk (AppendixF.Mix.g (MeasureTheory.Measure.map T MainPaper.Carry.R))
+        s ∂MeasureTheory.Measure.map (T ∘ ⇑D.v.symm) MainPaper.Carry.R =
+    MainPaper.Ordered.GaRisk (MeasureTheory.Measure.map (T ∘ ⇑D.v.symm) MainPaper.Carry.R) +
+      ∫ (y : ℝ),
+        MainPaper.Carry.Uchange D T y ^ 2 /
+          AppendixF.Mix.p (MeasureTheory.Measure.map (T ∘ ⇑D.v.symm) MainPaper.Carry.R) y
+'MainPaper.Carry.refitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.covariance_saving (D : MainPaper.Carry.Shift) {T : ℝ → ℝ} (hT : Measurable T)
+  (h₂ : MeasureTheory.MemLp T 2 MainPaper.Carry.R) :
+  MeasureTheory.Integrable
+      (fun y =>
+        AppendixF.Mix.p (MeasureTheory.Measure.map T MainPaper.Carry.R) y *
+            ProbabilityTheory.covariance T D.w (AppendixD.Bayes.posterior MainPaper.Carry.R T y) ^ 2 /
+          ∫ (u : ℝ), D.w u ∂AppendixD.Bayes.posterior MainPaper.Carry.R T y)
+      MeasureTheory.volume ∧
+    ∫ (y : ℝ),
+        MainPaper.Carry.Uchange D T y ^ 2 /
+          AppendixF.Mix.p (MeasureTheory.Measure.map (T ∘ ⇑D.v.symm) MainPaper.Carry.R) y =
+      ∫ (y : ℝ),
+        AppendixF.Mix.p (MeasureTheory.Measure.map T MainPaper.Carry.R) y *
+            ProbabilityTheory.covariance T D.w (AppendixD.Bayes.posterior MainPaper.Carry.R T y) ^ 2 /
+          ∫ (u : ℝ), D.w u ∂AppendixD.Bayes.posterior MainPaper.Carry.R T y
+'MainPaper.Carry.covariance_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.carry {G : MeasureTheory.Measure ℝ} {a : ℝ} {S : ℝ → ℝ} (b : MainPaper.Carry.Policy G a S)
+  (q : MainPaper.Carry.Quantile G) (D : MainPaper.Carry.Shift) :
+  MainPaper.Scalar.fittedCost a G (q.move D S) - MainPaper.Scalar.fittedCost a G S =
+    MainPaper.Carry.increase q.Q (S ∘ q.Q) a D - MainPaper.Carry.saving (S ∘ q.Q) D
+'MainPaper.Carry.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.smooth_carry {G : MeasureTheory.Measure ℝ} {a : ℝ} {S : ℝ → ℝ} (b : MainPaper.Carry.Policy G a S)
+  (q : MainPaper.Carry.Quantile G) {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) (hc : tsupport f ⊆ MainPaper.Carry.U)
+  (hp : ∀ u ∈ MainPaper.Carry.U, 0 < 1 + deriv f u) :
+  have D := MainPaper.Carry.Shift.smooth hf hc ⋯;
+  have S' := q.move D S;
+  have T := S ∘ q.Q;
+  MainPaper.Scalar.fittedCost a G S' - MainPaper.Scalar.fittedCost a G S =
+    2 * a * ∫ (u : ℝ) in MainPaper.Carry.U, MainPaper.Carry.area q.Q (u + f u) u ∂MainPaper.Carry.dT T -
+      ∫ (y : ℝ), MainPaper.Carry.change T f y ^ 2 / AppendixF.Mix.p (MeasureTheory.Measure.map S' G) y
+'MainPaper.Carry.smooth_carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.jump_contribution {G : MeasureTheory.Measure ℝ} {a : ℝ} {S : ℝ → ℝ} (b : MainPaper.Carry.Policy G a S)
+  (q : MainPaper.Carry.Quantile G) (D : MainPaper.Carry.Shift) {u : ℝ} (hu : u ∈ MainPaper.Carry.U) :
+  2 * a * ∫ (t : ℝ) in {u}, MainPaper.Carry.area q.Q (D.v t) t ∂MainPaper.Carry.dT (S ∘ q.Q) =
+    2 * a * (S (q.Q u) - Function.leftLim S (q.Q u)) * MainPaper.Carry.area q.Q (D.v u) u
+'MainPaper.Carry.jump_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Carry.density_carry {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure G] {γ : ℝ → ℝ}
+  (hγ : Continuous γ) (hpos : ∀ (x : ℝ), 0 < γ x)
+  (hG : G = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (γ x)) {a : ℝ} {S : ℝ → ℝ}
+  (b : MainPaper.Carry.Policy G a S) {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) (hc : tsupport f ⊆ MainPaper.Carry.U)
+  (hp : ∀ u ∈ MainPaper.Carry.U, 0 < 1 + deriv f u) :
+  have q := MainPaper.Carry.quantile_density G hγ hpos hG;
+  have D := MainPaper.Carry.Shift.smooth hf hc ⋯;
+  have S' := q.move D S;
+  have T := S ∘ q.Q;
+  (∀ u ∈ MainPaper.Carry.U, S' (q.Q (u + f u)) = T u) ∧
+    MeasureTheory.MemLp S' 2 G ∧
+      MainPaper.Scalar.fittedCost a G S' - MainPaper.Scalar.fittedCost a G S =
+          2 * a * ∫ (u : ℝ) in MainPaper.Carry.U, MainPaper.Carry.area q.Q (u + f u) u ∂MainPaper.Carry.dT T -
+            ∫ (y : ℝ), MainPaper.Carry.change T f y ^ 2 / AppendixF.Mix.p (MeasureTheory.Measure.map S' G) y ∧
+        ∀ u ∈ MainPaper.Carry.U,
+          (MainPaper.Carry.dT T).real {u} = T u - Function.leftLim T u ∧
+            2 * a * ∫ (t : ℝ) in {u}, MainPaper.Carry.area q.Q (t + f t) t ∂MainPaper.Carry.dT T =
+              2 * a * (T u - Function.leftLim T u) * MainPaper.Carry.area q.Q (u + f u) u
+'MainPaper.Carry.density_carry' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,169 @@
+structure GridTransfer.SiteLink.Layout.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω]
+  [Fintype I] [DecidableEq I] {η ν : ℝ} (B : GridTransfer.Book Ω I E η ν) : Type (max (max u_1 u_2) u_3)
+number of parameters: 9
+fields:
+  GridTransfer.SiteLink.Layout.c : ℝ
+  GridTransfer.SiteLink.Layout.cap : ℝ
+  GridTransfer.SiteLink.Layout.gap : ℝ
+  GridTransfer.SiteLink.Layout.sep : ℝ
+  GridTransfer.SiteLink.Layout.hsep : η < self.sep
+  GridTransfer.SiteLink.Layout.hgap : η ≤ self.gap
+  GridTransfer.SiteLink.Layout.hcap : self.c ≤ self.cap
+  GridTransfer.SiteLink.Layout.z : I → ℝ
+  GridTransfer.SiteLink.Layout.Z : Ω → I → ℝ
+  GridTransfer.SiteLink.Layout.draw : ∀ (i : I), GridTransfer.Draw B.p η (self.z i) fun o => self.Z o i
+  GridTransfer.SiteLink.Layout.before : ∀ (i j : I), self.z i < self.z j → self.z i + self.sep ≤ self.z j
+  GridTransfer.SiteLink.Layout.after : ∀ (o : Ω) (i j : I), self.z i < self.z j → self.Z o i + self.sep ≤ self.Z o j
+  GridTransfer.SiteLink.Layout.distinct : Function.Injective self.z
+  GridTransfer.SiteLink.Layout.R : I → ℝ
+  GridTransfer.SiteLink.Layout.r : Ω × (I → Bool) → I → ℝ
+  GridTransfer.SiteLink.Layout.shrink : ∀ (u : Ω × (I → Bool)) (i : I), self.r u i ≤ self.R i
+  GridTransfer.SiteLink.Layout.uncapped : Ω × (I → Bool) → E → Prop
+  GridTransfer.SiteLink.Layout.keep : ∀ (u : Ω × (I → Bool)) (e : E),
+      self.R (B.start e) + self.R (B.stop e) + self.gap < (B.edge e).d → self.uncapped u e
+  GridTransfer.SiteLink.Layout.spacing : ∀ (e : E), (B.edge e).d = self.z (B.stop e) - self.z (B.start e)
+  GridTransfer.SiteLink.Layout.rounded : ∀ (o : Ω) (e : E), (B.edge e).D o = self.Z o (B.stop e) - self.Z o (B.start e)
+constructor:
+  GridTransfer.SiteLink.Layout.mk.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+    [DecidableEq I] {η ν : ℝ} {B : GridTransfer.Book Ω I E η ν} (c cap gap sep : ℝ) (hsep : η < sep) (hgap : η ≤ gap)
+    (hcap : c ≤ cap) (z : I → ℝ) (Z : Ω → I → ℝ) (draw : ∀ (i : I), GridTransfer.Draw B.p η (z i) fun o => Z o i)
+    (before : ∀ (i j : I), z i < z j → z i + sep ≤ z j) (after : ∀ (o : Ω) (i j : I), z i < z j → Z o i + sep ≤ Z o j)
+    (distinct : Function.Injective z) (R : I → ℝ) (r : Ω × (I → Bool) → I → ℝ)
+    (shrink : ∀ (u : Ω × (I → Bool)) (i : I), r u i ≤ R i) (uncapped : Ω × (I → Bool) → E → Prop)
+    (keep : ∀ (u : Ω × (I → Bool)) (e : E), R (B.start e) + R (B.stop e) + gap < (B.edge e).d → uncapped u e)
+    (spacing : ∀ (e : E), (B.edge e).d = z (B.stop e) - z (B.start e))
+    (rounded : ∀ (o : Ω) (e : E), (B.edge e).D o = Z o (B.stop e) - Z o (B.start e)) : Layout B
+structure GridTransfer.SiteLink.Prices.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω]
+  [Fintype I] [DecidableEq I] {η ν : ℝ} {B : GridTransfer.Book Ω I E η ν} (A : Layout B) (d : ℝ → WitsExt.Site.Data)
+  (a : ℝ) : Prop
+number of parameters: 12
+fields:
+  GridTransfer.SiteLink.Prices.coeff : ∀ (i : I), (d (A.z i)).a = a
+  GridTransfer.SiteLink.Prices.near : ∀ (i : I), (d (A.z i)).L + a * η ^ 2 < A.c
+  GridTransfer.SiteLink.Prices.finite : ∀ (i : I), ∀ u ∈ levels B i, (d (A.z i)).FiniteAt u
+  GridTransfer.SiteLink.Prices.concave : ∀ (i : I),
+      ∀ t ∈ Set.Icc 0 (d (A.z i)).T, ConcaveOn ℝ (levels B i) ((d (A.z i)).W t)
+  GridTransfer.SiteLink.Prices.affine : ∀ (i : I),
+      ∃ S,
+        (∀ (o : Ω), A.Z o i ∈ S) ∧
+          Convex ℝ S ∧
+            ∀ z ∈ S,
+              ∀ w ∈ S,
+                ∀ (u v : ℝ),
+                  0 ≤ u → 0 ≤ v → u + v = 1 → (d (A.z i)).τ (u * z + v * w) = u * (d (A.z i)).τ z + v * (d (A.z i)).τ w
+  GridTransfer.SiteLink.Prices.far : ∀ (i : I) (x : ℝ),
+      A.sep - η ≤ |A.z i - x| → A.c ≤ (d (A.z i)).price (A.z i) (B.xi i) x
+  GridTransfer.SiteLink.Prices.farGrid : ∀ (o : Ω) (i : I) (b : Bool) (x : ℝ),
+      A.sep - η ≤ |A.Z o i - x| → A.c ≤ (d (A.z i)).price (A.Z o i) (B.mark i b) x
+constructor:
+  GridTransfer.SiteLink.Prices.mk.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+    [DecidableEq I] {η ν : ℝ} {B : GridTransfer.Book Ω I E η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data} {a : ℝ}
+    (coeff : ∀ (i : I), (d (A.z i)).a = a) (near : ∀ (i : I), (d (A.z i)).L + a * η ^ 2 < A.c)
+    (finite : ∀ (i : I), ∀ u ∈ levels B i, (d (A.z i)).FiniteAt u)
+    (concave : ∀ (i : I), ∀ t ∈ Set.Icc 0 (d (A.z i)).T, ConcaveOn ℝ (levels B i) ((d (A.z i)).W t))
+    (affine :
+      ∀ (i : I),
+        ∃ S,
+          (∀ (o : Ω), A.Z o i ∈ S) ∧
+            Convex ℝ S ∧
+              ∀ z ∈ S,
+                ∀ w ∈ S,
+                  ∀ (u v : ℝ),
+                    0 ≤ u →
+                      0 ≤ v → u + v = 1 → (d (A.z i)).τ (u * z + v * w) = u * (d (A.z i)).τ z + v * (d (A.z i)).τ w)
+    (far : ∀ (i : I) (x : ℝ), A.sep - η ≤ |A.z i - x| → A.c ≤ (d (A.z i)).price (A.z i) (B.xi i) x)
+    (farGrid :
+      ∀ (o : Ω) (i : I) (b : Bool) (x : ℝ),
+        A.sep - η ≤ |A.Z o i - x| → A.c ≤ (d (A.z i)).price (A.Z o i) (B.mark i b) x) :
+    Prices A d a
+GridTransfer.SiteLink.Prices.joint.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+  [DecidableEq I] {η ν a : ℝ} {B : GridTransfer.Book Ω I E η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data}
+  (p : Prices A d a) (i : I) : (d (A.z i)).Joint (levels B i) (d (A.z i)).price
+GridTransfer.SiteLink.Prices.original.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω]
+  [Fintype I] [DecidableEq I] {η ν a : ℝ} {B : GridTransfer.Book Ω I E η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data}
+  (p : Prices A d a) (i : I) (x : ℝ) : p.path.site i (A.z i) (B.xi i) x = (d (A.z i)).price (A.z i) (B.xi i) x
+GridTransfer.SiteLink.Prices.rounded.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω]
+  [Fintype I] [DecidableEq I] {η ν a : ℝ} {B : GridTransfer.Book Ω I E η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data}
+  (p : Prices A d a) (o : Ω × (I → Bool)) (i : I) (x : ℝ) :
+  p.path.onSite o i x = (d (A.z i)).price (A.Z o.1 i) (B.mark i (o.2 i)) x
+GridTransfer.SiteLink.Prices.mesh.{u_1, u_2, u_3} {Ω : Type u_1} {I : Type u_2} {E : Type u_3} [Fintype Ω] [Fintype I]
+  [DecidableEq I] {η ν a : ℝ} {B : GridTransfer.Book Ω I E η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data}
+  (p : Prices A d a) : p.path.RoundedSites
+structure GridTransfer.SiteLink.Conditions.{u_1, u_3} {Ω : Type u_1} [Fintype Ω] {η ν a : ℝ} {n : ℕ}
+  {B : GridTransfer.Book Ω (Fin (n + 1)) (Fin n) η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data} (p : Prices A d a)
+  (g : ℝ → ℝ) (I : Set ℝ) : Type (u_3 + 1)
+number of parameters: 12
+fields:
+  GridTransfer.SiteLink.Conditions.all : Set ℝ
+  GridTransfer.SiteLink.Conditions.ξ : ℝ → ℝ
+  GridTransfer.SiteLink.Conditions.ι : ℝ → Type u_3
+  GridTransfer.SiteLink.Conditions.family : (z : ℝ) → WitsExt.Gap.Family (self.ι z)
+  GridTransfer.SiteLink.Conditions.R : ℝ → ℝ
+  GridTransfer.SiteLink.Conditions.d₀ : ℝ
+  GridTransfer.SiteLink.Conditions.L : ℝ
+  GridTransfer.SiteLink.Conditions.hd : 0 < self.d₀
+  GridTransfer.SiteLink.Conditions.large : A.cap - A.c ≤ a * self.d₀ ^ 2
+  GridTransfer.SiteLink.Conditions.slope : 4 * a * (A.cap - A.c) ≤ self.L ^ 2
+  GridTransfer.SiteLink.Conditions.gap : A.gap = (2 * A.c - A.cap) / self.L
+  GridTransfer.SiteLink.Conditions.levels : ∀ (i : Fin (n + 1)), self.ξ (A.z i) = B.xi i
+  GridTransfer.SiteLink.Conditions.radii : ∀ (i : Fin (n + 1)), A.R i = self.R (A.z i)
+  GridTransfer.SiteLink.Conditions.geometry : WitsExt.Gap.Sites (AppendixA.risk g) a A.c A.cap self.d₀ self.all
+      p.path.positions
+  GridTransfer.SiteLink.Conditions.price : WitsExt.Gap.Radius self.family g p.path.positions self.R A.c A.cap self.d₀
+      self.L
+  GridTransfer.SiteLink.Conditions.coeff : ∀ z ∈ self.all, (d z).a = a
+  GridTransfer.SiteLink.Conditions.finite : ∀ z ∈ self.all, (d z).FiniteAt (self.ξ z)
+  GridTransfer.SiteLink.Conditions.test : ∀ x ∈ I,
+      ∀ (s : ℝ),
+        WitsExt.Gap.Minimizes a (AppendixA.risk g) x s →
+          WitsExt.Gap.H a (AppendixA.risk g) x < A.cap →
+            ∀ z ∈ self.all,
+              |s - z| ≤ self.d₀ →
+                |s - z| ≤ (d z).T ∧
+                  (d z).W |s - z| (self.ξ z) ≤ AppendixA.risk g s - (s - z) * (-2 * a * (d z).τ z) + a * (s - z) ^ 2
+  GridTransfer.SiteLink.Conditions.omission : ∀ z ∈ self.all,
+      z ∉ p.path.positions → ∀ v ∈ I, A.cap ≤ (d z).price z (self.ξ z) v
+constructor:
+  GridTransfer.SiteLink.Conditions.mk.{u_1, u_3} {Ω : Type u_1} [Fintype Ω] {η ν a : ℝ} {n : ℕ}
+    {B : GridTransfer.Book Ω (Fin (n + 1)) (Fin n) η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data} {p : Prices A d a}
+    {g : ℝ → ℝ} {I : Set ℝ} (all : Set ℝ) (ξ : ℝ → ℝ) (ι : ℝ → Type u_3) (family : (z : ℝ) → WitsExt.Gap.Family (ι z))
+    (R : ℝ → ℝ) (d₀ L : ℝ) (hd : 0 < d₀) (large : A.cap - A.c ≤ a * d₀ ^ 2) (slope : 4 * a * (A.cap - A.c) ≤ L ^ 2)
+    (gap : A.gap = (2 * A.c - A.cap) / L) (levels : ∀ (i : Fin (n + 1)), ξ (A.z i) = B.xi i)
+    (radii : ∀ (i : Fin (n + 1)), A.R i = R (A.z i))
+    (geometry : WitsExt.Gap.Sites (AppendixA.risk g) a A.c A.cap d₀ all p.path.positions)
+    (price : WitsExt.Gap.Radius family g p.path.positions R A.c A.cap d₀ L) (coeff : ∀ z ∈ all, (d z).a = a)
+    (finite : ∀ z ∈ all, (d z).FiniteAt (ξ z))
+    (test :
+      ∀ x ∈ I,
+        ∀ (s : ℝ),
+          WitsExt.Gap.Minimizes a (AppendixA.risk g) x s →
+            WitsExt.Gap.H a (AppendixA.risk g) x < A.cap →
+              ∀ z ∈ all,
+                |s - z| ≤ d₀ →
+                  |s - z| ≤ (d z).T ∧
+                    (d z).W |s - z| (ξ z) ≤ AppendixA.risk g s - (s - z) * (-2 * a * (d z).τ z) + a * (s - z) ^ 2)
+    (omission : ∀ z ∈ all, z ∉ p.path.positions → ∀ v ∈ I, A.cap ≤ (d z).price z (ξ z) v) : Conditions p g I
+GridTransfer.SiteLink.Conditions.model.{u_1, u_3} {Ω : Type u_1} [Fintype Ω] {η ν a : ℝ} {n : ℕ}
+  {B : GridTransfer.Book Ω (Fin (n + 1)) (Fin n) η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data} {g : ℝ → ℝ} {I : Set ℝ}
+  {p : Prices A d a} (u : Conditions p g I) : GridTransfer.LocalModel p.path g I
+GridTransfer.SiteLink.site_error_int.{u_1} {Ω : Type u_1} [Fintype Ω] {η ν a : ℝ} {n : ℕ}
+  {B : GridTransfer.Book Ω (Fin (n + 1)) (Fin n) η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data} {g : ℝ → ℝ}
+  {p : Prices A d a} {l : Fin (n + 1) → ℝ → ℝ} (m : GridTransfer.Matched p.path l) (hg : AppendixA.Estimator g)
+  (hle : ∀ (i : Fin (n + 1)) (y : ℝ), l i y ≤ AppendixA.phi (y - A.z i)) (i : Fin (n + 1)) :
+  MeasureTheory.Integrable (MainPaper.Budget.err l (GridTransfer.targets A.z) i g) MeasureTheory.volume
+GridTransfer.SiteLink.transfer.{u_1, u_2, u_3} {Ω : Type u_1} {N : Type u_2} [Fintype Ω] [Fintype N] {η ν a : ℝ} {n : ℕ}
+  {B : GridTransfer.Book Ω (Fin (n + 1)) (Fin n) η ν} {A : Layout B} {d : ℝ → WitsExt.Site.Data} {g : ℝ → ℝ} {I : Set ℝ}
+  {p : Prices A d a} {l : Fin (n + 1) → ℝ → ℝ} (u : Conditions p g I) (m : GridTransfer.Matched p.path l)
+  (hg : AppendixA.Estimator g) (hle : ∀ (i : Fin (n + 1)) (y : ℝ), l i y ≤ AppendixA.phi (y - A.z i))
+  (hb : ∀ (i : Fin (n + 1)), MainPaper.Budget.risk l (GridTransfer.targets A.z) i g ≤ B.xi i)
+  (G : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure G] (hG : G.real Set.univ ≤ 1) {h q : ℝ} (ha : 0 < a)
+  (hη : 0 < η) (hν : 0 ≤ ν) (hq : 0 ≤ q) (nodes mass : N → ℝ) (hat : N → ℝ → ℝ) (f : Ω × (Fin (n + 1) → Bool) → N → ℝ)
+  (hhat : ∀ (i : N), MeasureTheory.Integrable (hat i) G)
+  (hmass : ∀ (i : N), 0 ≤ mass i ∧ mass i ≤ ∫ (x : ℝ), hat i x ∂G)
+  (hfloor : ∀ (o : Ω × (Fin (n + 1) → Bool)) (i : N), -q ≤ f o i)
+  (hn : ∀ (o : Ω × (Fin (n + 1) → Bool)) (i : N), p.path.Node o (nodes i) (f o i))
+  (hx : ∀ᵐ (x : ℝ) ∂G, x ∈ I ∧ Nonempty (p.path.Mesh nodes x h fun i => hat i x)) :
+  B.law.avg (GridTransfer.adjusted B a h q mass f) ≤ ∫ (x : ℝ), WitsExt.Gap.H a (AppendixA.risk g) x ∂G
+'GridTransfer.SiteLink.Conditions.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.SiteLink.Prices.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GridTransfer.SiteLink.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]

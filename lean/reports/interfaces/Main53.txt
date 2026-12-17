@@ -1,0 +1,123 @@
+def MainPaper.Continue.Above : MeasureTheory.Measure ℝ → ℝ → Prop :=
+fun μ t => ∀ x ∈ μ.support, x ≤ t
+structure MainPaper.Continue.Terminal (μ ν : MeasureTheory.Measure ℝ) : Prop
+number of parameters: 2
+fields:
+  MainPaper.Continue.Terminal.le : ν ≤ μ
+  MainPaper.Continue.Terminal.pos : ν ≠ 0
+  MainPaper.Continue.Terminal.order : ∀ x ∈ (μ - ν).support, ∀ y ∈ ν.support, x ≤ y
+constructor:
+  MainPaper.Continue.Terminal.mk {μ ν : MeasureTheory.Measure ℝ} (le : ν ≤ μ) (pos : ν ≠ 0)
+    (order : ∀ x ∈ (μ - ν).support, ∀ y ∈ ν.support, x ≤ y) : MainPaper.Continue.Terminal μ ν
+def MainPaper.Continue.costB : MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ :=
+fun μ t k => MainPaper.Ordered.penalty μ (ENNReal.ofReal k • MeasureTheory.Measure.dirac t)
+def MainPaper.Continue.prices : MeasureTheory.Measure ℝ → ℝ → ℝ → Set ℝ :=
+fun μ t r => {v | ∃ k, 0 < k ∧ v = (MainPaper.Continue.costB μ t k - r) / k}
+def MainPaper.Continue.bEnd : MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ :=
+fun μ t r => sSup (MainPaper.Continue.prices μ t r)
+def MainPaper.Continue.budget : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ENNReal :=
+fun μ g => ∫⁻ (y : ℝ), ENNReal.ofReal (MainPaper.Continue.excess μ g y)
+def MainPaper.Continue.e : (ℝ → ℝ) → ℝ → ENNReal :=
+fun g t => ∫⁻ (y : ℝ), ENNReal.ofReal (MainPaper.Continue.one g t y)
+def MainPaper.Continue.Rplus : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ :=
+fun μ g => ∫ (y : ℝ), MainPaper.Continue.plus μ g y
+def MainPaper.Continue.Rminus : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ :=
+fun μ g => ∫ (y : ℝ), MainPaper.Continue.minus μ g y
+def MainPaper.Continue.offer : ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ → EReal) → ℝ → ℝ → ℝ → ENNReal :=
+fun a ν P r x t => ENNReal.ofReal (a * (t - x) ^ 2) + (max (P x t) ↑(MainPaper.Continue.bEnd ν t r)).toENNReal
+def MainPaper.Continue.envelope : ℝ →
+  MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ → EReal) → ℝ → ℝ → ENNReal :=
+fun a μ ν P r x => ⨅ t, MainPaper.Continue.offer a ν P r x ↑t
+def MainPaper.Continue.stopping : ℝ →
+  MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ → EReal) → ENNReal :=
+fun a μ ν H P => ⨅ r, ENNReal.ofReal ↑r + ∫⁻ (x : ℝ), MainPaper.Continue.envelope a μ ν P (↑r) x ∂H
+def MainPaper.Continue.common : ℝ → MeasureTheory.Measure ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ :=
+fun a G S g => a * ∫ (x : ℝ), (S x - x) ^ 2 ∂G + ∫ (s : ℝ), AppendixA.risk g s ∂MeasureTheory.Measure.map S G
+MainPaper.Continue.data {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0)
+  (h₂ : MeasureTheory.Integrable (fun x => x ^ 2) μ) (t : ℝ) :
+  MainPaper.Budget.Data (MainPaper.Continue.weights μ t) (MainPaper.Continue.targets μ t)
+'MainPaper.Continue.data' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.end_min {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0)
+  (h₂ : MeasureTheory.Integrable (fun x => x ^ 2) μ) (t : ℝ) {r : ℝ} (hr : 0 ≤ r) :
+  IsLeast (MainPaper.Budget.Binary.attainable (MainPaper.Continue.weights μ t) (MainPaper.Continue.targets μ t) r)
+      (MainPaper.Continue.bEnd μ t r) ∧
+    IsLUB (MainPaper.Continue.prices μ t r) (MainPaper.Continue.bEnd μ t r)
+'MainPaper.Continue.end_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.end_min_extended {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0)
+  (h₂ : MeasureTheory.Integrable (fun x => x ^ 2) μ) (t : ℝ) {r : ℝ} (hr : 0 ≤ r) :
+  IsLeast {v | ∃ f, Measurable f ∧ MainPaper.Continue.budget μ f ≤ ENNReal.ofReal r ∧ v = MainPaper.Continue.e f t}
+    (ENNReal.ofReal (MainPaper.Continue.bEnd μ t r))
+'MainPaper.Continue.end_min_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.Terminal.posterior {μ ν : MeasureTheory.Measure ℝ} {t : ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] (h : MainPaper.Continue.Terminal μ ν) (ht : MainPaper.Continue.Above μ t) (y : ℝ) :
+  AppendixF.Mix.g μ y ≤ AppendixF.Mix.g ν y ∧ AppendixF.Mix.g ν y ≤ t
+'MainPaper.Continue.Terminal.posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.Terminal.tail_above {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] (h : MainPaper.Continue.Terminal μ ν) {H : MeasureTheory.Measure ℝ} {S : ℝ → ℝ}
+  (hS : Measurable S) (ho : ∀ s ∈ ν.support, ∀ t ∈ (MeasureTheory.Measure.map S H).support, s ≤ t) :
+  ∀ᵐ (x : ℝ) ∂H, MainPaper.Continue.Above μ (S x)
+'MainPaper.Continue.Terminal.tail_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.tail_projection {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] {t k : ℝ} {g : ℝ → ℝ} (h : MainPaper.Continue.Terminal μ ν)
+  (h₂ : MeasureTheory.Integrable (fun x => x ^ 2) μ) (ht : MainPaper.Continue.Above μ t) (hg : Measurable g)
+  (hi : MeasureTheory.Integrable (MainPaper.Continue.plus μ g) MeasureTheory.volume)
+  (he : MeasureTheory.Integrable (MainPaper.Continue.one g t) MeasureTheory.volume) (hk : 0 < k) :
+  MainPaper.Continue.costB ν t k ≤ MainPaper.Continue.costB μ t k ∧
+    MainPaper.Continue.costB μ t k ≤ MainPaper.Continue.Rplus μ g + k * AppendixA.risk g t
+'MainPaper.Continue.tail_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.point {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] {t : ℝ} {g : ℝ → ℝ} (h : MainPaper.Continue.Terminal μ ν)
+  (h₂ : MeasureTheory.Integrable (fun x => x ^ 2) μ) (ht : MainPaper.Continue.Above μ t) (hg : Measurable g)
+  (hi : MeasureTheory.Integrable (MainPaper.Continue.plus μ g) MeasureTheory.volume) :
+  ENNReal.ofReal (MainPaper.Continue.bEnd ν t (MainPaper.Continue.Rplus μ g)) ≤ MainPaper.Continue.e g t
+'MainPaper.Continue.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.offer_eq {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure ν] {a r : ℝ} (hp : ν ≠ 0)
+  (h₂ : MeasureTheory.Integrable (fun x => x ^ 2) ν) (hr : 0 ≤ r) (ha : 0 ≤ a) (P : ℝ → ℝ → EReal) (x t : ℝ) :
+  ↑(MainPaper.Continue.offer a ν P r x t) = ↑(a * (t - x) ^ 2) + max (P x t) ↑(MainPaper.Continue.bEnd ν t r)
+'MainPaper.Continue.offer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.continuation {ν G : MeasureTheory.Measure ℝ} {S g : ℝ → ℝ} {P : ℝ → ℝ → EReal} {a : ℝ}
+  [MeasureTheory.IsFiniteMeasure G] (ha : 0 ≤ a) (hS : Measurable S) (hg : Measurable g)
+  (h₂ : MeasureTheory.Integrable (fun x => S x ^ 2) G) (hc : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) G)
+  (hj : AppendixD.Overlap.joint (MeasureTheory.Measure.map S G) id g) {I : Set ℝ} {x₀ : ℝ}
+  (h : MainPaper.Continue.Terminal (MeasureTheory.Measure.map S (G.restrict I)) ν)
+  (ho : ∀ s ∈ ν.support, ∀ t ∈ (MeasureTheory.Measure.map S (G.restrict (Set.Ioi x₀))).support, s ≤ t)
+  (hl : ∀ᵐ (x : ℝ) ∂G.restrict (Set.Ioi x₀), P x (S x) ≤ ↑(MainPaper.Continue.e g (S x))) :
+  MainPaper.Continue.stopping a (MeasureTheory.Measure.map S (G.restrict I)) ν (G.restrict (Set.Ioi x₀)) P ≤
+    ENNReal.ofReal
+      (MainPaper.Continue.common a (G.restrict (Set.Ioi x₀)) S g +
+        MainPaper.Continue.Rplus (MeasureTheory.Measure.map S (G.restrict I)) g)
+'MainPaper.Continue.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.both_tails {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure G] {S g : ℝ → ℝ} {p q : ℝ}
+  (hS : Measurable S) (hg : Measurable g) (h₂ : MeasureTheory.Integrable (fun x => S x ^ 2) G)
+  (hc : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) G)
+  (hj : AppendixD.Overlap.joint (MeasureTheory.Measure.map S G) id g) (a : ℝ) (hpq : p ≤ q)
+  (hp : MeasureTheory.Measure.map S (G.restrict (Set.Icc p q)) ≠ 0) :
+  MainPaper.Continue.common a G S g - MainPaper.Scalar.fittedCost a (G.restrict (Set.Icc p q)) S =
+    MainPaper.Continue.common a (G.restrict (Set.Iio p)) S g +
+        MainPaper.Continue.Rminus (MeasureTheory.Measure.map S (G.restrict (Set.Icc p q))) g +
+      (MainPaper.Continue.common a (G.restrict (Set.Ioi q)) S g +
+        MainPaper.Continue.Rplus (MeasureTheory.Measure.map S (G.restrict (Set.Icc p q))) g)
+'MainPaper.Continue.both_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.increase {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure G] {S g : ℝ → ℝ} {q : ℝ}
+  (hS : Measurable S) (hg : Measurable g) (h₂ : MeasureTheory.Integrable (fun x => S x ^ 2) G)
+  (hc : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) G)
+  (hj : AppendixD.Overlap.joint (MeasureTheory.Measure.map S G) id g) (a : ℝ)
+  (hp : MeasureTheory.Measure.map S (G.restrict (Set.Iic q)) ≠ 0) :
+  MainPaper.Continue.common a G S g - MainPaper.Scalar.fittedCost a (G.restrict (Set.Iic q)) S =
+    MainPaper.Continue.common a (G.restrict (Set.Ioi q)) S g +
+        MainPaper.Continue.Rplus (MeasureTheory.Measure.map S (G.restrict (Set.Iic q))) g +
+      MainPaper.Continue.Rminus (MeasureTheory.Measure.map S (G.restrict (Set.Iic q))) g
+'MainPaper.Continue.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Continue.excludes {G ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure G] {S g : ℝ → ℝ} {a q : ℝ}
+  (hS : Measurable S) (hg : Measurable g) (h₂ : MeasureTheory.Integrable (fun x => S x ^ 2) G)
+  (hc : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) G)
+  (hj : AppendixD.Overlap.joint (MeasureTheory.Measure.map S G) id g) {P : ℝ → ℝ → EReal} (ha : 0 ≤ a)
+  (h : MainPaper.Continue.Terminal (MeasureTheory.Measure.map S (G.restrict (Set.Iic q))) ν)
+  (ho : ∀ s ∈ ν.support, ∀ t ∈ (MeasureTheory.Measure.map S (G.restrict (Set.Ioi q))).support, s ≤ t)
+  (hl : ∀ᵐ (x : ℝ) ∂G.restrict (Set.Ioi q), P x (S x) ≤ ↑(MainPaper.Continue.e g (S x))) {J' : ℝ}
+  (hcand :
+    ENNReal.ofReal (J' - MainPaper.Scalar.fittedCost a (G.restrict (Set.Iic q)) S) <
+      MainPaper.Continue.stopping a (MeasureTheory.Measure.map S (G.restrict (Set.Iic q))) ν (G.restrict (Set.Ioi q))
+        P) :
+  J' < MainPaper.Continue.common a G S g
+'MainPaper.Continue.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,166 @@
+def WitsExt.Gap.H : ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun a e x => sInf (Set.range fun u => a * (u - x) ^ 2 + e u)
+def WitsExt.Gap.Incident : Finset ℝ → ℝ → ℝ → Prop :=
+fun Z x z => z ∈ Z ∧ ((z ≤ x ∧ ∀ u ∈ Z, u ≤ x → u ≤ z) ∨ x < z ∧ ∀ u ∈ Z, x < u → z ≤ u)
+def WitsExt.Gap.SameInterval : Finset ℝ → ℝ → ℝ → Prop :=
+fun Z x s => ∀ z ∈ Z, z ≤ x ↔ z ≤ s
+structure WitsExt.Gap.Sites (e : ℝ → ℝ) (a c C d₀ : ℝ) (all : Set ℝ) (Z : Finset ℝ) : Prop
+number of parameters: 7
+fields:
+  WitsExt.Gap.Sites.retained : ∀ z ∈ Z, z ∈ all
+  WitsExt.Gap.Sites.low : ∀ z ∈ all, e z ≤ c
+  WitsExt.Gap.Sites.covers : ∀ (u : ℝ), e u ≤ c → ∃ z ∈ all, z ∈ Component e c u
+  WitsExt.Gap.Sites.diameter : ∀ (u : ℝ), e u ≤ c → ∀ v ∈ Component e c u, |u - v| ≤ d₀
+  WitsExt.Gap.Sites.separated : ∀ (u v : ℝ), e u ≤ c → e v ≤ c → v ∉ Component e c u → √(C / a) ≤ |u - v|
+constructor:
+  WitsExt.Gap.Sites.mk {e : ℝ → ℝ} {a c C d₀ : ℝ} {all : Set ℝ} {Z : Finset ℝ} (retained : ∀ z ∈ Z, z ∈ all)
+    (low : ∀ z ∈ all, e z ≤ c) (covers : ∀ (u : ℝ), e u ≤ c → ∃ z ∈ all, z ∈ Component e c u)
+    (diameter : ∀ (u : ℝ), e u ≤ c → ∀ v ∈ Component e c u, |u - v| ≤ d₀)
+    (separated : ∀ (u v : ℝ), e u ≤ c → e v ≤ c → v ∉ Component e c u → √(C / a) ≤ |u - v|) : Sites e a c C d₀ all Z
+structure WitsExt.Gap.Located (e : ℝ → ℝ) (Z : Finset ℝ) (c d₀ x s : ℝ) : Prop
+number of parameters: 6
+fields:
+  WitsExt.Gap.Located.high : c < e s
+  WitsExt.Gap.Located.same : SameInterval Z x s
+  WitsExt.Gap.Located.far : ∀ (z : ℝ), Incident Z x z → d₀ < |s - z|
+constructor:
+  WitsExt.Gap.Located.mk {e : ℝ → ℝ} {Z : Finset ℝ} {c d₀ x s : ℝ} (high : c < e s) (same : SameInterval Z x s)
+    (far : ∀ (z : ℝ), Incident Z x z → d₀ < |s - z|) : Located e Z c d₀ x s
+WitsExt.Gap.location {a c C d₀ x s : ℝ} {Z : Finset ℝ} {e : ℝ → ℝ} {all I : Set ℝ} {localCost : ℝ → ℝ → ℝ} (ha : 0 < a)
+  (he : ∀ (u : ℝ), 0 ≤ e u) (hd : 0 < d₀) (hgap : C - c ≤ a * d₀ ^ 2) (hZ : Sites e a c C d₀ all Z)
+  (hloc : ∀ z ∈ all, |s - z| ≤ d₀ → min C (localCost z x) ≤ H a e x)
+  (hom : ∀ z ∈ all, z ∉ Z → ∀ v ∈ I, C ≤ localCost z v) (hx : x ∈ I) (hmin : H a e x = a * (s - x) ^ 2 + e s)
+  (hC : H a e x < C) (hi : ∀ (z : ℝ), Incident Z x z → H a e x < localCost z x) : Located e Z c d₀ x s
+structure WitsExt.Gap.Weight : Type
+number of parameters: 0
+fields:
+  WitsExt.Gap.Weight.f : ℝ → ℝ
+  WitsExt.Gap.Weight.meas : Measurable self.f
+  WitsExt.Gap.Weight.even : ∀ (y : ℝ), self.f (-y) = self.f y
+  WitsExt.Gap.Weight.lo : ∀ (y : ℝ), 0 ≤ self.f y
+  WitsExt.Gap.Weight.hi : ∀ (y : ℝ), self.f y ≤ 1
+constructor:
+  WitsExt.Gap.Weight.mk (f : ℝ → ℝ) (meas : Measurable f) (even : ∀ (y : ℝ), f (-y) = f y) (lo : ∀ (y : ℝ), 0 ≤ f y)
+    (hi : ∀ (y : ℝ), f y ≤ 1) : Weight
+def WitsExt.Gap.density : Weight → ℝ → ℝ → ℝ :=
+fun ρ z y => ρ.f (y - z) * AppendixA.phi (y - z)
+def WitsExt.Gap.E : Weight → ℝ → (ℝ → ℝ) → ℝ :=
+fun ρ z g => ∫ (y : ℝ), loss ρ z g y
+def WitsExt.Gap.B : Weight → ℝ → ℝ → ℝ :=
+fun ρ w d => MainPaper.Budget.Binary.harmonic (pair ρ 0 d) (target 0 d) w 1
+WitsExt.Gap.minimum {w : ℝ} (ρ : Weight) (hw : 0 ≤ w) (d : ℝ) :
+  IsLeast (MainPaper.Budget.Binary.prices (pair ρ 0 d) (target 0 d) w 1) (B ρ w d)
+WitsExt.Gap.physical (ρ : Weight) (z s w : ℝ) :
+  MainPaper.Budget.Binary.harmonic (pair ρ z s) (target z s) w 1 = B ρ w |s - z|
+WitsExt.Gap.centered (ρ : Weight) (z : ℝ) (g : ℝ → ℝ) : E ρ z g = ∫ (y : ℝ), ρ.f y * AppendixA.riskAt g z y
+WitsExt.Gap.full (z : ℝ) (g : ℝ → ℝ) : E one z g = AppendixA.risk g z
+WitsExt.Gap.loss_int {g : ℝ → ℝ} (ρ : Weight) (hg : AppendixA.Estimator g) (z : ℝ) :
+  MeasureTheory.Integrable (loss ρ z g) MeasureTheory.volume
+def WitsExt.Gap.projected : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun g s z => E one s (AppendixB.project s z g)
+WitsExt.Gap.projection_price {g : ℝ → ℝ} {z s w : ℝ} {ρ : Weight} (hg : Measurable g) (hw : 0 < w)
+  (hi : MeasureTheory.Integrable (loss ρ z g) MeasureTheory.volume) {ξ : ℝ} (hb : E ρ z g ≤ ξ) :
+  B ρ w |s - z| - w * ξ ≤ projected g s z
+WitsExt.Gap.adjacent {g : ℝ → ℝ} {s l r : ℝ} (hl : l ≤ s) (hr : s ≤ r) (hg : Measurable g)
+  (hi : MeasureTheory.Integrable (loss one s g) MeasureTheory.volume) : projected g s l + projected g s r ≤ E one s g
+structure WitsExt.Gap.Family.{u_1} (ι : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  WitsExt.Gap.Family.weight : ι → Weight
+  WitsExt.Gap.Family.ξ : ι → ℝ
+  WitsExt.Gap.Family.nonneg : ∀ (i : ι), 0 ≤ self.ξ i
+constructor:
+  WitsExt.Gap.Family.mk.{u_1} {ι : Type u_1} (weight : ι → Weight) (ξ : ι → ℝ) (nonneg : ∀ (i : ι), 0 ≤ ξ i) : Family ι
+def WitsExt.Gap.Family.Valid.{u_1} : {ι : Type u_1} → Family ι → (ℝ → ℝ) → ℝ → Prop :=
+fun {ι} F g z =>
+  ∀ (i : ι), MeasureTheory.Integrable (loss (F.weight i) z g) MeasureTheory.volume ∧ E (F.weight i) z g ≤ F.ξ i
+def WitsExt.Gap.Family.P.{u_1} : {ι : Type u_1} → Family ι → ℝ → ℝ :=
+fun {ι} F d => sSup (F.bounds d)
+WitsExt.Gap.Family.bounded.{u_1} {ι : Type u_1} (F : Family ι) (d : ℝ) : BddAbove (F.bounds d)
+WitsExt.Gap.Family.lower.{u_1} {w : ℝ} {ι : Type u_1} (F : Family ι) (d : ℝ) (i : ι) (hw : 0 < w) :
+  B (F.weight i) w d - w * F.ξ i ≤ F.P d
+WitsExt.Gap.Family.projected_bound.{u_1} {g : ℝ → ℝ} {z : ℝ} {ι : Type u_1} (F : Family ι) (hg : Measurable g)
+  (hv : F.Valid g z) (s : ℝ) : F.P |s - z| ≤ projected g s z
+WitsExt.Gap.Family.radius.{u_1} {g : ℝ → ℝ} {z s : ℝ} {ι : Type u_1} (F : Family ι) {c C b R L d₀ : ℝ} (hL : 0 < L)
+  (hR : R ≤ (b - c) / L) (hd : d₀ < |s - z|) (hs : ∀ (d : ℝ), d₀ < d → min C (b - L * d) ≤ F.P d) (hg : Measurable g)
+  (hv : F.Valid g z) (hi : MeasureTheory.Integrable (loss one s g) MeasureTheory.volume) (hC : E one s g < C) :
+  c + L * (R - |s - z|) ≤ projected g s z
+def WitsExt.Gap.correction : Weight → ℝ → ℝ → ℝ → ℝ :=
+fun ρ w d y => 1 + ((ρ.f y)⁻¹ - 1) * Real.exp (d * y - d ^ 2 / 2) / w
+WitsExt.Gap.weight_transfer {ρ : Weight} {w : ℝ} (hw : 0 < w) (hρ : ∀ (x : ℝ), 0 < ρ.f x) (d y : ℝ) :
+  1 / (w * (ρ.f y * AppendixA.phi y)) + 1 / AppendixA.phi (y - d) =
+    1 / (w * AppendixA.phi y) + correction ρ w d y / AppendixA.phi (y - d)
+WitsExt.Gap.weight_lower {ρ : Weight} {w d r : ℝ} (hw : 0 < w) (hρ : ∀ (x : ℝ), 0 < ρ.f x)
+  (hb : ∀ (y : ℝ), correction ρ w d y ≤ 1 + r) : B one (w * (1 + r)) d / (1 + r) ≤ B ρ w d
+WitsExt.Gap.old_pair {ρ : Weight} {w : ℝ} (hw : 0 < w) (hρ : ∀ (x : ℝ), 0 < ρ.f x) (d : ℝ) :
+  B ρ w d = AppendixB.pair (fun y => w * ρ.f y) d
+structure WitsExt.Gap.Radius.{u_1} {ι : ℝ → Type u_1} (F : (z : ℝ) → Family (ι z)) (g : ℝ → ℝ) (Z : Finset ℝ)
+  (R : ℝ → ℝ) (c C d₀ L : ℝ) : Prop
+number of parameters: 9
+fields:
+  WitsExt.Gap.Radius.valid : ∀ z ∈ Z, (F z).Valid g z
+  WitsExt.Gap.Radius.nonneg : ∀ z ∈ Z, 0 ≤ R z
+  WitsExt.Gap.Radius.slope : 0 < L
+  WitsExt.Gap.Radius.line : ∀ z ∈ Z, ∃ b, c ≤ b ∧ R z ≤ (b - c) / L ∧ ∀ (d : ℝ), d₀ < d → min C (b - L * d) ≤ (F z).P d
+constructor:
+  WitsExt.Gap.Radius.mk.{u_1} {ι : ℝ → Type u_1} {F : (z : ℝ) → Family (ι z)} {g : ℝ → ℝ} {Z : Finset ℝ} {R : ℝ → ℝ}
+    {c C d₀ L : ℝ} (valid : ∀ z ∈ Z, (F z).Valid g z) (nonneg : ∀ z ∈ Z, 0 ≤ R z) (slope : 0 < L)
+    (line : ∀ z ∈ Z, ∃ b, c ≤ b ∧ R z ≤ (b - c) / L ∧ ∀ (d : ℝ), d₀ < d → min C (b - L * d) ≤ (F z).P d) :
+    Radius F g Z R c C d₀ L
+structure WitsExt.Gap.Between (g : ℝ → ℝ) (Z : Finset ℝ) (R : ℝ → ℝ) (c d₀ L x s : ℝ) : Prop
+number of parameters: 8
+parents:
+  WitsExt.Gap.Between.toLocated : Located (AppendixA.risk g) Z c d₀ x s
+fields:
+  WitsExt.Gap.Located.high : c < AppendixA.risk g s
+  WitsExt.Gap.Located.same : SameInterval Z x s
+  WitsExt.Gap.Located.far : ∀ (z : ℝ), Incident Z x z → d₀ < |s - z|
+  WitsExt.Gap.Between.radius : ∀ (z : ℝ), Incident Z x z → c + L * (R z - |s - z|) ≤ projected g s z
+  WitsExt.Gap.Between.both : ∀ (l r : ℝ),
+      Incident Z x l →
+        Incident Z x r → l ≤ x → x < r → c + L * (R l + l - s) + (c + L * (R r + s - r)) ≤ AppendixA.risk g s
+constructor:
+  WitsExt.Gap.Between.mk {g : ℝ → ℝ} {Z : Finset ℝ} {R : ℝ → ℝ} {c d₀ L x s : ℝ}
+    (toLocated : Located (AppendixA.risk g) Z c d₀ x s)
+    (radius : ∀ (z : ℝ), Incident Z x z → c + L * (R z - |s - z|) ≤ projected g s z)
+    (both :
+      ∀ (l r : ℝ),
+        Incident Z x l →
+          Incident Z x r → l ≤ x → x < r → c + L * (R l + l - s) + (c + L * (R r + s - r)) ≤ AppendixA.risk g s) :
+    Between g Z R c d₀ L x s
+field notation resolution order:
+  WitsExt.Gap.Between, WitsExt.Gap.Located
+WitsExt.Gap.Radius.between.{u_1} {c C d₀ L x s : ℝ} {Z : Finset ℝ} {g R : ℝ → ℝ} {ι : ℝ → Type u_1}
+  {F : (z : ℝ) → Family (ι z)} (h : Radius F g Z R c C d₀ L) (hg : Measurable g)
+  (hs : MeasureTheory.Integrable (loss one s g) MeasureTheory.volume) (hc : AppendixA.risk g s < C)
+  (hl : Located (AppendixA.risk g) Z c d₀ x s) : Between g Z R c d₀ L x s
+WitsExt.Gap.gap_criterion.{u_1} {a c C d₀ L x s : ℝ} {Z : Finset ℝ} {g R : ℝ → ℝ} {ι : ℝ → Type u_1}
+  {F : (z : ℝ) → Family (ι z)} {all I : Set ℝ} {localCost : ℝ → ℝ → ℝ} (ha : 0 < a) (hd : 0 < d₀)
+  (hgap : C - c ≤ a * d₀ ^ 2) (hg : Measurable g) (hs : MeasureTheory.Integrable (loss one s g) MeasureTheory.volume)
+  (hz : Sites (AppendixA.risk g) a c C d₀ all Z) (hr : Radius F g Z R c C d₀ L)
+  (hloc : ∀ z ∈ all, |s - z| ≤ d₀ → min C (localCost z x) ≤ H a (AppendixA.risk g) x)
+  (hom : ∀ z ∈ all, z ∉ Z → ∀ v ∈ I, C ≤ localCost z v) (hx : x ∈ I) (hmin : Minimizes a (AppendixA.risk g) x s)
+  (hC : H a (AppendixA.risk g) x < C) (hi : ∀ (z : ℝ), Incident Z x z → H a (AppendixA.risk g) x < localCost z x) :
+  Between g Z R c d₀ L x s
+WitsExt.Gap.valid_of_estimator.{u_2} {z : ℝ} {g : ℝ → ℝ} (hg : AppendixA.Estimator g) {J : Type u_2} (A : Family J)
+  (hb : ∀ (i : J), E (A.weight i) z g ≤ A.ξ i) : A.Valid g z
+WitsExt.Gap.minimum_exists {a : ℝ} (ha : 0 < a) {e : ℝ → ℝ} (he : Continuous e) (hn : ∀ (s : ℝ), 0 ≤ e s) (x : ℝ) :
+  ∃ s, Minimizes a e x s
+WitsExt.Gap.value_concave {a : ℝ} (ha : 0 < a) {e : ℝ → ℝ} (he : Continuous e) (hn : ∀ (s : ℝ), 0 ≤ e s) :
+  ConcaveOn ℝ Set.univ fun x => H a e x - a * x ^ 2
+WitsExt.Gap.distance_charge {a c C L d q e : ℝ} (ha : 0 < a) (hL : 0 < L) (hs : 4 * a * (C - c) ≤ L ^ 2) (he : c ≤ e)
+  (hc : a * d ^ 2 + e < C) (hw : c + L * q ≤ e) : c + a * max (q + d) 0 ^ 2 ≤ a * d ^ 2 + e
+WitsExt.Gap.Between.walls {g : ℝ → ℝ} {Z : Finset ℝ} {a c C L x s d₀ z : ℝ} {R : ℝ → ℝ} (h : Between g Z R c d₀ L x s)
+  (hg : AppendixA.Estimator g) (ha : 0 < a) (hL : 0 < L) (hs : 4 * a * (C - c) ≤ L ^ 2)
+  (hc : a * (s - x) ^ 2 + AppendixA.risk g s < C) (hz : Incident Z x z) :
+  (z ≤ x → c + a * max (z + R z - x) 0 ^ 2 ≤ a * (s - x) ^ 2 + AppendixA.risk g s) ∧
+    (x < z → c + a * max (x - (z - R z)) 0 ^ 2 ≤ a * (s - x) ^ 2 + AppendixA.risk g s)
+WitsExt.Gap.Between.open_gap {g : ℝ → ℝ} {Z : Finset ℝ} {c C L x s d₀ : ℝ} {R : ℝ → ℝ} (h : Between g Z R c d₀ L x s)
+  {l r : ℝ} (hL : 0 < L) (hc : AppendixA.risk g s < C) (hl : Incident Z x l) (hr : Incident Z x r) (hx : l ≤ x)
+  (hy : x < r) : R l + R r + (2 * c - C) / L < r - l
+'WitsExt.Gap.location' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitsExt.Gap.Family.projected_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitsExt.Gap.weight_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitsExt.Gap.gap_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitsExt.Gap.Between.walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WitsExt.Gap.Between.open_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

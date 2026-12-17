@@ -1,0 +1,161 @@
+structure MainPaper.Scalar.Params : Type
+number of parameters: 0
+fields:
+  MainPaper.Scalar.Params.P : ℝ
+  MainPaper.Scalar.Params.s : ℝ
+  MainPaper.Scalar.Params.d : ℝ
+  MainPaper.Scalar.Params.κ : ℝ
+  MainPaper.Scalar.Params.β : ℝ
+  MainPaper.Scalar.Params.κsh : ℝ
+  MainPaper.Scalar.Params.Lsh : ℝ
+  MainPaper.Scalar.Params.ε : ℝ
+constructor:
+  MainPaper.Scalar.Params.mk (P s d κ β κsh Lsh ε : ℝ) : MainPaper.Scalar.Params
+def MainPaper.Scalar.Params.Valid : MainPaper.Scalar.Params → Prop :=
+fun p => 0 < p.κ ∧ 0 ≤ p.β ∧ 0 ≤ p.Lsh ∧ 0 ≤ p.ε ∧ p.Lsh < 2 * p.κsh
+def MainPaper.Scalar.Params.bound : MainPaper.Scalar.Params → ℝ :=
+fun p => p.P - p.s - p.d - p.β ^ 2 / (4 * p.κ) - p.ε ^ 2 / (4 * p.κsh - 2 * p.Lsh)
+def MainPaper.Scalar.lower : Set ℝ → (ℝ → MainPaper.Scalar.Params) → EReal :=
+fun Θ p => ⨅ b, ↑(p ↑b).bound
+def MainPaper.Scalar.ranks : MeasureTheory.Measure ℝ :=
+MeasureTheory.volume.restrict (Set.Ioo 0 1)
+structure MainPaper.Scalar.Layout (n : ℕ) : Type
+number of parameters: 1
+fields:
+  MainPaper.Scalar.Layout.m : Fin n → ℝ
+  MainPaper.Scalar.Layout.pos : ∀ (i : Fin n), 0 < self.m i
+  MainPaper.Scalar.Layout.state : Fin n → MeasureTheory.Measure ℝ
+  MainPaper.Scalar.Layout.prob : ∀ (i : Fin n), MeasureTheory.IsProbabilityMeasure (self.state i)
+  MainPaper.Scalar.Layout.diffuse : ∀ (i : Fin n), MeasureTheory.NullSingletonClass (self.state i)
+  MainPaper.Scalar.Layout.sq : ∀ (i : Fin n), MeasureTheory.MemLp id 2 (self.state i)
+  MainPaper.Scalar.Layout.z : Fin n → ℝ
+constructor:
+  MainPaper.Scalar.Layout.mk {n : ℕ} (m : Fin n → ℝ) (pos : ∀ (i : Fin n), 0 < m i)
+    (state : Fin n → MeasureTheory.Measure ℝ) (prob : ∀ (i : Fin n), MeasureTheory.IsProbabilityMeasure (state i))
+    (diffuse : ∀ (i : Fin n), MeasureTheory.NullSingletonClass (state i))
+    (sq : ∀ (i : Fin n), MeasureTheory.MemLp id 2 (state i)) (z : Fin n → ℝ) : MainPaper.Scalar.Layout n
+structure MainPaper.Scalar.Shape (n : ℕ) : Type
+number of parameters: 1
+fields:
+  MainPaper.Scalar.Shape.f : Fin n → ℝ → ℝ
+  MainPaper.Scalar.Shape.meas : ∀ (i : Fin n), Measurable (self.f i)
+  MainPaper.Scalar.Shape.sq : ∀ (i : Fin n), MeasureTheory.MemLp (self.f i) 2 MainPaper.Scalar.ranks
+  MainPaper.Scalar.Shape.zero : ∀ (i : Fin n), ∫ (u : ℝ), self.f i u ∂MainPaper.Scalar.ranks = 0
+constructor:
+  MainPaper.Scalar.Shape.mk {n : ℕ} (f : Fin n → ℝ → ℝ) (meas : ∀ (i : Fin n), Measurable (f i))
+    (sq : ∀ (i : Fin n), MeasureTheory.MemLp (f i) 2 MainPaper.Scalar.ranks)
+    (zero : ∀ (i : Fin n), ∫ (u : ℝ), f i u ∂MainPaper.Scalar.ranks = 0) : MainPaper.Scalar.Shape n
+def MainPaper.Scalar.action : {n : ℕ} → MainPaper.Scalar.Layout n → MainPaper.Scalar.Shape n → Fin n → ℝ → ℝ :=
+fun {n} θ V i x => θ.z i + V.f i (MainPaper.Scalar.rank (θ.state i) x)
+def MainPaper.Scalar.ctrl : {n : ℕ} → MainPaper.Scalar.Layout n → MainPaper.Scalar.Shape n → ℝ → ℝ :=
+fun {n} θ V a => a * ∑ i, θ.m i * ∫ (x : ℝ), (MainPaper.Scalar.action θ V i x - x) ^ 2 ∂θ.state i
+def MainPaper.Scalar.groups : {n : ℕ} →
+  MainPaper.Scalar.Layout n → MainPaper.Scalar.Shape n → ℕ → MeasureTheory.Measure ℝ :=
+fun {n} θ V i => if hi : i < n then MainPaper.Scalar.group θ V ⟨i, hi⟩ else 0
+def MainPaper.Scalar.proxy : {n : ℕ} → MainPaper.Scalar.Layout n → MainPaper.Scalar.Shape n → ℝ → ℝ :=
+fun {n} θ V a =>
+  MainPaper.Scalar.ctrl θ V a + ∑ i ∈ Finset.range n, MainPaper.Ordered.GaRisk (MainPaper.Scalar.groups θ V i) +
+    ∑ i ∈ Finset.range (n - 1),
+      MainPaper.Ordered.penalty (MainPaper.Scalar.groups θ V i) (MainPaper.Scalar.groups θ V (i + 1))
+def MainPaper.Scalar.fitted : {n : ℕ} → MainPaper.Scalar.Layout n → MainPaper.Scalar.Shape n → ℝ → ℝ :=
+fun {n} θ V a =>
+  MainPaper.Scalar.ctrl θ V a + MainPaper.Ordered.GaRisk (∑ i ∈ Finset.range n, MainPaper.Scalar.groups θ V i)
+def MainPaper.Scalar.change : {n : ℕ} →
+  MainPaper.Scalar.Layout n → MainPaper.Scalar.Shape n → MainPaper.Scalar.Shape n → MainPaper.Scalar.H n :=
+fun {n} θ₁ V₀ V₁ => MainPaper.Scalar.embed θ₁.m (fun i => V₁.f i - V₀.f i) ⋯
+def MainPaper.Scalar.Estimates : {n : ℕ} →
+  MainPaper.Scalar.Params →
+    ℝ →
+      ℝ →
+        MainPaper.Scalar.Layout n →
+          MainPaper.Scalar.Layout n → MainPaper.Scalar.Shape n → MainPaper.Scalar.Shape n → Prop :=
+fun {n} p a Jstar θ₀ θ₁ V₀ V₁ =>
+  0 < n ∧
+    MainPaper.Ordered.OrderedSupports (MainPaper.Scalar.groups θ₁ V₁) n ∧
+      MainPaper.Scalar.fitted θ₁ V₁ a ≤ Jstar + p.d ∧
+        p.P - p.s ≤ MainPaper.Scalar.proxy θ₀ V₀ a ∧
+          ∃ D e G₀ G₁,
+            ∃ (h₀ : ∀ (i : Fin n), MeasureTheory.MemLp (G₀ i) 2 MainPaper.Scalar.ranks) (h₁ :
+              ∀ (i : Fin n), MeasureTheory.MemLp (G₁ i) 2 MainPaper.Scalar.ranks),
+              0 ≤ D ∧
+                0 ≤ e ∧
+                  p.κ * D - p.β * √D + e / 2 ≤ MainPaper.Scalar.proxy θ₁ V₀ a - MainPaper.Scalar.proxy θ₀ V₀ a ∧
+                    inner ℝ (MainPaper.Scalar.embed θ₁.m G₁ h₁) (MainPaper.Scalar.change θ₁ V₀ V₁) +
+                          p.κsh * ‖MainPaper.Scalar.change θ₁ V₀ V₁‖ ^ 2 ≤
+                        MainPaper.Scalar.proxy θ₁ V₁ a - MainPaper.Scalar.proxy θ₁ V₀ a ∧
+                      ‖MainPaper.Scalar.embed θ₁.m G₀ h₀‖ ≤ p.ε ∧
+                        ‖MainPaper.Scalar.embed θ₁.m G₁ h₁ - MainPaper.Scalar.embed θ₁.m G₀ h₀‖ ^ 2 ≤ p.Lsh * e
+MainPaper.Scalar.rank_uniform (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.NullSingletonClass μ] :
+  MeasureTheory.Measure.map (MainPaper.Scalar.rank μ) μ = MeasureTheory.volume.restrict (Set.Ioo 0 1)
+'MainPaper.Scalar.rank_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.rank_representation (μ : MeasureTheory.Measure ℝ) [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.NullSingletonClass μ] {S : ℝ → ℝ} (hS : Measurable S) (h₂ : MeasureTheory.MemLp S 2 μ) :
+  ∃ f,
+    Measurable f ∧
+      MeasureTheory.MemLp f 2 (MeasureTheory.volume.restrict (Set.Ioo 0 1)) ∧
+        ∫ (u : ℝ) in Set.Ioo 0 1, f u = 0 ∧ ∀ᵐ (x : ℝ) ∂μ, S x = ∫ (t : ℝ), S t ∂μ + f (MainPaper.Scalar.rank μ x)
+'MainPaper.Scalar.rank_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.partition_policy {n : ℕ} (G : MeasureTheory.Measure ℝ) [MeasureTheory.IsFiniteMeasure G]
+  [MeasureTheory.NullSingletonClass G] (hX : MeasureTheory.MemLp id 2 G) (I : Fin n → Set ℝ)
+  (hp : ∀ (i : Fin n), G (I i) ≠ 0) (hm : ∀ (i : Fin n), MeasurableSet (I i))
+  (hd : Pairwise (Function.onFun Disjoint I)) {S : ℝ → ℝ} (hS : Measurable S) (h₂ : MeasureTheory.MemLp S 2 G) (a : ℝ) :
+  have z := fun i => ∫ (x : ℝ), S x ∂G[|I i];
+  have θ := MainPaper.Scalar.conditionalLayout G hX I hp z;
+  ∃ V,
+    (∀ (i : Fin n), S =ᵐ[θ.state i] MainPaper.Scalar.action θ V i) ∧
+      MainPaper.Scalar.fitted θ V a = MainPaper.Scalar.fittedCost a (G.restrict (⋃ i, I i)) S
+'MainPaper.Scalar.partition_policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.embed_inner {n : ℕ} {m : Fin n → ℝ} {f g : Fin n → ℝ → ℝ} (hm : ∀ (i : Fin n), 0 ≤ m i)
+  (hf : ∀ (i : Fin n), MeasureTheory.MemLp (f i) 2 MainPaper.Scalar.ranks)
+  (hg : ∀ (i : Fin n), MeasureTheory.MemLp (g i) 2 MainPaper.Scalar.ranks) :
+  inner ℝ (MainPaper.Scalar.embed m f hf) (MainPaper.Scalar.embed m g hg) =
+    ∑ i, m i * ∫ (u : ℝ) in Set.Ioo 0 1, f i u * g i u
+'MainPaper.Scalar.embed_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.embed_norm_sq {n : ℕ} {m : Fin n → ℝ} {f : Fin n → ℝ → ℝ} (hm : ∀ (i : Fin n), 0 ≤ m i)
+  (hf : ∀ (i : Fin n), MeasureTheory.MemLp (f i) 2 MainPaper.Scalar.ranks) :
+  ‖MainPaper.Scalar.embed m f hf‖ ^ 2 = ∑ i, m i * ∫ (u : ℝ) in Set.Ioo 0 1, f i u ^ 2
+'MainPaper.Scalar.embed_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.embed_inner_center {n : ℕ} {m : Fin n → ℝ} {f g : Fin n → ℝ → ℝ} (hm : ∀ (i : Fin n), 0 ≤ m i)
+  (hf : ∀ (i : Fin n), MeasureTheory.MemLp (f i) 2 MainPaper.Scalar.ranks)
+  (hg : ∀ (i : Fin n), MeasureTheory.MemLp (g i) 2 MainPaper.Scalar.ranks)
+  (hz : ∀ (i : Fin n), ∫ (u : ℝ) in Set.Ioo 0 1, g i u = 0) (c : Fin n → ℝ) :
+  inner ℝ (MainPaper.Scalar.embed m (fun i => f i - fun x => c i) ⋯) (MainPaper.Scalar.embed m g hg) =
+    inner ℝ (MainPaper.Scalar.embed m f hf) (MainPaper.Scalar.embed m g hg)
+'MainPaper.Scalar.embed_inner_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.change_centered {n : ℕ} (V₀ V₁ : MainPaper.Scalar.Shape n) (i : Fin n) :
+  ∫ (u : ℝ), (V₁.f i - V₀.f i) u ∂MainPaper.Scalar.ranks = 0
+'MainPaper.Scalar.change_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.group_first {n : ℕ} (θ : MainPaper.Scalar.Layout n) (V : MainPaper.Scalar.Shape n) (i : Fin n) :
+  ∫ (x : ℝ), x ∂MainPaper.Scalar.group θ V i = θ.m i * θ.z i
+'MainPaper.Scalar.group_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.proxy_le {n : ℕ} (θ : MainPaper.Scalar.Layout n) (V : MainPaper.Scalar.Shape n) (a : ℝ) (hn : 0 < n)
+  (ho : MainPaper.Ordered.OrderedSupports (MainPaper.Scalar.groups θ V) n) :
+  MainPaper.Scalar.proxy θ V a ≤ MainPaper.Scalar.fitted θ V a
+'MainPaper.Scalar.proxy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.compare.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  {p : MainPaper.Scalar.Params} (hp : p.Valid) {D e J00 J10 J11 : ℝ} (hD : 0 ≤ D) (he : 0 ≤ e) (G₀ G₁ w : E)
+  (h0 : p.P - p.s ≤ J00) (hθ : p.κ * D - p.β * √D + e / 2 ≤ J10 - J00) (hw : inner ℝ G₁ w + p.κsh * ‖w‖ ^ 2 ≤ J11 - J10)
+  (hg : ‖G₀‖ ≤ p.ε) (hc : ‖G₁ - G₀‖ ^ 2 ≤ p.Lsh * e) : p.bound + p.d ≤ J11
+'MainPaper.Scalar.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.zero_allowance {n : ℕ} {a : ℝ} {G : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure G]
+  {Jstar : ℝ} {S : ℝ → ℝ} (θ : MainPaper.Scalar.Layout n) (V : MainPaper.Scalar.Shape n) (I : Set ℝ)
+  (hsum : ∑ i, ENNReal.ofReal (θ.m i) • θ.state i = G.restrict I)
+  (he : ∀ (i : Fin n), S =ᵐ[θ.state i] MainPaper.Scalar.action θ V i) (ha : 0 ≤ a) (hS : Measurable S)
+  (hc : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) G) (hX : MeasureTheory.Integrable (fun x => x ^ 2) G)
+  (hmin : MainPaper.Scalar.fittedCost a G S = Jstar) : MainPaper.Scalar.fitted θ V a ≤ Jstar + 0
+'MainPaper.Scalar.zero_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.scalar.{u_1} {Jstar : ℝ} {Pol : Type u_1} {J : Pol → ℝ} (hmin : IsLeast (Set.range J) Jstar)
+  {Θ : Set ℝ} {p : ℝ → MainPaper.Scalar.Params} (hp : ∀ b ∈ Θ, (p b).Valid) (stat : MainPaper.Scalar.Statistic) (a : ℝ)
+  (h :
+    ∀ (x : Pol),
+      J x = Jstar →
+        ∃ b ∈ Θ,
+          ∃ k θ₀ θ₁ V₀ V₁, stat k θ₀ V₀ = b ∧ stat k θ₁ V₁ = b ∧ MainPaper.Scalar.Estimates (p b) a (J x) θ₀ θ₁ V₀ V₁) :
+  MainPaper.Scalar.lower Θ p ≤ ↑Jstar
+'MainPaper.Scalar.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Scalar.scalar_witness.{u_1} {Pol : Type u_1} {J : Pol → ℝ} {Jstar : ℝ} (hmin : IsLeast (Set.range J) Jstar)
+  {Θ : Set ℝ} {p : ℝ → MainPaper.Scalar.Params} (hp : ∀ b ∈ Θ, (p b).Valid) (a : ℝ)
+  (h : ∀ (x : Pol), J x = Jstar → ∃ b ∈ Θ, ∃ k θ₀ θ₁ V₀ V₁, MainPaper.Scalar.Estimates (p b) a (J x) θ₀ θ₁ V₀ V₁) :
+  (∃ b ∈ Θ, (p b).bound ≤ Jstar) ∧ (BddBelow ((fun b => (p b).bound) '' Θ) → sInf ((fun b => (p b).bound) '' Θ) ≤ Jstar)
+'MainPaper.Scalar.scalar_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

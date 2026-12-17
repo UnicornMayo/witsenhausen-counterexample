@@ -1,0 +1,146 @@
+structure AppendixA.Estimator (g : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  AppendixA.Estimator.measurable : Measurable g
+  AppendixA.Estimator.growth : ∃ K, 0 ≤ K ∧ ∀ (x : ℝ), |g x| ≤ K * (1 + |x|)
+constructor:
+  AppendixA.Estimator.mk {g : ℝ → ℝ} (measurable : Measurable g)
+    (growth : ∃ K, 0 ≤ K ∧ ∀ (x : ℝ), |g x| ≤ K * (1 + |x|)) : AppendixA.Estimator g
+def MainPaper.Gaussian.weighted : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun ρ g s => ∫ (y : ℝ), (g y - s) ^ 2 * ρ y * AppendixA.phi (y - s)
+structure MainPaper.Gaussian.Test : Type
+number of parameters: 0
+fields:
+  MainPaper.Gaussian.Test.ρ : ℝ → ℝ
+  MainPaper.Gaussian.Test.meas : Measurable self.ρ
+  MainPaper.Gaussian.Test.lo : ∀ (y : ℝ), 0 ≤ self.ρ y
+  MainPaper.Gaussian.Test.hi : ∀ (y : ℝ), self.ρ y ≤ 1
+  MainPaper.Gaussian.Test.t : ℝ
+  MainPaper.Gaussian.Test.j : ℕ
+constructor:
+  MainPaper.Gaussian.Test.mk (ρ : ℝ → ℝ) (meas : Measurable ρ) (lo : ∀ (y : ℝ), 0 ≤ ρ y) (hi : ∀ (y : ℝ), ρ y ≤ 1)
+    (t : ℝ) (j : ℕ) : MainPaper.Gaussian.Test
+def MainPaper.Gaussian.Test.value : MainPaper.Gaussian.Test → (ℝ → ℝ) → ℝ :=
+fun T g => iteratedDeriv T.j (MainPaper.Gaussian.weighted T.ρ g) T.t
+def MainPaper.Gaussian.Test.a : MainPaper.Gaussian.Test → ℝ → ℝ :=
+fun T y => T.ρ y * AppendixE.Series.ψ T.j (y - T.t)
+def MainPaper.Gaussian.Test.b : MainPaper.Gaussian.Test → ℝ → ℝ :=
+fun T y => T.t * T.a y + ↑T.j * (T.ρ y * AppendixE.Series.ψ (T.j - 1) (y - T.t))
+def MainPaper.Gaussian.attainable.{u_1} : {ι : Type u_1} → (ι → MainPaper.Gaussian.Test) → Set (ι → ℝ) :=
+fun {ι} T => {v | ∃ g, AppendixA.Estimator g ∧ v = fun i => (T i).value g}
+def MainPaper.Gaussian.objective.{u_1} : {ι : Type u_1} →
+  [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → (ℝ → ℝ) → ℝ :=
+fun {ι} [Fintype ι] T α g => ∑ i, α i * (T i).value g
+def MainPaper.Gaussian.base.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] T α => MainPaper.Gaussian.objective T α fun x => 0
+def MainPaper.Gaussian.A.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] T α y => ∑ i, α i * (T i).a y
+def MainPaper.Gaussian.B.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] T α y => ∑ i, α i * (T i).b y
+def MainPaper.Gaussian.C₁.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] T α y => MainPaper.Gaussian.B T α y / AppendixA.phi y
+def MainPaper.Gaussian.C₂.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] T α y => MainPaper.Gaussian.A T α y / AppendixA.phi y
+def MainPaper.Gaussian.quotient : ℝ → ℝ → ENNReal :=
+fun a b => ENNReal.ofReal (b ^ 2) / ENNReal.ofReal a
+def MainPaper.Gaussian.prices.{u_1} : {ι : Type u_1} →
+  [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → Set EReal :=
+fun {ι} [Fintype ι] T α => {p | ∃ g, AppendixA.Estimator g ∧ p = ↑(MainPaper.Gaussian.objective T α g)}
+def MainPaper.Gaussian.costIntegral.{u_1} : {ι : Type u_1} →
+  [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → ENNReal :=
+fun {ι} [Fintype ι] T α =>
+  ∫⁻ (y : ℝ),
+    MainPaper.Gaussian.quotient (MainPaper.Gaussian.C₂ T α y) (MainPaper.Gaussian.C₁ T α y) *
+      ENNReal.ofReal (AppendixA.phi y)
+def MainPaper.Gaussian.lower.{u_1} : {ι : Type u_1} → [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → EReal :=
+fun {ι} [Fintype ι] T α =>
+  if ∀ᵐ (y : ℝ), 0 ≤ MainPaper.Gaussian.C₂ T α y then
+    ↑(MainPaper.Gaussian.base T α) - ↑(MainPaper.Gaussian.costIntegral T α)
+  else ⊥
+def MainPaper.Gaussian.Obstruction.tests : Bool → MainPaper.Gaussian.Test :=
+fun i =>
+  if i = true then
+    { ρ := MainPaper.Gaussian.Obstruction.ρ, meas := MainPaper.Gaussian.Obstruction.tests._proof_1,
+      lo := MainPaper.Gaussian.Obstruction.tests._proof_2, hi := MainPaper.Gaussian.Obstruction.le, t := 0, j := 0 }
+  else
+    { ρ := fun x => 1, meas := MainPaper.Gaussian.Obstruction.tests._proof_3, lo := ⋯,
+      hi := MainPaper.Gaussian.Obstruction.tests._proof_4, t := 0, j := 0 }
+def MainPaper.Gaussian.majorant.{u_1} : {ι : Type u_1} →
+  [Fintype ι] → (ι → MainPaper.Gaussian.Test) → (ι → ℝ) → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] T α c χ q y =>
+  (2 * q y * MainPaper.Gaussian.C₁ T α y - MainPaper.Gaussian.C₂ T α y * q y ^ 2 +
+      (MainPaper.Gaussian.C₁ T α y - MainPaper.Gaussian.C₂ T α y * q y) ^ 2 / (c * χ y)) *
+    AppendixA.phi y
+MainPaper.Gaussian.Test.derivatives (T : MainPaper.Gaussian.Test) {g : ℝ → ℝ} (hg : AppendixA.Estimator g) (j : ℕ) :
+  iteratedDeriv j (MainPaper.Gaussian.weighted T.ρ g) = MainPaper.Gaussian.total (MainPaper.Gaussian.rows T g) j
+'MainPaper.Gaussian.Test.derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.expansion.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → MainPaper.Gaussian.Test) (α : ι → ℝ) {g : ℝ → ℝ}
+  (hg : AppendixA.Estimator g) :
+  MeasureTheory.Integrable
+      (fun y => (MainPaper.Gaussian.C₂ T α y * g y ^ 2 - 2 * MainPaper.Gaussian.C₁ T α y * g y) * AppendixA.phi y)
+      MeasureTheory.volume ∧
+    MainPaper.Gaussian.objective T α g =
+      MainPaper.Gaussian.base T α +
+        ∫ (y : ℝ), (MainPaper.Gaussian.C₂ T α y * g y ^ 2 - 2 * MainPaper.Gaussian.C₁ T α y * g y) * AppendixA.phi y
+'MainPaper.Gaussian.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.convex_moments.{u_1} {ι : Type u_1} [Fintype ι] (F : ι → ℝ → ℝ → ℝ)
+  (hi :
+    ∀ (g : ℝ → ℝ),
+      AppendixA.Estimator g → ∀ (i : ι), MeasureTheory.Integrable (fun x => F i x (g x)) MeasureTheory.volume) :
+  Convex ℝ (closure {v | ∃ g, AppendixA.Estimator g ∧ v = fun i => ∫ (y : ℝ), F i y (g y)})
+'MainPaper.Gaussian.convex_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.convex_tests.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → MainPaper.Gaussian.Test) :
+  Convex ℝ (closure (MainPaper.Gaussian.attainable T))
+'MainPaper.Gaussian.convex_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.quotient_zero : MainPaper.Gaussian.quotient 0 0 = 0
+'MainPaper.Gaussian.quotient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.quotient_singular {b : ℝ} (hb : b ≠ 0) : MainPaper.Gaussian.quotient 0 b = ⊤
+'MainPaper.Gaussian.quotient_singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.quotient_positive {a : ℝ} (ha : 0 < a) (b : ℝ) :
+  MainPaper.Gaussian.quotient a b = ENNReal.ofReal (b ^ 2 / a)
+'MainPaper.Gaussian.quotient_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.infimum_nonnegative.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → MainPaper.Gaussian.Test) (α : ι → ℝ)
+  (h : ∀ᵐ (y : ℝ), 0 ≤ MainPaper.Gaussian.C₂ T α y) :
+  sInf (MainPaper.Gaussian.prices T α) =
+    ↑(MainPaper.Gaussian.base T α) -
+      ↑(∫⁻ (y : ℝ),
+          MainPaper.Gaussian.quotient (MainPaper.Gaussian.C₂ T α y) (MainPaper.Gaussian.C₁ T α y) *
+            ENNReal.ofReal (AppendixA.phi y))
+'MainPaper.Gaussian.infimum_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.infimum_negative.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → MainPaper.Gaussian.Test) (α : ι → ℝ)
+  (h : ¬∀ᵐ (y : ℝ), 0 ≤ MainPaper.Gaussian.C₂ T α y) : sInf (MainPaper.Gaussian.prices T α) = ⊥
+'MainPaper.Gaussian.infimum_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.mem_iff.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → MainPaper.Gaussian.Test) (v : ι → ℝ) :
+  v ∈ closure (MainPaper.Gaussian.attainable T) ↔ ∀ (α : ι → ℝ), MainPaper.Gaussian.lower T α ≤ ↑(∑ i, α i * v i)
+'MainPaper.Gaussian.mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.gaussian_tests.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → MainPaper.Gaussian.Test) :
+  Convex ℝ (closure (MainPaper.Gaussian.attainable T)) ∧
+    (∀ (α : ι → ℝ),
+        (∀ (g : ℝ → ℝ),
+            AppendixA.Estimator g →
+              MeasureTheory.Integrable
+                  (fun y =>
+                    (MainPaper.Gaussian.C₂ T α y * g y ^ 2 - 2 * MainPaper.Gaussian.C₁ T α y * g y) * AppendixA.phi y)
+                  MeasureTheory.volume ∧
+                MainPaper.Gaussian.objective T α g =
+                  MainPaper.Gaussian.base T α +
+                    ∫ (y : ℝ),
+                      (MainPaper.Gaussian.C₂ T α y * g y ^ 2 - 2 * MainPaper.Gaussian.C₁ T α y * g y) *
+                        AppendixA.phi y) ∧
+          sInf (MainPaper.Gaussian.prices T α) = MainPaper.Gaussian.lower T α) ∧
+      ∀ (v : ι → ℝ),
+        v ∈ closure (MainPaper.Gaussian.attainable T) ↔ ∀ (α : ι → ℝ), MainPaper.Gaussian.lower T α ≤ ↑(∑ i, α i * v i)
+'MainPaper.Gaussian.gaussian_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.closure_needed :
+  (fun x => 1) ∈ closure (MainPaper.Gaussian.attainable MainPaper.Gaussian.Obstruction.tests) ∧
+    (fun x => 1) ∉ MainPaper.Gaussian.attainable MainPaper.Gaussian.Obstruction.tests
+'MainPaper.Gaussian.closure_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.major {a b c χ : ℝ} (hc : 0 < c) (hχ : 0 < χ) (ha : c * χ ≤ a) (q : ℝ) :
+  b ^ 2 / a ≤ 2 * q * b - a * q ^ 2 + (b - a * q) ^ 2 / (c * χ) ∧
+    2 * q * b - a * q ^ 2 + (b - a * q) ^ 2 / (c * χ) - b ^ 2 / a = a * (a / (c * χ) - 1) * (q - b / a) ^ 2
+'MainPaper.Gaussian.major' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.majorant_bound.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → MainPaper.Gaussian.Test) (α : ι → ℝ) {c : ℝ}
+  {χ : ℝ → ℝ} (hc : 0 < c) (hχ : ∀ᵐ (y : ℝ), 0 < χ y) (ha : ∀ᵐ (y : ℝ), c * χ y ≤ MainPaper.Gaussian.C₂ T α y)
+  (q : ℝ → ℝ) (hi : MeasureTheory.Integrable (MainPaper.Gaussian.majorant T α c χ q) MeasureTheory.volume) :
+  ↑(MainPaper.Gaussian.base T α - ∫ (y : ℝ), MainPaper.Gaussian.majorant T α c χ q y) ≤ MainPaper.Gaussian.lower T α
+'MainPaper.Gaussian.majorant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

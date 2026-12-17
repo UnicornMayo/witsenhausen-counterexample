@@ -1,0 +1,87 @@
+Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release) Mathlib d77ef0741c6da1ff12df68fb4145ea0ae0850c54
+PASS clean object and source checksums 1395
+Checking Guarantees
+PASS Guarantees 3.1s
+Checking ArchiveInterfaceABCD
+PASS ArchiveInterfaceABCD 3.3s
+Checking ArchiveInterfaceF
+PASS ArchiveInterfaceF 3.2s
+Checking ArchiveStatementsF
+PASS ArchiveStatementsF 3.3s
+Checking Bellman
+PASS Bellman 2.4s
+Checking ExtensionsCurrent
+PASS ExtensionsCurrent 3.0s
+Checking ExtensionsInterface
+PASS ExtensionsInterface 3.5s
+Checking ExtensionsJoint
+PASS ExtensionsJoint 4.4s
+Checking ExtensionsRouting
+PASS ExtensionsRouting 36.1s
+Checking ExtensionsTerminal
+PASS ExtensionsTerminal 15.3s
+Checking ExtensionsUse
+PASS ExtensionsUse 13.6s
+Checking Grid
+PASS Grid 13.1s
+Checking InterfaceB
+PASS InterfaceB 1.9s
+Checking InterfaceC
+PASS InterfaceC 2.4s
+Checking InterfaceD3
+PASS InterfaceD3 2.3s
+Checking InterfaceD4
+PASS InterfaceD4 2.5s
+Checking InterfaceSite
+PASS InterfaceSite 2.4s
+Checking MOrderedSharpCheck
+PASS MOrderedSharpCheck 1.8s
+Checking MRegretGaussCheck
+PASS MRegretGaussCheck 3.0s
+Checking Main21
+PASS Main21 1.9s
+Checking Main22
+PASS Main22 1.6s
+Checking Main31
+PASS Main31 2.3s
+Checking Main32
+PASS Main32 2.1s
+Checking Main33
+PASS Main33 2.3s
+Checking Main34
+PASS Main34 2.0s
+Checking Main41
+PASS Main41 1.9s
+Checking Main42
+PASS Main42 2.4s
+Checking Main43
+PASS Main43 2.2s
+Checking Main48
+PASS Main48 1.7s
+Checking Main49
+PASS Main49 2.4s
+Checking Main51
+PASS Main51 1.8s
+Checking Main52
+PASS Main52 2.1s
+Checking Main53
+PASS Main53 2.1s
+Checking Main54
+PASS Main54 1.8s
+Checking MainAll
+PASS MainAll 2.2s
+Checking MainAmend
+PASS MainAmend 2.3s
+Checking MainBench
+PASS MainBench 2.7s
+Checking MainGrid
+PASS MainGrid 2.2s
+Checking MainSupport
+PASS MainSupport 2.5s
+Checking Revision
+PASS Revision 2.4s
+Checking SiteMatch
+PASS SiteMatch 3.2s
+Checking TypeMatch
+PASS TypeMatch 2.8s
+PASS interfaces

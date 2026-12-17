@@ -1,0 +1,150 @@
+structure AppendixA.Estimator (g : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  AppendixA.Estimator.measurable : Measurable g
+  AppendixA.Estimator.growth : ∃ K, 0 ≤ K ∧ ∀ (x : ℝ), |g x| ≤ K * (1 + |x|)
+constructor:
+  AppendixA.Estimator.mk {g : ℝ → ℝ} (measurable : Measurable g)
+    (growth : ∃ K, 0 ≤ K ∧ ∀ (x : ℝ), |g x| ≤ K * (1 + |x|)) : AppendixA.Estimator g
+def AppendixB.component : (ℝ → ℝ) → ℝ → Set ℝ :=
+fun g s => connectedComponentIn (AppendixB.low g) s
+def AppendixB.Center : (ℝ → ℝ) → ℝ → Prop :=
+fun g m => m ∈ AppendixB.low g ∧ IsMinOn (AppendixA.risk g) (AppendixB.component g m) m
+def Grid.CompleteAt : Grid.Data → ℤ → Prop :=
+fun d c => OrderedPath.Complete (Grid.graph d) (c + Grid.delta)
+def Grid.Fail : Grid.Data → ℤ → Prop :=
+fun d c => Grid.Span d c ∨ Grid.Long d c ∨ Grid.Short d c
+def Grid.scaled : ℤ → ℝ :=
+fun c => ↑c / 4000000000000000000
+def MainPaper.Benchmark.adjusted : (ℤ → Prop) → Set ℝ :=
+fun F => Grid.scaled '' {c | F c}
+def AppendixB.Family.Realizes : {g : ℝ → ℝ} →
+  {n : ℕ} → AppendixB.Family g (Fin (n + 1)) → AppendixC.Source.Book (Fin (n + 1)) → Prop :=
+fun {g} {n} Z B =>
+  B.edges = AppendixC.Source.OrderedList.edges n ∧
+    (∀ (i : Fin (n + 1)), (B.A i).site = Z.z i) ∧
+      (∀ (i : Fin (n + 1)), B.trueMark i = Z.ξ i) ∧ ∀ (i : Fin (n + 1)), (B.A i).mask = Z.A i
+def AppendixC.Source.Book.average.{u_1} : {I : Type u_1} →
+  [inst : Fintype I] → [DecidableEq I] → AppendixC.Source.Book I → I → I → ℝ :=
+fun {I} [Fintype I] [DecidableEq I] B a b => B.law.avg fun o => Grid.scaled (B.billNet a b o)
+def AppendixB.restrictedValue : (ℝ → ℝ) → ℝ :=
+fun g => ∫ (x : ℝ), AppendixB.H g x ∂AppendixC.Source.sourceMeasure
+structure AppendixD.Location (g : ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  AppendixD.Location.left : ∃ l < -7.50, AppendixB.Center g l
+  AppendixD.Location.right : ∃ r, 7.50 < r ∧ AppendixB.Center g r
+  AppendixD.Location.zero : AppendixD.Row g 0 6.10 7 0.11
+  AppendixD.Location.middle : AppendixD.Row g 4.75 6.03 7.35 0.11
+  AppendixD.Location.six : AppendixD.Row g 6 6.02 7.35 0.13
+  AppendixD.Location.outer : AppendixD.Row g 7.50 5.70 7.70 0.17
+  AppendixD.Location.low : ∀ (m : ℝ), AppendixB.Center g m → |m| ≤ 10.90 → AppendixA.risk g m ≤ 0.11
+constructor:
+  AppendixD.Location.mk {g : ℝ → ℝ} (left : ∃ l < -7.50, AppendixB.Center g l)
+    (right : ∃ r, 7.50 < r ∧ AppendixB.Center g r) (zero : AppendixD.Row g 0 6.10 7 0.11)
+    (middle : AppendixD.Row g 4.75 6.03 7.35 0.11) (six : AppendixD.Row g 6 6.02 7.35 0.13)
+    (outer : AppendixD.Row g 7.50 5.70 7.70 0.17)
+    (low : ∀ (m : ℝ), AppendixB.Center g m → |m| ≤ 10.90 → AppendixA.risk g m ≤ 0.11) : AppendixD.Location g
+def AppendixD.Row : (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun g h a b c =>
+  ∀ (m n : ℝ),
+    AppendixD.Consecutive g m n →
+      m ≤ h → -h ≤ n → a < n - m ∧ n - m < b ∧ AppendixA.risk g m ≤ c ∧ AppendixA.risk g n ≤ c
+def AppendixD.ExteriorLow : (ℝ → ℝ) → Prop :=
+fun g =>
+  ∀ (x y : ℝ),
+    AppendixD.Consecutive g x y →
+      x ≤ 7.50 →
+        -7.50 ≤ y →
+          (7.50 < y → y ≤ 11.85 → AppendixA.risk g y ≤ 0.13) ∧ (x < -7.50 → -11.85 ≤ x → AppendixA.risk g x ≤ 0.13)
+def AppendixD.NearestZero : (ℝ → ℝ) → ℝ → Prop :=
+fun g m => AppendixB.Center g m ∧ ∀ (x : ℝ), AppendixB.Center g x → |m| ≤ |x|
+def MainPaper.Benchmark.Neighbors : (ℝ → ℝ) → ℝ → Prop :=
+fun g m =>
+  |m| < 3.50 ∧
+    ∃ l r,
+      AppendixD.Consecutive g l m ∧
+        AppendixD.Consecutive g m r ∧
+          6.03 < m - l ∧
+            m - l < 7.35 ∧
+              6.03 < r - m ∧
+                r - m < 7.35 ∧
+                  |l| < 10.85 ∧
+                    |r| < 10.85 ∧ AppendixA.risk g l ≤ 0.11 ∧ AppendixA.risk g m ≤ 0.11 ∧ AppendixA.risk g r ≤ 0.11
+def AppendixABCD.jointJ : MeasureTheory.Measure (ℝ × ℝ) → (ℝ → ℝ) → ENNReal :=
+fun P g => ∫⁻ (p : (ℝ × ℝ) × ℝ), ENNReal.ofReal (AppendixB.raw g p) ∂P.prod AppendixD.Bayes.noise
+def AppendixABCD.jointReceiver : MeasureTheory.Measure (ℝ × ℝ) → ℝ → ℝ :=
+fun P => AppendixD.Bayes.fit (MeasureTheory.Measure.map Prod.snd P) id
+MainPaper.Benchmark.separation {g : ℝ → ℝ} (hg : AppendixA.Estimator g) :
+  (∀ (m n : ℝ),
+      AppendixA.risk g m ≤ 46 / 135 →
+        AppendixA.risk g n ≤ 46 / 135 → |m - n| ≤ 3.6 → StrictConvexOn ℝ (Set.uIcc m n) (AppendixA.risk g)) ∧
+    (∀ (m : ℝ),
+        AppendixA.risk g m ≤ 0.34 →
+          ∃ l r,
+            l ≤ r ∧
+              r - l < 1.5 ∧ AppendixB.component g m = Set.Icc l r ∧ StrictConvexOn ℝ (Set.Icc l r) (AppendixA.risk g)) ∧
+      ∀ (m n : ℝ),
+        AppendixA.risk g m ≤ 0.34 →
+          AppendixA.risk g n ≤ 0.34 → AppendixB.component g m ≠ AppendixB.component g n → 3.6 < |m - n|
+'MainPaper.Benchmark.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Benchmark.exact_minima :
+  IsLeast (MainPaper.Benchmark.adjusted (Grid.CompleteAt (Grid.make Grid.inputs))) 0.1665333834297198835 ∧
+    IsLeast (MainPaper.Benchmark.adjusted (Grid.Fail (Grid.make Grid.inputs))) 0.1670340399629289185
+'MainPaper.Benchmark.exact_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Benchmark.rounded {g : ℝ → ℝ} {n : ℕ} (hg : AppendixA.Estimator g) (Z : AppendixB.Family g (Fin (n + 1)))
+  (hz : StrictMono Z.z) (B : AppendixC.Source.Book (Fin (n + 1))) (hr : Z.Realizes B) :
+  (∀ (o : B.Outcome), ∀ e ∈ B.edges, Grid.ok (B.vertex o e.1) (Grid.mirror (B.vertex o e.2))) ∧
+    (∀ (o : B.Outcome), Grid.CompleteAt (Grid.make Grid.inputs) (B.billNet 0 (Fin.last n) o)) ∧
+      B.average 0 (Fin.last n) ≤ AppendixB.restrictedValue g ∧
+        0.1665333834297198835 + (1 - B.passMass 0 (Fin.last n)) * (0.1670340399629289185 - 0.1665333834297198835) ≤
+          AppendixB.restrictedValue g
+'MainPaper.Benchmark.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Benchmark.two_minima {g : ℝ → ℝ} (hg : AppendixA.Estimator g) :
+  IsLeast (MainPaper.Benchmark.adjusted (Grid.CompleteAt (Grid.make Grid.inputs))) 0.1665333834297198835 ∧
+    IsLeast (MainPaper.Benchmark.adjusted (Grid.Fail (Grid.make Grid.inputs))) 0.1670340399629289185 ∧
+      (∃ n Z, n ≤ 14 ∧ StrictMono Z.z ∧ Set.range Z.z = AppendixB.kept g) ∧
+        (∀ (_Z : AppendixB.Family g (Fin 0)),
+            have c := Grid.empty - Grid.delta;
+            Grid.CompleteAt (Grid.make Grid.inputs) c ∧
+              Grid.Fail (Grid.make Grid.inputs) c ∧ Grid.scaled c ≤ AppendixB.restrictedValue g) ∧
+          ∀ (n : ℕ) (Z : AppendixB.Family g (Fin (n + 1))),
+            StrictMono Z.z →
+              (∃ B, Z.Realizes B) ∧
+                ∀ (B : AppendixC.Source.Book (Fin (n + 1))),
+                  Z.Realizes B →
+                    (∀ (o : B.Outcome), ∀ e ∈ B.edges, Grid.ok (B.vertex o e.1) (Grid.mirror (B.vertex o e.2))) ∧
+                      (∀ (o : B.Outcome), Grid.CompleteAt (Grid.make Grid.inputs) (B.billNet 0 (Fin.last n) o)) ∧
+                        B.average 0 (Fin.last n) ≤ AppendixB.restrictedValue g
+'MainPaper.Benchmark.two_minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Benchmark.path_localization {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source)
+  (hb : AppendixABCD.jointJ P (AppendixABCD.jointReceiver P) < ENNReal.ofReal AppendixABCD.Jfail) :
+  AppendixD.Location (AppendixABCD.jointReceiver P) ∧ AppendixD.ExteriorLow (AppendixABCD.jointReceiver P)
+'MainPaper.Benchmark.path_localization' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Benchmark.middle_centers {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source)
+  (hb : AppendixABCD.jointJ P (AppendixABCD.jointReceiver P) < ENNReal.ofReal AppendixABCD.Jfail) :
+  have g := AppendixABCD.jointReceiver P;
+  ((∃ l r, AppendixD.centralCenters g = {l, r} ∧ l < 0 ∧ 0 < r) ∨
+      ∃ l c r, AppendixD.centralCenters g = {l, c, r} ∧ l < c ∧ c < r ∧ l < 0 ∧ 0 < r) ∧
+    (∃ m, AppendixD.NearestZero g m) ∧ ∀ (m : ℝ), AppendixD.NearestZero g m → MainPaper.Benchmark.Neighbors g m
+'MainPaper.Benchmark.middle_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.minimizer_lower {S g : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : AppendixD.Minimizes S g) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g
+'AppendixABCDE.minimizer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.all_policies {S g : ℝ → ℝ} (h : ∃ T k, Measurable T ∧ Measurable k ∧ AppendixD.Minimizes T k)
+  (hs : Measurable S) (hg : Measurable g) : ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g
+'AppendixABCDE.all_policies' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Benchmark.joint_lower {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) {g : ℝ → ℝ} (hg : Measurable g)
+  (hex : ∃ S k, Measurable S ∧ Measurable k ∧ AppendixD.Minimizes S k) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixABCD.jointJ P g
+'MainPaper.Benchmark.joint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Benchmark.relative_cost {S k A g : ℝ → ℝ} (hS : Measurable S) (hk : Measurable k)
+  (ho : AppendixD.Minimizes S k) (hA : Measurable A) (hg : Measurable g)
+  (hu : AppendixD.J A g < ENNReal.ofReal 0.166922310095540648) :
+  0.1669091 ≤ (AppendixD.J S k).toReal ∧
+    (AppendixD.J S k).toReal ≤ (AppendixD.J A g).toReal ∧
+      (AppendixD.J A g).toReal < (1 + 1e-2 / 100) * (AppendixD.J S k).toReal
+'MainPaper.Benchmark.relative_cost' depends on axioms: [propext, Classical.choice, Quot.sound]

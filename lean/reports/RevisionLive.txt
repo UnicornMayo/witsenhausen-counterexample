@@ -1,0 +1,21 @@
+Base 8ed63d68f523ed7cdfa7362224b859e12181c777
+Review 9b0d1356b526b67e924cce59998421b2fc704601
+
+9d99db96507195f8cb7b510fc02d02d0a3ec7e7ce127e014a0e96118d720b022  sections/populations.tex    1/1 old numbered blocks byte-identical    1 new blocks
+79d098a771ad12d3edbb9329b62431c677ac0208f98146b744033d974469e5dd  sections/variations.tex    1/1 old numbered blocks byte-identical    1 new blocks
+25f08a0fa3d1374a3149cd246e0ceccff7ddba4e4350f6413bd95e0d4e880ed1  sections/switches.tex    4/4 old numbered blocks byte-identical    4 new blocks
+6d2c685ff42eeed0a6335d5d56e0e27d2a09618db4d128481f154d4568299478  sections/comparison.tex    9/9 old numbered blocks byte-identical    9 new blocks
+e6bd37264781c67683ebec7a1118801193be7dbcde1a9e65e45f6f9645d4b312  sections/reduction.tex    4/4 old numbered blocks byte-identical    4 new blocks
+ae0ebf0c5c38c771874ac6d7a66a151efc9a44c8ab8c353a77ff22e3d632d701  sections/benchmark.tex    6/6 old numbered blocks byte-identical    6 new blocks
+2f37a2a866e7c9d517b6b9f394e6ca25c832db951a8b44b6ff0fb73b3da62d0a  sections/sites.tex    0/1 old numbered blocks byte-identical    1 new blocks
+1faabb646342a00103cd2da002104683ceaf65c4538fe7bf8e410c28508db81d  sections/gaps.tex    0/1 old numbered blocks byte-identical    1 new blocks
+6c28e280f671264b6f2cbfee1022d44888f2761c1b23b4f044fac73148e374be  sections/paths.tex    1/1 old numbered blocks byte-identical    1 new blocks
+004f09c605d61d665ad33c8e91d747e263f943c87507b98c29b94be812d2b1fc  sections/continuation.tex    8/8 old numbered blocks byte-identical    8 new blocks
+521ce24b39f2619e00efd709a837d0e4ecc51b3ea2c618506923f5b775208287  sections/prices.tex    12/12 old numbered blocks byte-identical    12 new blocks
+983013295cdf1979f7aad1585555a4e5436c0f4f6f349ed46cc10d7ed61e7e18  sections/gaussian.tex    1/1 old numbered blocks byte-identical    1 new blocks
+PASS all 25 numbered main statements byte-identical
+
+Read-only comparison of 9b0d1356b526b67e924cce59998421b2fc704601 to fd003a2970e0cfb8b74061fb93a2a92fe4aa1439
+M	main.pdf
+M	main.tex
+Only the AI disclosure before the references was added to main.tex. All mathematical sections are byte-identical.

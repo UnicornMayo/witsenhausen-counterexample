@@ -1,0 +1,86 @@
+\documentclass[10pt]{article}
+\input{sections/preamble}
+\input{sections/title}
+\input{sections/companion-numbers}
+\hypersetup{pdftitle={Supplementary material for \papertitle},pdfauthor={\paperauthors}}
+\renewcommand{\thesection}{S\arabic{section}}
+\fancyhead[L]{\small\color{ink}Supplementary material}
+\fancyhead[R]{\small\color{sea}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\large\bfseries\color{sea}Supplementary material for\par}
+\vspace{5pt}
+{\LARGE\bfseries\color{ink}\papertitle\par}
+\vspace{8pt}
+\paperauthors\par
+\end{center}
+
+\noindent
+We bound the minimum cost $J_*$ for $k=1/5$ and $\sigma=5$. Write $G,\gamma,\bar G$
+for the distribution function, density and survival function of $X\sim N(0,25)$
+and $\Phi,\phi,\bar\Phi$ for those of the independent noise $Z\sim N(0,1)$.
+Given the sender's action $V$, the receiver observes $Y=V+Z$. With $a=k^2=1/25$, the cost and risk are
+\[
+ J(V,g)=\E[a(V-X)^2+(V-g(Y))^2]\quad\text{and}\quad e(s)=e_g(s)=\E[(g(s+Z)-s)^2].
+\]
+The fitted estimator is $g_V(y)=\E[V\mid Y=y]$. For $V=S(X)$ we also write $J(S,g)$.
+Finite decimals are exact. Numbers prefixed by S refer to this supplement.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Estimate & Main paper & Supplement\\
+\midrule
+Gaussian risk and separation of actions &
+Sections~\extref{sec:risk-diagnostics}--\extref{sec:curvature} &
+\ref{sup:binary}, \ref{sup:gaps}, \ref{sup:balance}\\
+Cost of the feasible policy & Section~\extref{sec:upper} & \ref{sup:policy}\\
+Local costs and gaps & Appendices~\extref{sec:site-choices}--\extref{sec:path-gap} &
+\ref{sup:gaps}, \ref{sup:weighted}\\
+Rounding and path minima & Section~\extref{sec:localization}, Appendix~\extref{sec:graph-application} &
+\ref{sup:arithmetic}--\ref{sup:paths}\\
+Risk centers, jumps and crossings &
+Sections~\extref{sec:central-switches}--\extref{sec:final} & \ref{sup:spacing}\\
+Continuation and stopping & Appendix~\extref{app:passage} &
+\ref{sup:derivative}, \ref{sup:slopes}, \ref{sup:mass}, \ref{sup:means}\\
+Group means and refitting & Sections~\extref{sec:means-cost}--\extref{sec:risk-coefficients} &
+\ref{sup:refit}--\ref{sup:coefficients}\\
+Reference groups and final switches & Section~\extref{sec:terminal-cost} &
+\ref{sup:nominal}--\ref{sup:terminal}\\
+Spacing of mean actions and stability & Sections~\extref{sec:three-cuts}--\extref{sec:stability} &
+\ref{sup:curvature}--\ref{sup:gain}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\pdfbookmark[1]{Reproducing the numerical bounds}{replay}%
+\noindent\textbf{Numerical checks.}
+Run \texttt{python3 checks/Supplement.py} with Python 3.12, assertions enabled and
+\href{https://pypi.org/project/python-flint/0.9.0/}{\texttt{python-flint} 0.9.0}.
+Compare the output with \texttt{Verification.txt}. The proof uses computer assistance for the upper bound
+(\ref{sup:policy}), the Bellman calculation (\ref{sup:arithmetic}--\ref{sup:paths})
+and the comparison of adjacent groups (\ref{sup:pairs}). Elsewhere the program
+checks the arithmetic in the proofs. It uses exact integers, rational numbers
+and rigorous intervals from Arb~\cite{arb}. Append \texttt{S2} to check the upper
+bound alone or \texttt{--details} for intermediate bounds.
+
+\markright{Gaussian risk bounds}
+\input{sections/supplement-gaussian}
+\input{sections/supplement-bellman}
+\markright{Continuation of the central branches}
+\input{sections/supplement-branches}
+\markright{Cost bounds along consecutive branches}
+\input{sections/supplement-costs}
+
+\begin{thebibliography}{3}\raggedright\setlength{\itemsep}{0.9pt}\setlength{\parsep}{0pt}
+\bibitem{arb}
+F. Johansson.
+\href{https://doi.org/10.1109/TC.2017.2690633}{Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic}.
+\emph{IEEE Transactions on Computers}, 66(8), 1281--1292, 2017.
+\input{sections/mills-reference}
+\input{sections/trapezoidal-reference}
+\end{thebibliography}
+\end{document}

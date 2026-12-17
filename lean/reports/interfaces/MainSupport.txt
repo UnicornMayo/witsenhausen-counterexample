@@ -1,0 +1,284 @@
+MainPaper.Gaussian.weighted_one (g : ℝ → ℝ) : MainPaper.Gaussian.weighted (fun x => 1) g = AppendixA.risk g
+'MainPaper.Gaussian.weighted_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.local_bound {g : ℝ → ℝ} (hg : AppendixA.Estimator g) {t : ℝ} (hm : IsLocalMin (AppendixA.risk g) t)
+  (s α : ℝ) :
+  deriv (AppendixA.risk g) t = 0 ∧
+    sInf {r | ∃ f, AppendixA.Estimator f ∧ r = ↑(AppendixA.risk f s + α * deriv (AppendixA.risk f) t)} =
+        MainPaper.Gaussian.lower (MainPaper.Gaussian.localTests s t) (MainPaper.Gaussian.localWeights α) ∧
+      MainPaper.Gaussian.lower (MainPaper.Gaussian.localTests s t) (MainPaper.Gaussian.localWeights α) ≤
+        ↑(AppendixA.risk g s)
+'MainPaper.Gaussian.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MainPaper.TwoActions.region : ℝ → ℝ → Set (ℝ × ℝ) :=
+fun c₁ c₂ => {v | 0 < v.1 ∧ max (c₁ * Real.exp (-v.2)) (c₂ * Real.exp v.2) ≤ Real.exp (v.1 / 4)}
+AppendixB.PairSupport.minimum (r L : ℝ) :
+  IsLeast {c | ∃ g, AppendixA.Estimator g ∧ c = Real.exp L * AppendixA.risk g 0 + AppendixA.risk g r}
+    (AppendixB.PairSupport.f r L)
+'AppendixB.PairSupport.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixB.PairSupport.formula (r L : ℝ) :
+  AppendixB.PairSupport.f r L =
+    r ^ 2 *
+      ∫ (x : ℝ),
+        Real.exp L * AppendixA.phi x * AppendixA.phi (x - r) / (Real.exp L * AppendixA.phi x + AppendixA.phi (x - r))
+'AppendixB.PairSupport.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixB.PairSupport.reduced_concave {r s a b : ℝ} (hr : 0 < r) (hs : 0 < s) (ha : 0 ≤ a) (hb : 0 ≤ b)
+  (hab : a + b = 1) (L M : ℝ) :
+  a * Real.log (AppendixB.PairSupport.f r L / r ^ 2) + b * Real.log (AppendixB.PairSupport.f s M / s ^ 2) ≤
+    Real.log (AppendixB.PairSupport.f (a * r + b * s) (a * L + b * M) / (a * r + b * s) ^ 2)
+'AppendixB.PairSupport.reduced_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixB.PairSupport.concave {r s a b : ℝ} (hr : 0 < r) (hs : 0 < s) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1)
+  (L M : ℝ) :
+  a * Real.log (AppendixB.PairSupport.f r L) + b * Real.log (AppendixB.PairSupport.f s M) ≤
+    Real.log (AppendixB.PairSupport.f (a * r + b * s) (a * L + b * M))
+'AppendixB.PairSupport.concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.TwoActions.minimum (p : AppendixB.Binary.Params) (d L : ℝ) :
+  IsLeast {c | ∃ g, AppendixA.Estimator g ∧ c = ∫ (y : ℝ), MainPaper.TwoActions.loss p d L g y}
+    (AppendixB.Binary.B p d L)
+'MainPaper.TwoActions.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.TwoActions.minimum_extended (p : AppendixB.Binary.Params) (d L : ℝ) :
+  IsLeast {c | ∃ g, Measurable g ∧ c = ∫⁻ (y : ℝ), ENNReal.ofReal (MainPaper.TwoActions.loss p d L g y)}
+    (ENNReal.ofReal (AppendixB.Binary.B p d L))
+'MainPaper.TwoActions.minimum_extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.TwoActions.unmasked (p : AppendixB.Binary.Params) (d L : ℝ) (h1 : p.c₁ = 0) (h2 : p.c₂ = 0) :
+  AppendixB.Binary.B p d L = AppendixB.PairSupport.f d L
+'MainPaper.TwoActions.unmasked' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.TwoActions.binary_comparison {c₁ c₂ : ℝ} (h₁ : 0 ≤ c₁) (h₂ : 0 ≤ c₂) :
+  (ConcaveOn ℝ (MainPaper.TwoActions.region c₁ c₂) fun v =>
+      AppendixB.Binary.F (MainPaper.TwoActions.parameters h₁ h₂) v.1 v.2) ∧
+    ∀ (L : ℝ),
+      StrictMonoOn (fun q => AppendixB.Binary.F (MainPaper.TwoActions.parameters h₁ h₂) q L)
+        {q | (q, L) ∈ MainPaper.TwoActions.region c₁ c₂}
+'MainPaper.TwoActions.binary_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.TwoActions.one_test (p : AppendixB.Binary.Params) (d L : ℝ) (h : ℝ → ℝ)
+  (hp : 0 < ∫ (y : ℝ), MainPaper.TwoActions.testMass p d L h y) :
+  d ^ 2 * (∫ (y : ℝ), h y) ^ 2 / ∫ (y : ℝ), MainPaper.TwoActions.testMass p d L h y ≤ AppendixB.Binary.B p d L
+'MainPaper.TwoActions.one_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.TwoActions.one_test_equal (p : AppendixB.Binary.Params) (d L : ℝ) :
+  0 < ∫ (y : ℝ), MainPaper.TwoActions.testMass p d L (AppendixB.Binary.overlap p d L) y ∧
+    d ^ 2 * (∫ (y : ℝ), AppendixB.Binary.overlap p d L y) ^ 2 /
+        ∫ (y : ℝ), MainPaper.TwoActions.testMass p d L (AppendixB.Binary.overlap p d L) y =
+      AppendixB.Binary.B p d L
+'MainPaper.TwoActions.one_test_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.TwoActions.weight_change {d : ℝ} (hd : 0 < d) (L : ℝ) :
+  Real.exp (L / 2 - L ^ 2 / (2 * (d ^ 2 + 4))) * AppendixB.PairSupport.f d 0 ≤ AppendixB.PairSupport.f d L
+'MainPaper.TwoActions.weight_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.TwoActions.convolution {d κ L : ℝ} {ψ : ℝ → ℝ} (hd : 0 < d) (hκ : 0 < κ) (hp : ∀ (x : ℝ), 0 < ψ x)
+  (he : ∀ (x : ℝ), ψ (-x) = ψ x) (h1 : Differentiable ℝ fun x => Real.log (ψ x))
+  (h2 : Differentiable ℝ (deriv fun x => Real.log (ψ x))) (hl : ∀ (x : ℝ), -κ ≤ deriv (deriv fun y => Real.log (ψ y)) x)
+  (hi : MeasureTheory.Integrable (AppendixB.Weight.integrand ψ d L) MeasureTheory.volume) :
+  MeasureTheory.Integrable (AppendixB.Weight.integrand ψ d 0) MeasureTheory.volume ∧
+    Real.exp (-L ^ 2 / (2 * (d ^ 2 + 1 / κ))) * AppendixB.Weight.Z ψ d 0 ≤ AppendixB.Weight.Z ψ d L
+'MainPaper.TwoActions.convolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixB.Weight.gaussian_eq {κ d : ℝ} (hκ : 0 < κ) (hd : 0 < d) (L : ℝ) :
+  AppendixB.Weight.Z (fun x => Real.exp (-κ * x ^ 2 / 2)) d L =
+    Real.exp (-L ^ 2 / (2 * (d ^ 2 + 1 / κ))) * AppendixB.Weight.Z (fun x => Real.exp (-κ * x ^ 2 / 2)) d 0
+'AppendixB.Weight.gaussian_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Separation.second {l : ℝ} (hl : 1 < l) {g : ℝ → ℝ} (hg : AppendixA.Estimator g) (s : ℝ) :
+  MainPaper.Separation.constant l ≤ deriv (deriv (AppendixA.risk g)) s + l * AppendixA.risk g s
+'MainPaper.Separation.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Separation.comparison {s t l c : ℝ} (hst : s ≤ t) (hl : 0 < l) {E d dd ψ η : ℝ → ℝ}
+  (hE : ContinuousOn E (Set.Icc s t)) (hd : ContinuousOn d (Set.Icc s t)) (hψ : ContinuousOn ψ (Set.Icc s t))
+  (hη : ContinuousOn η (Set.Icc s t)) (h1 : ∀ x ∈ Set.Ioo s t, HasDerivAt E (d x) x)
+  (h2 : ∀ x ∈ Set.Ioo s t, HasDerivAt d (dd x) x) (h3 : ∀ x ∈ Set.Ioo s t, HasDerivAt ψ (η x) x)
+  (h4 : ∀ x ∈ Set.Ioo s t, HasDerivAt η (-l * ψ x) x) (hc : ∀ x ∈ Set.Ioo s t, c ≤ dd x + l * E x)
+  (hn : ∀ x ∈ Set.Ioo s t, 0 ≤ ψ x) : c * ∫ (x : ℝ) in s..t, ψ x ≤ ψ t * d t - η t * E t - (ψ s * d s - η s * E s)
+'MainPaper.Separation.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure MainPaper.Separation.Criteria (l p δ R : ℝ) : Prop
+number of parameters: 4
+fields:
+  MainPaper.Separation.Criteria.freq : 1 < l
+  MainPaper.Separation.Criteria.delta : 0 < δ
+  MainPaper.Separation.Criteria.order : δ ≤ R
+  MainPaper.Separation.Criteria.small : δ < Real.pi / √l
+  MainPaper.Separation.Criteria.level : l * p < MainPaper.Separation.constant l
+  MainPaper.Separation.Criteria.ends : 2 * p < min (MainPaper.Separation.equal δ) (MainPaper.Separation.equal R)
+constructor:
+  MainPaper.Separation.Criteria.mk {l p δ R : ℝ} (freq : 1 < l) (delta : 0 < δ) (order : δ ≤ R)
+    (small : δ < Real.pi / √l) (level : l * p < MainPaper.Separation.constant l)
+    (ends : 2 * p < min (MainPaper.Separation.equal δ) (MainPaper.Separation.equal R)) :
+    MainPaper.Separation.Criteria l p δ R
+MainPaper.Separation.Criteria.separation_test {g : ℝ → ℝ} {s t l p δ R : ℝ} (C : MainPaper.Separation.Criteria l p δ R)
+  (hg : AppendixA.Estimator g) (hs : AppendixA.risk g s ≤ p) (ht : AppendixA.risk g t ≤ p) (hd : |s - t| ≤ R) :
+  StrictConvexOn ℝ (Set.uIcc s t) (AppendixA.risk g)
+'MainPaper.Separation.Criteria.separation_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Separation.Criteria.minima {g : ℝ → ℝ} {s t l p δ R : ℝ} (C : MainPaper.Separation.Criteria l p δ R)
+  (hg : AppendixA.Estimator g) (hs : AppendixA.risk g s ≤ p) (ht : AppendixA.risk g t ≤ p)
+  (h1 : IsLocalMin (AppendixA.risk g) s) (h2 : IsLocalMin (AppendixA.risk g) t) (hne : s ≠ t) : R < |s - t|
+'MainPaper.Separation.Criteria.minima' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Separation.Criteria.components {g : ℝ → ℝ} {s t l p δ R : ℝ} (C : MainPaper.Separation.Criteria l p δ R)
+  (hg : AppendixA.Estimator g) (hs : AppendixA.risk g s ≤ p) (ht : AppendixA.risk g t ≤ p)
+  (hne : connectedComponentIn {x | AppendixA.risk g x ≤ p} s ≠ connectedComponentIn {x | AppendixA.risk g x ≤ p} t) :
+  R < |s - t|
+'MainPaper.Separation.Criteria.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MainPaper.Translation.ξ : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun ρ g z => ∫ (y : ℝ), ρ y * AppendixA.riskAt g z y
+def MainPaper.Translation.remainder : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun ρ g b z t y =>
+  AppendixA.denom ρ b t y * (AppendixA.err g z y - t * AppendixA.U t y / AppendixA.denom ρ b t y) ^ 2 * AppendixA.phi y
+MainPaper.Translation.pooled_band {ρ g : ℝ → ℝ} (hg : AppendixA.Estimator g) (hm : Measurable ρ)
+  (hw : ∀ (y : ℝ), 0 ≤ ρ y ∧ ρ y ≤ 1) (z t b : ℝ) (hp : ∀ᵐ (y : ℝ), 0 < AppendixA.denom ρ b t y)
+  (hi :
+    MeasureTheory.Integrable (fun y => AppendixA.U t y ^ 2 / AppendixA.denom ρ b t y * AppendixA.phi y)
+      MeasureTheory.volume) :
+  MeasureTheory.Integrable (MainPaper.Translation.remainder ρ g b z t) MeasureTheory.volume ∧
+    0 ≤ ∫ (y : ℝ), MainPaper.Translation.remainder ρ g b z t y ∧
+      MainPaper.Translation.E g z t - t * deriv (MainPaper.Translation.E g z) 0 =
+        b * MainPaper.Translation.ξ ρ g z + t ^ 2 * (1 - AppendixA.loss ρ b t) +
+          ∫ (y : ℝ), MainPaper.Translation.remainder ρ g b z t y
+'MainPaper.Translation.pooled_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Translation.weighted_bound {ρ g : ℝ → ℝ} (hg : AppendixA.Estimator g) (hm : Measurable ρ)
+  (hw : ∀ (y : ℝ), 0 ≤ ρ y ∧ ρ y ≤ 1) (z t b : ℝ) (hp : ∀ᵐ (y : ℝ), 0 < AppendixA.denom ρ b t y)
+  (hi :
+    MeasureTheory.Integrable (fun y => AppendixA.U t y ^ 2 / AppendixA.denom ρ b t y * AppendixA.phi y)
+      MeasureTheory.volume) :
+  b * MainPaper.Gaussian.weighted (fun y => ρ (y - z)) g z + t ^ 2 * (1 - AppendixA.loss ρ b t) ≤
+    MainPaper.Translation.E g z t - t * deriv (MainPaper.Translation.E g z) 0
+'MainPaper.Translation.weighted_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Translation.translation {g : ℝ → ℝ} {t : ℝ} (hg : AppendixA.Estimator g) (z : ℝ) (ht : t ^ 2 ≤ 1 / 2) :
+  t ^ 2 - (t ^ 2) ^ 2 ≤ MainPaper.Translation.E g z t - t * deriv (MainPaper.Translation.E g z) 0
+'MainPaper.Translation.translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Translation.risk_translation {g : ℝ → ℝ} {t : ℝ} (hg : AppendixA.Estimator g) (z : ℝ) (ht : t ^ 2 ≤ 1 / 2) :
+  t ^ 2 - (t ^ 2) ^ 2 ≤ AppendixA.risk g (z + t) - t * deriv (AppendixA.risk g) z
+'MainPaper.Translation.risk_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.single_switch {g : ℝ → ℝ} {m n : ℝ} (hg : AppendixA.Estimator g)
+  (hm : deriv (AppendixA.risk g) m = 0) (hn : deriv (AppendixA.risk g) n = 0) (hp : AppendixA.risk g m ≤ 0.17)
+  (hq : AppendixA.risk g n ≤ 0.17) (ho : m < n) (hd : n - m ≤ 8.06) :
+  ∃ q s t,
+    q ∈ Set.Ioo m n ∧
+      s < t ∧
+        (∀ (v : ℝ), AppendixA.Minimum g q v ↔ v = s ∨ v = t) ∧
+          (∀ x ∈ Set.Icc m n, x ≠ q → ∃! v, AppendixA.Minimum g x v) ∧
+            (∀ (S : ℝ → ℝ),
+                (∀ (x : ℝ), AppendixA.Minimum g x (S x)) →
+                  Function.leftLim S q = s ∧ Function.rightLim S q = t ∧ ∀ x ∈ Set.Icc m n, ¬ContinuousAt S x ↔ x = q) ∧
+              (∀ x ∈ Set.Icc m n,
+                  ∀ (v : ℝ), AppendixA.Minimum g x v → (|v - m| < 0.59 ∨ |v - n| < 0.59) ∧ AppendixA.risk g v < 0.31) ∧
+                (5.70 ≤ n - m →
+                  n - m ≤ 7.70 →
+                    |q - (m + n) / 2| < 0.45 ∧
+                      ∀ x ∈ Set.Icc m n,
+                        ∀ (v : ℝ),
+                          AppendixA.Minimum g x v →
+                            AppendixA.risk g v < 0.27 ∧
+                              ∀ (z : ℝ),
+                                AppendixB.Center g z → AppendixA.risk g z ≤ 0.11 → |v - z| ≤ 0.59 → |v - z| < 0.43)
+'MainPaper.Branches.single_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure MainPaper.Branches.Piece (S g : ℝ → ℝ) (m l r : ℝ) : Prop
+number of parameters: 5
+fields:
+  MainPaper.Branches.Piece.span : l < r
+  MainPaper.Branches.Piece.center : AppendixB.Center g m
+  MainPaper.Branches.Piece.accurate : AppendixD.Accurate g m
+  MainPaper.Branches.Piece.lone : ∀ x ∈ Set.Icc l r, AppendixB.Center g x → x = m
+  MainPaper.Branches.Piece.full : AppendixD.Portion S g m l r
+  MainPaper.Branches.Piece.agrees : Set.EqOn S (AppendixD.branch g m) (Set.Ioo l r)
+  MainPaper.Branches.Piece.unique : ∀ x ∈ Set.Ioo l r, ∃! s, AppendixA.Minimum g x s
+constructor:
+  MainPaper.Branches.Piece.mk {S g : ℝ → ℝ} {m l r : ℝ} (span : l < r) (center : AppendixB.Center g m)
+    (accurate : AppendixD.Accurate g m) (lone : ∀ x ∈ Set.Icc l r, AppendixB.Center g x → x = m)
+    (full : AppendixD.Portion S g m l r) (agrees : Set.EqOn S (AppendixD.branch g m) (Set.Ioo l r))
+    (unique : ∀ x ∈ Set.Ioo l r, ∃! s, AppendixA.Minimum g x s) : MainPaper.Branches.Piece S g m l r
+def MainPaper.Branches.Switch : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → Prop :=
+fun S g q d =>
+  d < Function.rightLim S q - Function.leftLim S q ∧
+    ∀ (v : ℝ), AppendixA.Minimum g q v ↔ v = Function.leftLim S q ∨ v = Function.rightLim S q
+inductive MainPaper.Branches.Chain : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ → ℕ → Prop
+number of parameters: 2
+constructors:
+MainPaper.Branches.Chain.one : ∀ {S g : ℝ → ℝ} {l r m : ℝ},
+  MainPaper.Branches.Piece S g m l r → MainPaper.Branches.Chain S g l r 1
+MainPaper.Branches.Chain.cons : ∀ {S g : ℝ → ℝ} {l q r m : ℝ} {N : ℕ},
+  MainPaper.Branches.Piece S g m l q →
+    MainPaper.Branches.Switch S g q 5.03 → MainPaper.Branches.Chain S g q r N → MainPaper.Branches.Chain S g l r (N + 1)
+def MainPaper.Branches.CentralProfile : (ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop :=
+fun S g m =>
+  ∃ l r p q C D,
+    AppendixB.Center g l ∧
+      AppendixB.Center g r ∧
+        l < -7.50 ∧
+          7.50 < r ∧
+            (∀ (x : ℝ), AppendixB.Center g x → x ∈ Set.Ioo l r → |x| ≤ 7.50) ∧
+              (C.card = 4 ∨ C.card = 5) ∧
+                MainPaper.Branches.Chain S g l r C.card ∧
+                  (∀ (x : ℝ), x ∈ C ↔ x ∈ Set.Icc l r ∧ AppendixB.Center g x) ∧
+                    (∀ x ∈ C, S x = x ∧ ContinuousAt S x ∧ ∃! v, AppendixA.Minimum g x v) ∧
+                      D.card + 1 = C.card ∧
+                        (∀ (x : ℝ), x ∈ D ↔ x ∈ Set.Icc l r ∧ ¬ContinuousAt S x) ∧
+                          (∀ x ∈ D, MainPaper.Branches.Switch S g x 5.03) ∧
+                            MainPaper.Branches.Piece S g m p q ∧
+                              p < m ∧
+                                m < q ∧
+                                  p ∈ D ∧
+                                    q ∈ D ∧ MainPaper.Branches.Switch S g p 5.43 ∧ MainPaper.Branches.Switch S g q 5.43
+def MainPaper.Branches.HasVersion : (ℝ → ℝ) → Prop :=
+fun S =>
+  (∃ m, AppendixD.NearestZero (AppendixABCD.receiver S) m) ∧
+    ∃ V,
+      Monotone V ∧
+        V =ᵐ[AppendixD.Bayes.source] S ∧
+          AppendixABCD.receiver V = AppendixABCD.receiver S ∧
+            (∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.receiver S) x (V x)) ∧
+              ∀ (m : ℝ),
+                AppendixD.NearestZero (AppendixABCD.receiver S) m →
+                  MainPaper.Branches.CentralProfile V (AppendixABCD.receiver S) m
+MainPaper.Branches.Piece.smooth {g S : ℝ → ℝ} {l m n : ℝ} (h : MainPaper.Branches.Piece S g m l n) :
+  S m = m ∧
+    StrictMonoOn (AppendixD.branch g m) (Set.Icc l n) ∧
+      AnalyticOnNhd ℝ (AppendixD.branch g m) (Set.Icc l n) ∧
+        ∀ x ∈ Set.Icc l n, 0 < deriv (AppendixD.branch g m) x ∧ deriv (AppendixD.branch g m) x < 0.266
+'MainPaper.Branches.Piece.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.Piece.endpoints {g S : ℝ → ℝ} {l m n : ℝ} (h : MainPaper.Branches.Piece S g m l n) :
+  Function.rightLim S l = AppendixD.branch g m l ∧ Function.leftLim S n = AppendixD.branch g m n
+'MainPaper.Branches.Piece.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.Chain.centers {S g : ℝ → ℝ} {l r : ℝ} {n : ℕ} (h : MainPaper.Branches.Chain S g l r n)
+  (hg : AppendixA.Estimator g) (hs : ∀ (x : ℝ), AppendixA.Minimum g x (S x)) :
+  ∃ C,
+    C.card = n ∧
+      (∀ (x : ℝ), x ∈ C ↔ x ∈ Set.Icc l r ∧ AppendixB.Center g x) ∧
+        ∀ x ∈ C, S x = x ∧ ContinuousAt S x ∧ ∃! v, AppendixA.Minimum g x v
+'MainPaper.Branches.Chain.centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.Chain.jumps {S g : ℝ → ℝ} {l r : ℝ} {n : ℕ} (h : MainPaper.Branches.Chain S g l r n)
+  (hg : AppendixA.Estimator g) (hs : ∀ (x : ℝ), AppendixA.Minimum g x (S x)) :
+  ∃ J,
+    J.card + 1 = n ∧
+      (∀ (x : ℝ), x ∈ J ↔ x ∈ Set.Ioo l r ∧ ¬ContinuousAt S x) ∧ ∀ x ∈ J, MainPaper.Branches.Switch S g x 5.03
+'MainPaper.Branches.Chain.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.central_branches {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source)
+  (hb : AppendixABCD.jointJ P (AppendixABCD.jointReceiver P) < ENNReal.ofReal AppendixABCD.Jfail) :
+  (∃ m, AppendixD.NearestZero (AppendixABCD.jointReceiver P) m) ∧
+    (∃ S, ∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (S x)) ∧
+      ∀ (S : ℝ → ℝ),
+        (∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (S x)) →
+          StrictMono S ∧
+            ∀ (m : ℝ),
+              AppendixD.NearestZero (AppendixABCD.jointReceiver P) m →
+                MainPaper.Branches.CentralProfile S (AppendixABCD.jointReceiver P) m
+'MainPaper.Branches.central_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.arbitrary_receiver {S g T h : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g)
+  (ho : AppendixD.Minimizes S g) (ht : Measurable T) (hh : Measurable h)
+  (hb : AppendixD.J T h ≤ ENNReal.ofReal 0.16692231009566) : MainPaper.Branches.HasVersion S
+'MainPaper.Branches.arbitrary_receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.graph_of_cost {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  {S g : ℝ → ℝ} (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) (hg : AppendixA.Estimator g)
+  (hf : AppendixABCD.jointJ P g < ⊤) (hs : ∀ (x : ℝ), AppendixA.Minimum g x (S x))
+  (ho : AppendixABCD.jointJ P g ≤ AppendixD.J S g) : ∀ᵐ (p : ℝ × ℝ) ∂P, S p.1 = p.2
+'MainPaper.Branches.graph_of_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.receiver_of_graph {P : MeasureTheory.Measure (ℝ × ℝ)} {S : ℝ → ℝ}
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) (hs : Measurable S)
+  (he : ∀ᵐ (p : ℝ × ℝ) ∂P, S p.1 = p.2) : AppendixABCD.receiver S = AppendixABCD.jointReceiver P
+'MainPaper.Branches.receiver_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.joint_optimal_version {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  {g : ℝ → ℝ} (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) (hg : Measurable g)
+  (ho : ∀ (T h : ℝ → ℝ), Measurable T → Measurable h → AppendixABCD.jointJ P g ≤ AppendixD.J T h) {T k : ℝ → ℝ}
+  (ht : Measurable T) (hk : Measurable k) (hb : AppendixD.J T k < ENNReal.ofReal AppendixABCD.Jfail) :
+  (∃ m, AppendixD.NearestZero (AppendixABCD.jointReceiver P) m) ∧
+    ∃ S,
+      Monotone S ∧
+        (∀ᵐ (p : ℝ × ℝ) ∂P, S p.1 = p.2) ∧
+          AppendixABCD.receiver S = AppendixABCD.jointReceiver P ∧
+            AppendixD.Minimizes S (AppendixABCD.receiver S) ∧
+              (∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (S x)) ∧
+                ∀ (m : ℝ),
+                  AppendixD.NearestZero (AppendixABCD.jointReceiver P) m →
+                    MainPaper.Branches.CentralProfile S (AppendixABCD.jointReceiver P) m
+'MainPaper.Branches.joint_optimal_version' depends on axioms: [propext, Classical.choice, Quot.sound]

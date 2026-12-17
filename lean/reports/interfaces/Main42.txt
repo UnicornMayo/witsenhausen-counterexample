@@ -1,0 +1,80 @@
+structure MainPaper.Budget.Data {ι : Type} [Fintype ι] (l h : ι → ℝ → ℝ) : Prop
+number of parameters: 4
+fields:
+  MainPaper.Budget.Data.pos : ∀ (i : ι) (y : ℝ), 0 ≤ l i y
+  MainPaper.Budget.Data.int : ∀ (i : ι), MeasureTheory.Integrable (l i) MeasureTheory.volume
+  MainPaper.Budget.Data.sq : ∀ (i : ι), MeasureTheory.MemLp (h i) 2 (MainPaper.Budget.ν l)
+constructor:
+  MainPaper.Budget.Data.mk {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (pos : ∀ (i : ι) (y : ℝ), 0 ≤ l i y)
+    (int : ∀ (i : ι), MeasureTheory.Integrable (l i) MeasureTheory.volume)
+    (sq : ∀ (i : ι), MeasureTheory.MemLp (h i) 2 (MainPaper.Budget.ν l)) : MainPaper.Budget.Data l h
+def MainPaper.Budget.ν : {ι : Type} → [Fintype ι] → (ι → ℝ → ℝ) → MeasureTheory.Measure ℝ :=
+fun {ι} [Fintype ι] l => MeasureTheory.volume.withDensity fun y => ENNReal.ofReal (MainPaper.Budget.total l y)
+def MainPaper.Budget.total : {ι : Type} → [Fintype ι] → (ι → ℝ → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] l y => ∑ i, l i y
+def MainPaper.Budget.risk : {ι : Type} → (ι → ℝ → ℝ) → (ι → ℝ → ℝ) → ι → (ℝ → ℝ) → ℝ :=
+fun {ι} l h i g => ∫ (y : ℝ), MainPaper.Budget.err l h i g y
+def MainPaper.Budget.err : {ι : Type} → (ι → ℝ → ℝ) → (ι → ℝ → ℝ) → ι → (ℝ → ℝ) → ℝ → ℝ :=
+fun {ι} l h i g y => l i y * (g y - h i y) ^ 2
+def MainPaper.Budget.mean : {ι : Type} → [Fintype ι] → (ι → ℝ → ℝ) → (ι → ℝ → ℝ) → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] l h w y => (∑ i, w i * l i y * h i y) / ∑ i, w i * l i y
+def MainPaper.Budget.price : {ι : Type} → [Fintype ι] → (ι → ℝ → ℝ) → (ι → ℝ → ℝ) → (ι → ℝ) → ℝ :=
+fun {ι} [Fintype ι] l h w => ∫ (y : ℝ), MainPaper.Budget.charge l h w y
+def MainPaper.Budget.charge : {ι : Type} → [Fintype ι] → (ι → ℝ → ℝ) → (ι → ℝ → ℝ) → (ι → ℝ) → ℝ → ℝ :=
+fun {ι} [Fintype ι] l h w y => ∑ i, w i * MainPaper.Budget.err l h i (MainPaper.Budget.mean l h w) y
+def MainPaper.Budget.Feasible : {ι : Type} → (ι → ℝ → ℝ) → (ι → ℝ → ℝ) → (ι → ℝ) → Prop :=
+fun {ι} l h ξ =>
+  ∃ g,
+    Measurable g ∧
+      ∀ (i : ι),
+        MeasureTheory.Integrable (MainPaper.Budget.err l h i g) MeasureTheory.volume ∧
+          MainPaper.Budget.risk l h i g ≤ ξ i
+MainPaper.Budget.Data.minimum {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (d : MainPaper.Budget.Data l h) {w : ι → ℝ}
+  (hw : ∀ (i : ι), 0 ≤ w i) (y : ℝ) :
+  IsLeast (Set.range fun z => ∑ i, w i * (l i y * (z - h i y) ^ 2)) (MainPaper.Budget.charge l h w y)
+'MainPaper.Budget.Data.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.Data.charge_int {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (d : MainPaper.Budget.Data l h) {w : ι → ℝ}
+  (hw : ∀ (i : ι), 0 ≤ w i) : MeasureTheory.Integrable (MainPaper.Budget.charge l h w) MeasureTheory.volume
+'MainPaper.Budget.Data.charge_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.Data.price_min {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (d : MainPaper.Budget.Data l h) {w : ι → ℝ}
+  (hw : ∀ (i : ι), 0 ≤ w i) :
+  IsLeast
+    {t |
+      ∃ g,
+        Measurable g ∧
+          (∀ (i : ι), MeasureTheory.Integrable (MainPaper.Budget.err l h i g) MeasureTheory.volume) ∧
+            t = ∑ i, w i * MainPaper.Budget.risk l h i g}
+    (MainPaper.Budget.price l h w)
+'MainPaper.Budget.Data.price_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.Data.feasible_iff {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (d : MainPaper.Budget.Data l h) {ξ : ι → ℝ}
+  (hξ : ∀ (i : ι), 0 ≤ ξ i) :
+  MainPaper.Budget.Feasible l h ξ ↔
+    ∃ g, Measurable g ∧ ∀ (i : ι), ∫⁻ (y : ℝ), ENNReal.ofReal (MainPaper.Budget.err l h i g y) ≤ ENNReal.ofReal (ξ i)
+'MainPaper.Budget.Data.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.Data.budgets {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (d : MainPaper.Budget.Data l h) (ξ : ι → ℝ) :
+  MainPaper.Budget.Feasible l h ξ ↔
+    ∀ (w : ι → ℝ), (∀ (i : ι), 0 ≤ w i) → ∑ i, w i = 1 → MainPaper.Budget.price l h w ≤ ∑ i, w i * ξ i
+'MainPaper.Budget.Data.budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.project_binary {ι : Type} [Fintype ι] {l h : ι → ℝ → ℝ} (d : MainPaper.Budget.Data l h) {ξ : ι → ℝ}
+  (hξ : ∀ (i : ι), 0 ≤ ξ i) :
+  (∃ g, Measurable g ∧ ∀ (i : ι), ∫⁻ (y : ℝ), ENNReal.ofReal (MainPaper.Budget.err l h i g y) ≤ ENNReal.ofReal (ξ i)) ↔
+    ∀ (w : ι → ℝ), (∀ (i : ι), 0 ≤ w i) → ∑ i, w i = 1 → ∫ (y : ℝ), MainPaper.Budget.charge l h w y ≤ ∑ i, w i * ξ i
+'MainPaper.Budget.project_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+def MainPaper.Budget.Binary.harmonic : (Bool → ℝ → ℝ) → (Bool → ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun l h s t => ∫ (y : ℝ), s * l false y * (t * l true y) / (s * l false y + t * l true y) * (h false y - h true y) ^ 2
+def MainPaper.Budget.Binary.attainable : (Bool → ℝ → ℝ) → (Bool → ℝ → ℝ) → ℝ → Set ℝ :=
+fun l h r =>
+  {c |
+    ∃ g,
+      Measurable g ∧
+        (∀ (i : Bool), MeasureTheory.Integrable (MainPaper.Budget.err l h i g) MeasureTheory.volume) ∧
+          MainPaper.Budget.risk l h false g ≤ r ∧ c = MainPaper.Budget.risk l h true g}
+def MainPaper.Budget.Binary.dual : (Bool → ℝ → ℝ) → (Bool → ℝ → ℝ) → ℝ → Set ℝ :=
+fun l h r => {c | ∃ s, 0 ≤ s ∧ c = MainPaper.Budget.Binary.harmonic l h s 1 - s * r}
+MainPaper.Budget.Binary.harmonic_min {l h : Bool → ℝ → ℝ} {s t : ℝ} (d : MainPaper.Budget.Data l h) (hs : 0 ≤ s)
+  (ht : 0 ≤ t) : IsLeast (MainPaper.Budget.Binary.prices l h s t) (MainPaper.Budget.Binary.harmonic l h s t)
+'MainPaper.Budget.Binary.harmonic_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Budget.Binary.error_budget {l h : Bool → ℝ → ℝ} {r : ℝ} (d : MainPaper.Budget.Data l h) (hr : 0 ≤ r) :
+  IsLeast (MainPaper.Budget.Binary.attainable l h r) (sSup (MainPaper.Budget.Binary.dual l h r)) ∧
+    IsLUB (MainPaper.Budget.Binary.dual l h r) (sSup (MainPaper.Budget.Binary.dual l h r))
+'MainPaper.Budget.Binary.error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

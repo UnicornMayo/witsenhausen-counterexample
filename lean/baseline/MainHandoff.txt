@@ -1,0 +1,4 @@
+PASS main archive SHA-256 b29b10e5b4d52f788aeec0c7b15fd9e17ef870f53c50a35a8813e6a52b08f928
+PASS all 1531 entries in the extracted main manifest
+PASS 274 new and 1085 archived inputs match the extracted files byte for byte in both the delivery and the clean build
+PASS additional sources only. No input was edited or removed.

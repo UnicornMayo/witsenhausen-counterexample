@@ -1,0 +1,3 @@
+'MainPaper.Ordered.form_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainPaper.Ordered.form_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MainPaper.Ordered.form_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

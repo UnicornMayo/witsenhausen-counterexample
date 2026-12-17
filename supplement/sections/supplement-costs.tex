@@ -1,0 +1,1530 @@
+\section{Cost bounds along consecutive branches}\label{sup:costs}
+On each retained branch, the state interval and the actions chosen
+there form a group. Section~\ref{sup:means} bounds the spread of
+the actions about their mean. Replacing them by that mean can
+change the receiver's estimate at every observation. We bound the
+saving from refitting to the actual actions and use a linear
+predictor to bound the cost on each group. In the comparison with
+$J_0=0.16691$, we allow for a loss at each end of the retained
+interval (Section~\ref{sup:terminal}). Three consecutive pairs of
+groups recover part of this loss (Sections~\ref{sup:curvature}--\ref{sup:gain}).
+
+\subsection{Spacing of group means and the cost of refitting}\label{sup:refit}
+The risk estimates in Section~\ref{sup:coefficients} require a
+spacing of at least $5.80$ between mean actions. Work outward
+as in Corollary~\extref{cor:retained-spacing}. For successive
+groups on $[p,q]$ and $[q,q']$ with means $z,z'$ and masses
+$m,n$, the corollary asserts $d=z'-z>5.80$ and, for $z\ge10$,
+$d>6.10+0.15(\min(z,12)-10)$. Suppose one of these bounds fails
+for the first time at this pair. The proof of the corollary gives $d\in[4.90,6.40]$,
+$9.70\le q<20.80$, $1.90\le h=z'-q<3.61$, $z-p\ge2.30$
+and $q'-z'\ge2.16$. Stationarity under translation of the actions
+beyond $q$ gives
+\[
+ D=\frac{0.04}{n}\int_q^\infty(S(x)-x)\,dG(x)
+  =\frac1n\int\sqrt{p_-p_+}\,K(t)(g'-1)\,dt .
+\]
+Here $p_-,p_+$ are the observation densities from $X<q$ and $X>q$
+with their original masses. At observation $w$ put $t=\log(p_+/p_-)$
+and $K(t)=1/(2\cosh(t/2))$. The derivative $g'$ of the full
+fitted estimator is evaluated at $w$. We show that the lower bound on $D$
+from the overlap exceeds the upper bound from the Gaussian tail.
+
+\paragraph{Bounds on the mass ratio.}
+For $x>0$ put $\mu_+(x)=\E[X-x\mid X\ge x]$. The excess has density
+proportional to $e^{-xt/25-t^2/50}$ on $t\ge0$, so $\mu_+$ decreases
+by tilting and $\mu_+(x)\le25/x$ by comparison with the exponential
+density. Also $H_0(x):=0.93x+2.46\le25\gamma(x)/\bar G(x)=x+\mu_+(x)$,
+since $25\gamma/H_0-\bar G$ decreases to zero by
+$2.46^2<100(0.93)^2(0.07)$. With widths fixed, raising $q$
+tilts the density toward the inner group. Using $q-p\le8.20$
+and $q'-q\ge4$ at $q=20.80$ gives
+$m/n\le\bar G(12.60)/(\bar G(20.80)-\bar G(24.80))<e^6$.
+For the numerical estimates use the bounds after \eqref{eq:fixed-tests}.
+
+To bound $L=\log(m/n)$ from below, use $q-p\ge2.30+2.20-0.035>4.25$.
+Integrating the lower bound on the hazard rate from $q-v$ to $q$
+for $4.25\le v\le q-p$ gives
+\[
+ L\ge\log(\bar G(q-v)/\bar G(q)-1)
+ \ge M(q,v):=\log(e^{vH_0(q-v/2)/25}-1)\quad\text{and}\quad M_q>0.155 .
+\]
+Put $r=(q-14.79)_+\le6.01$. We claim that
+$L\ge\underline L(d)+0.155r$ with $\underline L(d)=1.39+2.275(d-5.80)_+$.
+For $d\le5.80$ use $M(9.70,4.25)>1.39$. For $d>5.80$ only the
+stronger spacing bound can fail, so $z\ge z_0=\max(10,12+(d-6.40)/0.15)$.
+Take $v=d-1.31\le q-p$ and $Q=z_0+d-3.61\le q$.
+As $d$ runs from $5.80$ to $6.40$, $M(Q,v)$ increases from above
+$1.97$ to above $2.755$ with derivative at most
+$(1+e^{-1.97})(H_0(14.79)+0.93(5.09)/0.15)/25<2.275$.
+Thus $M(Q,v)-\underline L(d)$ is smallest at $6.40$, where it
+is positive. Since $Q\le14.79$, increasing $Q$ to $q$ adds at least $0.155r$.
+
+\paragraph{Lower bound from the observations.}
+Put $u=w-z-d/2$. Write $m_-=m$ and $m_+=n$ for the masses of
+the two adjacent groups. Each density $p_\pm$ also includes the
+remaining states on its half-line. Let $U=S(X)-z$ for $X<q$ and $U=z'-S(X)$
+for $X>q$. Within each group $U$ is centered with
+$|U|\le A=0.375$ and variance at most $v=0.011$. The remaining
+actions satisfy $U\le-s$ and their mass is at most $Nm_\pm$,
+with $(s,N)=(4.88,1000)$ on the left and $(3.80,1)$ on the right
+by the jumps and stopping rule of Proposition~\extref{prop:retain}. Indeed $p\le17-2.30$ and
+$q-p>4.25$ give $m\ge\bar G(15.10)-\bar G(18.90)>0.001$,
+while $2\bar G(9.70+4)<\bar G(9.70)$ and the hazard rate increases.
+Integrating over the corresponding half-line gives
+\[
+ e^{-(u^2+v)/2}\le
+ \frac{p_\pm(w)}{m_\pm\phi(d/2)e^{\pm du/2}}
+ =\frac{1}{m_\pm}\int e^{dU/2-(u\pm U)^2/2}\,dG
+ \le 1+v\frac{e^{Ad/2}-1-Ad/2}{A^2}+Ne^{-sd/2}<1.09.
+\]
+Jensen's inequality on the adjacent group gives the lower bound.
+For the upper bound drop $-(u\pm U)^2/2$, expand the exponential
+on that group and use convexity in $d$ to check the endpoints.
+
+At $u=0$ these estimates give $|t+L|<0.1$. The difference $\Delta$
+between the estimates fitted on the two half-lines satisfies $dt/dw=\Delta\ge d-0.75$
+by Section~\extref{sec:means-cost}. Thus for $|t|\le4$ we have
+$|u|\le10.1/(d-0.75)<d/2$ and $|u|+d/2<5$. Put $\tau=(t+L)/d$.
+Both $p_\pm e^{\mp t/2}$ equal $\sqrt{p_-p_+}$, so taking the
+larger of their lower bounds gives
+\[
+ \frac{\sqrt{p_-p_+}}{\sqrt{mn}\phi(d/2)}
+ \ge e^{(d|u-\tau|-u^2-v)/2}\ge e^{-(\tau^2+v)/2}
+\]
+since $|u|+|\tau|<d$. The distances $d/2\pm u$ from the means
+lie in $[0,5]$ and sum to $d\le6.40$. Convexity in \exteqref{eq:posterior-shift}
+therefore gives $\Delta\ge d-J_{\mathrm{sh}}(5;A,v)-J_{\mathrm{sh}}(1.4;A,v)>d-0.19$
+since the remaining actions increase the separation.
+
+Since $g'\ge K(t)^2\Delta^2$, we can restrict the positive term
+in the observation integral to $|t|\le4$. Pair $t$ with $-t$
+to bound the factor $\cosh(tL/d^2)$ below by one, and use
+$e^{-t^2/(2d^2)}\ge1-t^2/(2d^2)$. For the negative term use
+$\sqrt{p_-p_+}\le1.09\sqrt{mn}\phi(d/2)$ on the whole line.
+By Section~\extref{sec:risk-coefficients},
+$\int K=\pi$, $\int K^3=\pi/8$, $\int t^2K^3=(\pi^2-8)\pi/8<4-\pi$.
+Since $\int_{|t|>4}K^3\le4e^{-6}/3$ this gives
+\[
+ D\ge F(d,L):=\phi(d/2)e^{L/2}\left[(d-0.19)^2e^{-v/2-L^2/(2d^2)}
+ \left(\frac\pi8-\frac{4-\pi}{2d^2}-\frac43e^{-6}\right)-1.09\pi\right].
+\]
+Where positive, $F$ is jointly log-concave. Indeed
+$2\log(d-0.19)-L^2/(2d^2)$ has negative definite Hessian since
+$L^2<2d^2$, the parenthesis is concave, and $\log(e^x-c)$ is
+increasing concave for $e^x>c>0$.
+
+\paragraph{Upper bound from the states.}
+On $[q,q']$ the mean input is $z'-\E[X\mid q\le X\le q']$.
+Put $j=2.16$ and $w=h+j$.
+For $X>q'$, testing the outer center $b$ gives
+$S-X\le\sqrt{(X-z'+0.035)^2+4.25}\le X-z'+0.86$.
+Since $q'\ge q+w$, replacing $q'$ by $q+w$ decreases the
+conditional mean of $X$ and increases the positive tail bound
+per unit group mass. Integrating on the two intervals gives
+\[
+ 25D\le h-\mu_+(q)+\frac{B}{\bar G(q)/\bar G(q+w)-1}
+ \le h+0.07q-2.46+\frac{B}{e^{wH_0(q+w/2)/25}-1}=:25U(q,h).
+\]
+Take $B=8.79+25/(q+5.77)$ since the numerator
+$h+2j+0.86+2\mu_+(q+w)-\mu_+(q)$ is at most
+$h+5.18+25/(q+w)$, increasing in $h$.
+The bound $U$ is separately convex since $H_0(q+w)^2>25(0.93)$
+and $B$ is decreasing and convex. Its four corners on
+$[9.70,14.79]\times[1.90,3.61]$ are below $0.0926$.
+For $q>14.79$ the fraction in $U$ decreases, so $U<0.0926+0.0028r$ throughout.
+
+To compare the bounds for $5.80\le d\le6.40$, minimize
+$\log F-0.20(L-\underline L(d))$ on $\underline L(d)\le L\le6$.
+Concavity reduces the check to the four vertices. At $d=5.80,6.40$
+the values of $F$ at $L=\underline L(d)$ exceed $0.0957,0.09284$,
+respectively, and at $L=6$ exceed $0.41,0.28$. Hence
+\[
+ F>0.0928e^{0.20(L-\underline L(d))}
+ \ge0.0928(1+0.20(0.155)r)>0.0926+0.0028r>U .
+\]
+At $d=4.90$, $F>0.17>U$ for $L=1.39,6$ and hence between them.
+Interpolating in $d$ at fixed $L$ gives $F>U$ also for $4.90\le d\le5.80$,
+contradicting $F\le D\le U$ in every case. This proves the spacing bounds.
+
+\paragraph{The cost of refitting.}
+\leavevmode\pdfbookmark[3]{Cross and diagonal terms for refitting}{sFiveRefit}%
+For Lemma~\extref{lem:refit}, translate the two means to $0,d$
+with $5.80\le d\le8.5$. If both groups use their means, the
+observation density is $p(x)=m\phi(x)+n\phi(d-x)$.
+Put $r=n\phi(d-x)/p$, $s=1-r$. Restoring the actual actions
+changes $p$ by a relative amount whose expansion starts at degree
+two because the displacements are centered. Through degree four it equals
+$s\nu_1f(x)+r\nu_2g(d-x)$, where $\nu_i$ are the action variances.
+With $b_j=H_j/j!$ for the Hermite polynomials $H_j$, each
+polynomial has the form $b_2+t b_3+v b_4$
+with $(t,v)$ in the triangle of vertices $(\pm\tau,\tau^2),(0,-\tau^2)$,
+$\tau=0.267$. We bound the squared derivative norm in $L^2(p)$ in
+terms of $R=m\nu_1^2+n\nu_2^2$ and $h=(d-7.34)_+$.
+
+By polarization, the inner product in $L^2(p)$ of
+$(sf)'/\sqrt m$ and $(rg)'/\sqrt n$ averages
+$\frac{\pi}{2d}\sqrt{\phi(x)\phi(d-x)}C$ against the probability
+density $d\sqrt{rs}/\pi$, where $C=f\mathcal A g+g\mathcal A f$.
+Here $\mathcal A f=df'-f''-(1+x(d-x))f/2$ in the coordinate of $f$.
+Since $\nu_i\ge0$, bilinearity reduces the upper bound to vertex pairs.
+Put $u=x-d/2$, $C=\sum_{i+j\le10}c_{ij}(d-5.8)^iu^j/i!$.
+At the six unordered pairs, collecting powers gives for every $i$
+\[
+ \left(c_{i,2j}+\tfrac12(|c_{i,2j-1}|+|c_{i,2j+1}|)\right)_{j=0}^5
+ \le (5,55,2,1,0.03,0.001)
+\]
+with missing coefficients zero. Interchanging the vertices reflects $u$.
+Use $2|u|\le1+u^2$ and put $E_n(t)=\sum_{j=0}^nt^j/j!$.
+The last vector gives a polynomial in $u^2$ bounded by $52 E_5(u^2/2)$,
+since $(55-26)^2<4(52-5)(52/8-2)$ and higher powers compare directly.
+Thus $C\le52e^{d-5.8+u^2/2}$ and the inner product is at most
+$F_{\times}(d)=52\sqrt{\pi/8}\,e^{d-5.8-d^2/8}/d$.
+Since $-(\log F_{\times})'=d/4+1/d-1>1/2$ and $(\log F_{\times})''>-1/4$,
+$F_{\times}$ is decreasing and convex with $F_{\times}(5.8)<0.084$, $F_{\times}(7.34)<0.025$.
+
+For the first diagonal term put $e_f=\int\phi(f')^2$.
+Integrating $\phi f\mathcal A f=J_d'$ by parts gives
+\[
+ \|(sf)'\|_p^2/m=e_f+\int r'J_d\quad\text{where}\quad
+ J_d=\phi((d-x)f^2/2-ff')-\int_x^\infty\phi(f')^2 .
+\]
+Write $(f')^2=e_f+xQ-Q'$ and $(x-1)^{16}=\mu+xW-W'$ by descending
+powers (the constants are Gaussian means). Integration from $x$ to
+infinity gives $\bar\Phi/\phi\ge-W/\mu$ and
+$e_f+J_d=e_f\Phi+\phi H\le e_f+\phi(H+e_fW/\mu)$, $H=(d-x)f^2/2-ff'-Q$.
+At $(d,V)=(5.8,1.119),(7.34,1.178)$ we have $e_f<V$ at each vertex and
+\[
+ P(x):=(V-e_f)E_8(x^2/2)-0.4(H+e_fW/\mu)>0 .
+\]
+Indeed, for $s=-2.30,2.65$ write $P(st)=\sum_{j=0}^{16}\binom{16}j a_jt^j$.
+For $(b_j)=(a_j)$ and its reversal direct expansion gives
+$\sum_{j=0}^i\binom ij b_j>0.004$ for $0\le i\le16$. These sums
+times $\binom{16}i$ are the coefficients after $t=y/(1+y)$ and
+clearing $(1+y)^{16}$ for the polynomial and its reciprocal.
+The substitution covers $0\le t<1$ and reversal covers $t>1$,
+with positivity at $1$ from the leading coefficient after clearing.
+Thus $\phi E_8(x^2/2)<0.4$ gives $e_f+J_d\le V$ on the real line.
+
+Since $J_d(x)$ is affine in $d$, interpolate at fixed $x$ up to $7.34$.
+For larger $d$ use $\partial_dJ_d=\phi f^2/2<0.14$.
+For $|t|\le\tau$ and $|v|\le\tau^2$, Cauchy--Schwarz gives
+$f^2\le M_2=\tfrac{59}{48}[b_2^2+6(\tau b_3)^2+16(\tau^2 b_4)^2]$.
+By coefficients $0.7E_4(x^2/2)-M_2\ge0.8x^2-0.14x^4+0.0016x^8$,
+which is nonnegative by the arithmetic--geometric mean inequality.
+Averaging against the density $r'$ and using convexity in $f$
+gives the diagonal bound for all mass ratios. Reflect for the
+other group. The chord of $F_{\times}$ up to $7.34$ gives
+$1.119+0.084=1.178+0.025=1.203$ after adding the diagonal bound.
+Above $7.34$ use monotonicity. Thus $2uv\le u^2+v^2$ bounds the
+squared norm through degree four by $BR$, $B=1.203+0.14h$.
+By \exteqref{eq:posterior-derivative},
+the squared derivative norm for the tail alone is at most $R$ times
+the sum of
+$0.071^2(0.38)^{2j-8}(j+d^2/4)/j!$ over $j\ge5$.
+The ratio of successive terms is below $0.03$, so we may take
+$\omega^2=0.071^2(0.38)^2(5+d^2/4)/(120\cdot0.97)
+\le0.0108^2+0.00003h$. Hence
+$(\sqrt B+\omega)^2\le1.01B+101\omega^2\le0.9945(1.234+0.15h)$.
+By the triangle inequality and the lower bound $0.9945$ on the
+density ratio, refitting saves at most $(1.234+0.15h)R$.
+
+\subsection{Risk coefficients of a Gaussian pair}\label{sup:coefficients}
+Keep the two means at $0,d$ and put $L=\log(m/n)$.
+At displacement $t$ from the first mean, Section~\extref{sec:risk-coefficients}
+gives $e_{dr}(t)-t^2=C\E_1 f(t)$ for the estimator $dr$.
+Here $\E_1$ averages over Gaussian components. For a component
+with parameter $0\le B\le1$, put $a_d=d/2$, $v=BL/d$,
+$x=a_d+v$, $y=a_d-v$ and $c=2-B$. Then $f(t)=(y-ct)e^{xt-Bt^2/2}$
+and $C=d\int\phi r\le\pi\phi(a_d)e^{-L/2}$. Write $F_j=f^{(j)}(0)/j!$.
+We bound the fourth-order error $\beta_4$ twice, first to complete
+a square and then to control the total error after weighting by
+group mass. The two ranges below follow from \eqref{eq:physical-odds}.
+\[
+\begin{array}{c|c|cccc}
+ d & |L|\le & a_0 & w & \kappa_0 & b\\\midrule
+ {[5.80,6.40]}&4.5&2.9&0.78&0.85&0.008\\
+ {[6.40,8.26]}&6.75&3.2&1.055&0.33&0.00125
+\end{array}
+\]
+Then $2.12\le x,y\le5$, $|v|\le w$ and $P=xy\ge7.8$.
+In particular $6F_3=(P-6)x^2+3B(x^2-P+2)-3B^2>0$
+by concavity and the endpoint values in $B$ at fixed $x,y$.
+
+\paragraph{Two bounds on the remainder.}
+For $|t|\le0.39$ we will show
+$Q(t):=f(t)-\sum_{j=0}^3 F_jt^j+Rt^4\ge0$ for either choice
+\[
+ R_1=\frac{D+0.03/C}{0.855},\quad
+ R_2=\kappa_0[1+a_0(a_d-a_0)][1+(a_0v)^2/2+(a_0v)^4/24],
+\]
+where $D=F_2-0.936F_3-0.468B^2$. The last term makes $D$
+affine in $B$ at fixed $x,y$. Once $R_i\ge0$ and $Q\ge0$,
+averaging gives $\beta_4\le C\E_1 R_i$. For $R_1$ this yields
+$\alpha-0.936|\beta|-0.855\beta_4\ge-0.03$ since
+$\alpha=C\E_1F_2$ and $\beta=C\E_1F_3>0$.
+For $R_2$ we get $CR_2\le b(1+e^{-L})=\Gamma$ since
+$1+a_0(a_d-a_0)\le\phi(a_0)/\phi(a_d)$,
+$\cosh(L/2)\ge\cosh(a_0v)$ and $\kappa_0\pi\phi(a_0)<2b$.
+
+Only $R_1$ requires a sign check. Expanding gives
+\[
+ D/x=1+(0.5-0.156x)(P-6)
+ +B[0.5-0.936/x+(1/x-0.936)v] .
+\]
+For $L\le0$ the bracket is positive and $x\le a_d$. Thus $D\ge0$
+through $a_d=3.9$. Thereafter
+$-D\le a_d[(0.156a_d-0.5)(a_d^2-6)-1]\le11(a_d-3.9)$
+by convexity and the endpoints. Hence
+$-CD\le11\pi\phi(3.9)e^{3.375}/(3.9e)<0.03$.
+For $L\ge0$ the bracket is at least $-0.74v$ and
+$C\le\pi\phi(a_d)e^{-a_d v}$. Thus $D/x\ge0.57-1.83v$
+up to $a_d=3.6$ and $D/x\ge-0.60-2.47v$ thereafter.
+Multiplying the negative parts by $5\pi\phi(a_d)e^{-a_d v}$ and
+maximizing in $v$ gives $-CD<0.03$ in both ranges. Thus $R_1>0$.
+
+\paragraph{Reduction to $B=0,1$ and $t=0.39$.}
+Both choices of $R$ are affine in $B$ at fixed $x,y,C$, and
+$Q$ is concave in $B$ since
+\[
+ \partial_B^2 Q=t^4 e^{xt-Bt^2/2}
+ \left[\frac{y-ct}{4}-\frac{1-e^{-xt+Bt^2/2}}t\right]\le0 .
+\]
+The quotient is at least $x$ for $t<0$ and exceeds
+$1.3$ for $t>0$ by $x-Bt/2\ge1.925$. Hence take $B=0,1$.
+Differentiation gives $(y-ct)f(Q/f)'=t^3 T(t)$, where
+\[
+ T(t)=R[(y-ct)(4-xt+Bt^2)+ct]+4yF_4
+       -ct(xF_3-BF_2)-Bt(y-ct)F_3 .
+\]
+The function $T$ decreases for $B=0$. At $B=1$,
+$T'\le-5R+F_2-5F_3$ since $3+P-0.78d>5$.
+Here $F_2-5F_3=((P-2)x-y)/2-5((P-3)x^2-3P+3)/6$
+with $y=P/x$ is decreasing in $P,x$ separately, hence below $4.2$ and negative
+for $x\ge2.4$. For $x<2.4$ both $R_i$ exceed $0.84$ since
+$D\ge x$ and $|v|>0.8$ in the upper range. It therefore suffices to check $T(0.39)>0$, for then
+$(Q/f)'$ has the sign of $t$ and $Q/f$ is smallest at zero,
+where it vanishes.
+
+For $R_1$ use $0.03/C>0.125$ and expand $T(0.39)$
+with this lower value at $x=2.12+3u$, $y=2.12+r$.
+For $B=0,1$ comparison of coefficients gives the lower bound
+$0.09+9r+u(3.6-19u+2.35u^2+54u^3)$.
+The parenthesis is positive and increasing from $u=0.425$.
+For $0\le u<0.425$ use $r\ge7.8/3.395-2.12$ and $54u^4-19u^2\ge-19^2/216$.
+
+For $R_2$ expand $T(0.39)$ in $a_d-a_0$. Each coefficient
+$p(v)$ has degree at most six. On $[0,w]$ take $r=1/3$ and on $[-w,0]$
+take $r=2.65-a_0$. At each endpoint $s$ direct expansion gives
+$b_j=\sum_{i=0}^j p^{(i)}(r)(s-r)^i/i!>0.16$ for $0\le j\le\deg p$.
+Thus $p(r+u(s-r))=(1-u)\sum_{j<n}b_ju^j+b_nu^n>0$ for
+$0\le u\le1$, $n=\deg p$. This proves both risk bounds.
+
+\subsection{Reference groups and the linear predictor}\label{sup:nominal}
+For each mean action $z$ use the reference interval
+$I_z=[\ell(z),r(z)]$ of Section~\extref{sec:terminal-cost}, with
+$r(z)=z+R(z)$, $\ell(z)=-r(-z)$ and $R(z)=2.244+\sqrt{1+((z+6.8)/21.2)^2}$.
+Then $R''>0$ and $|R'|\le\kappa_R=1/21.2$. Write $M(z),b(z)$ for
+the mass and conditional mean of $X$ on $I_z$. The next
+reference interval starts at $r(z)$, so its mean action $N(z)$
+satisfies $\ell(N(z))=r(z)$. Write $\Delta(z)=N(z)-z$. We bound the
+slope of the predictor $\widetilde v=\kappa_v(x-b(z))$ and the
+change in its second moment when the endpoints move.
+
+On a side with a neighbor at spacing $d$, choose $\ell_i=0.40$ as the
+coefficient of the completed square. To cover the saving from refitting
+in Section~\ref{sup:refit}, take $\eta=0.74+0.05(d-6.59)^2$ for
+the squared variance.
+Then $\eta\ge1.234+0.15(d-7.34)_+-0.494$ since
+$0.05(d-6.59)^2-0.15(d-7.34)=0.05(d-8.09)^2$.
+For an absent neighbor and for $\widehat w_z$ use $\ell_i=0.25$
+and $(A,\alpha,\beta,\beta_4,\eta)$ equal to $(0,0,0,0,0.5)$ and
+$(\widehat A,\widehat\alpha,\widehat\beta,0,0.82)$, respectively.
+
+All interval moments below are differences of tail integrals.
+Put $\mathcal G_j(q;b)=\int_q^\infty(x-b)^j\,dG$ and
+$\mathcal G_j(q)=\mathcal G_j(q;q)$. At fixed $q,b$ we have
+$\mathcal G_0=\bar G(q)$ and, by integration by parts,
+$\mathcal G_j=25(q-b)^{j-1}\gamma(q)-b\mathcal G_{j-1}+25(j-1)\mathcal G_{j-2}$, omitting
+the last term for $j=1$. For $0\le q\le10$ integrate the Taylor bounds of orders $12,13$
+for $e^{-x^2/50}$ from $0$ to $q$. For $q>10$ take $b=q$ and use
+$r_j=\mathcal G_{j+1}(q)/\mathcal G_j(q)=25(j+1)/(q+r_{j+1})$,
+$\bar G(q)/\gamma(q)=25/(q+r_0)$. The ratios $r_j$ increase by
+Cauchy--Schwarz, so $r_j/(j+1)$ decreases. At $j=12$ solve
+the two quadratic inequalities obtained by substituting
+$r_j\le r_{j+1}\le(j+2)r_j/(j+1)$, then work back to $r_0$.
+For exponentials use the Taylor bounds after \eqref{eq:fixed-tests}.
+\begin{enumerate}
+\item \emph{Mass ratio of adjacent reference groups.}
+Write $W(z)=|I_z|$. Reflect if necessary so that
+$q=r(z)=\ell(z')\ge0$, where $z'=N(z)$. Then $z'\ge|z|$,
+so $W(z')\ge W(z)$ by evenness and convexity.
+For the three successors used at the last switch, $N(26)<34$, $N(34)<43$, $N(43)<53$.
+On $[-3.30,43]$ we have $6.488\le d=\Delta(z)<10$ by
+$R\ge3.244$ and convexity of $\Delta$.
+
+We claim $0.19q\le L:=\log(M(z)/M(z'))\le W(z)q/25$.
+First give both intervals width $W=W(z)$. Let $\E_{\pm q}$
+denote expectation on $[0,W]$ with density proportional to
+$e^{-(t\pm q)^2/50}$. The log mass ratio vanishes at $q=0$
+and has derivative $(\E_q t+\E_{-q}t)/25$. This increases from
+above $0.225$ (integrate at $W=6.488$) to $W/25$, since its
+derivative is $(\Var_{-q}t-\Var_q t)/625\ge0$ by
+Lemma~\extref{lem:tilted-tail}. Restoring the extra width lowers
+the log ratio by at most $\log(W(z')/W(z))\le2(z'+z)/(21.2W)<0.03q$
+for $q>0$, since $|R'|\le1/21.2$ and $z'+z\le2q$ by $d<13.6$.
+
+From $W(z)\le(1+1/21.2)d$ we have $|L|/d\le(1+1/21.2)q/25$.
+For $z\le26$ take $q<30.1$ and above $26$ take $q<48$, $d>7.9$.
+Thus $xy>8.8$, $1.9<x,y<7.1$ for the mixture parameters of
+Section~\extref{sec:risk-coefficients} in either orientation.
+Hence $2F_2=(xy-4)x+(2x-y)B>0$, so all reference denominators are positive.
+
+\item \emph{Slope of the linear predictor.}
+Reflect to $0\le z\le26$. Since $\kappa_v=0.04/D$, it suffices to
+show $D=1.04+\widehat\alpha(z)+\widehat\alpha(-z)>1.1112$.
+In each orientation put $a_d=d/2$ and $u=-L$. Jensen's inequality
+under $K/\pi$ gives $C\ge\pi\phi(a_d)e^{u/2-(u^2+\pi^2)/(2d^2)}$.
+To bound $\widehat\alpha=C\E_1 F_2$ from below, set
+$E(u)=e^{u/2-u^2/(2\cdot6.48^2)}$ and
+\[
+ A_*(d)=\tfrac12\pi\phi(a_d)e^{-5.1/6.48^2}a_d(a_d^2-4),\quad
+ P(u)=(1-2u/6.48^2)\left(1-\frac{u^2}{6.48^2(3.24^2-4)}\right).
+\]
+For $0\le u\le7$, $a_d-u/d\le x\le a_d$ and $2x\ge y$ since $d^2>42$.
+Thus the first term of $2F_2$ gives $\widehat\alpha\ge A_*(d)E(u)P(u)$.
+The product $EP$ is log-concave and increasing by its derivative at $7$.
+For $6\le z\le26$ the incoming side alone suffices. There
+$0.18(z-3.30)\le0.19\ell(z)\le u\le7$ by concavity of $\ell$,
+the endpoints and $W(26)<7.68$.
+Substitute $0.18(z-3.30)$ for $u$. Since $A_*$ is decreasing and log-concave
+and $\Delta(-z)$ convex, the endpoints $6,26$ with $d\le6.54,7.40$
+give $\widehat\alpha>0.0712$.
+
+For $0\le z\le6$ we use both sides. Convexity gives
+$\Delta(-z)\le6.54$, $\Delta(z)\le6.70$,
+and $W(z)<6.66$, $r(6)<9.42$, $\ell(6)<2.76$ give $-2.52\le u\le0.75$.
+If $u\le0$, $(xy-4)x$ increases from $a_d(a_d^2-4)$ on
+$a_d\le x\le a_d+0.39$. For either sign the second term adds at least
+$0.09A_*E$ since $0.8(1-3\cdot0.75/(6.48\cdot3.24))/(3.35^2-4)>0.09$
+and $\E_1B>0.8$. Thus
+$\widehat\alpha\ge1.09A_*(d)E(\min(u,0))$.
+If both values of $u$ are nonpositive their sum is at least $-W(z)^2/25>-1.78$.
+By the arithmetic--geometric mean inequality the coefficients sum to at least
+$2.18\sqrt{A_*(6.54)A_*(6.70)E(-1.78)}>0.073$.
+Otherwise use $1.09[A_*(6.54)+A_*(6.70)E(-2.52)]>0.073$.
+Thus $\kappa_v<0.036$.
+
+\item \emph{Conditional mean and variance.}
+We next bound the offset $d_b=z-b(z)$ for $0\le z\le26$.
+Write $w=W(z)/2$ and $z(1+\rho)$ for the half-width and midpoint
+of $I_z$. Put $\zeta=z^2/25$, $q=w^2/25$. Adding and subtracting
+the squared radius formulas with $m=w-2.244$, $h=6.8$ gives
+$\rho=h\kappa_R^2/m$ and $m^2=1+h^2\kappa_R^2+(\kappa_R^2-\rho^2)z^2$.
+Thus $3.294<w<3.84$, $0.009<\rho<0.015$ and
+$0.434+0.005\zeta\le q\le0.435+0.007\zeta$, using
+$q-q(0)=\zeta(\kappa_R^2-\rho^2)(1+4.488/(m+m(0)))$
+and $\kappa_R^2-\rho^2\ge\kappa_R^2/(1+h^2\kappa_R^2)$.
+Lemma~\extref{lem:tilted-tail} gives
+$\mathcal V:=\Var(X\mid I_z)\le4.56$.
+
+Set $\xi=(z(1+\rho)-x)/w$ on $I_z$. Let $\E_j$ denote expectation
+on $[-1,1]$ under the weight $(1-\xi^2)^j e^{t\xi-q\xi^2/2}$,
+$t=wz(1+\rho)/25$. Write $A_j=\E_j\xi$ and $A_j^0$ for the same
+mean with $q=0$. Then $d_b=wA_0-\rho z$ and $A_j\le A_j^0$ since
+$|\xi|\tanh(t|\xi|)$ increases with $|\xi|$.
+With $T=t^2=(1+\rho)^2q\zeta<16.5$, we have
+$d_b\le3.84(\coth(4.1)-1/4.1)<2.91$ from $A_0^0=\coth t-1/t$.
+Integrate the derivatives of the products of the weight with
+$1-\xi^2$ and $\xi(1-\xi^2)$ to obtain
+\begin{equation}\label{eq:tilted-recurrence}
+A_j=\frac{t-qA_{j+1}}{2j+3+tA_{j+1}-q\E_{j+1}\xi^2}.
+\end{equation}
+At $q=0$ iteration from $0\le A_j^0\le t/(2j+3)$ gives
+$1/(5+T/7)\le A_1^0/t\le1/(5+T/9)$. In \eqref{eq:tilted-recurrence}
+use $A_1\le A_1^0$ for the lower bound and $A_0\le A_0^0$ for the
+upper. Thus for $q<0.59$, with limits at zero,
+\[
+ \frac{4.41+T/9}{15+4T/3}\le A_0/t\le
+ \frac1{3+T/(5+T/7)} .
+\]
+Hence $0.08z\le d_b\le0.14z$ by the affine comparisons
+$4.41q-1.425>1.031\zeta(0.0361)$ and
+$1.015q<0.149(3+0.434\zeta/(5+16.5/7))$, using
+$q(0.095\cdot4/3-q/9)\le0.0361$ for the first.
+
+Return to $u=\E_{I_z}\widetilde v^2$ and the bound $v=0.0107$
+on the action variance from Section~\ref{sup:means}. We have $|\widetilde v|\le0.036(4.81+2.91)<0.278$
+and $u=\kappa_v^2\mathcal V<0.00591<v$. With $r=0.375$, $h=0.278$,
+Section~\extref{sec:risk-coefficients} allows $\ell_i=0.40$ since
+$r+2h<0.936$, $2(r+h)^2<0.855$, $\eta<0.88$ and
+$0.52-0.03-0.88(0.01182+8v)>0.40$. For an absent neighbor
+$0.52-0.5(0.01182+8v)>0.25$.
+
+\item \emph{Effect of moving the endpoints.}
+Since $\widetilde v^2-u$ integrates to zero on $I_z$, only the
+two intervals between actual and reference endpoints contribute
+to the error in \exteqref{eq:site-mismatch}. On each put
+$F=\sup|\widetilde v^2-u|$, $p_*=\sup\gamma$, and let $m$ be
+the actual group mass. By \exteqref{eq:initial-intervals} and
+Cauchy--Schwarz it suffices to show $F^2p_*/m<0.00033$ on both,
+since $\sum_i\eta_i\le1.76$ and $8(1.76)(0.00033)<0.005$.
+
+Put $s=1.90$, $t=4.81$, $s_0=3.60$. Integrating over $[z-s,z+s]$
+gives $m\ge2s\gamma(z)e^{-s^2/50}$ by symmetry. For the right endpoint,
+the left endpoint moving inward and the left endpoint moving outward, take
+$(A,B,c)=(t,0.14,-s),(s_0,-0.08,s_0),(t,-0.08,s)$. Then
+\[
+ F\le \kappa_v^2\max\{4.56,(A+Bz)^2\},\quad
+ 2sp_*/m\le e^{cz/25}.
+\]
+Indeed $3.2<R(\pm z)<4.10$ and $R(-z)<s_0$. When the left endpoint moves outward,
+$[x,x+2s]$ lies in the group for each $x\le z-s$ there, with
+$\gamma(x+v)\ge\gamma(x)e^{-zv/25}$, so Jensen applies.
+The maximum of $0.036^4(A+Bz)^4e^{cz/25}/(2s)$ occurs at
+$-100/c-A/B$ projected onto $[0,26]$ and is below $0.00033$.
+Only for an inward move of the left endpoint can $4.56$ dominate.
+Then $z>s_0$ and the density bound retains the factor
+$e^{(s^2-s_0^2)/50}$, giving
+$0.036^4\cdot4.56^2 e^{26s_0/25+(s^2-s_0^2)/50}/(2s)<0.00033$.
+\end{enumerate}
+
+\subsection{The last switch and the discarded half-line}\label{sup:terminal}
+Fix the last mean action $z$. Write $Q=z+r$ for the last switch
+and $q=z+R(z)$ for its reference location. To prove
+$J(r):=U(r)+I(r)\ge-1.46\times10^{-6}$ in \exteqref{eq:bellman-terminal},
+we combine the last group's contribution $U$ with a lower bound
+$I$ on the cost beyond $Q$, allowing for a correction at the
+preceding switch. We estimate $J$ at $Q=q$, then bound the loss
+as $Q$ moves.
+Measure $x=X-z$ and $t=S(X)-z$ outward from $z$, with
+$dG_z(x)=\gamma(z+x)\,dx$. For the last group $[z-c,Q]$,
+Proposition~\extref{prop:retain} and Corollary~\extref{cor:retained-spacing}
+give $7.30\le z\le26$, $2.16\le r\le4.81$ and $c\ge d/2-0.60\ge2.30$
+for incoming spacing $d$. Beyond $Q$, $t\ge3.80$ almost surely.
+
+\paragraph{An affine lower bound on the overlap.}
+\leavevmode\pdfbookmark[3]{Affine bound and mass conditions}{sFiveAffine}%
+Corollary~\extref{cor:stop} requires overlap per unit mass at least
+$p+A(h-t)$, $A=\alpha_{\mathrm{stop}}$. Write $L(h)$ for the required
+log ratio. We lower the target height $H$ only if the group has
+insufficient mass. For $z<17$, \exteqref{eq:failed-step} already
+bounds the cost when the risk is below $0.17$.
+For the remaining actions take $(p,A)=(0.17,0.38)$, $\beta=0.277+0.0008z$,
+$H=5.145+0.052z+\beta r$, $w=0.08(H-0.03-x)_+$,
+$A\lambda=\int_r^\infty w\,dG_z$ and $L(h)=3.760+3.215(h-6.55)+0.55(h-6.55)^2$
+on $[5.95,7.45]$.
+For $z\ge17$ we must cover every discarded action. Take
+$(p,A)=(0,0.21)$, $H=7.695+0.23(r-3.50)$,
+$T=H-A/0.16$, $w=A\ind_{\{x<T\}}$, $\lambda=\bar G(Q)$ and
+$L(h)=4.90+(h-7.70)/0.27$ on $3.20\le L(h)\le6.10$.
+In each case $H$ lies in the stated interval of heights.
+Write $h_0$ for its lower endpoint. Then $0\le w\le A$ on $x\ge r$ and $\int_r^\infty w\,dG_z\le A\lambda$.
+
+\paragraph{The mass needed at each height.}
+In \exteqref{eq:mass-stop} take $\nu_0/2=0.0055$ and
+$m(c)=\bar G(z-c)-\bar G(Q)$. We check that the actual mass
+$m(c)$ suffices for $h_0$ and that the mass $M=m(3.18)$ suffices
+for $H$. If $m(c)<M$, the preceding switch must account for
+the cost of lowering the height.
+For $z\ge17$, $m(c)/\lambda$ increases in $c,r,z$ by inclusion and
+Gaussian tilt. For $z<17$ put $w_0=H-0.03-r$, $H_z=\partial_z H$. Then
+\[
+ A\lambda=0.08w_0^2\gamma(Q)\int_0^1(1-u)e^{-Qw_0u/25-w_0^2u^2/50}\,du .
+\]
+Since $w(r+t)\gamma(Q+t)$ decreases in $r$ for $t\ge0$, so does $\lambda$.
+Translating both integrals gives $25\partial_z\log(m(c)/\lambda)
+\ge(r+c)/2-50H_z/w_0>0$ since the unweighted Gaussian means on
+$[z-c,Q]$ and $[Q,Q+w_0]$ lie below their midpoints.
+At $(c,r)=(2.30,2.16)$, $(\log(m(c)/\lambda),\log(M/\lambda))$
+exceeds $(2.252,2.558)$ at $z=7.30$ and $(3.2055,3.74)$ at $z=17$.
+Thus $\log(m(c)/\lambda)>L(h_0)+0.0055$ in each range, and
+$A\lambda/(\inf L'\sqrt{M m(c)})$ is below $0.014$ and $0.0018$,
+respectively. Consequently \exteqref{eq:ray-credit} assigns at most
+$0.014[M-m(c)]_+$ to the preceding switch.
+
+To prove $F=\log(M/\lambda)-L(H)-0.0055\ge0$, we use a chord bound
+that also applies to $J$.
+If $f''\le C$ on an interval of length $w_1$ with endpoint values
+$A_1,A_2>0$, convexity of $Cx^2/2-f(x)$ gives
+$f\ge(1-t)A_1+tA_2-Cw_1^2t(1-t)/2$ at fractional distance $t$.
+This is positive if $\sqrt{A_1}+\sqrt{A_2}>w_1\sqrt{C/2}$.
+For $z\ge17$ it suffices to test $z=17$ since $H$ is independent
+of $z$ and $M/\lambda$ increases. Both endpoint values in $r$
+exceed $0.036$ and $F_{rr}\le1/25$ by log concavity of $M$ and
+$(\log\bar G)''\ge-1/25$. Thus $F>0$ since $2.65^2/200<0.036$.
+
+For $z<17$, including $17$ only for interpolation,
+\[
+ F_{rr}\le 1/25+2(1-\beta)^2/w_0^2-1.1\beta^2,\quad
+ F_{zz}\le (r+3.18)^2/7500+2H_z^2/w_0^2+(2H_z+H_z^2)/75-1.1H_z^2 .
+\]
+Use log concavity of $M$ in $r$ and Lemma~\extref{lem:tilted-tail}
+in $z$. For the integral in $\lambda$, the second log derivative
+dominates the mean second derivative of the exponent, which is
+nonnegative in $r$. In $z$ use $\E u^2\le\E u\le1/3$ since the exponential decreases in $u$.
+Both bounds peak at $z=7.30$. There the second is convex in $r$,
+below the chord $C(r)$ joining $0.0025,0.0082$ at $2.16,4.81$.
+At $(z,b)=(7.30,2),(11.70,4),(17,4)$ the four values of
+$F-bC$ at $r=2.16,3.30,4,4.81$ exceed
+$0.017,0.008,0.007,0.048$, respectively, in each case. The upper
+bound on $F_{rr}$ is below $0.058,0.102,0.199$ on the successive
+intervals. Since $C(r)$ is affine, interpolation in $r$ gives
+$F>bC(r)$ at each of the three values of $z$. Interpolating in
+$z$ now gives $F>0$ since $\sqrt2+2>4.40/\sqrt2$ and
+$2+2>5.30/\sqrt2$.
+
+\paragraph{Overlap with a single discarded action.}
+Take the largest $h\in[h_0,H]$ with $L(h)+0.0055\le\log(m(c)/\lambda)$.
+It suffices to consider $\ell=p+A(h-t)>0$, so $t<8.03$ and
+$0.375t/2<L(h)<7.14$. In Lemma~\extref{lem:binary-end} take
+$R=0.375$, $\nu\le0.0107$ and $\Phi(t/2)\ge\Phi(1.90)>0.96$.
+To retain the factor $0.979^2$ multiplying $f(t,L)$, it suffices that
+\[
+ 0.0107 e^{0.0107/2}\left[\frac R2+
+ \frac{e^{R(t/2+L/t)}-0.96}R\right]<0.021t .
+\]
+By convexity in $t$ and monotonicity in $L$, check the endpoints of $[3.8,4.6]$ at $L=5$ and $[4.6,8.03]$ at $L=7.14$.
+For $t\le4.6$ and $L(h)>5$, take $L=5$ in the lemma.
+Then $0.979^2 f(t,5)>2>\ell$ by log concavity and Jensen's inequality
+at both endpoints, using $\int u^2K/\pi=\pi^2<32/\pi$.
+
+For \exteqref{eq:binary-support} it remains to show $0.979^2f(t,L(h))\ge\ell$.
+For $z<17$ interpolate $L(h)-0.020$ at $h=5.95+0.375j$, $0\le j\le4$.
+This underestimates $L(h)$ since $0.55(0.375)^2/4<0.020$.
+For $z\ge17$ use the two endpoints of the affine $L$.
+Holding $h-t$ fixed keeps $\ell$ constant, so monotonicity in $L$
+and joint log concavity of $f$ reduce the comparison to these seven
+heights. The largest step in $h$ is $0.375$ or $0.27(6.10-3.20)$,
+so $t\ge3.80$ becomes $t\ge\tau$ with $\tau=3.425$ or $3$,
+respectively. At the corresponding log ratios, \exteqref{eq:one-test}
+with $2f_{1/4}+5f_1$ from Section~\ref{sup:binary} at $c_1=0$ gives
+$0.979^2 f(b,L)>F$.
+\[
+\begin{array}{c|ccccc|cc}
+ h&5.95&6.325&6.70&7.075&7.45&7.241&8.024\\\midrule
+ b&5.48&5.94&6.38&6.81&7.22&6.50&7.38\\
+ F&0.3506&0.3186&0.2958&0.2781&0.2697&0.1598&0.1411
+\end{array}
+\]
+To extend each bound from $b$ to $t\ge\tau$ with $\ell>0$, note that
+the weight $e^{-(u+L)^2/(2b^2)}$ reduces the mean of $(u+L)^2$
+under $K/\pi$ from $L^2+\pi^2<L^2+11$. Jensen's inequality as
+in the proof of Proposition~\ref{prop:balance} therefore gives
+\[
+ \log\frac{0.979^2 f(t,L)}{\ell}\ge q(t):=\log\frac{Ft}{\ell b}+\frac{b^2-t^2}8
+ -\frac{11+L^2}2(t^{-2}-b^{-2})_+ .
+\]
+Here $q'''>0$ on either side of $b$. Substitution gives
+$q(\tau)>0.25$, $q'_-(b)<-0.005$, $q''_+(b)>0.90$ and
+$q(b)-q'_+(b)^2/(2q''_+(b))>0.0004$. Thus $q$ has no interior
+minimum on the left by convexity of $q'$, and lies above a positive
+quadratic on the right.
+
+Apply Corollary~\extref{cor:stop} at the target height $H$,
+accounting for $H-h$ through \exteqref{eq:ray-credit}. We may take
+\[
+ I=\begin{cases}
+ \displaystyle\int_r^\infty\min\{0.17+a(H-x)_+^2,a(7.93-x)_+^2\}\,dG_z
+ -0.000036\bar G(Q),& z<17,\\
+ \displaystyle 0.21\int_r^\infty(T-x)_+\,dG_z,& z\ge17 .
+ \end{cases}
+\]
+At $H$ completing the square for $z<17$ costs at most
+$a(0.03)^2$ per unit mass and \exteqref{eq:failed-step} applies
+when the risk is below $p$. When $z\ge17$, $w(H-x)-w^2/(4a)=A(T-x)_+$.
+
+\paragraph{The three reference groups beyond the switch.}
+\leavevmode\pdfbookmark[3]{Estimates shared by both ranges}{sFiveShared}%
+To estimate $U$ at $q$ return to the original coordinates. Write $p=\ell(z)$, $R=R(z)$,
+$n=\bar G(q)$, $y=N(z)$, $d=y-z$, $s=r(y)$ and $d_2=N(y)-y$.
+For the continuation through $y,N(y),N^2(y)$ in
+Lemma~\extref{lem:reference-continuation}, take $\zeta=0.012$.
+The midpoint condition follows from
+$R(x)\ge R(-N(x))$ for $x\ge0$ in this range, since $\Delta(x)<13.6$.
+
+For any two successive reference groups use their spacing $d$,
+log mass ratio $L$ and $\rho=L/d$ in \exteqref{eq:tail-overlap}.
+In the next calculation $x_1,x_2$ denote the two component parameters
+$x,y$ of Section~\extref{sec:risk-coefficients}. With $a_d=d/2$,
+\[
+ 2F_2=(x_1x_2-4)x_1+(2x_1-x_2)B,\quad
+ 6F_3=(x_1x_2-6)x_1^2+3Bx_1(x_1-x_2)+6B-3B^2.
+\]
+For $d\ge6.48$, $L\ge0$, put $x_*=a_d+\rho$. Since $a_d\le x_1\le x_*$
+and $x_1x_2\le a_d^2$, $(\widehat A,\widehat\alpha,\widehat\beta)\le C(a_d,P_2,P_3)$
+with $2P_2=(a_d^2-4)x_*+a_d+3\rho$, $6P_3=(a_d^2-6)x_*^2+6x_*\rho+6$.
+The vector $\phi(a_d)e^{-L/2}(a_d,P_2,P_3)$ decreases in $d,L$
+separately. Indeed the log derivatives of $a_d,P_2,P_3$ in $a_d$ and $L$
+are at most $2a_d/(a_d^2-6)+2/a_d<a_d$ and $1/(a_d^2-6)<1/2$ respectively,
+using $\partial_\rho(6P_3)\le2a_d^2x_*$.
+
+On reversing the pair $x_1\le a_d$, so $2F_2\le a_d(a_d^2-3)$ and $6F_3\le(a_d^2-6)a_d^2+6$.
+On the incoming sides of the first two reference groups $F_3>0$ by concavity and the endpoints $B=0,1$.
+Indeed $x_1,x_2>1.95$, $x_1x_2>10.6$ by Section~\ref{sup:nominal}. For starting means
+below $17$, from $17$ to $26$ and above $26$, bound the common switch by
+$20.75,30.1,39$ and the spacing from below by $6.745,7.09,7.9$, respectively. The two outgoing spacings exceed
+$7.09$ and Gaussian tilt with increasing widths gives decreasing tail
+ratios starting at $\xi=\bar G(s)/n<0.013$.
+Both log ratios exceed $4.32$, giving $\widehat\alpha<0.015$,
+$\widehat\beta<0.03$ by the bound at $(7.09,4.32)$.
+Thus $|\widetilde v|\le10/26$ bounds each outgoing cubic mean
+by $0.012\E\widetilde v^2$.
+
+\paragraph{Removing the reference neighbor.}
+At the last group replace the outward nominal term by the term
+for an absent neighbor. Put $\delta=w_{z,\varnothing}-\widehat w_z$.
+Write $A_\pm=\widehat A(\pm z)$, $b_\pm=\widehat\beta(\pm z)$,
+$a_+=\widehat\alpha(z)$, $u=\E_{I_z}\widetilde v^2$ and now
+$t=\widetilde v$. With $P_+=(1+4a_++8u)a_+$, expansion gives
+\[
+ -\delta=A_++0.32u^2+[P_++(4u-0.64)u]t^2
+ +b_+(t^3-3ut)-[3b_+(t^2-u)-3.28ut]^2 .
+\]
+For $a_+,b_+\le0.019$, $u\le0.004$ as verified below, use centering on
+$I_z$, where $\E t=0$ and $\E t^2=u$. Between the actual and
+reference left endpoints we have $|t|\le0.036(4.81-0.08z)\le h=0.153$
+and $|t^3-3ut|\le h^3$ since $h\ge2\sqrt u$. Thus
+\begin{align*}
+ -\E_{I_z}\delta-A_+&\le u[P_++0.278b_++(4u-0.32)u],\\
+ -0.00015\le-\delta&\le A_++0.32u^2+(P_++h b_+)h^2
+ \quad\text{between the endpoints}.
+\end{align*}
+If $|\delta|\le E_0$ there, take
+$\varepsilon_{z,\varnothing}=\gamma(z-4.81)E_0^2/0.16$ by integrating
+$(E_0-0.08|x-\ell(z)|)_+$ on one side of $\ell(z)$.
+
+\paragraph{Derivative at the last switch.}
+Hold $z$ fixed and vary $r$. At $t=\kappa_v(Q-b(z))$, with
+$\kappa_v=0.04/D$ as in Section~\ref{sup:nominal}, the derivative
+of $J$ with respect to $G(Q)$ is
+\[
+ j=J'/\gamma(Q)=0.04r^2-Dt^2-0.085(r-R)
+ +\mathcal P(t)+I'/\gamma(Q),\quad
+ \mathcal P(t)=\widehat w_{-z}(-Q)+w_{z,\varnothing}(Q).
+\]
+Since $Q-b(z)>\sqrt{4.56}$, $t^2>u$. With
+$e=2.64u+a_++4(a_++u)^2$ and $B_t=3b_-t^2+3.28ut$,
+\[
+ -et^2-b_-t^3-B_t^2\le \mathcal P(t)-A_-\le1.32u^2+2b_-u^{3/2}.
+\]
+Indeed the incoming cubic is $b_-(3ut-t^3)$ and the square
+subtracted is $[3b_-(t^2-u)+3.28ut]^2$.
+
+\paragraph{Reference cost for $7.30\le z<17$.}
+\leavevmode\pdfbookmark[3]{Final mean below 17}{sFiveBelow}%
+We bound $J(R)/n$ per unit tail mass $n=\bar G(q)$, including
+$17$ only for interpolation. Write $\mathcal H(x)=\gamma(x)/\bar G(x)$
+for the hazard rate. The mean excess in Section~\ref{sup:refit} is
+$\mu_+(x)=\mathcal G_1(x)/\bar G(x)=25\mathcal H(x)-x$.
+For $i=0,1,2$ write $B_i$ for the two-atom cost of the reference
+pair $N^i(z),N^{i+1}(z)$. Increasing $M(y)$ to $n$ can only increase that cost, so \exteqref{eq:tail-overlap} gives
+$B_0/n\le B=d\pi\phi(d/2)e^{L/2-\rho^2/2}\chi(d,\rho)$
+with $L=\log(M(z)/n)$, $\rho=L/d$.
+In $I(R)$ take $H=H(z,R)$, $D_*=7.93$, $w=D_*-H$,
+$v=(D_*+H)/2-2.125/w$ and $\Delta_H=d-H$. The two entries in the minimum agree at
+$x=v$. Since $R<v<H$, the minimum equals
+$0.17+0.04(H-x)^2-0.08 w(x-v)_+-0.04(x-D_*)_+^2$ for $x\ge R$.
+Subtract the control cost of assigning $y$ to $X\ge q$ and the
+upper bound on $B_0$. At $s$, switching to $N(y)$ saves at least
+$S_*$ per unit mass $n$ by Lemma~\extref{lem:reference-continuation}.
+Before the $0.000036$ correction, these terms give
+\begin{align*}
+ Z&=0.17-C_*-B-T_*-P_*+S_*,\quad C_*=0.04\Delta_H(d+H-2R-2\mu_+(q)),\\
+ T_*&=0.08 w \mathcal G_1(z+v)/n,\quad P_*=0.04\mathcal G_2(z+D_*)/n,\quad
+ S_*=0.08(7.09)[\mathcal G_1(s)+0.075\bar G(s)]/n .
+\end{align*}
+Indeed $7.09<d_2<7.83$ and
+$R(y)-d_2/2=\tfrac12(R(y)-R(-N(y)))>0.075$
+by the tangent inequality for $\sqrt{1+(x/21.2)^2}$ between
+$x=N(y)-6.8\ge14.3$ and $x=y+6.8$, a distance above $5.77$.
+
+\paragraph{Interpolation in the last mean.}
+To estimate $Z$ between the tabulated values of $z$, we prove
+$Z''\le0.0019+0.27S_*$. Here primes denote derivatives in $z$
+along the reference switch $r=R(z)$. Differentiation gives
+\begin{align*}
+ &3.444<R<3.748,\quad 6.745<d<7.288,\quad
+ 0.042<d'<0.068,\quad 0.0018<d''<0.00345,\\
+ &1.026<q'<1.036,\quad 0.979<p'<1,\quad
+ 0<q''<0.00130,\quad -0.00223<p''<0,\\
+ &0.062<H'<0.066,\quad 0<H''<0.00044,\quad
+ 0<\Delta_H<0.254,\quad\Delta_H'>-0.0203.
+\end{align*}
+In the formula for $d''=N''$ in Section~\extref{sec:terminal-cost}
+use $N'<1.068$ to get $N''<0.004$. Both numerator terms then decrease,
+the second by logarithmic differentiation.
+For $\Delta_H$ use convexity, the endpoints and the tangent at $17$.
+
+For $L=\log(e^{\mathcal S}-1)$, $\mathcal S=\log(\bar G(p)/\bar G(q))$,
+\[
+ (1-e^{-\mathcal S})L''=\mathcal S''-e^{-\mathcal S}\mathcal S'^2,\quad
+ \mathcal S''=\mathcal H'(q)q'^2-\mathcal H'(p)p'^2
+       +\mathcal H(q)q''-\mathcal H(p)p'' .
+\]
+Here $\mathcal H'=1/25-\Var(X\mid X\ge x)/625$
+increases by Lemma~\extref{lem:tilted-tail} and passage to the limit.
+On $[7.30,11],[11,17]$ the formula gives respectively
+$\mathcal S''>0.0045,0.0041$ by endpoint bounds ($q''$ and $-p''$ decrease).
+Also $\mathcal S''<0.016$, $\mathcal S'>0.239$ and $e^{-\mathcal S}<0.076$.
+Hence $e^{-\mathcal S}\mathcal S'^2$ decreases from below $0.0044,0.0022$ respectively,
+giving $0<L''<0.020$.
+
+The endpoint values now give $0.258<L'<0.313$,
+$0.370<\rho<0.720$ and $0<\rho'<0.047$.
+The function $B$ increases and $B<0.122$.
+Indeed $(0.5-\rho/d)L'>(d/4-1/d-\rho^2/d)d'$,
+using the endpoints on either side of $12.5$
+with $L'>0.283$, $d'<0.0574$ there.
+For $b=\log B$, differentiation gives
+$b''\ge-1.69d''-0.273d'^2-\rho'^2-0.0002$.
+For the last term write $\log\chi=\log(4+e^{X_\chi})-\log5$
+with $X_\chi=-5\pi^2(1-\rho^2)/(2d^2)$.
+In $X_\chi''$ drop the nonnegative $L''$ term and complete the square
+in $\rho'$ to get
+\[
+ X_\chi''\ge \frac{5\pi^2}{d^2}
+ [(1-2\rho^2)d''/d-(3+6\rho^2)(d'/d)^2].
+\]
+Here $X_\chi''$ enters $(\log\chi)''$ with factor at most $1/5$.
+
+We need a moment inequality for $C_*$ and later for
+Section~\ref{sup:curvature}. Let $T$ have density proportional
+to $\gamma(x+t)$ on $[0,w]$, $0<w\le\infty$. For $0\le u<w$,
+the density of $T-u$ given $T\ge u$, divided by the density of
+$T$, is proportional to $e^{-ut/25}\ind_{\{t\le w-u\}}$.
+Thus $\Pr(T>t+u)\le\Pr(T>t)\Pr(T>u)$. Integration against
+$t^{j-2}\,dt\,du$ gives $\E T^j\le j\E T\,\E T^{j-1}$ for $j=2,3$.
+
+Set $m=\mu_+(q)$ and $A=d+H-2R-2m$. At $(x,w)=(q,\infty)$, tilting gives
+$\mu_+'=-\Var(T)/25$ and $625\mu_+''=\E(T-m)^3\le2m^3$.
+The tail variance decreases by Lemma~\extref{lem:tilted-tail}. Thus the left endpoint and $q'<1.036$ give
+$m<1.79$ and $m'>-0.110$ throughout. Since $q''>0$,
+$m''\le2(1.79)^3(1.036)^2/625<0.020$. Hence $0<A'<0.302$.
+Combining the $d''$ terms before estimating gives
+\[
+ C_*''=0.08[(d-R-m)d''-(H-R-m)H''
+ -\Delta_H(R''+m'')+\Delta_H' A'] .
+\]
+Use $d-R>3.30$, $H-R-m<2.5$ and $B''\ge B b''$ to get
+$-C_*''-B''<0.0019$.
+
+We next show that $T_*$ and $P_*$ are convex, so they can
+only decrease $Z''$. For $\mathcal G_j$ put
+$h_j=-(\log \mathcal G_j)'$.
+Then $h_j\ge s/25$ at argument $s$ and $0\le h_j'\le1/25$
+by log concavity and translation. Also
+$-(\log n)''>0.0376$ by the tail variance bound.
+For $P_*$ the log derivative is below $-0.06$ and the second log
+derivative above $-0.0024$. For $T_*$ put $b_*=z+v>13$,
+so $0<b_*'<0.97$ and $-b_*''\ge4.25H'^2/w^3$. Thus
+\[
+ (\log T_*)''\ge0.0376-0.97^2/25-H''/w+
+ (4.25(13/25)/w-1)(H'/w)^2>0
+\]
+by $0.81<w<1.44$.
+Finally $S_*$ decreases. For $j=0,1$ the log derivative of
+$\mathcal G_j(s)/n$ lies in $[-0.47,0]$ and the second is below $0.045$.
+Indeed $25h_1(s)=s+\E T^2/\E T\le s+2\mu_+(s)$ at $(x,w)=(s,\infty)$,
+$\mu_+(s)<1.25$, $s-q<7.56$, $q'<s'<1.11$ and $s''>0$.
+Thus $S_*''\le(0.47^2+0.045)S_*<0.27S_*$. Together with
+$-C_*''-B''<0.0019$ this proves the bound on $Z''$.
+
+\paragraph{Error at the reference switch.}
+We now show $J(R)/n\ge Z-0.0014$ on each of the intervals with
+endpoints $7.30,9,11.5,14,17$. Subscripts $\ell,h$ denote the
+left and right endpoints. Since $M(y)=n(1-\xi)$, restoring the
+actual reference mass increases $L/d$ by
+$-\log(1-\xi)/d<0.002$.
+Put $F=Be^{-L}$ and evaluate $P_2,P_3$ at $d_h/2,\rho_h+0.002$.
+Since $C$ decreases in $L$ and $F/d$ decreases in $z$ by differentiation,
+$A_+\le F/2$ and $(a_+,b_+)\le F(P_2,P_3)/d\le(a_0,b_0):=F_\ell(P_2,P_3)/d_\ell$
+with $a_0,b_0<0.019$. Variance $V(p,W)$ on $[p,p+W]$ decreases with
+$p>0$ and increases with $W$ by Section~\ref{sup:means},
+so $u\le u_0=0.036^2 V(p_\ell,W_h)<0.004$.
+
+For the error at the left endpoint divide the bound on $|\delta|$
+by $F\ge F_h>0.00045$. We may take $E_0=0.61F$, giving
+$\varepsilon_{z,\varnothing}/n<0.00058$.
+Its endpoint values are below $0.000521$ and its log second derivative
+at least $-0.063$ by $b''>-0.010$, $L''<0.020$ and $-(\log n)''>0.0376$,
+giving a chord error at most $0.063(3^2)/8$.
+The centered correction on $I_z$ and the second pair cost satisfy,
+by \exteqref{eq:tail-overlap} with $M(N(y))\le\bar G(s)$,
+\begin{align*}
+ \frac{M(z)}n(-\E_{I_z}\delta-A_+)
+ &\le E_1=\frac{u_0B_h}{d_\ell}[(1+4a_0+8u_0)P_2+0.278P_3],\\
+ B_1/n&\le E_2=\pi d_{2,\ell}\phi(d_{2,\ell}/2)\sqrt{\xi_\ell}
+ \exp\left[-\tfrac12\left(\frac{\log(1/\xi_\ell-1)}{d_{2,h}}\right)^2\right].
+\end{align*}
+For the last reference pair the spacing exceeds $7.5$ and the next mass is
+at most $\bar G(s+6.8)$, so its cost and the missing target tail
+together are below $0.00001n$.
+
+The incoming quadratic at $y$ is at most $B[(d/2)^2-3]/[4(1-\xi)]$
+by the reverse bound, and $\widehat\alpha(y)<0.015$. Thus $D(y)<1.38$
+and $(D(y)-0.012)/D(y)^2>1/1.40$. Including this saving in
+Lemma~\extref{lem:reference-continuation} yields the claimed error since
+\[
+ E_1+E_2-\frac{0.0016}{1.40}(1-\xi_\ell)V(q_h,W(y_\ell))
+       +0.00058+0.00001+0.000036
+ \le0.0014
+\]
+on each interval.
+
+\paragraph{Moving the switch for $z<17$.}
+To control $j(R)$ and $j'(r)$ we need the incoming coefficients in
+$\mathcal P$. Put $D_-=z+N(-z)$, $a_-=D_-/2$, $u_-=\log(M(z-D_-)/M(z))$.
+Comparing equal widths $6.588\le W(z-D_-)\le6.78$ as in
+Section~\ref{sup:nominal} gives $0.222p\le u_-\le0.239p$.
+Indeed the initial slope exceeds $0.227$ at minimum width,
+the chord slope at $13.65$ is below $0.239$ at maximum width,
+and the log width correction is at most $2D_-p/(21.2^2\cdot6.588)<0.005p$
+by $W'(x)\le2x/21.2^2$ for $x\ge0$.
+For $i=0.222,0.239$, $C_i=\pi\phi(a_-)\exp[(ip-(ip/D_-)^2)/2]$
+increases since $0<D_-'<0.049$. Put $C_{+}=0.936C_{0.239}$.
+Jensen and $\E B\ge0.51$ in Section~\extref{sec:risk-coefficients},
+and $\chi\le0.936$, give increasing bounds
+\[
+ C_{0.222} e^{-5.1/D_-^2}(a_-+0.51(0.222p)/D_-)
+ \le A_-\le C_{+}(a_-+0.239p/D_-).
+\]
+At the upper endpoint use the reverse bounds with $C_{+},a_-$ for
+$\widehat\alpha(-z)\le a_1$, $b_-\le b_1$ and put $\kappa_{v,0}=0.04/(1.04+a_0+a_1)$.
+
+Now fix $z$ and let primes on $j,f,I$ denote derivatives in $r$.
+Put $f=j-I'/\gamma(Q)+0.000036$, so $f$ retains the derivative
+of $-0.000036\bar G(Q)$ in mass coordinates. Differentiating
+$\mathcal P$ in $t$ gives
+$\mathcal P'\ge-2et-3b_-t^2-2B_t B_t'$. Hence $f'\ge0.08r-0.115$
+in $r$ using $t\le0.260$, $b_1<0.182$, $a_0<0.019$, $u<0.004$.
+In $I(r)$ use the current $H=H(z,r)$ and
+$v=(D_*+H)/2-2.125/(D_*-H)$.
+For $r>v$ we have $j'=f'+0.08(D_*-r)$.
+Otherwise
+\[
+ j=f-0.17-0.04(H-r)^2+
+ \frac{0.08\beta}{\gamma(Q)}\int_r^v(H-x)\,dG_z .
+\]
+At $r=v$ both sides give $j=f-0.04(D_*-r)^2$.
+Since $(H-v)(-v')_+\le\beta\,2.125^2/(D_*-H)^3$,
+we get
+\[
+ j'\ge0.08r-0.115+0.08[0.418(5.524-0.718r)
+                   -0.39/(1.901-0.291r)^3].
+\]
+Concavity of this lower bound gives $j'>0$ throughout and
+$j'>0.20$ on $[3,4.2]$.
+
+To obtain the tabulated bounds $j_*$ on $|j(R)|$, estimate
+$0.04[R^2-(H-R)^2]-0.17$ by its endpoint values with a downward
+chord correction $0.0009(z_h-z_\ell)^2/8$ since its second derivative
+lies in $[0,0.0009]$. Translate the integral by $R$ and use increasing
+$\beta,H-R,q$ and decreasing $v-R$. For $\mathcal P(t)-Dt^2$ use
+the bounds above with $A_-$ between its endpoint estimates,
+$b_-\le b_1$, $a_+\le a_0$, $u\le u_0$,
+$t\le0.036(R_h+0.14z_h)$ and
+$Dt^2=0.04\kappa_v(R+z-b(z))^2$, $\kappa_{v,0}\le \kappa_v\le0.036$.
+The predicted radius $R-j(R)/0.20$ stays in $[3,4.2]$ since
+$|j(R)|\le0.038$. The tangent to $\log\gamma$ bounds the average
+density along this move by $1.2\gamma(q)$. Thus
+$J(r)\ge J(R)-3\gamma(q)j(R)^2$ by Lemma~\extref{lem:cut-motion}
+and monotonicity outside that interval.
+
+Each row combines both errors in
+$E\ge0.0014+3\mathcal H(q_h)j_*^2$.
+Let $L_0$ be the tangent to $1.46\times10^{-6}/n$ at $z_0$. By log convexity,
+$(J(r)+1.46\times10^{-6})/n\ge Z_0:=Z-E+L_0$.
+Here $A_\ell,A_h$ are lower bounds on $Z_0$ at the two endpoints and
+$Z_0''=Z''\le0.0019+0.27 S_{*,\ell}\le C$.
+\[
+\begin{array}{c|rrr|rrr}
+ [z_\ell,z_h]&j_*&E&z_0&A_\ell&A_h&C\\ \midrule
+ {[7.30,9]}&0.016&0.0019&7.30&0.0010&0.0033&0.0045\\
+ {[9,11.5]}&0.022&0.0025&10&0.0027&0.0033&0.0034\\
+ {[11.5,14]}&0.027&0.0032&12.5&0.0024&0.0027&0.0025\\
+ {[14,17]}&0.038&0.0053&14&0.0029&0.0090&0.0022
+\end{array}
+\]
+Each row satisfies $\sqrt{A_\ell}+\sqrt{A_h}>(z_h-z_\ell)\sqrt{C/2}$.
+This proves \exteqref{eq:bellman-terminal} for $z<17$.
+
+\paragraph{Reference cost for $17\le z\le26$.}
+\leavevmode\pdfbookmark[3]{Final mean from 17 to 26}{sFiveAbove}%
+Here the integrand of $I$ is piecewise linear. Put $\tau=z-17$,
+$E=(q^2-p^2)/50$. We now divide costs by the density $\gamma(q)$
+at the reference switch. Subtracting the control cost of assigning
+$y$ to $X\ge q$ from $I(R)$ gives the normalized difference
+\[
+ P=\int_0^\infty f(t)\frac{\gamma(q+t)}{\gamma(q)}\,dt,\quad
+ f(t)=0.21(T-R-t)_+-0.04(y-q-t)^2.
+\]
+At $17$, $P>0.0785$, $\bar G(q)/\gamma(q)<1.15$.
+As $T-R<2.693$ and $3.54\le y-q=R(-y)\le3.87$, maximizing the
+quadratic gives $f<0.098$. Use $|(T-R)'|=0.77R'<0.77(0.04)$,
+$0<(y-q)'=-R'(-y)y'<0.041$ ($y<34$, $y'<1.08$) and
+$\gamma(q+t)/\gamma(q)\le e^{-qt/25}$, $q>20.74$. Then
+\[
+ -P'\le 1.15(0.21\cdot0.77\cdot0.04+0.08\cdot3.87\cdot0.041)
+       +0.098(1.04/25)(25/20.74)^2<0.029 .
+\]
+
+For $B_*=B_0/\gamma(q)$ put $L=\log(M(z)/M(y))$. Differentiation gives
+$0.067\le d'\le0.080$, $0.324\le E'\le0.384$ by convexity and the
+endpoints, and $E(17)>4.884$. Thus
+\[
+ L\ge E+\log\left(\frac q{p+25/p}-e^{-E}\right)>E+0.18>0.69d
+\]
+by the tail bounds in Section~\ref{sup:refit}, using $q-p>7.10$ and
+$13.64<p<22.41$. Dropping $\chi$ in \exteqref{eq:tail-overlap} gives
+\[
+ B_*\le e^{-0.69^2/2}\pi d\phi(d/2)e^{E/2}
+       \sqrt{\frac{\bar G(p)\bar G(q)}{\gamma(p)\gamma(q)}} .
+\]
+At $z=17$ the product after $e^{-0.69^2/2}$ is below $0.19$.
+Tail ratios decrease and the remaining log derivative is at most
+$0.192-0.067(7.287/4-1/7.287)<0.083$, so $B_*<0.150e^{0.083\tau}$.
+
+For the outgoing side apply the decreasing coefficient bound
+at $(7.287,5.064)$ with the extra factor $e^{-0.69^2/2}$
+from \exteqref{eq:tail-overlap}. Thus
+$A_+<0.00041$, $a_+<0.0027$, $b_+<0.0038$.
+For the preceding group put $w=z-D_-=-N(-z)$.
+By convexity and the tangent at $17$,
+$6.877+0.048\tau\le D_-\le6.878+0.058\tau$.
+Thus $W(w)\le W(10.123+0.952\tau)\le6.78+0.048\tau$
+by the chord and $0\le u_-\le(13.647+0.98\tau)(6.78+0.048\tau)/25
+\le3.705+0.31\tau$. The lower spacing and upper log ratio give
+$C\le\pi\phi(a_--u_-/D_-)\le0.0188e^{0.073\tau}<0.0364$.
+By convexity $A_-\le0.0188e^{0.073\tau}(3.98+0.079\tau)\le0.075+0.011\tau$.
+The reverse bounds at $2.49<x_1\le a_-<3.70$ give
+$0<\widehat\alpha(-z)<0.72$, $0<b_-\le\min(0.68,5.5A_-)$
+using $6F_3/x_1\le(3.70^2-6)3.70+6/2.49$.
+
+We can drop both savings in Lemma~\extref{lem:reference-continuation}.
+For the last two pairs the spacing exceeds $7.8$ and the common
+switch is at least $q+7.55$ since $W(y)\ge W(N(17))>7.55$.
+The two tail ratios give
+\[
+ B_i/\gamma(q)\le\pi(7.8)\phi(3.9)\sqrt{1.15(0.89)e^{-7.55(41.48+7.55)/50}}
+ <0.00013\quad(i=1,2).
+\]
+The remaining target cost is at most $J_0\bar G(q+3\cdot7.55)<0.00001\gamma(q)$.
+Here $u\le0.036^2V(\ell(17),W(26))<0.0031$.
+The bounds for the missing neighbor give
+$-\E_{I_z}\delta-A_+<0.0000091$ and $E_0=0.0005$.
+Use $M(z)/\gamma(q)\le\bar G(p)/\gamma(q)\le219e^{0.384\tau}$ by decreasing tail ratio
+and $\gamma(z-4.81)/\gamma(q)<284e^{0.40\tau}$ by the chord on the log ratio.
+Thus $J(R)/\gamma(q)\ge P-B_*-0.0004-0.0027e^{0.40\tau}$.
+
+\paragraph{Moving the switch for $z\ge17$.}
+Fix $z$ and vary $r$, so $Q$ moves and $q$ stays fixed.
+Differentiation gives
+$I'/\gamma(Q)=-A(T-r)+0.23A[G(z+T)-G(Q)]/\gamma(Q)$.
+Then $-0.002\le \mathcal P(t)\le A_-+0.0008$ since $et^2<0.001$ and $b_-t^3+B_t^2\le
+ b_-t^3+18b_-^2t^4+2(3.28ut)^2\le0.54A_-+0.00002$
+by $b_-\le\min(0.68,5.5A_-)$.
+
+For $r\ge R$, drop the positive term in $I'/\gamma(Q)$ and use
+$Dt^2\le0.00144(r+2.91)^2$. The resulting lower bound on $j$ starts above $-0.071$
+and has derivative above $0.35$. Since $\gamma(Q)\le\gamma(q)$, the loss
+divided by $\gamma(q)$ is at most $0.071^2/0.70$.
+For $r\le R$ the positive term in $I'/\gamma(Q)$ is at most
+$0.23A\bar G(19.16)/\gamma(19.16)<0.0599$ and
+$Dt^2\ge0.00088(r+0.08z)^2$ by $D<1.8$.
+The resulting quadratic upper bound at $R$ is at most
+$B=0.11+0.031\tau$ by $3.747\le R\le3.748+0.038\tau$
+and the endpoints. Its secant slope to any $r\ge2.16$ exceeds
+$0.30$. Thus $j(r)\le B-0.30(R-r)$.
+The tangent to $\log\gamma$ bounds the normalized loss by
+$(B^2/0.30)\int_0^1(1-t)e^{(0.45+0.125\tau)t}dt\le0.024e^{0.69\tau}$
+since $q\le30.1$ and $B\le0.11e^{0.282\tau}$.
+
+The larger bound $0.024e^{0.69\tau}$ holds in both directions.
+Combining it with $1.46\times10^{-6}/\gamma(q)\ge0.1002e^{0.82\tau}$
+bounds $(J(r)+1.46\times10^{-6})/\gamma(q)$ below by
+\[
+ 0.0781-0.029\tau-0.150e^{0.083\tau}
+ -0.0027e^{0.40\tau}-0.024e^{0.69\tau}+0.1002e^{0.82\tau}>0
+\]
+since this expression is positive at $\tau=0$ and has positive
+derivative. This proves \exteqref{eq:bellman-terminal} also for
+$17\le z\le26$.
+
+\subsection{Curvature in the three switch locations}\label{sup:curvature}
+At an interior switch $q$ the cost depends on the masses $m,n$
+of the two groups on $[p,q]$ and $[q,s]$. Fix their mean actions
+$z,z'=z+d$. Moving any of the three switches changes $L=\log(m/n)$.
+To verify \exteqref{eq:cut-loss} we first compute the curvature
+at fixed $L$, then bound the loss due to its variation in six
+ranges of $(d,L)$. As in Section~\extref{sec:three-cuts},
+orient both groups toward $q$, taking $(\zeta_i,p_i,q_i,m_i,L_i)$
+equal to $(z,p,q,m,L)$ and $(-z',-s,-q,n,-L)$, respectively.
+Bars denote averages on the corresponding group.
+
+Write $S_i=w_i-A_i-\eta_i u^2$ and $\widehat S_i$ for its
+nominal counterpart. On the opposite side $\widehat S_i^{\,o}$
+uses cubic coefficient $-\widehat\beta(-\zeta_i)$. With
+$c=(p,q,s)$, the Hessian in mass coordinates at fixed $L$ is
+diagonal with entries $\mathcal A_j/\gamma(c_j)$. Denote the
+predictor slopes by $\kappa_{v,i}$ and differentiate in the
+predictor value to obtain
+\begin{align*}
+ \mathcal A_{2i-1}&=a_1-\kappa_{v,i}(S_i-\widehat S_i)'(\widetilde v_i(p_i)),\\
+ \mathcal A_2&=2ad-2(a_0+a_1)+\sum_i
+ [\kappa_{v,i}(S_i+\widehat S_i^{\,o})'(\widetilde v_i(q_i))-2a\widetilde v_i(q_i)].
+\end{align*}
+Subtract $\Lambda=(0.015,0.04,0.015)$ from the numerators to get
+$D_j=\mathcal A_j-\Lambda_j$. In the rank-two formula put
+$K_i=\kappa/m_i$, $C=\sqrt{K_1K_2}$, $e_i=S_{i,L}/K_i$ and
+$f_i=(S_{i,L}+S_{i,LL})/K_i$, differentiating in $L_i$.
+For $\xi=5/8$, set $U_i/C=1-(\bar f_1+\bar f_2)/2-e_i+\bar e_i$
+and $U_i^*=0.8U_i+0.225C$. The vector in \exteqref{eq:cut-loss}
+then satisfies $Cw=(-U_1^*(p)/m,\sum_i U_i^*(q_i)/m_i,-U_2^*(-s)/n)^\top$.
+It remains to prove $D_j>0$ and $\kappa\sum_j\gamma(c_j)w_j^2/D_j<0.99$.
+
+\paragraph{Mass ratios and endpoint densities.}
+Let $R_p,R_q,R_s$ bound $\gamma(p)e^{-L/2}/m$,
+$\gamma(q)(1/m+1/n)$ and $\gamma(s)e^{L/2}/n$.
+For $d_0\le d\le d_1$, $z\le Z$ we have
+$q\in[q_-,q_+]=[-0.96,21.81]\cap[-4.35+d_0/2,Z+d_1/2+0.6]$.
+The widths $q-p,s-q$ lie between $(w_1,w_2)=(d_0/2+1.30,d_0/2+1.56)$
+and $(W_1,W_2)=(d_1/2+5,\min(9.62,d_1/2+5.41))$. For
+$I_w(x)=(\bar G(x)-\bar G(x+w))/\gamma(x)=\int_0^w e^{-(2xt+t^2)/50}\,dt$
+we have $m/n=I_{q-p}(-q)/I_{s-q}(q)$. Since $I_w$ decreases in $x$,
+\begin{equation}\label{eq:physical-odds}
+ -0.64<\log\frac{I_{w_1}(-q_-)}{I_{W_2}(q_-)}
+ \le L\le\log\frac{I_{W_1}(-q_+)}{I_{w_2}(q_+)}<6.75 .
+\end{equation}
+Use $[5.8,6.4]$ with $Z=12$, giving $L<4.5$, then
+$[6.4,8.26]$ with $Z=17$. These are the two ranges needed in
+Section~\ref{sup:coefficients}. For curvature we split at $L=2.4$
+and $4.3$, respectively, and subdivide each higher range in $d$.
+In the table below, row two uses $Z=10$ by
+Corollary~\extref{cor:retained-spacing}. Where $q_*$ is given,
+we can raise $q_-$ to $q_*$ because
+$\log[I_{W_1}(-q_*)/I_{w_2}(q_*)]$ lies below the row's lower limit on $L$.
+
+For $R_q$ maximize $1/I_{w_1}(-q)+1/I_{w_2}(q)$ at the endpoints.
+Indeed, with $T$ of density proportional to $\gamma(q+t)$ on $[0,w]$,
+$(1/I_w)''(q)=(2(\E T)^2-\E T^2)/(625I_w)\ge0$ by Section~\ref{sup:terminal}.
+For $R_p$ maximize $e^{(2q-w_1)w_1/50}\sqrt{I_{W_2}(q)/I_{w_1}(-q)^3}$
+since $\gamma(p)/m>p/25$ makes $\gamma(p)/m$ increasing in $p$.
+By H\"older's inequality $\log I_w$ is convex. In the denominator
+replace $\log I_{w_1}(-q)$ by its tangent at $q=(3q_-+q_+)/4$,
+with slope $q/25+(1-e^{(2q-w_1)w_1/50})/I_{w_1}(-q)$.
+The upper bound is then log-convex, so endpoints suffice.
+Reflect and interchange groups for $R_s$.
+
+\paragraph{A moment bound for the linear predictor.}
+We need $\overline{\widetilde v^2}<0.010$ on each actual group,
+although the predictor is centered on the reference group.
+Reflect to $z\ge0$. Write $t=x-z\in[-\ell,r]$ and use $d_b=z-b(z)$
+as in Section~\ref{sup:nominal}. Then
+$\lambda=b(z)/25\in[d_b/4.1,d_b/2]$.
+Omitting the factor $e^{-(t+d_b)^2/50}$ increases the mean of $(t+d_b)^2$.
+To prove $\int_{-\ell}^r P(t)e^{-\lambda t}dt\ge0$ for
+$P(t)=M-(t+d_b)^2$, $M=4.81^2/3$, take $\ell,r\in\{1.90,4.81\}$,
+since beyond $1.90$ the integrand on either side can change sign
+only from positive to negative. The two endpoint values of $\lambda$
+also suffice. For $d_b>0$ factor
+$e^{-\lambda t}=e^{-d_b t/4.1}u^\theta$, $u=e^{-d_b t(1/2-1/4.1)}$,
+$0\le\theta\le1$. The chord of $u^\theta$ at the roots of $P$
+has nonnegative coefficients. By concavity it lies below $u^\theta$
+between the roots and above it outside, so substituting the chord
+gives a lower bound after multiplication by $P$.
+
+Write $t=s-h\xi$, $s=(r-\ell)/2$, $h=(r+\ell)/2$, $c=s+d_b$, $T=(h\lambda)^2<49$.
+Under the remaining exponential tilt on $[-1,1]$, integration by parts
+and \eqref{eq:tilted-recurrence} at $(h\lambda,0)$ give
+$\E(1-\xi^2)=2A_0^0/(h\lambda)\ge2/(3+T/(5+T/13))$
+since $7+T/9<13$, with the limit at zero. As $1+c\lambda>0$,
+$\E(t+d_b)^2=c^2+h^2-h^2(1+c\lambda)\E(1-\xi^2)$ reduces the claim to
+\[
+ (M-c^2-h^2)(15+16T/13)+2h^2(1+c\lambda)(5+T/13)\ge0 .
+\]
+At either tilt put $d_b=2.91/(1+x)$, $x\ge0$, and multiply by $(1+x)^5$.
+The coefficients through degree five, except the vanishing last two
+for $\ell=r=4.81$, exceed $38,97,4,26$ respectively for
+$(\ell,r)=(1.90,1.90),(4.81,4.81),(1.90,4.81),(4.81,1.90)$.
+Thus by continuity at $d_b=0$, $\overline{\widetilde v^2}\le0.036^2 M<0.010$.
+
+\paragraph{Nominal risk coefficients.}
+For $|\zeta|\le26$ we show $0<\widehat\alpha,\widehat\beta<0.48$,
+hence $\kappa_v>0.02$. Use the reference groups at $\zeta$ and $N(\zeta)$.
+Here $d=\Delta(\zeta)$ and $s=\log(M(\zeta)/M(N(\zeta)))/d$. Put $a_d=d/2$ and $C_0=d\int\phi r$
+as in Section~\extref{sec:risk-coefficients}. Here and below $x\ge2.2$,
+$xy\ge2.9^2-1$ give $F_2,F_3>0$ at $B=0,1$ and hence throughout
+by concavity at fixed $x,y$.
+
+If $r(\zeta)\ge0$, Section~\ref{sup:nominal}, convexity and
+$\ell(4.70)>r(-3.30)$, $\ell(34)>r(26)$ give
+$\zeta\ge-3.30$, $3.244\le a_d\le4$, $0\le s<1.27$.
+Use $C_0\le\pi\phi(3.244)$, $x<5.27$ with $2F_2\le12x+4+3s$,
+$6F_3\le10x^2+6sx+3$.
+If $r(\zeta)<0$, reflect to $z=-\zeta$. Convexity and $\ell(26)>r(18.6)$
+give $a_d\le3.7$, while $0<-s\le(1+1/21.2)\ell(z)/25<1$.
+Averaging the two radii gives $a_d\ge2.244+f(z-a_d)$,
+$f(t)=\sqrt{1+(t/21.2)^2}$. Hence
+$v=a_d+s\ge2.244+f((z-3.7)_+)-(1+1/21.2)(z-3.244)/25>2.74$
+by the value and negative derivative at $26$.
+Use $C_0\le\pi\phi(v)$, $2F_2\le(a_d^2-3)x$, $6F_3\le(a_d^2-6)x^2+3$.
+The chord and $\E_1 B\ge3/4$ give $\E_1 x^j\le(a_d^j+3v^j)/4$ for $j=1,2$.
+The bounds decrease in $v$ and increase in $a_d$, so take $v=2.74$, $a_d=3.7$.
+
+\paragraph{Derivatives in the log mass ratio.}
+Return to the actual groups and write $s=L_i/d$.
+As the spacing $d$ increases, $K_i$ decreases. We use this decrease
+to control the polynomial factors in the derivatives of $c_2,c_3$.
+Reflect each row's interval for $L$ when $i=2$. For $(d,L_i)\in[d_0,d_1]\times[\ell,h]$ put
+$H=d_0/2$, $b=d_0/d_1$, $T=[-\ell]_+/d_0$, $S=[h]_+/d_0$.
+In all six rows $|L_i|\le d_0$, $H\ge3T$ and $a_d+s\ge2.2$.
+With $M(d,L)=\pi d\phi(a_d+L/d)/4$ from Section~\extref{sec:three-cuts},
+both orientations use the same positive factor $\psi$, with
+$\psi^2=M(d,L_i)/M(d_0,L_i)\le(d_0/d)^6$
+since $d\,\partial_d\log M=1-d^2/4+s^2<-6$.
+For $j=2,3$ put $(E_j^\circ,F_j^*)=-\psi(c_{j,L},c_{j,L}+c_{j,LL})/K_i$,
+$Y=H+S$, $X=Y-b^2[-h]_+/d_0$ and
+$P=10/(d_0^2+10)$, $Q=2/(d_0^2+2)$, $r=8/(d_1\sqrt{d_1^2+10})$.
+Then $E_2^\circ\ge0$, $E_3^\circ\ge-1$ and
+\begin{align*}
+ 2E_2^\circ&\le(1-2r)(X^2-b^2)+(1+2YT)Q+4rYPS,\\
+ 6E_3^\circ&\le(1-3r)(X^3-3b^2X)+(3Y+3Y^2T)Q+9rY^2 PS,\\
+ 0\le2d_0F_2^*&\le(H^2-4b^2)Y+H+3S,\\
+ 0\le6d_0F_3^*&\le(H^2-6b^2)Y^2+6SY+3 .
+\end{align*}
+In the identities of Section~\extref{sec:three-cuts} use
+$(d_0/d)(a_d+s)\le X$, $(d_0/d)x\le Y$, $xy\le a_d^2$ and
+$\langle P_j\rangle_3=\E_3 F_j$, scaling by $(d_0/d)^{j+1}$
+for $F_j^*$. For $E_j^\circ$ scale by $(d_0/d)^j$, using
+$R/d^2\ge r$ for $R=J_1^K/J_3^K$.
+The component mean of $H_j$ is $H_j(x)+(1-B)B_j(x)$ with
+$B_2(x)=1$, $B_3(x)=3x$. Replacing $v=a_d+s$ by $x$ changes $H_j$
+by at most $j\max(a_d,v)^{j-1}|s|(1-B)$, downward for $s>0$.
+Conversely, for $s\le0$,
+$j!E_j^\circ/\psi\ge(1-8j/d^2)H_j(2.2)
+ -(8jP/d^2)[B_j(a_d)+ja_d^{j-1}]$, minimized at $d=d_0=5.8$
+since $[B_j(a_d)+ja_d^{j-1}]/d^2$ decreases and $P$ decreases in $d_0$.
+For $s\ge0$ use $v\ge2.9$ to get $\langle H_j\rangle_3\ge0.89H_j(v)$
+and $8j\langle H_j\rangle_1/d^2\le0.84H_j(v)$.
+
+To bound the coefficients themselves, put $y=v+T$ for $v\ge H-T$
+and form the polynomials
+\begin{align*}
+ 2P_2^+&=(y^2-4)(v+PT)+y-(3+Tv)T(1-P)^2,\\
+ 6P_3^+&=(y^2-6)(Py^2+(1-P)v^2)+3-(6+Tv)Tv(1-P)^2 .
+\end{align*}
+For $s\le0$ put $v=a_d+s$. At $T=-s$ these bound $\E_1 F_j$ from above by
+the chord for $x,x^2$ in $B$, retaining $xy=a_d^2-B^2s^2$ and
+$\E_1B^2\ge(1-P)^2$ in negative terms. Both increase in $T$
+at fixed $v$. For $s\ge0$ use $v=a_d$, since with $u=a_d+s$,
+$2F_2\le(a_d^2-4)u+a_d+3s$, $6F_3\le(a_d^2-6)u^2+6su+3$
+give decreasing bounds after multiplication by $\phi(u)$.
+Thus for $v_0=H-T$,
+\[
+ 0\le c_2\le\pi\phi(v_0)P_2^+(v_0),\quad
+ 0\le c_3\le\pi\phi(v_0)\max\{P_3^+(v_0),(P_3^+)'(v_0)/v_0\}.
+\]
+Indeed $\phi P_2^+$ and $\phi(P_3^+)'$ decrease from $v_0$.
+At $P=0$ use $2P_2^+=H_3+2TH_2$, $6P_3^+=H_4+2TH_3$ and
+$H_4+1.5TH_3\ge0$ since $v<2.4$ requires $T\ge0.5$.
+For the increments use $v(y^2-4)\ge2y$ and $2v(vy-1)\ge4y$ termwise.
+Integrate $(P_3^+)'(v)\le(P_3^+)'(v_0)v\phi(v_0)/(v_0\phi(v))$.
+
+\paragraph{Combining the bounds at the three switches.}
+\leavevmode\pdfbookmark[3]{Checking the curvature bound}{sFiveCurvature}%
+Return to the switch coordinates $(p,q,s)$. In each row set
+$z_*=\max(-3.75,q_- -d_1/2-0.6)$. By Section~\ref{sup:nominal},
+$\zeta_i-b(\zeta_i)\in O_i$ with
+$O_1=[\min(0.08z_*,0.14z_*),0.14Z]$,
+$O_2=[-\min(2.91,0.14(Z+d_1)),-0.08(q_- +d_0/2-0.6)]$.
+For $\kappa_v\in[0,0.036]$ bound $v=\widetilde v_i$ by
+$\kappa_v(O_i-[1.9,r_i])$ at the outer switch $p_i$, with $(r_1,r_2)=(4.4,4.81)$,
+and $\kappa_v(O_i+[d_0/2-0.6,d_1/2+0.6])$ at the shared switch $q_i$. Let $I$ be the convex hull of these two intervals.
+At $q$, $\sum_i\widetilde v_i(q_i)\le0.036(d_1+[0.06Z-0.08d_0]_+)$
+since the factors multiplying $\kappa_{v,i}$ sum to $d+(z-b(z))-(z'-b(z'))$
+and if one is negative the other is at most $d_1$.
+
+In one group suppress the index $i$ and set
+$\chi=\alpha-\widehat\alpha-2\eta u$, $Q=v^2-u$,
+$X=1-5\chi$, $Y=1-7.5\chi$ and $\Gamma=b_\Gamma(1+e^{-L_i})$
+with $b_\Gamma=1/800$. Write
+$(e,g,f,h')=(E_2^\circ,E_3^\circ,F_2^*,F_3^*)$.
+Differentiate the completed square and introduce $H,V,G_i$ for
+the mass derivatives,
+\begin{align*}
+ S'&=2\chi(1-2.5\chi)v+\beta Y(3v^2-u)-2\beta u-8\Gamma v^3-22.5\beta^2vQ,\\
+ \widehat S'&=(2wv+3\widehat\beta Q)(1-4w-12\widehat\beta v),\quad w=-1.64u,\\
+ H(r,s)&=Xrv^2+BvQ-2suv-11.25\beta sQ^2,\quad B=Ys-7.5\beta r,\\
+ V&=\tfrac58(K_i/\psi)(2ev+3gQ)^2,\quad G_i=2b_\Gamma\psi/K_{3-i}.
+\end{align*}
+Since $\Gamma_L+\Gamma_{LL}=0$, $-\psi e_i=H(e,g)-G_iv^4$
+and $-\psi f_i=H(f,h')+2V$. Thus
+\begin{align*}
+ \psi U_i/C=\psi
+ &+\left[H(e,g)-\overline{H(e-f/2,g-h'/2)}
+ +\bar V+G_i(\overline{v^4}-v^4)\right]_i\\
+ &+\left[\overline{H(f,h')}/2+\bar V\right]_{3-i}.
+\end{align*}
+Use $0\le\Gamma\le b_\Gamma(1+e^{-\ell})$,
+$0\le G_i\le2b_\Gamma/\inf(K_{3-i}/\psi)$ and
+$(1-1/d_0^2)\sqrt{M(d_0,h)M(d_1,h)}\le K_i/\psi\le M(d_0,\ell)$.
+With $N_1=[-0.1,0.1]$, $N_2=[0,0.01]$, Cauchy--Schwarz
+and the triangle inequality in $L^2$ give
+\begin{align*}
+ \bar H(r,s)&\in(Xr+BI)N_2-(B+2s)u N_1-11.25\beta s\overline{Q^2},\\
+ 0\le\bar V&\le\tfrac58(K_i/\psi)(0.1\sup|2e+3gI|+3u\sup|g|)^2.
+\end{align*}
+Here $0\le u\le0.00591$, $\overline{v^4}\le0.01\sup_I v^2$
+and $\overline{Q^2}\le0.01\sup_I v^2+0.00591^2$.
+
+Include zero in even powers of intervals containing zero. To retain
+the slope dependence in $H$ and $\omega S'$, put
+$\omega=\kappa_v/0.036$, $v=\omega t$, $u=\omega^2u_0$ with the same intervals
+for $t,u_0$. For $j=2,3$ and upper bound $\alpha_+$ on $c_2$ use
+\[
+ \begin{aligned}
+ \omega^j(1-2.5j\chi)&\in[\min(0,1-2.5j\alpha_+),1.91],\\
+ \omega^2\chi(1-2.5\chi)&\in[\min(-0.60,\alpha_+(1-2.5\alpha_+)),0.10].
+ \end{aligned}
+\]
+Indeed for $\chi<0$, $-\chi\le h+0.012$, $\omega\le10/[9(1.04+h)]$
+with $h=\widehat\alpha\in[0,0.48]$, giving extrema at $0.48,0.302,0.48$.
+Drop remaining powers of $\omega$ on intervals containing zero.
+
+Finally let $P,S$ bound $0.8|\psi U_i/C|+0.225$ at the two
+outer switches, and $X,Y$ at the shared switch in the two
+orientations. These bound $|\psi U_i^*/C|$ since $\psi\le1$.
+With positive lower bounds for $D_j$, take
+$A=R_pP^2/D_1+R_sS^2/D_3$, $(B,D)=R_q(X^2,Y^2)/D_2$.
+Cauchy--Schwarz at $q$ bounds the loss in \exteqref{eq:cut-loss} by
+$C(A+Be^{-L/2}+De^{L/2})/\psi^2$. Since $C=\sqrt{K_1K_2}$, this is at most
+\[
+ \tfrac{\pi d_0}4\phi(d_0/2)e^{-L^2/(2d_0^2)}(A+Be^{-L/2}+De^{L/2}) .
+\]
+The rounded coefficients below satisfy $A\le6\sqrt{BD}$.
+Since $d_0/2-|L|/d_0\ge2$, the second derivative times $d_0^2$
+after removing the common positive factor is at least
+$-A+3(Be^{-L/2}+De^{L/2})\ge0$. Thus evaluation at the two endpoints of the $L$ interval gives
+the upper bounds $\rho$ in the last column.
+\[
+\begin{array}{ccr|rrr|r}
+ [d_0,d_1]& L &q_*&A&B&D&\rho\\ \hline
+ {[5.8,6.4]}&[-0.64,2.4]&-&20.02&6.52&5.17&0.975\\
+ {[5.8,6.1]}&[2.4,3.75]&7&15.51&5.66&4.29&0.976\\
+ {[6.1,6.4]}&[2.4,4.5]&7&17.17&6.55&4.43&0.833\\\hline
+ {[6.4,8.26]}&[-0.64,4.3]&-&33.57&14.24&7.72&0.971\\
+ {[6.4,6.75]}&[4.3,6.08]&13&20.30&10.45&5.19&0.987\\
+ {[6.75,8.26]}&[4.3,6.75]&13&28.76&15.77&6.16&0.903
+\end{array}
+\]
+All three $D_j$ are positive in each row. The largest tabulated
+upper bound is $0.987<0.99$, proving \exteqref{eq:cut-loss}.
+
+\subsection{Reference switches and the spacing gain}\label{sup:pairs}
+\pdfbookmark[3]{Computer-assisted comparison of adjacent groups}{sFivePair}
+The curvature bound in Section~\ref{sup:curvature} lets us compare
+all three switches with a single reference triple. After allowing for
+the cost of moving the switches, let $\mathcal L_\theta$ be the
+remaining lower bound divided by the midpoint density $\gamma(z+d/2)$,
+as in Section~\extref{sec:three-cuts}. For $\delta=d-\Delta(z)$ and
+$u=z/17$, Lemma~\extref{lem:pair-test} requires
+\[
+ \mathcal L_\theta>\lambda+\mu\delta^2,\quad
+ \lambda=15\times10^{-6}(1-u^4),\quad
+ \mu=0.068+0.026(1-u^2)^3 .
+\]
+The parameter $\theta$ accounts for the possible loss at the last
+group in Section~\ref{sup:terminal}. Check $\theta=0$ on $[-3.75,0]$
+and $\theta=0,0.014$ on $[0,17]$, using the respective one-sided
+limits at zero.
+
+\paragraph{Choice of reference switches.}
+Use $X,Y$ here as coordinates on $[-1,1]^2$. Map each interval of
+means $z$ affinely to the $X$ interval. Write $d=d_c+wY$,
+where $d_c,w$ are the midpoint and half-width
+of $[5.8+0.6z_+(z-10)/119,8.26]$. This covers
+Corollary~\extref{cor:retained-spacing} since the lower endpoint
+is at most $5.8$ through $z=10$ and below the chord to $(17,6.4)$
+thereafter. Only the scalar comparison uses the extra spacings.
+For $z'=z+d$ take $p^*=\ell(z)$, $s^*=r(z')$ and start at
+$q_0=(r(z)+\ell(z'))/2$. To choose $q^*=q_0-\tfrac94(P-\theta)$
+use the polynomial $P$ of coefficient midpoints for the derivative
+$g_2(p^*,q_0,s^*)$ in $G(q)$ at $\theta=0$. The program verifies
+the switch constraints and recomputes the cost and gradient at
+$(p^*,q^*,s^*)$, so no error bound on $P$ is needed.
+
+\paragraph{Uniform bounds for the calculation.}
+At 224-bit precision \texttt{Supplement.py} uses Chebyshev
+bidegrees $(15,15)$ and $(23,21)$ in $(X,Y)$ on the two intervals.
+For univariate reference functions such as $V(z)/\gamma(r(z))$
+it uses degree 32 before substitution, solving $\ell(N(z))=r(z)$
+by the quadratic formula. The absolute coefficient sum bounds
+the uniform norm and is submultiplicative by
+$2T_iT_j=T_{i+j}+T_{|i-j|}$. We add the absolute values of
+discarded coefficients to the error and include it in $\|\cdot\|$.
+
+Interpolation at Chebyshev roots gives a candidate polynomial $p$.
+For a reciprocal, $\varepsilon=\|1-pf\|<1$ gives
+$|1/f-p|\le\|p\|\varepsilon/(1-\varepsilon)$. The same residual
+bound holds for the polynomial part $f_0$ of the enclosure of $f$.
+Thus $pf,pf_0>0$ on the square. By connectedness, $f$ and $f_0$
+have the same constant sign, given by the constant Chebyshev
+coefficient of $f_0$, its mean under the product arcsine law.
+For logarithms $\varepsilon=\|1-fe^{-p}\|<1$
+gives $|\log f-p|\le\varepsilon/(1-\varepsilon)$. For square roots
+$p\ge m>0$ and $r=\|p^2-f\|<m^2$ give
+$|\sqrt f-p|\le r/(m+\sqrt{m^2-r})$.
+
+For Gaussian kernel derivatives use Section~\extref{sec:even-kernel}
+with $n=15$ at the expansion point and $N=76$ for translation.
+Multiply the weighted tail bound by $\sqrt{\pi/2}$. For the
+moments of $\gamma(w+vt)/\gamma(w)$ against $t^j$ on $[0,1]$,
+$0\le j\le4$, divide the unweighted tail at $N=69$ by $71+j$.
+For exponentials subtract the constant term and divide by a power
+of two to obtain norm $k_0\le1$. Expand through degree 20 with
+error at most $3k_0^{21}/21!$, then undo the scaling by repeated
+squaring and restore the constant factor.
+
+\paragraph{Positivity on both sides of the reference spacing.}
+The program checks that the denominators in $\mathcal L_\theta$
+are positive. To bound $\mathcal L_\theta$ from below by a polynomial,
+take the midpoint of each coefficient interval and subtract
+the sum of their radii and the uniform error from the constant term.
+Since $t=(\Delta(z)-d_c)/w$ depends only on $X$, averaging its
+enclosure in $Y$ under the arcsine law removes all nonconstant
+$Y$ terms without changing the function.
+
+Put $h=Y-t$, so $\delta=wh$. Divide the polynomial three times
+by $Y-t$ and subtract $\lambda+\mu w^2h^2$. This gives the lower
+bound $b_0+b_1h+b_2h^2+h^3Q(h)$ in Lemma~\extref{lem:cubic-minorant}.
+Write $Q(h)=\sum_j q_j(X)T_j(Y)$. Since $(-1)^jq_j>0$ for $j=1,2,3$
+by direct verification, $|T_j|\le1$ gives
+$|Q(h)-q_0(X)|\le r=-q_1+q_2-q_3+\sum_{j\ge4}\|q_j\|$.
+For $s=\pm1$ set $L_s=1-st>0$, $U_s=b_0+sb_1L_s$ and
+$V_s=U_s+b_2L_s^2$. The table gives strict lower bounds for
+the three quantities in the lemma, with paired entries in the
+order $s=-1,+1$.
+\[
+\begin{array}{crrrr}
+ z&\theta&b_0&4b_0V_s-U_s^2& V_s+L_s^3(sq_0-r)\\ \midrule
+ {[-3.75,0]}&0&1.25\times10^{-6}&(4.54,13.9)\times10^{-8}&(0.0321,0.0461)\\
+ {[0,17]}&0&6.69\times10^{-7}&(65.6,3.74)\times10^{-8}&(0.0112,0.0173)\\
+ {[0,17]}&0.014&3.57\times10^{-4}&(1.20,8.99)\times10^{-5}&(0.000912,0.0284)
+\end{array}
+\]
+These bounds verify \exteqref{eq:pair-matrix} on both sides of $\Delta(z)$.
+
+\paragraph{The quartic error at short spacings.}
+\leavevmode\pdfbookmark[3]{Analytical estimate for short spacings}{sFiveQuartic}%
+For $d\le6.4$ the bound on $\beta_4$ in Section~\ref{sup:coefficients}
+uses $0.008$ in place of $1/800$. We show that the spacing penalty
+covers this difference and leaves more than $15.231\times10^{-6}$.
+Here $z<12$, $z'<18.4$ and $q-z,z'-q\le3.8$.
+Section~\ref{sup:nominal} gives
+$|\widetilde v_1|\le0.036\max\{4.4+0.14(3.75),3.8+0.14(12)\}<0.198$
+and $|\widetilde v_2|\le0.036(4.81+0.14(18.4))<0.266$.
+By Section~\ref{sup:curvature}, $\overline{\widetilde v_i^2}<0.010$.
+With $m+n\le\bar G(z-4.4)$, the error
+$\varepsilon=2(0.008-1/800)(m+n)\sum_i\overline{\widetilde v_i^4}$
+is below $15\times10^{-6}\bar G(z-4.4)$.
+
+At $d=6.512$, $R(z)+R(-z-d)-d$ has a positive minimum at
+$z=-d/2$. Since it decreases in $d$ and vanishes at $\Delta(z)$,
+we have $\Delta(z)>6.512$. Put $D=\gamma(z+d/2)$. For $z\le0$,
+$68000D\delta^2\ge68000\gamma(3.2)(0.112)^2>30.231$.
+For $z>0$ set $t=z+3.2$, $f(x)=\sqrt{1+(x/21.2)^2}$.
+Then $D\ge\gamma(t)$ and convexity gives
+$\Delta-6.4\ge2f(z+\Delta/2)-1.912\ge B(t):=2f(t+0.056)-1.912$.
+As functions of $t^2$, $B$ is concave and
+$\log A$ is convex for $A(t)=15.231+15\bar G(t-7.6)$.
+Indeed $g=-A'/A<0.08$ gives
+$4t^3\,d^2\log A/d(t^2)^2=g[1+t(t-7.6)/25-tg]>0$
+since $9.6^2<100$. Hence the log ratio of $68000\gamma(t)B(t)^2$ to $A(t)$ is
+concave in $t^2$. At the
+endpoints $3.2,15.2$ the numerator exceeds $54,16.27$ and the
+denominator is below $31,16.20$, respectively. Thus
+$0.068D\delta^2>\varepsilon+15.231\times10^{-6}$ as required
+in \exteqref{eq:short-spacing-cost}.
+
+\subsection{Three consecutive pairs and stability}\label{sup:gain}
+Allowing for both ends and dropping the nonnegative contributions
+of adjacent pairs gives $J_*\ge0.16690708$ in Section~\extref{sec:final}.
+The upper bound in Section~\ref{sup:policy} leaves
+$J_*-0.16690708<\varepsilon_{\mathrm{gap}}=15.231\times10^{-6}$.
+By \exteqref{eq:short-spacing-cost}, a single spacing $d\le6.4$
+would incur a penalty larger than this gap. Thus every spacing
+exceeds $6.4$ and the fourth-order errors vanish. We retain the
+contributions of three consecutive pairs, starting with the two
+on either side of the group whose risk center is nearest zero.
+In a tie choose either group. Write $D=\gamma(z+d/2)$
+and $\delta=d-\Delta(z)$ for each pair.
+
+\paragraph{The two spacings next to the selected group.}
+By convexity and the endpoint values, $\Delta$ is below $6.5385$,
+$6.620$ and $6.74$ on $[-3.75,0]$, $[0,3.75]$ and $[2.71,6.59]$,
+respectively. First consider the possible loss at a last pair
+starting at $z\le0$, where we checked only $\theta=0$.
+If $z'\ge7.30$ and $q>z'-3.18$, the midpoint bound gives
+$7.30\le d<7.56$, $z>-0.26$ and $\mu>0.0939$. Since
+$z'-3.18>z+d/2>0$, the loss is at most
+\[
+ 0.014[G(q)-G(z'-3.18)]\le0.014(3.78-d/2)D
+ \le0.014(0.13)D<0.0039D(7.30-6.5385)^2 .
+\]
+Thus at least $0.09D\delta^2$ remains in this case as well.
+
+As in Theorem~\extref{thm:spacing-surplus}, write $-b,b$ for
+the selected group's mean in the two outward orientations,
+$0\le b\le3.75$. On these two pairs $\mu\ge0.09$, so the
+quadratic penalties are at least
+$0.09\gamma(w+d/2)(d-u)_+^2$ for $(w,u)=(0,6.5385),(3.75,6.620)$,
+respectively. Each bound increases for $u<d\le8.26$ since
+$2/(d-u)>(w+d/2)/50$. They exceed $\varepsilon_{\mathrm{gap}}$
+at $6.59$ and $6.70$, respectively. On the side starting at $-b$
+we also have $\Delta(-b)>6.512$. If the first spacing $d_L$
+were at most $6.46$, its penalty would be at least
+$0.09\gamma(d_L/2)(6.512-d_L)^2>\varepsilon_{\mathrm{gap}}$.
+Thus $6.46<d_L<6.59$.
+
+\paragraph{Contribution of the third pair.}
+The next mean $y=d_L-b\in[2.71,6.59]$ cannot be the last,
+since the final mean is at least $7.30$. Its spacing to the next
+mean is below $7$, since otherwise the penalty would be at least
+$0.068\gamma(10.72)(7-6.74)^2>\varepsilon_{\mathrm{gap}}$.
+All three starting means have modulus at most $6.59$, so each
+$\lambda\ge15\times10^{-6}(1-(6.59/17)^4)>14.66\times10^{-6}$.
+With $c=d_L/2$, the three midpoint densities sum to at least
+\[
+ F_c(b)=\gamma(3.35+b)+\gamma(c-b)+\gamma(10.09-b).
+\]
+Indeed the outer two midpoints lie at distances at most $b+6.70/2$
+and $6.59-b+7/2$ from zero. To minimize $F_c$ in $b$, use
+$25\gamma''(x)/\gamma(0)=U(x^2/25)$ with $U(v)=(v-1)e^{-v/2}$,
+increasing up to $U(3)<0.447$. For $b\le1.65$ the first two
+normalized second derivatives are at most $0$ and
+$U(0.435)<-0.454$. Thereafter they are at most
+$U(2.017)<0.372$ and $U(0.109)<-0.843$. The third is below
+$0.447$ throughout. Hence $F_c$ is concave and
+$F_c(b)\ge\min\{F_{3.295}(0),F_{3.23}(3.75)\}>0.138$.
+The three constant terms contribute more than
+$0.138(14.66\times10^{-6})>2.02\times10^{-6}$. Including the two
+end corrections from Section~\ref{sup:terminal} gives
+\[
+ J_*\ge0.16691-2(1.46\times10^{-6})+2.02\times10^{-6}=0.1669091 .
+\]
+
+\paragraph{Errors in the predicted actions, switches and spacings.}
+Theorem~\extref{thm:spacing-surplus} retains the quadratic terms
+after this improvement. At either switch $q$ of the selected group,
+the predicted switch $h_{e2}$ satisfies $\max(|q|,|h_{e2}|)\le3.75+6.70/2+0.60=7.70$,
+so $2D_G(q,h_{e2})\ge\gamma(7.70)(q-h_{e2})^2$.
+For the spacing law in Section~\extref{sec:stability}, replacing
+the reference midpoint by the actual midpoint multiplies the
+error bound by at most $1+1/21.2$. Using the density sum above,
+the bounds for actions, switches and spacings follow, respectively, from
+\[
+ J_*-0.1669091<1.3211\times10^{-5}<
+ \min\left\{0.65(0.00451)^2,0.02\gamma(7.70)(0.165)^2,
+ 0.068(0.138)\left(\frac{0.040}{1+1/21.2}\right)^2\right\}.
+\]

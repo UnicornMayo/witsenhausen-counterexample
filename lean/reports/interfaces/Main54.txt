@@ -1,0 +1,95 @@
+structure MainPaper.Stop.Setup (μ ν H : MeasureTheory.Measure ℝ) (a p α k : ℝ) (S g w : ℝ → ℝ) : Prop
+number of parameters: 10
+fields:
+  MainPaper.Stop.Setup.control : 0 < a
+  MainPaper.Stop.Setup.base : 0 ≤ p
+  MainPaper.Stop.Setup.slope : 0 < α
+  MainPaper.Stop.Setup.mass : 0 < k
+  MainPaper.Stop.Setup.terminal : MainPaper.Continue.Terminal μ ν
+  MainPaper.Stop.Setup.action : MeasureTheory.Integrable (fun x => x ^ 2) μ
+  MainPaper.Stop.Setup.order : ∀ s ∈ ν.support, ∀ t ∈ (MeasureTheory.Measure.map S H).support, s ≤ t
+  MainPaper.Stop.Setup.sender : Measurable S
+  MainPaper.Stop.Setup.receiver : Measurable g
+  MainPaper.Stop.Setup.retained_finite : AppendixD.Overlap.joint μ id g
+  MainPaper.Stop.Setup.tail_ctrl : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) H
+  MainPaper.Stop.Setup.tail_finite : AppendixD.Overlap.joint (MeasureTheory.Measure.map S H) id g
+  MainPaper.Stop.Setup.weight : Measurable w
+  MainPaper.Stop.Setup.cap : ∀ᵐ (x : ℝ) ∂H, 0 ≤ w x ∧ w x ≤ α
+  MainPaper.Stop.Setup.integral : ∫ (x : ℝ), w x ∂H ≤ α * k
+constructor:
+  MainPaper.Stop.Setup.mk {μ ν H : MeasureTheory.Measure ℝ} {a p α k : ℝ} {S g w : ℝ → ℝ} (control : 0 < a)
+    (base : 0 ≤ p) (slope : 0 < α) (mass : 0 < k) (terminal : MainPaper.Continue.Terminal μ ν)
+    (action : MeasureTheory.Integrable (fun x => x ^ 2) μ)
+    (order : ∀ s ∈ ν.support, ∀ t ∈ (MeasureTheory.Measure.map S H).support, s ≤ t) (sender : Measurable S)
+    (receiver : Measurable g) (retained_finite : AppendixD.Overlap.joint μ id g)
+    (tail_ctrl : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) H)
+    (tail_finite : AppendixD.Overlap.joint (MeasureTheory.Measure.map S H) id g) (weight : Measurable w)
+    (cap : ∀ᵐ (x : ℝ) ∂H, 0 ≤ w x ∧ w x ≤ α) (integral : ∫ (x : ℝ), w x ∂H ≤ α * k) :
+    MainPaper.Stop.Setup μ ν H a p α k S g w
+def MainPaper.Stop.stage : ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ :=
+fun a S g x => a * (S x - x) ^ 2 + AppendixA.risk g (S x)
+def MainPaper.Stop.second : MeasureTheory.Measure ℝ → ℝ → ℝ → ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → Prop :=
+fun ν p α k h S g x => p ≤ AppendixA.risk g (S x) ∧ p + α * (h - S x) ≤ MainPaper.Continue.costB ν (S x) k / k
+def MainPaper.Stop.affine : ℝ → ℝ → ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun a p h w x => p + w x * (h - x) - w x ^ 2 / (4 * a)
+def MainPaper.Stop.signed : MeasureTheory.Measure ℝ → (ℝ → ℝ) → EReal :=
+fun H u => ↑(∫⁻ (x : ℝ), ENNReal.ofReal (u x) ∂H) - ↑(∫⁻ (x : ℝ), ENNReal.ofReal (-u x) ∂H)
+MainPaper.Stop.signed_eq {H : MeasureTheory.Measure ℝ} {u : ℝ → ℝ} (hi : MeasureTheory.Integrable u H) :
+  MainPaper.Stop.signed H u = ↑(∫ (x : ℝ), u x ∂H)
+'MainPaper.Stop.signed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.signed_le {H : MeasureTheory.Measure ℝ} {u v : ℝ → ℝ} (_hu : Measurable u)
+  (hv : MeasureTheory.Integrable v H) (hle : u ≤ᵐ[H] v) : MainPaper.Stop.signed H u ≤ ↑(∫ (x : ℝ), v x ∂H)
+'MainPaper.Stop.signed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.on_tail {ν G : MeasureTheory.Measure ℝ} {a p α k : ℝ} {S g w : ℝ → ℝ} {I : Set ℝ} {q : ℝ} (ha : 0 < a)
+  (hp : 0 ≤ p) (hα : 0 < α) (hk : 0 < k)
+  (ht : MainPaper.Continue.Terminal (MeasureTheory.Measure.map S (G.restrict I)) ν)
+  (h₂ : MeasureTheory.Integrable (fun x => S x ^ 2) G)
+  (ho : ∀ s ∈ ν.support, ∀ t ∈ (MeasureTheory.Measure.map S (G.restrict (Set.Ioi q))).support, s ≤ t)
+  (hS : Measurable S) (hg : Measurable g) (hj : AppendixD.Overlap.joint (MeasureTheory.Measure.map S G) id g)
+  (hc : MeasureTheory.Integrable (fun x => (S x - x) ^ 2) G) (hw : Measurable w)
+  (hb : ∀ᵐ (x : ℝ) ∂G.restrict (Set.Ioi q), 0 ≤ w x ∧ w x ≤ α) (hm : ∫ (x : ℝ) in Set.Ioi q, w x ∂G ≤ α * k) :
+  MainPaper.Stop.Setup (MeasureTheory.Measure.map S (G.restrict I)) ν (G.restrict (Set.Ioi q)) a p α k S g w
+'MainPaper.Stop.on_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.Setup.tail_price {μ ν H : MeasureTheory.Measure ℝ} {a p α k : ℝ} {S g w : ℝ → ℝ}
+  [MeasureTheory.IsFiniteMeasure μ] [MeasureTheory.IsFiniteMeasure H] (d : MainPaper.Stop.Setup μ ν H a p α k S g w) :
+  ∀ᵐ (x : ℝ) ∂H, MainPaper.Continue.costB ν (S x) k ≤ MainPaper.Continue.Rplus μ g + k * AppendixA.risk g (S x)
+'MainPaper.Stop.Setup.tail_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.charge {H : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure H] {w : ℝ → ℝ} {α k r : ℝ}
+  (hα : 0 < α) (hk : 0 < k) (hr : 0 ≤ r) (hw : Measurable w) (hb : ∀ᵐ (x : ℝ) ∂H, 0 ≤ w x ∧ w x ≤ α)
+  (hm : ∫ (x : ℝ), w x ∂H ≤ α * k) :
+  MeasureTheory.Integrable (fun x => w x * r / (α * k)) H ∧ ∫ (x : ℝ), w x * r / (α * k) ∂H ≤ r
+'MainPaper.Stop.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.affine_point {a α k p h w t x e r B : ℝ} (ha : 0 < a) (hα : 0 < α) (hk : 0 < k) (hw : 0 ≤ w)
+  (hw' : w ≤ α) (he : p ≤ e) (hb : p + α * (h - t) ≤ B / k) (hc : B ≤ r + k * e) :
+  p + w * (h - x) - w ^ 2 / (4 * a) ≤ a * (t - x) ^ 2 + e + w * r / (α * k)
+'MainPaper.Stop.affine_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.stop {μ ν H : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure H] {a p α k h : ℝ} {S g w : ℝ → ℝ} (d : MainPaper.Stop.Setup μ ν H a p α k S g w)
+  {L : ℝ → ℝ} (hL : Measurable L)
+  (hy : ∀ᵐ (x : ℝ) ∂H, L x ≤ MainPaper.Stop.stage a S g x ∨ MainPaper.Stop.second ν p α k h S g x) :
+  (MainPaper.Stop.signed H fun x => min (L x) (MainPaper.Stop.affine a p h w x)) ≤
+    ↑(MainPaper.Continue.common a H S g + MainPaper.Continue.Rplus μ g)
+'MainPaper.Stop.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.stop_only {μ ν H : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure H] {a p α k h : ℝ} {S g w : ℝ → ℝ} (d : MainPaper.Stop.Setup μ ν H a p α k S g w)
+  (hy : ∀ᵐ (x : ℝ) ∂H, MainPaper.Stop.second ν p α k h S g x) :
+  MainPaper.Stop.signed H (MainPaper.Stop.affine a p h w) ≤
+    ↑(MainPaper.Continue.common a H S g + MainPaper.Continue.Rplus μ g)
+'MainPaper.Stop.stop_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.stop_real {μ ν H : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure H] {a p α k h : ℝ} {S g w : ℝ → ℝ} (d : MainPaper.Stop.Setup μ ν H a p α k S g w)
+  {L : ℝ → ℝ} (hL : Measurable L)
+  (hy : ∀ᵐ (x : ℝ) ∂H, L x ≤ MainPaper.Stop.stage a S g x ∨ MainPaper.Stop.second ν p α k h S g x)
+  (hi : MeasureTheory.Integrable (fun x => min (L x) (MainPaper.Stop.affine a p h w x)) H) :
+  ∫ (x : ℝ), min (L x) (MainPaper.Stop.affine a p h w x) ∂H ≤
+    MainPaper.Continue.common a H S g + MainPaper.Continue.Rplus μ g
+'MainPaper.Stop.stop_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.stop_only_real {μ ν H : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure H] {a p α k h : ℝ} {S g w : ℝ → ℝ} (d : MainPaper.Stop.Setup μ ν H a p α k S g w)
+  (hx : MeasureTheory.Integrable id H) (hy : ∀ᵐ (x : ℝ) ∂H, MainPaper.Stop.second ν p α k h S g x) :
+  ∫ (x : ℝ), MainPaper.Stop.affine a p h w x ∂H ≤ MainPaper.Continue.common a H S g + MainPaper.Continue.Rplus μ g
+'MainPaper.Stop.stop_only_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Stop.quadratic_case {μ ν H : MeasureTheory.Measure ℝ} {a p α k h : ℝ} {S g w : ℝ → ℝ}
+  (d : MainPaper.Stop.Setup μ ν H a p α k S g w) (hw : ∀ (x : ℝ), w x = 2 * a * max (h - x) 0) (x : ℝ) :
+  MainPaper.Stop.affine a p h w x = p + a * max (h - x) 0 ^ 2
+'MainPaper.Stop.quadratic_case' depends on axioms: [propext, Classical.choice, Quot.sound]

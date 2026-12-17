@@ -1,0 +1,344 @@
+@[reducible] def AppendixD.Bayes.source : MeasureTheory.Measure ℝ :=
+ProbabilityTheory.gaussianReal 0 25
+@[reducible] def AppendixD.Bayes.noise : MeasureTheory.Measure ℝ :=
+ProbabilityTheory.gaussianReal 0 1
+def AppendixD.lossAt : (ℝ → ℝ) → (ℝ → ℝ) → ℝ × ℝ → ℝ :=
+fun S g p => 1 / 25 * (S p.1 - p.1) ^ 2 + (S p.1 - g (S p.1 + p.2)) ^ 2
+def AppendixD.Minimizes : (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun S g => ∀ (T h : ℝ → ℝ), Measurable T → Measurable h → J S g ≤ J T h
+def AppendixD.J : (ℝ → ℝ) → (ℝ → ℝ) → ENNReal :=
+fun S g => ∫⁻ (p : ℝ × ℝ), ENNReal.ofReal (lossAt S g p) ∂Bayes.source.prod Bayes.noise
+def AppendixABCD.receiver : (ℝ → ℝ) → ℝ → ℝ :=
+fun S => Bayes.fit Bayes.source S
+def AppendixD.Bayes.fit : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun ν S y => ∫ (x : ℝ), S x ∂Bayes.posterior ν S y
+def AppendixD.Bayes.posterior : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → MeasureTheory.Measure ℝ :=
+fun ν S y => ν.withDensity fun x => ENNReal.ofReal (Bayes.lk S y x / Bayes.den ν S y)
+def AppendixD.Bayes.lk : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun S y x => phi (y - S x)
+def AppendixD.Bayes.den : MeasureTheory.Measure ℝ → (ℝ → ℝ) → ℝ → ℝ :=
+fun ν S y => ∫ (x : ℝ), Bayes.lk S y x ∂ν
+def AppendixD.RegularVersion : (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → Prop :=
+fun S T g => Version S T g ∧ ∀ (m : ℝ), NearestZero g m → CentralBranches T g m ∧ Continued T g m
+def AppendixD.NearestZero : (ℝ → ℝ) → ℝ → Prop :=
+fun g m => Center g m ∧ ∀ (x : ℝ), Center g x → |m| ≤ |x|
+structure AppendixE.Edge : Type
+number of parameters: 0
+fields:
+  AppendixE.Edge.p : ℝ
+  AppendixE.Edge.q : ℝ
+  AppendixE.Edge.s : ℝ
+  AppendixE.Edge.z : ℝ
+  AppendixE.Edge.w : ℝ
+constructor:
+  AppendixE.Edge.mk (p q s z w : ℝ) : Edge
+def AppendixE.Edge.d : Edge → ℝ :=
+fun e => e.w - e.z
+def AppendixE.Edge.mid : Edge → ℝ :=
+fun e => e.z + e.d / 2
+def AppendixE.Edge.density : Edge → ℝ :=
+fun e => D e.z e.d
+structure AppendixE.Space.Bounds (p q r z w : ℝ) : Prop
+number of parameters: 5
+fields:
+  AppendixE.Space.Bounds.link : Link z q w
+  AppendixE.Space.Bounds.lower : 5.80 < w - z
+  AppendixE.Space.Bounds.upper : w - z < 8.26
+  AppendixE.Space.Bounds.midpoint : |q - z - (w - z) / 2| ≤ 0.60
+  AppendixE.Space.Bounds.first : z - p ≤ 4.40
+  AppendixE.Space.Bounds.last : 2.16 ≤ r - w
+  AppendixE.Space.Bounds.outer : 10 ≤ z → 6.10 + 0.15 * (min z 12 - 10) < w - z
+constructor:
+  AppendixE.Space.Bounds.mk {p q r z w : ℝ} (link : Link z q w) (lower : 5.80 < w - z) (upper : w - z < 8.26)
+    (midpoint : |q - z - (w - z) / 2| ≤ 0.60) (first : z - p ≤ 4.40) (last : 2.16 ≤ r - w)
+    (outer : 10 ≤ z → 6.10 + 0.15 * (min z 12 - 10) < w - z) : Space.Bounds p q r z w
+def AppendixE.Admissible : Edge → Prop :=
+fun e => Space.Bounds e.p e.q e.s e.z e.w
+def AppendixE.Physical : Edge → Prop :=
+fun e => Admissible e ∧ 1.90 ≤ e.z - e.p ∧ e.s - e.w ≤ 4.81
+inductive AppendixE.Face : Type
+number of parameters: 0
+constructors:
+AppendixE.Face.inner : Face
+AppendixE.Face.outer : Face
+AppendixE.Face.terminal : Face
+def AppendixE.Face.Valid : Face → Edge → Prop :=
+fun b e => e.z ∈ Set.Icc b.lo b.hi
+def AppendixE.Face.rate : Face → ℝ :=
+fun x =>
+  match x with
+  | Face.terminal => 14e-3
+  | x => 0
+structure AppendixE.Denoms (a g : Cuts) : Prop
+number of parameters: 2
+fields:
+  AppendixE.Denoms.first : 0 < 15e-3 - a 0 * g 0 / 75
+  AppendixE.Denoms.second : 0 < 4e-2 - a 1 * g 1 / 75
+constructor:
+  AppendixE.Denoms.mk {a g : Cuts} (first : 0 < 15e-3 - a 0 * g 0 / 75) (second : 0 < 4e-2 - a 1 * g 1 / 75) :
+    Denoms a g
+def AppendixE.sigma : ℝ → ℝ :=
+fun z => 15 / 1000000 * (1 - (z / 17) ^ 4)
+def AppendixE.mu : ℝ → ℝ :=
+fun z => 68e-3 + 26e-3 * (1 - (z / 17) ^ 2) ^ 3
+def AppendixE.Price.PairTest : Prop :=
+∀ (e : Edge),
+  Physical e →
+    ∀ (f : Face),
+      f.Valid e →
+        have a := Price.reference e (Price.witness e f) f;
+        have g := Price.gradient (Price.objective e f) a;
+        e.Box a ∧
+          Denoms a g ∧
+            e.base + mu e.z * e.density * (e.d - Ref.delta e.z) ^ 2 < Price.objective e f (G ∘ a) - e.bill a g
+def AppendixE.Fit.Compare.UnitTest : ℝ → Prop :=
+fun ε => ∀ (f : Face), ∀ x ∈ Set.Icc (-1) 1, ∀ y ∈ Set.Icc (-1) 1, Fit.Compare.Fits ε f x y
+def AppendixE.Fit.Compare.Fits : ℝ → Face → ℝ → ℝ → Prop :=
+fun ε f x y =>
+  have e := Fit.Compare.edge f x y;
+  have a := Fit.Compare.triple f x y;
+  have g := (Fit.Compare.evaluate e f a).g;
+  |g 0| ≤ 6e-2 ∧ |g 1| ≤ 0.13 ∧ (Exact.raw f).val x y - ε ≤ Fit.Compare.score e f a
+def AppendixE.Price.Result : (ℝ → ℝ) → Prop :=
+fun S =>
+  ENNReal.ofReal 0.1669091 ≤ J S (receiver S) ∧
+    (∃ m, NearestZero (receiver S) m) ∧
+      ∃ T,
+        RegularVersion S T (receiver S) ∧
+          ∀ (m : ℝ),
+            NearestZero (receiver S) m →
+              ∃ p q z l r, Observed T (receiver S) m p q z l r ∧ Price.Conclusions S p q z l r
+structure AppendixE.Price.Conclusions (S : ℝ → ℝ) (p q z : ℝ) (l r : List Edge) : Prop
+number of parameters: 6
+fields:
+  AppendixE.Price.Conclusions.spacing : ∀ e ∈ l ++ r, 6.4 < e.d
+  AppendixE.Price.Conclusions.incidentR : AppendixE.Incident z l
+  AppendixE.Price.Conclusions.incidentL : AppendixE.Incident (-z) r
+  AppendixE.Price.Conclusions.switchR : FirstSwitch (Price.values Price.witness l r) l
+  AppendixE.Price.Conclusions.switchL : FirstSwitch (Price.values Price.witness l r) r
+  AppendixE.Price.Conclusions.joint : 0.65 * Price.discrepancy S p q l r + total Edge.square (l ++ r) +
+          (Price.values Price.witness l r).moves l +
+        (Price.values Price.witness l r).moves r ≤
+      (J S (receiver S)).toReal - 0.1669091
+  AppendixE.Price.Conclusions.predictor : √(Price.discrepancy S p q l r) < 451e-5
+  AppendixE.Price.Conclusions.weight : 0.138 < total Edge.density (l ++ r)
+  AppendixE.Price.Conclusions.rms : √(total Edge.diff (l ++ r) / total Edge.density (l ++ r)) < 40e-3
+constructor:
+  AppendixE.Price.Conclusions.mk {S : ℝ → ℝ} {p q z : ℝ} {l r : List Edge} (spacing : ∀ e ∈ l ++ r, 6.4 < e.d)
+    (incidentR : AppendixE.Incident z l) (incidentL : AppendixE.Incident (-z) r)
+    (switchR : FirstSwitch (Price.values Price.witness l r) l)
+    (switchL : FirstSwitch (Price.values Price.witness l r) r)
+    (joint :
+      0.65 * Price.discrepancy S p q l r + total Edge.square (l ++ r) + (Price.values Price.witness l r).moves l +
+          (Price.values Price.witness l r).moves r ≤
+        (J S (receiver S)).toReal - 0.1669091)
+    (predictor : √(Price.discrepancy S p q l r) < 451e-5) (weight : 0.138 < total Edge.density (l ++ r))
+    (rms : √(total Edge.diff (l ++ r) / total Edge.density (l ++ r)) < 40e-3) : Price.Conclusions S p q z l r
+def AppendixE.retained : ℝ → ℝ → List Edge → List Edge → Set ℝ :=
+fun p q l r => Set.Icc (-endpoint r (-p)) (endpoint l q)
+def AppendixE.Price.prediction : List Edge → List Edge → ℝ → ℝ :=
+fun l r x => (Price.locals l r x).predict x
+def AppendixE.Pair.prediction : Pair → Edge → Cuts :=
+fun p e =>
+  if e.z < 0 then p.pred e Face.inner
+  else
+    if 0 < e.z then if 7.30 ≤ e.w ∧ 0 < e.changeMass then p.pred e Face.terminal else p.pred e Face.outer
+    else fun i => (p.pred e Face.inner i + p.pred e Face.outer i) / 2
+def AppendixE.Accounting.moves : Accounting → List Edge → ℝ :=
+fun a x => List.brecOn x (Accounting.moves._f a)
+def AppendixE.Edge.motion : Edge → Cuts → ℝ :=
+fun e h => ∑ i, Λ i * End.D γ (e.actual i) (h i)
+def AppendixE.Λ : Cuts :=
+![15e-3, 4e-2, 15e-3]
+def AppendixE.End.D : (ℝ → ℝ) → ℝ → ℝ → ℝ :=
+fun γ x h => ∫ (y : ℝ) in h..x, (y - h) * γ y
+def AppendixE.Price.discrepancy : (ℝ → ℝ) → ℝ → ℝ → List Edge → List Edge → ℝ :=
+fun S p q l r => ∫ (x : ℝ) in retained p q l r, (S x - Price.prediction l r x) ^ 2 ∂Bayes.source
+def AppendixE.Incident : ℝ → List Edge → Prop :=
+fun z l => ∃ a t, l = a :: t ∧ a.z = z ∧ a.d < 6.70 ∧ (z ≤ 0 → a.d ∈ Set.Ioo 6.46 6.59)
+def AppendixE.FirstSwitch : Accounting → List Edge → Prop :=
+fun a l => ∃ e t, l = e :: t ∧ |e.q - (a.pair e).predictAt e t.isEmpty 1| < 0.165
+def AppendixE.Edge.square : Edge → ℝ :=
+fun e => 68e-3 * e.density * (e.d - Ref.delta e.z) ^ 2
+def AppendixE.Edge.diff : Edge → ℝ :=
+fun e => e.density * (e.d - Ref.ref e.mid) ^ 2
+def AppendixE.Ref.R : ℝ → ℝ :=
+fun x => 2.244 + Ref.f ((x + 6.8) * 5 / 106)
+def AppendixE.Ref.delta : ℝ → ℝ :=
+fun z => ⋯.choose
+def AppendixE.Ref.next : ℝ → ℝ :=
+fun z => z + Ref.delta z
+def AppendixE.Ref.byMid : ℝ → ℝ → ℝ :=
+fun m d => Ref.R (m - d / 2) + Ref.R (-m - d / 2)
+def AppendixE.Ref.ref : ℝ → ℝ :=
+fun m => ⋯.choose
+structure AppendixE.Observed (S g : ℝ → ℝ) (m p q z : ℝ) (l r : List Edge) : Prop
+number of parameters: 8
+fields:
+  AppendixE.Observed.central : Interior S g m p q z
+  AppendixE.Observed.right : Recorded S g m p q z l
+  AppendixE.Observed.left : Recorded (reflect S) (reflect g) (-m) (-q) (-p) (-z) r
+  AppendixE.Observed.count : l.length + r.length ∈ Set.Icc 3 8
+  AppendixE.Observed.start : |z| ≤ 3.75
+constructor:
+  AppendixE.Observed.mk {S g : ℝ → ℝ} {m p q z : ℝ} {l r : List Edge} (central : Interior S g m p q z)
+    (right : Recorded S g m p q z l) (left : Recorded (reflect S) (reflect g) (-m) (-q) (-p) (-z) r)
+    (count : l.length + r.length ∈ Set.Icc 3 8) (start : |z| ≤ 3.75) : Observed S g m p q z l r
+AppendixE.Space.verified {S : ℝ → ℝ} (hs : Measurable S) (ho : Minimizes S (receiver S))
+  (hb : J S (receiver S) ≤ ENNReal.ofReal 0.16692231009566) :
+  (∃ m, NearestZero (receiver S) m) ∧
+    ∃ T, RegularVersion S T (receiver S) ∧ ∀ (m : ℝ), NearestZero (receiver S) m → Space.Improved T (receiver S) m
+'AppendixE.Space.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Space.verified_any {S T : ℝ → ℝ} {m : ℝ} (hs : Measurable S) (ho : Minimizes S (receiver S))
+  (hb : J S (receiver S) ≤ ENNReal.ofReal 0.16692231009566) (he : T =ᵐ[Bayes.source] S)
+  (ht : ∀ (x : ℝ), Minimum (receiver S) x (T x)) (hm : NearestZero (receiver S) m) :
+  CentralBranches T (receiver S) m ∧ Space.Improved T (receiver S) m
+'AppendixE.Space.verified_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Fit.Pair.refit (P : Fit.Pair) (M N : Fit.Law) :
+  MeasureTheory.Integrable (P.loss M N P.atom) MeasureTheory.volume ∧
+    MeasureTheory.Integrable (P.loss M N (P.fit M N)) MeasureTheory.volume ∧
+      (∫ (x : ℝ), P.loss M N P.atom x) - ∫ (x : ℝ), P.loss M N (P.fit M N) x ≤
+        (1.234 + 0.15 * max 0 (P.d - 7.34)) * (P.m * M.ν ^ 2 + P.n * N.ν ^ 2)
+'AppendixE.Fit.Pair.refit' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Fit.Pair.uniform {P : Fit.Pair} {b : ℝ} (h : P.Conditions b) :
+  IsLeast P.feasible P.beta4 ∧
+    0 ≤ P.c₃ ∧ -3e-2 ≤ P.c₂ - 0.936 * |P.c₃| - 0.855 * P.beta4 ∧ P.beta4 ≤ b * (1 + Real.exp (-P.L))
+'AppendixE.Fit.Pair.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Fit.Pair.price_lower {P : Fit.Pair} {b : ℝ} (h : P.Conditions b) {t : ℝ} (ht : |t| ≤ 0.39) :
+  P.c₀ + P.c₁ * t + P.c₂ * t ^ 2 + P.c₃ * t ^ 3 - P.beta4 * t ^ 4 ≤ P.excess t
+'AppendixE.Fit.Pair.price_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.End.binary_end {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] {R ν t L a : ℝ} (hμ : μ ≠ 0)
+  (hr : 0 < R) (hs : μ.support ⊆ Set.Icc (-R) R) (hm : ∫ (x : ℝ), x ∂μ = 0)
+  (hv : ∫ (x : ℝ), x ^ 2 ∂μ = μ.real Set.univ * ν) (ha : 0 < a) (ht : 3.80 ≤ t) (hl : R * t / 2 ≤ L)
+  (hL : L ≤ Real.log (μ.real Set.univ / a) - ν / 2) :
+  End.binary t L * max (1 - ν * Real.exp (ν / 2) / t * (R / 2 + (Real.exp (R * (t / 2 + L / t)) - 0.96) / R)) 0 ^ 2 ≤
+    Overlap.penalty μ (End.atom a t) id id / a
+'AppendixE.End.binary_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.End.cut_motion.{u_1} {ι : Type u_1} [Fintype ι] {G γ : ℝ → ℝ} {g r a b z l u C : ι → ℝ} {J : (ι → ℝ) → ℝ}
+  (h : End.Cdf G γ) (hf : End.Directional G γ J a b g r) (ha : ∀ (i : ι), a i ∈ Set.Icc (l i) (u i))
+  (hb : ∀ (i : ι), b i ∈ Set.Icc (l i) (u i)) (hr : ∀ (i : ι), 0 < r i) (hc : ∀ (i : ι), 0 ≤ C i)
+  (hp : ∀ (i : ι), z i = End.proj (l i) (u i) (a i) (g i) (r i)) (hi : ∀ (i : ι), End.Initial G (a i) (z i) (C i)) :
+  J (G ∘ a) - ∑ i, C i * g i ^ 2 / (2 * r i) + ∑ i, r i * End.D γ (b i) (z i) ≤ J (G ∘ b)
+'AppendixE.End.cut_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.End.cut_motion_hessian.{u_1} {ι : Type u_1} [Fintype ι] {G γ : ℝ → ℝ} {g r a b z l u C : ι → ℝ}
+  {J : (ι → ℝ) → ℝ} (h : End.Cdf G γ) (hs : End.HessianLower G γ J l u r)
+  (hg : ∀ (v : ι → ℝ), (fderiv ℝ J (G ∘ a)) v = ∑ i, g i * v i) (ha : ∀ (i : ι), a i ∈ Set.Icc (l i) (u i))
+  (hb : ∀ (i : ι), b i ∈ Set.Icc (l i) (u i)) (hr : ∀ (i : ι), 0 < r i) (hc : ∀ (i : ι), 0 ≤ C i)
+  (hp : ∀ (i : ι), z i = End.proj (l i) (u i) (a i) (g i) (r i)) (hi : ∀ (i : ι), End.Initial G (a i) (z i) (C i)) :
+  J (G ∘ a) - ∑ i, C i * g i ^ 2 / (2 * r i) + ∑ i, r i * End.D γ (b i) (z i) ≤ J (G ∘ b)
+'AppendixE.End.cut_motion_hessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.End.Ref.absent_bound {z p : ℝ} (hl : 7.30 ≤ z) (hu : z ≤ 26) (hp : z - 4.81 ≤ p) (hp' : p ≤ z - 1.90) :
+  -End.Ref.terminalFee z ≤ End.residual γ (End.Ref.δ z) p (End.Ref.left z) + 8e-2 * End.D γ (-p) (End.Ref.right (-z))
+'AppendixE.End.Ref.absent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.End.Ref.bellman_terminal {z x : ℝ} (hl : 7.30 ≤ z) (hu : z ≤ 26) (hx : z + 2.16 ≤ x) (hx' : x ≤ z + 4.81) :
+  -1.46 / 1000000 ≤ End.Ref.terminal z (End.Ref.terminalFee z) (Price.exterior z) x
+'AppendixE.End.Ref.bellman_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.End.Ref.reference_continuation {z c : ℝ} (hl : 7.30 ≤ z) (hu : z ≤ 26) (hc : c ≤ 0) (ε : ℝ) :
+  -End.Ref.U z c ε ≤ End.Ref.continuationBound z ε
+'AppendixE.End.Ref.reference_continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.End.Ref.endEstimate : Price.EndEstimate
+'AppendixE.End.Ref.endEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Rank.rank_two (w₁ w₂ : Rank.Primitive) {a b c L κ p q s h j : ℝ} (hk : κ ≠ 0) (hm : 0 < b - a)
+  (hn : 0 < c - b) (hh : h = (q - p) / (b - a) - (s - q) / (c - b))
+  (hj : j = ((s - q) / (c - b)) ^ 2 - ((q - p) / (b - a)) ^ 2) :
+  have T₀ :=
+    Rank.T (b - a) (c - b) p q s ((1 - Rank.fbar w₁ a b L κ - Rank.fbar w₂ b c (-L) κ) / 2) (Rank.centered w₁ a b L κ a)
+      (Rank.centered w₁ a b L κ b) (Rank.centered w₂ b c (-L) κ b) (Rank.centered w₂ b c (-L) κ c);
+  have H₀ := Rank.H (b - a) (c - b) p q s;
+  -κ * h ^ 2 + Rank.extra w₁ a b L p q h j + Rank.extra w₂ b c (-L) q s (-h) (-j) = -κ * (H₀ * T₀ + T₀ * H₀)
+'AppendixE.Rank.rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Rank.rank_integral {a b c : ℝ} {f g : ℝ → ℝ} (F G : Rank.Primitive) (hf : Rank.Overlap.Law f)
+  (hg : Rank.Overlap.Law g) {d : ℝ} (hd : 0 < d) (hm : 0 < b - a) (hn : 0 < c - b) (p q s : ℝ) :
+  have L := Real.log ((b - a) / (c - b));
+  have κ := d ^ 2 * Rank.Overlap.kappa f g (b - a) (c - b);
+  HasDerivAt (deriv (Rank.along F G f g d a b c p q s)) (Rank.curvature F G a b c L κ p q s) 0
+'AppendixE.Rank.rank_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Price.curvature : Price.Segments Price.witness
+'AppendixE.Price.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Cubic.comparison {a b c q r L R : ℝ} {F Q : ℝ → ℝ} (ha : 0 < a) (hl : Cubic.Test a (-b) c (-q) r L)
+  (hr : Cubic.Test a b c q r R) (lo : ∀ h ∈ Set.Icc (-L) R, a + b * h + c * h ^ 2 + h ^ 3 * Q h ≤ F h)
+  (bound : ∀ h ∈ Set.Icc (-L) R, |Q h - q| ≤ r) (h : ℝ) : h ∈ Set.Icc (-L) R → 0 < F h
+'AppendixE.Cubic.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Cheb.division {a b : ℕ → ℝ} {t r y : ℝ} {n : ℕ} (hy : y ∈ Set.Icc (-1) 1) (h : Cheb.Division a b t r n) :
+  Cheb.value a n y = r + (y - t) * Cheb.quot b n y
+'AppendixE.Cheb.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Cheb.remainder_bound {b : ℕ → ℝ} {n : ℕ} {r : ℝ} (y : ℝ) (h : ∑ i ∈ Finset.range n, |b (i + 1)| ≤ r) :
+  |Cheb.quot b n y - b 0| ≤ r
+'AppendixE.Cheb.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Price.witness_valid {e : Edge} {f : Face} (he : Admissible e) (hf : f.Valid e) :
+  e.Box (Price.reference e (Price.witness e f) f)
+'AppendixE.Price.witness_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Price.localCosts : Price.LocalComparison
+'AppendixE.Price.localCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Lane.Chart.physical {e : Edge} (he : Physical e) {f : Face} (hf : f.Valid e) {k : ℕ} (hk : k < 6) :
+  ((Lane.Chart.comparison f).out k).In (Lane.Chart.comparison f).F (f.X e.z) e.Y
+    (Series.heat e.d (Odds.logRatio (Price.reference e (Price.witness e f) f)) k)
+'AppendixE.Lane.Chart.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Lane.Trial.reference {z : ℝ} (hz : z ∈ Set.Icc 0 17) {j : ℕ} (hj : j < 5) :
+  |(∫ (u : ℝ) in z..z + End.Ref.R z, (u - z) ^ j * γ u) / γ z -
+        Sign.surface ((z - 8.5) / 8.5) 0 0 (Lane.Trial.target j) / 2 ^ 90| ≤
+    1 / 2 ^ 60
+'AppendixE.Lane.Trial.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.polynomial_margin (f : Face) (e : Edge) (hf : f.Valid e) (he : Admissible e) :
+  tolerance + sigma e.z + mu e.z * (e.d - Ref.delta e.z) ^ 2 < (Exact.raw f).val (f.X e.z) e.Y
+'AppendixE.polynomial_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.tolerance_bound : 39999999999e-17 < tolerance ∧ tolerance < 4e-7
+'AppendixE.tolerance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.comparison : GaussianComparison
+'AppendixABCDE.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.pair_test : Price.PairTest
+'AppendixABCDE.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.lower {S : ℝ → ℝ} (hs : Measurable S) (ho : Minimizes S (receiver S)) :
+  ENNReal.ofReal 0.1669091 ≤ J S (receiver S)
+'AppendixABCDE.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.all_policies {S g : ℝ → ℝ} (h : ∃ T k, Measurable T ∧ Measurable k ∧ Minimizes T k) (hs : Measurable S)
+  (hg : Measurable g) : ENNReal.ofReal 0.1669091 ≤ J S g
+'AppendixABCDE.all_policies' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.original {S : ℝ → ℝ} (hs : Measurable S) (ho : Minimizes S (receiver S))
+  (hb : J S (receiver S) ≤ ENNReal.ofReal 0.16692231009566) : Price.Result S
+'AppendixABCDE.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.of_feasible {S U g : ℝ → ℝ} (hs : Measurable S) (ho : Minimizes S (receiver S)) (hu : Measurable U)
+  (hg : Measurable g) (hb : J U g ≤ ENNReal.ofReal 0.16692231009566) : Price.Result S
+'AppendixABCDE.of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Ref.onto (m : ℝ) : ∃ z, z + Ref.delta z / 2 = m
+'AppendixE.Ref.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Ref.defining (z : ℝ) :
+  Ref.next z - Ref.R (-Ref.next z) = z + Ref.R z ∧ Ref.ref ((z + Ref.next z) / 2) = Ref.next z - z
+'AppendixE.Ref.defining' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Ref.ref_even (m : ℝ) : Ref.ref (-m) = Ref.ref m
+'AppendixE.Ref.ref_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Ref.ref_lip (x y : ℝ) : |Ref.ref x - Ref.ref y| ≤ 10 / 106 * |x - y|
+'AppendixE.Ref.ref_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Ref.ref_strict : StrictConvexOn ℝ Set.univ Ref.ref
+'AppendixE.Ref.ref_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Ref.comparison (z d : ℝ) : |d - Ref.ref (z + d / 2)| ≤ (1 + 5 / 106) * |d - Ref.delta z|
+'AppendixE.Ref.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Ref.midpoint (z : ℝ) : Ref.ref (z + Ref.delta z / 2) = Ref.delta z
+'AppendixE.Ref.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Ref.law_unique {d : ℝ → ℝ} (h : Ref.MidpointLaw d) : d = Ref.ref
+'AppendixE.Ref.law_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Ref.spacing_law :
+  (∃! d, Ref.MidpointLaw d) ∧
+    (∀ (m : ℝ), Ref.ref (-m) = Ref.ref m) ∧
+      StrictConvexOn ℝ Set.univ Ref.ref ∧ ∀ (x y : ℝ), |Ref.ref x - Ref.ref y| ≤ 10 / 106 * |x - y|
+'AppendixE.Ref.spacing_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Receiver.improves {S g : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) : J S (receiver S) ≤ J S g
+'AppendixE.Receiver.improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixE.Receiver.optimal {S g : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : Minimizes S g) :
+  Minimizes S (receiver S) ∧ J S (receiver S) = J S g
+'AppendixE.Receiver.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.scalar_square (f : Face) {x y : ℝ} (hx : x ∈ Set.Icc (-1) 1) (hy : y ∈ Set.Icc (-1) 1) :
+  have e := Fit.Compare.edge f x y;
+  have a := Fit.Compare.triple f x y;
+  sigma e.z + mu e.z * (e.d - Ref.delta e.z) ^ 2 < Fit.Compare.score e f a
+'AppendixABCDE.scalar_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.minimizer_lower {S g : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : Minimizes S g) :
+  ENNReal.ofReal 0.1669091 ≤ J S g
+'AppendixABCDE.minimizer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.at_minimizer {S g : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : Minimizes S g)
+  (hb : J S g ≤ ENNReal.ofReal 0.16692231009566) : J S (receiver S) = J S g ∧ Price.Result S
+'AppendixABCDE.at_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.stability {S U g k : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : Minimizes S g)
+  (hu : Measurable U) (hk : Measurable k) (hb : J U k ≤ ENNReal.ofReal 0.16692231009566) :
+  J S (receiver S) = J S g ∧ Price.Result S
+'AppendixABCDE.stability' depends on axioms: [propext, Classical.choice, Quot.sound]

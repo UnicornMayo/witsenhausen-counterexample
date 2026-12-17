@@ -1,0 +1,110 @@
+AppendixABCDE.minimizer_lower {S g : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : AppendixD.Minimizes S g) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g
+'AppendixABCDE.minimizer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.all_policies {S g : ℝ → ℝ} (h : ∃ T k, Measurable T ∧ Measurable k ∧ AppendixD.Minimizes T k)
+  (hs : Measurable S) (hg : Measurable g) : ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g
+'AppendixABCDE.all_policies' depends on axioms: [propext, Classical.choice, Quot.sound]
+AppendixABCDE.stability {S U g k : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : AppendixD.Minimizes S g)
+  (hu : Measurable U) (hk : Measurable k) (hb : AppendixD.J U k ≤ ENNReal.ofReal 0.16692231009566) :
+  AppendixD.J S (AppendixABCD.receiver S) = AppendixD.J S g ∧ AppendixE.Price.Result S
+'AppendixABCDE.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Benchmark.joint_lower {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) {g : ℝ → ℝ} (hg : Measurable g)
+  (hex : ∃ S k, Measurable S ∧ Measurable k ∧ AppendixD.Minimizes S k) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixABCD.jointJ P g
+'MainPaper.Benchmark.joint_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Benchmark.relative_cost {S k A g : ℝ → ℝ} (hS : Measurable S) (hk : Measurable k)
+  (ho : AppendixD.Minimizes S k) (hA : Measurable A) (hg : Measurable g)
+  (hu : AppendixD.J A g < ENNReal.ofReal 0.166922310095540648) :
+  0.1669091 ≤ (AppendixD.J S k).toReal ∧
+    (AppendixD.J S k).toReal ≤ (AppendixD.J A g).toReal ∧
+      (AppendixD.J A g).toReal < (1 + 1e-2 / 100) * (AppendixD.J S k).toReal
+'MainPaper.Benchmark.relative_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Response.switch_response {ι : Type} [Fintype ι] [DecidableEq ι] {G : MeasureTheory.Measure ℝ}
+  [MeasureTheory.IsProbabilityMeasure G] {a : ℝ} {S γ : ℝ → ℝ} (hc : Continuous γ) (hp : ∀ (x : ℝ), 0 < γ x)
+  (he : G = MeasureTheory.volume.withDensity fun x => ENNReal.ofReal (γ x)) (P : MainPaper.Carry.Policy G a S)
+  (ho : MainPaper.Strict.Optimal a G S) (x : ι → ℝ) (hi : Function.Injective x)
+  (hj : ∀ (i : ι), Function.leftLim S (x i) < Function.rightLim S (x i))
+  (hm :
+    ∀ (i : ι) (s : ℝ),
+      MainPaper.Response.Minimum a (MainPaper.Response.fitted (MeasureTheory.Measure.map S G)) (x i) s ↔
+        s = Function.leftLim S (x i) ∨ s = Function.rightLim S (x i)) :
+  have q := MainPaper.Carry.quantile_density G hc hp he;
+  have b := ⋯;
+  have u := MainPaper.Scalar.rank G ∘ x;
+  have mid := fun i => (Function.leftLim S (x i) + Function.rightLim S (x i)) / 2;
+  (∀ (i : ι), MainPaper.Response.d b u i = a * (Function.rightLim S (x i) - Function.leftLim S (x i)) / γ (x i)) ∧
+    MainPaper.Response.Contraction b u ∧
+      ∀ (z : ι → ℝ),
+        have V := MainPaper.Response.assignment q (S ∘ q.Q) u z;
+        (∀ (ε : ℝ), Measurable (V ε) ∧ MeasureTheory.MemLp (V ε) 2 G) ∧
+          MainPaper.Response.Crossings G a (fun ε => MainPaper.Response.fitted (MeasureTheory.Measure.map (V ε) G)) mid
+            u ((MainPaper.Response.response b u).mulVec z)
+'MainPaper.Response.switch_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Cross.mistakes.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X V : Ω → ℝ} {γ : ℝ → ℝ} {ι : Type u_2} [Fintype ι] {a D₀ D : ℝ} {S e : ℝ → ℝ}
+  (J : ι → MainPaper.Cross.Jump) (ha : 0 < a) (he : Measurable e) (hne : ∀ (v : ℝ), 0 ≤ e v)
+  (hj : ∀ (i : ι), (J i).Valid a e) (hinj : Function.Injective fun i => (J i).x)
+  (best : ∀ (x s : ℝ), MainPaper.Cross.cost a e x (S x) ≤ MainPaper.Cross.cost a e x s)
+  (h : MainPaper.Cross.Density P X γ) (hv : Measurable V) (hX : MeasureTheory.Integrable (fun ω => X ω ^ 2) P)
+  (hc : MeasureTheory.Integrable (fun ω => MainPaper.Cross.cost a e (X ω) (V ω)) P) (hd₀ : 0 < D₀)
+  (h₀ : ∀ᵐ (x : ℝ), γ x ≤ D₀) (hd : 0 < D) (hD : ∀ᵐ (t : ℝ), ∑ i, γ ((J i).x + t) ≤ D) :
+  MainPaper.Cross.Bounds P X V J a D₀ D (MainPaper.Cross.regret P X V a e S)
+'MainPaper.Cross.mistakes' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Branches.joint_optimal_version {P : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure P]
+  {g : ℝ → ℝ} (hx : MeasureTheory.Measure.map Prod.fst P = AppendixD.Bayes.source) (hg : Measurable g)
+  (ho : ∀ (T h : ℝ → ℝ), Measurable T → Measurable h → AppendixABCD.jointJ P g ≤ AppendixD.J T h) {T k : ℝ → ℝ}
+  (ht : Measurable T) (hk : Measurable k) (hb : AppendixD.J T k < ENNReal.ofReal AppendixABCD.Jfail) :
+  (∃ m, AppendixD.NearestZero (AppendixABCD.jointReceiver P) m) ∧
+    ∃ S,
+      Monotone S ∧
+        (∀ᵐ (p : ℝ × ℝ) ∂P, S p.1 = p.2) ∧
+          AppendixABCD.receiver S = AppendixABCD.jointReceiver P ∧
+            AppendixD.Minimizes S (AppendixABCD.receiver S) ∧
+              (∀ (x : ℝ), AppendixA.Minimum (AppendixABCD.jointReceiver P) x (S x)) ∧
+                ∀ (m : ℝ),
+                  AppendixD.NearestZero (AppendixABCD.jointReceiver P) m →
+                    MainPaper.Branches.CentralProfile S (AppendixABCD.jointReceiver P) m
+'MainPaper.Branches.joint_optimal_version' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Gaussian.gaussian_tests.{u_1} {ι : Type u_1} [Fintype ι] (T : ι → MainPaper.Gaussian.Test) :
+  Convex ℝ (closure (MainPaper.Gaussian.attainable T)) ∧
+    (∀ (α : ι → ℝ),
+        (∀ (g : ℝ → ℝ),
+            AppendixA.Estimator g →
+              MeasureTheory.Integrable
+                  (fun y =>
+                    (MainPaper.Gaussian.C₂ T α y * g y ^ 2 - 2 * MainPaper.Gaussian.C₁ T α y * g y) * AppendixA.phi y)
+                  MeasureTheory.volume ∧
+                MainPaper.Gaussian.objective T α g =
+                  MainPaper.Gaussian.base T α +
+                    ∫ (y : ℝ),
+                      (MainPaper.Gaussian.C₂ T α y * g y ^ 2 - 2 * MainPaper.Gaussian.C₁ T α y * g y) *
+                        AppendixA.phi y) ∧
+          sInf (MainPaper.Gaussian.prices T α) = MainPaper.Gaussian.lower T α) ∧
+      ∀ (v : ι → ℝ),
+        v ∈ closure (MainPaper.Gaussian.attainable T) ↔ ∀ (α : ι → ℝ), MainPaper.Gaussian.lower T α ≤ ↑(∑ i, α i * v i)
+'MainPaper.Gaussian.gaussian_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bellman.theorem_4_8.{u_1} {V : Type u_1} {π : MeasureTheory.Measure (ℝ × ℝ)} [MeasureTheory.IsProbabilityMeasure π]
+  {G : MeasureTheory.Measure ℝ} {I : Set ℝ} {D : Bellman.Sites V (G.restrict I)} {g : ℝ → ℝ} {l : List V} {U : ℝ}
+  (hG : MeasureTheory.Measure.map Prod.fst π = G) (hnoise : D.law = Bellman.normalAt) (hg : Bellman.LinearEstimator g)
+  (hc : MeasureTheory.Integrable (D.policyCost g) π) (sel : D.Admitted g l) (hb : D.graph.Bounds)
+  (hU : ∫ (p : ℝ × ℝ), D.policyCost g p ∂π ≤ U) :
+  D.graph.Consecutive ∧
+    D.comparisonCost l ≤ ∫ (x : ℝ) in I, D.H g x ∂G ∧
+      ∫ (x : ℝ) in I, D.H g x ∂G ≤ ∫ (p : ℝ × ℝ), D.policyCost g p ∂π ∧
+        ∀ (u v : V), D.link u v → U < sInf (D.graph.edgeCosts u v) → ¬[u, v] <:+: l
+'Bellman.theorem_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+GridTransfer.BellmanLink.spacing_from_sweeps.{u_1, u_2, u_3, u_4, u_5} {Ω : Type u_1} {I : Type u_2} {E : Type u_3}
+  {N : Type u_4} {V : Type u_5} [Fintype Ω] [Fintype I] [DecidableEq I] [Fintype N] [Fintype E] {η ν a h q : ℝ}
+  {B : GridTransfer.Book Ω I E η ν} (P : GridTransfer.Path B a) {g : Bellman.Graph V} [DecidableEq V] (p : g.Plan)
+  (idx : V → ℤ) (e : E) (hη : 0 < η) (grid : Ω → I → ℤ) (hz : ∀ (o : Ω) (i : I), P.Z o i = η * ↑(grid o i))
+  (mass : N → ℝ) (f : Ω × (I → Bool) → N → ℝ)
+  (realize :
+    ∀ (o : Ω × (I → Bool)),
+      GridTransfer.BellmanLink.Realizes g idx (grid o.1 (B.stop e) - grid o.1 (B.start e))
+        (GridTransfer.rawCost B mass f o))
+  {H : ℝ} (upper : B.law.avg (GridTransfer.adjusted B a h q mass f) ≤ H) :
+  have r := (P.z (B.stop e) - P.z (B.start e)) / η;
+  have F := GridTransfer.BellmanLink.table p idx (GridTransfer.margin a η h q (∑ i, mass i));
+  ∃ k, ↑k ≤ r ∧ r ≤ ↑k + 1 ∧ (1 - (r - ↑k)) * F k + (r - ↑k) * F (k + 1) ≤ H
+'GridTransfer.BellmanLink.spacing_from_sweeps' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,67 @@
+def AppendixD.Variable.q : ℝ → ℝ → ℝ :=
+fun r z => z ^ 2 + (r - 1)
+def AppendixD.Variable.D : ℝ → ℝ → ℝ :=
+fun r z => z + 2 * z / q r z
+def AppendixD.Variable.I : ℝ → ℝ → ℝ :=
+fun r b => r * ∫ (z : ℝ), max 0 (D r z - b) ∂μ r
+def AppendixD.Variable.T : ℝ → ℝ → ℝ → ℝ :=
+fun W k d => k - d - W ^ 2 / (4 * (k + d))
+def AppendixD.Variable.J : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun r W k d => r * ∫ (z : ℝ), Branch.loss k W (D r z) d ∂μ r
+def AppendixD.Variable.fees : ℝ → ℝ → ℝ → Set ℝ :=
+fun r W k => (fun d => J r W k d - r * d ^ 2) '' Set.Icc 0 W
+def AppendixD.Variable.delta : ℝ → ℝ → ℝ → ℝ :=
+fun r W k => r * ∫ (z : ℝ), tail r k z ∂μ r + sSup (fees r W k)
+AppendixD.Variable.I_eq {r : ℝ} (hr : 5 / 4 ≤ r) (T : ℝ) :
+  I r T = ∫ (z : ℝ), q r z * max 0 (D r z - T) ∂AppendixD.Bayes.noise
+AppendixD.Variable.J_eq {r W k d : ℝ} (hk : 0 < k) (hd : 0 ≤ d) : J r W k d = (k + d) * I r (T W k d)
+AppendixD.Variable.fees_bdd {r W : ℝ} (hr : 5 / 4 ≤ r) (hw : 0 ≤ W) (k : ℝ) : BddAbove (fees r W k)
+AppendixD.Variable.delta_eq {r : ℝ} (hr : 5 / 4 ≤ r) {W k : ℝ} (hk : 0 < k) :
+  delta r W k =
+    ∫ (z : ℝ), q r z * max 0 (D r z / 2 - k) ^ 2 ∂AppendixD.Bayes.noise +
+      sSup ((fun d => (k + d) * I r (T W k d) - r * d ^ 2) '' Set.Icc 0 W)
+AppendixD.Variable.curvature_eq {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν] {S : ℝ → ℝ}
+  (hs : Measurable S) (s : ℝ) :
+  deriv (deriv (AppendixA.risk (AppendixD.Bayes.fit ν S))) s = AppendixA.curve (AppendixD.Bayes.fit ν S) s
+AppendixD.Variable.kernel_identity {r : ℝ} {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν]
+  {S : ℝ → ℝ} (hr : 5 / 4 ≤ r) (hs : Measurable S) (s : ℝ) :
+  MeasureTheory.Integrable (combo r ν S s) (μ r) ∧
+    AppendixA.curve (AppendixD.Bayes.fit ν S) s + r * AppendixA.risk (AppendixD.Bayes.fit ν S) s =
+      2 + r * ∫ (z : ℝ), combo r ν S s z ∂μ r
+AppendixD.Variable.isolated {r : ℝ} {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν] {S : ℝ → ℝ}
+  {a b : ℝ} (hr : 5 / 4 ≤ r) (h : AppendixD.Bayes.Band ν S a b) (s : ℝ) :
+  r * ∫ (z : ℝ), combo r ν S s z ∂μ r =
+    r * ∫ (z : ℝ), (AppendixD.Bayes.fit ν S (s + z) - s) ^ 2 ∂μ r -
+      4 * AppendixD.Bayes.n ν S (AppendixD.Bayes.fit ν S) s
+AppendixD.Variable.slow_restricted {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν] {A : Set ℝ}
+  {S : ℝ → ℝ} {a b r s W k l : ℝ} (hr : 5 / 4 ≤ r) (hA : MeasurableSet A) (hp : ν A ≠ 0)
+  (h : AppendixD.Bayes.Band ν[|A] S a b) (hs : s ∈ Set.Icc a b) (hw : b - a ≤ W) (hk : 2 * W < k) (hl : 2 * W < l)
+  (hd : ∀ᵐ (x : ℝ) ∂ν.restrict Aᶜ, b + k ≤ S x ∨ S x ≤ a - l) :
+  have ρ := ν[|A];
+  2 - 4 * AppendixD.Bayes.n ρ S (AppendixD.Bayes.fit ρ S) s - delta r W l - delta r W k ≤
+    AppendixA.curve (AppendixD.Bayes.fit ν S) s + r * AppendixA.risk (AppendixD.Bayes.fit ν S) s
+AppendixD.Variable.action_law {ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsProbabilityMeasure ν] {a b r s W k l : ℝ}
+  (hr : 5 / 4 ≤ r) (hp : ν (Set.Icc a b) ≠ 0) (hs : s ∈ Set.Icc a b) (hw : b - a ≤ W) (hk : 2 * W < k) (hl : 2 * W < l)
+  (hd : ∀ᵐ (x : ℝ) ∂ν.restrict (Set.Icc a b)ᶜ, b + k ≤ x ∨ x ≤ a - l) :
+  have ρ := ν[|Set.Icc a b];
+  2 - 4 * AppendixD.Bayes.n ρ id (AppendixD.Bayes.fit ρ id) s - delta r W l - delta r W k ≤
+    AppendixA.curve (AppendixD.Bayes.fit ν id) s + r * AppendixA.risk (AppendixD.Bayes.fit ν id) s
+AppendixD.Variable.two_costs {k l : ℝ} (h : AppendixD.Gap.order k l) :
+  delta (5 / 4) AppendixD.Gap.W l + delta (5 / 4) AppendixD.Gap.W k < 32e-3
+AppendixD.Variable.branch_curvature {S g g₀ : ℝ → ℝ} {L U k l a b s : ℝ} (hp : AppendixD.Bayes.source (Set.Icc L U) ≠ 0)
+  (hf : AppendixD.Bayes.Fitted AppendixD.Bayes.source S g)
+  (hg : AppendixD.Bayes.Fitted (AppendixD.Bayes.group L U) S g₀)
+  (h : AppendixD.Bayes.Band (AppendixD.Bayes.group L U) S a b) (hs : s ∈ Set.Icc a b) (hw : b - a ≤ AppendixD.Gap.W)
+  (hd : AppendixD.Bayes.Separated S L U a b k l) :
+  2 - 4 * AppendixD.Bayes.n (AppendixD.Bayes.group L U) S g₀ s - 32e-3 ≤ AppendixA.curve g s + 1.25 * AppendixA.risk g s
+AppendixD.Variable.slope_separated {S σ σ' : ℝ → ℝ} {L U y k l : ℝ} (hs : Measurable S)
+  (h : AppendixD.Bayes.Short S (AppendixD.Bayes.fit AppendixD.Bayes.source S) σ σ' L U y)
+  (hd : AppendixD.Bayes.Separated S L U (σ L) (σ U) k l) :
+  sSup (σ' '' Set.Icc L U) < 41e-3 + 33e-3 * AppendixA.risk (AppendixD.Bayes.fit AppendixD.Bayes.source S) y
+AppendixD.Variable.segment_slope {S g : ℝ → ℝ} {L U y k l : ℝ} (hs : AppendixD.Response S g)
+  (h : AppendixD.Segment S g y L U)
+  (hd : AppendixD.Bayes.Separated S L U (AppendixD.branch g y L) (AppendixD.branch g y U) k l) :
+  sSup (AppendixD.rate g y '' Set.Icc L U) < 41e-3 + 33e-3 * AppendixA.risk g y
+'AppendixD.Variable.slow_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixD.Variable.action_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AppendixD.Variable.segment_slope' depends on axioms: [propext, Classical.choice, Quot.sound]

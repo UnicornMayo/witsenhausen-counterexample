@@ -1,0 +1,34 @@
+WitsExt.Gap.Family.nested_supremum.{u_1} {ι : Type u_1} (F : WitsExt.Gap.Family ι) (d : ℝ) :
+  F.P d = ⨆ i, ⨆ w, WitsExt.Gap.B (F.weight i) (↑w) d - ↑w * F.ξ i
+WitsReview.first_variation {U P : ℝ → ℝ} {a b p : ℝ} (hu : U 0 = 0) (hp : P 0 = p) (h : 0 < p) (hu' : HasDerivAt U a 0)
+  (hp' : HasDerivAt P b 0) : HasDerivAt (fun t => U t / P t) (a / p) 0
+WitsReview.two_variations {U V P Q : ℝ → ℝ} {a b r s p : ℝ} (hu : U 0 = 0) (hv : V 0 = 0) (hp : P 0 = p) (hq : Q 0 = p)
+  (h : 0 < p) (hu' : HasDerivAt U a 0) (hv' : HasDerivAt V b 0) (hp' : HasDerivAt P r 0) (hq' : HasDerivAt Q s 0) :
+  HasDerivAt (fun t => (U t + V t) / (P t + Q t - p)) (deriv (fun t => U t / P t) 0 + deriv (fun t => V t / Q t) 0) 0
+WitsReview.saving_cross {p f g : ℝ → ℝ} (hp : Measurable p) (hf : Measurable f) (hg : Measurable g)
+  (h0 : ∀ (y : ℝ), 0 ≤ p y) (hi : MeasureTheory.Integrable (fun y => p y * f y ^ 2) MeasureTheory.volume)
+  (hj : MeasureTheory.Integrable (fun y => p y * g y ^ 2) MeasureTheory.volume) :
+  MeasureTheory.Integrable (fun y => p y * f y * g y) MeasureTheory.volume ∧
+    ∫ (y : ℝ), p y * (f y + g y) ^ 2 =
+      ((∫ (y : ℝ), p y * f y ^ 2) + ∫ (y : ℝ), p y * g y ^ 2) + 2 * ∫ (y : ℝ), p y * f y * g y
+WitsReview.retained_rate {S g : ℝ → ℝ} {y L U z : ℝ} (hS : AppendixD.Response S g)
+  (h : AppendixD.Retained S g y L U z) :
+  AppendixA.risk g y ≤ 0.17 ∧
+    ∀ x ∈ Set.Icc L U,
+      HasDerivAt (AppendixD.branch g y) (AppendixD.rate g y x) x ∧
+        0 < AppendixD.rate g y x ∧ AppendixD.rate g y x < 41e-3 + 33e-3 * 0.17 ∧ AppendixD.rate g y x < 47e-3
+WitsReview.first_variation [propext, Classical.choice, Quot.sound]
+WitsReview.saving_cross [propext, Classical.choice, Quot.sound]
+WitsReview.first_variation._simp_1_2 [propext]
+WitsReview.first_variation._simp_1_4 [propext]
+WitsReview.first_variation._simp_1_7 [propext]
+WitsReview.first_variation._simp_1_6 [propext, Classical.choice, Quot.sound]
+WitsExt.Gap.Family.nested_supremum [propext, Classical.choice, Quot.sound]
+WitsReview.retained_rate [propext, Classical.choice, Quot.sound]
+WitsExt.Gap.Family.row_nonempty [propext, Classical.choice, Quot.sound]
+WitsReview.first_variation._simp_1_1 [propext]
+WitsReview.first_variation._simp_1_3 [propext]
+WitsReview.first_variation._simp_1_5 [propext]
+WitsReview.two_variations [propext, Classical.choice, Quot.sound]
+WitsExt.Gap.Family.row_subset [propext, Classical.choice, Quot.sound]
+PASS 15 additional declarations, 14 theorem declarations, only standard axioms

@@ -1,0 +1,55 @@
+Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release) Mathlib d77ef0741c6da1ff12df68fb4145ea0ae0850c54
+PASS axiom and kernel reports agree on 1395 modules, 57722 declarations, 40198 theorem declarations
+PASS axiom and kernel reports agree on 25 modules, 331 declarations, 138 theorem declarations
+PASS 1420 modules, 39784 distinct public names including 23316 theorems
+PASS 45 direct dependencies
+PASS 39783 baseline public names with identical type and definition markers and exact axiom sets, 0 optional names excluded
+PASS one additional generated theorem WitsExt.Curvature.score.eq_1
+PASS exact main outputs 20
+PASS exact check ArchiveInterfaceABCD
+PASS exact check ArchiveInterfaceE
+PASS exact check ArchiveInterfaceF
+PASS exact check ArchiveStatementsF
+PASS exact check Bellman
+PASS exact check ExtensionsCurrent
+PASS exact check ExtensionsInterface
+PASS exact check ExtensionsJoint
+PASS exact check ExtensionsRouting
+PASS same interface and dependency assertions with updated transitive count ExtensionsTerminal
+PASS exact check ExtensionsUse
+PASS exact check Grid
+PASS exact check Guarantees
+PASS exact check InterfaceB
+PASS exact check InterfaceC
+PASS exact check InterfaceD3
+PASS exact check InterfaceD4
+PASS exact check InterfaceSite
+PASS exact check MOrderedSharpCheck
+PASS exact check MRegretGaussCheck
+PASS exact check Main21
+PASS exact check Main22
+PASS exact check Main31
+PASS exact check Main32
+PASS exact check Main33
+PASS exact check Main34
+PASS exact check Main41
+PASS exact check Main42
+PASS exact check Main43
+PASS exact check Main48
+PASS exact check Main49
+PASS exact check Main51
+PASS exact check Main52
+PASS exact check Main53
+PASS exact check Main54
+PASS exact check MainAll
+PASS exact check MainAmend
+PASS exact check MainBench
+PASS exact check MainGrid
+PASS exact check MainSupport
+PASS exact check Retained
+PASS exact check Revision
+PASS exact check SiteMatch
+PASS exact check TypeMatch
+PASS exact numerical guarantee report including all external hypotheses
+PASS baseline public names, kinds, universe parameters, Lean types and non-theorem values
+PASS reduced package comparison

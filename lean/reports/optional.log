@@ -1,0 +1,33 @@
+Lean (version 4.34.0-rc1, arm64-apple-darwin24.6.0, commit 3447a668783dbce1a8fdb97101dd067687b2b418, Release) Mathlib d77ef0741c6da1ff12df68fb4145ea0ae0850c54
+PASS ETrialHints 3.64s
+PASS ETrial 3.36s
+PASS ETrialCheck 5.43s
+PASS ETrialResult 3.50s
+PASS EHCBinding 3.61s
+PASS EHCBind4 25.78s
+PASS EHCBind5 27.20s
+PASS EHCBind6 27.07s
+PASS EHCActual 3.12s
+PASS EBitGeometry 2.89s
+PASS EBitOrbit 2.59s
+PASS EBitLines 4.64s
+PASS EBitChart 3.08s
+PASS EBitAtlas 2.65s
+PASS EBitAxis0 2.35s
+PASS EBitAxis1 2.87s
+PASS EBitAxis2 2.64s
+PASS EBitAxis3 3.60s
+PASS EBitAxes 2.28s
+PASS AppendixEStatus 3.39s
+PASS EBitCells 2.48s
+PASS EHCApply 2.35s
+PASS XReserve 1.63s
+PASS XSiteInstance 2.15s
+PASS WitsenhausenComplete 2.66s
+PASS Replay 65.62s
+PASS CheckImports 106.71s
+PASS Independent 8.80s
+PASS All 5.23s
+PASS ArchiveInterfaceE 2.13s
+PASS Retained 2.31s
+PASS optional checks 25 modules, in addition to 1395 primary modules

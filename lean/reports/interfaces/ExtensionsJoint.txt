@@ -1,0 +1,53 @@
+BLocation   13 theorem declarations
+XABLink   1 theorem declarations
+CGrid   15 theorem declarations
+CTilt   22 theorem declarations
+CCredit   25 theorem declarations
+CState   29 theorem declarations
+CRound   14 theorem declarations
+CMesh   11 theorem declarations
+CInterpolation   11 theorem declarations
+XACLink   3 theorem declarations
+DInclusive   15 theorem declarations
+DStrict   10 theorem declarations
+XDLink   1 theorem declarations
+PASS 13 project modules, 353 declarations, 170 theorem declarations
+PASS no declared project axioms, all theorem dependencies within propext, Classical.choice, Quot.sound
+WitsExt.Site.location_of_risk {all I : Set ℝ} {Z : Finset ℝ} {a c C d₀ s x : ℝ} {e : ℝ → ℝ} (d : ℝ → WitsExt.Site.Data)
+  (ξ : ℝ → ℝ) (ha : 0 < a) (he : ∀ (u : ℝ), 0 ≤ e u) (hd : 0 < d₀) (hgap : C - c ≤ a * d₀ ^ 2)
+  (hZ : WitsExt.Gap.Sites e a c C d₀ all Z) (hparam : ∀ z ∈ all, (d z).a = a)
+  (hfinite : ∀ z ∈ all, (d z).FiniteAt (ξ z))
+  (test :
+    ∀ z ∈ all,
+      |s - z| ≤ d₀ → |s - z| ≤ (d z).T ∧ (d z).W |s - z| (ξ z) ≤ e s - (s - z) * (-2 * a * (d z).τ z) + a * (s - z) ^ 2)
+  (hom : ∀ z ∈ all, z ∉ Z → ∀ v ∈ I, C ≤ WitsExt.Site.invoice d ξ z v) (hx : x ∈ I)
+  (hmin : WitsExt.Gap.H a e x = a * (s - x) ^ 2 + e s) (hC : WitsExt.Gap.H a e x < C)
+  (hi : ∀ (z : ℝ), WitsExt.Gap.Incident Z x z → WitsExt.Gap.H a e x < WitsExt.Site.invoice d ξ z x) :
+  WitsExt.Gap.Located e Z c d₀ x s
+WitsExt.Site.joint_rounding.{u_1} {Ω : Type u_1} [Fintype Ω] {d : WitsExt.Site.Data} {P : ℝ → ℝ → ℝ → ℝ} {S I : Set ℝ}
+  (h : d.Joint I P) (hs : Convex ℝ S) (hi : Convex ℝ I)
+  (ha : ∀ z ∈ S, ∀ w ∈ S, ∀ (u v : ℝ), 0 ≤ u → 0 ≤ v → u + v = 1 → d.τ (u * z + v * w) = u * d.τ z + v * d.τ w)
+  (p : AppendixC.Source.Law Ω) (Z M X : Ω → ℝ) (hz : ∀ (i : Ω), Z i ∈ S) (hm : ∀ (i : Ω), M i ∈ I) :
+  (p.avg fun i => P (Z i) (M i) (X i)) ≤
+    P (p.avg Z) (p.avg M) (p.avg X) + d.a * ((p.avg fun i => (X i - Z i) ^ 2) - (p.avg X - p.avg Z) ^ 2)
+WitsExt.Site.draw_bound.{u_1} {Ω : Type u_1} [Fintype Ω] {d : WitsExt.Site.Data} {P : ℝ → ℝ → ℝ → ℝ} {S I : Set ℝ}
+  (h : d.Joint I P) (hs : Convex ℝ S) (hi : Convex ℝ I)
+  (ha : ∀ z ∈ S, ∀ w ∈ S, ∀ (u v : ℝ), 0 ≤ u → 0 ≤ v → u + v = 1 → d.τ (u * z + v * w) = u * d.τ z + v * d.τ w)
+  (p : AppendixC.Source.Law Ω) (Z M X : Ω → ℝ) (hz : ∀ (i : Ω), Z i ∈ S) (hm : ∀ (i : Ω), M i ∈ I) {η : ℝ}
+  (hd : GridTransfer.Draw p η (p.avg X - p.avg Z) fun i => X i - Z i) :
+  (p.avg fun i => P (Z i) (M i) (X i)) ≤ P (p.avg Z) (p.avg M) (p.avg X) + d.a * η ^ 2 / 4
+WitsExt.cor_mid_rms_strict {S g A f : ℝ → ℝ} (hs : Measurable S) (hg : Measurable g) (ho : AppendixD.Minimizes S g)
+  (ha : Measurable A) (hf : Measurable f) (hu : AppendixD.J A f < ENNReal.ofReal 0.166922310095540648) :
+  ENNReal.ofReal 0.1669091 ≤ AppendixD.J S g ∧
+    (∃ m, AppendixD.NearestZero (AppendixABCD.receiver S) m) ∧
+      ∃ T,
+        AppendixD.RegularVersion S T (AppendixABCD.receiver S) ∧
+          ∀ (m : ℝ),
+            AppendixD.NearestZero (AppendixABCD.receiver S) m →
+              AppendixD.StrictContinued T (AppendixABCD.receiver S) m ∧
+                ∃ p q z l r,
+                  AppendixE.Observed T (AppendixABCD.receiver S) m p q z l r ∧
+                    AppendixE.Price.Conclusions S p q z l r ∧
+                      √(AppendixE.total (fun e => e.density * (e.d - WitsExt.benchmark.ref e.mid) ^ 2) (l ++ r) /
+                            AppendixE.total AppendixE.Edge.density (l ++ r)) <
+                        40e-3

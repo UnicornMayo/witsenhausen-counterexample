@@ -1,0 +1,166 @@
+Witsenhausen's counterexample   |   Supplementary calculations
+Each target is checked before rounding. Use --details for intermediate tests.
+The reductions to these numerical tests are proved in the paper and supplement.
+
+S1   Gaussian risk bounds
+-------------------------
+  S1.1  F lower bound, w=1, d=1.80  > -0.365    computed [-0.364369439191 +/- 3.47e-13]
+  S1.1  F lower bound, w=1, d=97/30  > -0.0625    computed [-0.0624791692012 +/- 2.63e-14]
+  S1.1  F lower bound, w=1, d=4.20  > 0.0281    computed [0.0281431673273 +/- 2.46e-14]
+  S1.1  F lower bound, w=2, d=4  > 0.349    computed [0.349475468734 +/- 8.94e-14]
+  S1.1  F lower bound, w=6, d=5.433  > 0.9394    computed [0.939433880817 +/- 4.75e-13]
+  S1.1  B_1(1.50), lower bound  > 0.6963    computed [0.696401246407 +/- 4.21e-13]
+  S1.2  left endpoint margin at 97/30  > 0.00002    computed [0.00218326495039 +/- 9.72e-16]
+  S1.2  left endpoint margin at 4.20  > 0.00002    computed [0.00424851306912 +/- 1.66e-16]
+  S1.2  left endpoint margin at 4.125  > 0.00002    computed [0.137288632052 +/- 1.03e-13]
+  S1.2  left endpoint margin at 5.433  > 0.00002    computed [0.00310070719679 +/- 1.56e-15]
+  S1.3  B_2(4.03), lower bound  > 0.750    computed [0.750252003636 +/- 4.81e-13]
+  S1.3  balanced gaps, mean of M(3/4), M(5/4)  > 1.001    computed [1.00120524094 +/- 3.81e-12]
+  PASS   S1.1 (17)   S1.2 (32)   S1.3 (7)
+
+S2   Feasible policy and its cost
+---------------------------------
+  S2    19 polynomial intervals in the Legendre basis, degree at most 18, exterior slope 2e-11
+  S2    17 central intervals at original mass, 80 nodes each, observation mesh 1/800
+  S2    omitted-state cost bound  < 7.36e-39    computed [7.35618467281e-39 +/- 4.80e-51]
+  S2    observation integration error bound  < 7e-40    computed [6.91159624985e-40 +/- 1.89e-53]
+  S2    initial-state integration error bound  < 1.5e-39    computed [1.49818511596e-39 +/- 2.26e-52]
+  S2    quadrature before errors  < 0.166922310095540647682618268095950    computed [0.1669223100955406476826182680959493852566736 +/- 3.25e-44]
+  S2    upper estimate for J(A,g_A)  < 0.166922310095540647682618268095951    computed [0.1669223100955406476826182680959493852662191 +/- 3.05e-45]
+  PASS   S2 (5)
+
+S3.1   Local risk and weighted translation
+------------------------------------------
+  S3.1  p_0 cubic tangent at left  > 0    computed [0.00254400000000 +/- 3e-19]
+  S3.1  p_0 cubic tangent at right  > 0    computed [0.00331680000000 +/- 3e-19]
+  S3.1  R <= R_0 at 0.09 tangent minimum  > 0.02    computed [0.0250146363363 +/- 6.05e-15]
+  S3.1  R <= R_0 at 0.09 tangent maximum  < 0.11    computed [0.103842235094 +/- 3.65e-13]
+  S3.1  R <= R_0 at 0.09 right endpoint  > 1.5    computed [1.59215458661 +/- 6.75e-13]
+  PASS   S3.1 (60)
+
+S3.2   Integer bounds, Bellman minima, spacing and crossings (S3.2–S3.4)
+------------------------------------------------------------------------
+  S3.2  smallest integer weight  = 1365  (exact)
+  S3.2  adjacent weight ratio  < 1.05    computed [1.04993927852 +/- 4.82e-12]
+  S3.2  scaled total weight  = 1999871702  (exact)
+  S3.3  transitions across 72 to 199 steps  = 139061266  (exact)
+  S3.3  prefix and suffix  = 45139440  (exact)
+  S3.3  grouped transitions  = 93795715  (exact)
+  S3.3  rectangles  = 492260  (exact)
+  S3.3  singletons  = 126111  (exact)
+  S3.3  initial candidates  = 47958  (exact)
+  S3.3  distinct overlap evaluations  = 318761  (exact)
+  S3.3  all paths M  = 0.1665333834297198835  (exact)
+  S3.3  span failure  = 0.16760189757844991725  (exact)
+  S3.3  gap over 199  = 0.16730403489807779975  (exact)
+  S3.3  tested gap up to 199  = 0.1670340399629289185  (exact)
+  S3.3  passing probability  > 0.2231    computed [0.223166701836 +/- 2.47e-14]
+  S3.4  gap from thresholds 0.167030, 0.166900  > 6.341    computed [6.34141919398 +/- 3.08e-12]
+  S3.4  jump  > 6.01    computed [6.01207506709 +/- 6.70e-14]
+  S3.4  gap from thresholds 0.166934, 0.166850  > 6.156    computed [6.15695827639 +/- 2.86e-12]
+  S3.4  jump  > 5.77    computed [5.77353518477 +/- 8.15e-13]
+  S3.4  Extra risk per site  < 1e-7    computed [9.10549878585e-8 +/- 4.9e-22]
+  S3.4  Full crossing union bound  < 0.00500    computed [0.00489872527943 +/- 3.13e-15]
+  PASS   S3.2 (3)   S3.3 (12)   S3.4 (20)
+
+S4   Continuation of the central branches
+-----------------------------------------
+  S4.1  displacement rate at e0=0.11  < 0.098    computed [0.0971935366298 +/- 1.42e-14]
+  S4.1  displacement rate at e0=0.17  < 0.133    computed [0.132824174000 +/- 3.33e-13]
+  S4.1  T(0.59), R=0.30  < -0.000757    computed [-0.000757624484589 +/- 7.52e-17]
+  S4.1  T(0.59), R=0.27  < -0.001063    computed [-0.00106382902152 +/- 4.05e-16]
+  S4.2  total two-gap loss  < 0.032    computed [0.0319000000000 +/- 3e-18]
+  S4.3  pass 2, later mass, y0=7.50  < 4.40    computed [4.39252444712 +/- 3.76e-12]
+  S4.3  pass 2, later mass, y0=10.90  < 2.58    computed [2.57240083935 +/- 1.07e-12]
+  S4.4  variance, upper bound  < 4.78    computed [4.45100000000 +/- 3e-16]
+  S4.4  mean positive part, upper bound  < 0.73    computed [0.724000000000 +/- 3e-17]
+  S4.4  appended mean spacing lower  > 4.90    computed [4.90500000000 +/- 3e-16]
+  S4.4  appended mean spacing upper  < 8.26    computed [8.25500000000 +/- 3e-15]
+  S4.4  stopping estimate, margin at h=3.66  = 0.94  (exact)
+  S4.4  stopping estimate  > 7.93    computed [7.93610194730 +/- 1.61e-12]
+  PASS   S4.1 (41)   S4.2 (59)   S4.3 (55)   S4.4 (33)
+
+S5.1   Spacing of group means and the cost of refitting
+-------------------------------------------------------
+  S5.1  F(6.40,L_lower)  > 0.09284    computed [0.0928468134450 +/- 3.03e-14]
+  S5.1  F(6.40,L_lower) exp(-0.20(L-L_lower))  > 0.0928    computed [0.0928468134450 +/- 3.03e-14]
+  S5.1  least adjacent sum across the six diagonal polynomials  > 0.004    computed [0.00490211474489 +/- 3.49e-15]
+  S5.1  cross-term F(5.8)  < 0.084    computed [0.0838295232976 +/- 4.91e-14]
+  S5.1  cross-term F(7.34)  < 0.025    computed [0.0246272690511 +/- 4.14e-14]
+  PASS   S5.1 (57)
+
+S5.2   Risk coefficients of a Gaussian pair
+-------------------------------------------
+  S5.2  minimum partial sum, a0=29/10, B=0  > 0.16    computed [0.166666666667 +/- 3.34e-13]
+  S5.2  minimum partial sum, a0=16/5, B=0  > 0.16    computed [0.166666666667 +/- 3.34e-13]
+  S5.2  minimum partial sum, a0=29/10, B=1  > 0.16    computed [0.166666666667 +/- 3.34e-13]
+  S5.2  minimum partial sum, a0=16/5, B=1  > 0.16    computed [0.166666666667 +/- 3.34e-13]
+  PASS   S5.2 (15)
+
+S5.3   Reference groups and the last switch (S5.3–S5.4)
+-------------------------------------------------------
+  S5.3  predictor slope  < 0.036    computed [0.0359971202304 +/- 1.85e-14]
+  S5.3  combined strip error  < 0.005    computed [0.00464640000000 +/- 3e-19]
+  S5.4  late transfer  < 0.0018    computed [0.00176433563848 +/- 2.16e-15]
+  S5.4  early transfer  < 0.014    computed [0.0134385814312 +/- 1.31e-14]
+  S5.4  [7.30,9] maximum absolute j  < 0.016    computed [0.0153503334204 +/- 8.31e-15]
+  S5.4  [9,11.5] maximum absolute j  < 0.022    computed [0.0208394097030 +/- 2.43e-14]
+  S5.4  [11.5,14] maximum absolute j  < 0.027    computed [0.0261900523585 +/- 1.51e-14]
+  S5.4  [14,17] maximum absolute j  < 0.038    computed [0.0376562735843 +/- 4.75e-14]
+  S5.4  late surplus  > 0    computed [0.00160000000000 +/- 1e-19]
+  PASS   S5.3 (58)   S5.4 (287)
+
+S5.5   Curvature in three switch locations
+------------------------------------------
+  S5.5  rho on [5.8, 6.4], L in [-0.64, 2.4], (A,B,D) = (20.02, 6.52, 5.17)  < 0.975    computed [0.974444296527 +/- 1.22e-14]
+  S5.5  rho on [5.8, 6.1], L in [2.4, 3.75], (A,B,D) = (15.51, 5.66, 4.29)  < 0.976    computed [0.975802549830 +/- 5.69e-14]
+  S5.5  rho on [6.1, 6.4], L in [2.4, 4.5], (A,B,D) = (17.17, 6.55, 4.43)  < 0.833    computed [0.832733440071 +/- 3.12e-13]
+  S5.5  rho on [6.4, 8.26], L in [-0.64, 4.3], (A,B,D) = (33.57, 14.24, 7.72)  < 0.971    computed [0.970623739724 +/- 6.48e-14]
+  S5.5  rho on [6.4, 6.75], L in [4.3, 6.08], (A,B,D) = (20.30, 10.45, 5.19)  < 0.987    computed [0.986753983354 +/- 3.85e-13]
+  S5.5  rho on [6.75, 8.26], L in [4.3, 6.75], (A,B,D) = (28.76, 15.77, 6.16)  < 0.903    computed [0.902665657228 +/- 2.87e-14]
+  S5.5  maximum curvature loss  < 0.99    computed [0.986753983354 +/- 3.85e-13]
+  PASS   S5.5 (34)
+
+S5.6   Reference switches and the spacing gain
+----------------------------------------------
+  S5.6  z in [-3.75, 0], degrees (15,15)
+  S5.6  theta=0, s=-1  b_0  > 1.25e-6    computed [1.25501673470e-6 +/- 3.31e-18]
+  S5.6  theta=0, s=-1  4b_0 V-U^2  > 4.54e-8    computed [4.55000667927e-8 +/- 3.26e-20]
+  S5.6  theta=0, s=-1  endpoint  > 0.0321    computed [0.0321039787627 +/- 4.83e-14]
+  S5.6  theta=0, s=+1  b_0  > 1.25e-6    computed [1.25501673470e-6 +/- 3.31e-18]
+  S5.6  theta=0, s=+1  4b_0 V-U^2  > 1.39e-7    computed [1.39711805129e-7 +/- 3.96e-19]
+  S5.6  theta=0, s=+1  endpoint  > 0.0461    computed [0.0461881156491 +/- 3.45e-14]
+  S5.6  z in [0, 17], degrees (23,21)
+  S5.6  theta=0, s=-1  b_0  > 6.69e-7    computed [6.69891038221e-7 +/- 2.35e-19]
+  S5.6  theta=0, s=-1  4b_0 V-U^2  > 6.56e-7    computed [6.56633737455e-7 +/- 4.13e-19]
+  S5.6  theta=0, s=-1  endpoint  > 0.0112    computed [0.0112652580361 +/- 3.78e-14]
+  S5.6  theta=0, s=+1  b_0  > 6.69e-7    computed [6.69891038221e-7 +/- 2.35e-19]
+  S5.6  theta=0, s=+1  4b_0 V-U^2  > 3.74e-8    computed [3.74696769257e-8 +/- 3.07e-20]
+  S5.6  theta=0, s=+1  endpoint  > 0.0173    computed [0.0173931510127 +/- 4.59e-14]
+  S5.6  theta=0.014, s=-1  b_0  > 3.57e-4    computed [0.000357112825008 +/- 2.47e-16]
+  S5.6  theta=0.014, s=-1  4b_0 V-U^2  > 1.20e-5    computed [1.20250155228e-5 +/- 8.48e-18]
+  S5.6  theta=0.014, s=-1  endpoint  > 0.000912    computed [0.000912154490909 +/- 2.25e-16]
+  S5.6  theta=0.014, s=+1  b_0  > 3.57e-4    computed [0.000357112825008 +/- 2.47e-16]
+  S5.6  theta=0.014, s=+1  4b_0 V-U^2  > 8.99e-5    computed [8.99465270579e-5 +/- 2.07e-17]
+  S5.6  theta=0.014, s=+1  endpoint  > 0.0284    computed [0.0284501847707 +/- 3.40e-14]
+  S5.6  quartic left at 3.2  > 54    computed [54.9126167098 +/- 6.26e-12]
+  S5.6  quartic right at 3.2  < 31    computed [27.3895551783 +/- 4.94e-11]
+  S5.6  quartic left at 15.2  > 16.27    computed [16.2772491226 +/- 3.87e-11]
+  S5.6  quartic right at 15.2  < 16.20    computed [16.1948323173 +/- 1.60e-11]
+
+S5.7   Three consecutive pairs and stability (Section E.7)
+----------------------------------------------------------
+  S5.7  three densities 0  > 0.138    computed [0.138377209385 +/- 3.43e-13]
+  S5.7  three densities 3.75  > 0.138    computed [0.144182238927 +/- 1.09e-13]
+  S5.7  RMS  < 0.040    computed [0.0392908080226 +/- 1.88e-14]
+  S5.7  constant term per pair (millionths)  > 14.66    computed [14.6612828146 +/- 2.83e-11]
+  S5.7  three-pair contribution  > 0.00000202    computed [2.02308000000e-6 +/- 3e-22]
+  S5.7  certified lower bound  = 0.1669091  (exact)
+  S5.7  remaining gap  < 0.000013211    computed [1.32100955406e-5 +/- 4.81e-17]
+  PASS   S5.6 (22)   S5.7 (19)
+
+Theorem A   Combining the comparisons
+-------------------------------------
+  0.16691 - 2(0.00000146) + 0.00000202 = 0.1669091
+  0.1669091 <= J_* <= J(A,g_A) < 0.166922310095540648
+PASS   All sections completed.

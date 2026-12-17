@@ -1,0 +1,28 @@
+OPTIONAL ETrialHints 7
+OPTIONAL ETrial 12
+OPTIONAL ETrialCheck 3
+OPTIONAL ETrialResult 2
+OPTIONAL EHCBinding 7
+OPTIONAL EHCBind4 2
+OPTIONAL EHCBind5 2
+OPTIONAL EHCBind6 2
+OPTIONAL EHCActual 6
+OPTIONAL EBitGeometry 15
+OPTIONAL EBitOrbit 83
+OPTIONAL EBitLines 25
+OPTIONAL EBitChart 78
+OPTIONAL EBitAtlas 48
+OPTIONAL EBitAxis0 4
+OPTIONAL EBitAxis1 4
+OPTIONAL EBitAxis2 4
+OPTIONAL EBitAxis3 4
+OPTIONAL EBitAxes 10
+OPTIONAL AppendixEStatus 0
+OPTIONAL EBitCells 10
+OPTIONAL EHCApply 3
+OPTIONAL XReserve 0
+OPTIONAL XSiteInstance 0
+OPTIONAL WitsenhausenComplete 0
+PASS 1420 project modules, 58053 declarations
+PASS 25 optional modules, 331 declarations, 138 theorems, 101 visible theorems
+PASS 57722 retained declarations have no names or dependencies in the optional group

@@ -1,0 +1,59 @@
+def MainPaper.Kernel.L : ℕ → ℝ → ℝ → ℝ :=
+fun j h z => h * ((h - z) * AppendixE.Series.H j z - deriv (AppendixE.Series.H j) z)
+def MainPaper.Kernel.A : MeasureTheory.Measure ℝ → ℝ → ℝ :=
+fun μ y => deriv (AppendixF.Mix.g μ) y + AppendixF.Mix.g μ y * (AppendixF.Mix.g μ y - y)
+def MainPaper.Kernel.B : MeasureTheory.Measure ℝ → ℝ → ℝ :=
+fun μ y => AppendixF.Mix.g μ y - y
+def MainPaper.Kernel.post : MeasureTheory.Measure ℝ → ℕ → ℝ → ℝ → ℝ :=
+fun μ j s y => (∫ (w : ℝ), AppendixA.phi (y - w) * MainPaper.Kernel.L j (w - s) (y - s) ∂μ) / AppendixF.Mix.p μ y
+MainPaper.Kernel.hermite_formula (j : ℕ) (z : ℝ) :
+  AppendixE.Series.H j z = (-1) ^ j * iteratedDeriv j AppendixA.phi z / AppendixA.phi z
+'MainPaper.Kernel.hermite_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.correction (j : ℕ) :
+  ∫ (z : ℝ), z * deriv (AppendixE.Series.H j) z * AppendixA.phi z = if j = 2 then 2 else 0
+'MainPaper.Kernel.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.derivative_growth {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0) :
+  ∃ K, 0 ≤ K ∧ ∀ (y : ℝ), |deriv (AppendixF.Mix.g μ) y| ≤ K * (1 + y ^ 2)
+'MainPaper.Kernel.derivative_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.conv_deriv {f : ℝ → ℝ} (hf : Measurable f) (hb : ∃ C, 0 ≤ C ∧ ∀ (x : ℝ), |f x| ≤ C * (1 + x ^ 2))
+  (j : ℕ) (s : ℝ) :
+  HasDerivAt (fun u => ∫ (y : ℝ), f y * AppendixE.Series.ψ j (y - u))
+    (∫ (y : ℝ), f y * AppendixE.Series.ψ (j + 1) (y - s)) s
+'MainPaper.Kernel.conv_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.risk_zero {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0) (s : ℝ) :
+  AppendixA.risk (AppendixF.Mix.g μ) s =
+    ∫ (y : ℝ), (MainPaper.Kernel.A μ y - s * MainPaper.Kernel.B μ y) * AppendixE.Series.ψ 0 (y - s)
+'MainPaper.Kernel.risk_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.all_derivatives {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0) (j : ℕ) :
+  iteratedDeriv j (AppendixA.risk (AppendixF.Mix.g μ)) = MainPaper.Kernel.term μ j
+'MainPaper.Kernel.all_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.post_integrand_int {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0) (j : ℕ)
+  (s y : ℝ) : MeasureTheory.Integrable (fun w => AppendixA.phi (y - w) * MainPaper.Kernel.L j (w - s) (y - s)) μ
+'MainPaper.Kernel.post_integrand_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.post_integral {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0) (j : ℕ)
+  (s y : ℝ) :
+  MainPaper.Kernel.post μ j s y =
+    ∫ (w : ℝ), MainPaper.Kernel.L j (w - s) (y - s) ∂AppendixD.Bayes.posterior ((μ Set.univ)⁻¹ • μ) id y
+'MainPaper.Kernel.post_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.post_int {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0) (j : ℕ) (s : ℝ) :
+  MeasureTheory.Integrable (fun z => MainPaper.Kernel.post μ j s (s + z) * AppendixA.phi z) MeasureTheory.volume
+'MainPaper.Kernel.post_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.signed_kernel {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0) (j : ℕ)
+  (s : ℝ) :
+  iteratedDeriv j (AppendixA.risk (AppendixF.Mix.g μ)) s =
+    (if j = 2 then 2 else 0) + ∫ (z : ℝ), MainPaper.Kernel.post μ j s (s + z) * AppendixA.phi z
+'MainPaper.Kernel.signed_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.posterior_derivatives {μ : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ] (hp : μ ≠ 0)
+  (j : ℕ) (s : ℝ) :
+  iteratedDeriv j (AppendixA.risk (AppendixF.Mix.g μ)) s =
+    (if j = 2 then 2 else 0) +
+      ∫ (z : ℝ),
+        (∫ (w : ℝ), MainPaper.Kernel.L j (w - s) z ∂AppendixD.Bayes.posterior ((μ Set.univ)⁻¹ • μ) id (s + z)) *
+          AppendixA.phi z
+'MainPaper.Kernel.posterior_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+MainPaper.Kernel.post_add {μ ν : MeasureTheory.Measure ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsFiniteMeasure ν] (hp : μ ≠ 0) (hq : ν ≠ 0) (j : ℕ) (s y : ℝ) :
+  MainPaper.Kernel.post (μ + ν) j s y =
+    (AppendixF.Mix.p μ y * MainPaper.Kernel.post μ j s y + AppendixF.Mix.p ν y * MainPaper.Kernel.post ν j s y) /
+      (AppendixF.Mix.p μ y + AppendixF.Mix.p ν y)
+'MainPaper.Kernel.post_add' depends on axioms: [propext, Classical.choice, Quot.sound]
